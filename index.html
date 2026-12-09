@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>學習歷程檔案平台｜學生端使用說明（完整版互動簡報）</title>
+<title>簡報主標題｜通用互動簡報母版</title>
 <style>
   :root {
     --primary: #1a4b84;
@@ -41,7 +41,7 @@
     overflow-x: hidden;
   }
 
-  /* Top Header Bar */
+  /* 頂部導覽列 */
   header.topbar {
     background: var(--card-bg);
     border-bottom: 1px solid var(--border);
@@ -110,7 +110,7 @@
     border-color: var(--primary);
   }
 
-  /* Progress Bar */
+  /* 進度條 */
   .progress-track {
     width: 100%;
     height: 4px;
@@ -121,11 +121,11 @@
   .progress-fill {
     height: 100%;
     background: linear-gradient(90deg, var(--primary), var(--accent));
-    width: 8.33%;
+    width: 12.5%;
     transition: width 0.4s ease;
   }
 
-  /* Main Presentation Stage */
+  /* 簡報主舞台 */
   main.stage {
     flex: 1;
     display: flex;
@@ -170,7 +170,7 @@
     }
   }
 
-  /* Overview Mode */
+  /* 總覽模式 */
   body.overview-mode main.stage {
     align-items: flex-start;
   }
@@ -197,7 +197,7 @@
     display: none;
   }
 
-  /* Slide Header & Footer */
+  /* 投影片頁首與頁尾 */
   .slide-header {
     display: flex;
     align-items: center;
@@ -238,7 +238,7 @@
     color: var(--text-muted);
   }
 
-  /* Slide 1: Hero Cover */
+  /* 版型 1：封面頁 */
   .slide-cover {
     background: linear-gradient(135deg, #0f294a 0%, #1a4b84 55%, #0d9488 100%);
     color: #fff;
@@ -317,7 +317,7 @@
     background: #f0f9ff;
   }
 
-  /* Step Caption Banner */
+  /* 步驟提示條 */
   .step-banner {
     background: var(--primary-bg);
     border-left: 5px solid var(--primary);
@@ -332,7 +332,7 @@
     gap: 10px;
   }
 
-  /* Screenshot Placeholder Frame (Pages 2 - 5) */
+  /* 版型 2：截圖預留與放大框 */
   .screenshot-frame {
     position: relative;
     width: 100%;
@@ -411,7 +411,7 @@
     border-radius: 8px;
   }
 
-  /* Lightbox Modal for zooming screenshots */
+  /* 燈箱放大檢視 */
   .lightbox {
     display: none;
     position: fixed;
@@ -437,7 +437,7 @@
     background: #fff;
   }
 
-  /* Flowcharts (Slides 6 & 8) */
+  /* 版型 3：互動式流程圖 */
   .flow-container {
     display: flex;
     align-items: stretch;
@@ -459,7 +459,6 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    position: relative;
   }
 
   .flow-step:hover, .flow-step.active-step {
@@ -467,14 +466,14 @@
     box-shadow: 0 12px 24px rgba(0,0,0,0.08);
   }
 
-  .flow-step.role-student { border-color: #16a34a; }
-  .flow-step.role-student.active-step { background: #f0fdf4; }
+  .flow-step.role-green { border-color: #16a34a; }
+  .flow-step.role-green.active-step { background: #f0fdf4; }
 
-  .flow-step.role-teacher { border-color: #dc2626; }
-  .flow-step.role-teacher.active-step { background: #fef2f2; }
+  .flow-step.role-red { border-color: #dc2626; }
+  .flow-step.role-red.active-step { background: #fef2f2; }
 
-  .flow-step.role-admin { border-color: #d97706; }
-  .flow-step.role-admin.active-step { background: #fffbeb; }
+  .flow-step.role-amber { border-color: #d97706; }
+  .flow-step.role-amber.active-step { background: #fffbeb; }
 
   .role-badge {
     display: inline-block;
@@ -485,9 +484,9 @@
     margin-bottom: 12px;
   }
 
-  .role-student .role-badge { background: #dcfce7; color: #15803d; }
-  .role-teacher .role-badge { background: #fee2e2; color: #b91c1c; }
-  .role-admin .role-badge { background: #fef3c7; color: #b45309; }
+  .role-green .role-badge { background: #dcfce7; color: #15803d; }
+  .role-red .role-badge { background: #fee2e2; color: #b91c1c; }
+  .role-amber .role-badge { background: #fef3c7; color: #b45309; }
 
   .flow-box {
     background: #dbeafe;
@@ -547,7 +546,7 @@
     margin-top: 8px;
   }
 
-  /* Slide 7: Tips Cards */
+  /* 版型 4：條列重點卡片 */
   .tips-list {
     display: flex;
     flex-direction: column;
@@ -593,7 +592,7 @@
     color: var(--text-main);
   }
 
-  /* New Slide 9: Specs & Categories Grid */
+  /* 版型 5：雙欄資訊與標籤雲 */
   .two-col-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -670,17 +669,10 @@
     font-weight: 600;
   }
 
-  .cat-tag.school {
-    background: #e0f2fe;
-    color: #0369a1;
-  }
+  .cat-tag.blue { background: #e0f2fe; color: #0369a1; }
+  .cat-tag.teal { background: #ccfbf1; color: #0f766e; }
 
-  .cat-tag.student {
-    background: #ccfbf1;
-    color: #0f766e;
-  }
-
-  /* New Slide 10: Timeline Table */
+  /* 版型 6：時程 / 規格表格 */
   .timeline-table {
     width: 100%;
     border-collapse: collapse;
@@ -728,10 +720,10 @@
     line-height: 1.5;
   }
 
-  /* New Slide 11: 3 重 2 不 & Senior Year Clarification */
+  /* 版型 7：正反對照原則 */
   .principle-grid {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1fr 1fr;
     gap: 18px;
     margin-top: 6px;
   }
@@ -742,15 +734,8 @@
     border: 1px solid var(--border);
   }
 
-  .p-card.do-card {
-    background: #f0fdf4;
-    border-color: #86efac;
-  }
-
-  .p-card.dont-card {
-    background: #fff1f2;
-    border-color: #fda4af;
-  }
+  .p-card.do-card { background: #f0fdf4; border-color: #86efac; }
+  .p-card.dont-card { background: #fff1f2; border-color: #fda4af; }
 
   .p-card h3 {
     font-size: 1.12rem;
@@ -779,7 +764,7 @@
     box-shadow: 0 2px 6px rgba(0,0,0,0.02);
   }
 
-  .senior-banner {
+  .note-banner {
     margin-top: 16px;
     background: linear-gradient(135deg, #eff6ff, #f0fdfa);
     border: 1px solid #93c5fd;
@@ -791,7 +776,7 @@
     color: var(--text-main);
   }
 
-  /* Slide 12: Reference Link */
+  /* 版型 8：結尾資源連結 */
   .ref-box {
     background: linear-gradient(135deg, #f8fafc, #eef2ff);
     border: 2px dashed #6366f1;
@@ -835,7 +820,7 @@
     margin-top: 8px;
   }
 
-  /* Bottom Navigation Bar */
+  /* 底部懸浮導覽列 */
   nav.bottom-nav {
     position: fixed;
     bottom: 18px;
@@ -906,7 +891,7 @@
     text-align: center;
   }
 
-  /* Responsive */
+  /* 響應式適配 */
   @media (max-width: 860px) {
     .slide { padding: 28px 22px; min-height: auto; }
     .cover-main-title { font-size: 2.1rem; }
@@ -915,6 +900,7 @@
     body.overview-mode .slides-wrapper { grid-template-columns: 1fr; }
   }
 
+  /* 列印匯出 PDF 自動分頁 */
   @media print {
     header.topbar, nav.bottom-nav, .progress-track { display: none !important; }
     .slide {
@@ -931,8 +917,8 @@
 
 <header class="topbar">
   <div class="brand">
-    <span class="brand-badge">NEHS 實中教務處</span>
-    <span class="brand-title">學習歷程檔案平台｜學生端使用說明</span>
+    <span class="brand-badge">單位徽章（如：NEHS 實中教務處）</span>
+    <span class="brand-title">簡報主標題｜副標題</span>
   </div>
   <div class="controls-top">
     <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="切換總覽檢視 (O)">
@@ -951,16 +937,16 @@
 <main class="stage">
   <div class="slides-wrapper" id="slidesWrapper">
 
-    <!-- Slide 1: 封面 -->
-    <section class="slide slide-cover active" data-index="0">
+    <!-- 版型 1：封面頁 -->
+    <section class="slide slide-cover active">
       <div>
-        <div class="cover-school">國立新竹科學園區實驗高級中等學校 教務處</div>
-        <h1 class="cover-main-title">學習歷程檔案平台</h1>
-        <div class="cover-sub-title">學生端使用說明</div>
+        <div class="cover-school">主辦單位名稱（例如：國立新竹科學園區實驗高級中等學校 教務處）</div>
+        <h1 class="cover-main-title">簡報主標題</h1>
+        <div class="cover-sub-title">簡報副標題或對象說明</div>
         <div class="cover-meta">
-          <span>👨‍💻 資訊組 廖祐梓組長</span>
+          <span>👨‍💻 主講人／承辦組別</span>
           <span>｜</span>
-          <span>🎓 學生學習歷程說明會</span>
+          <span>🎓 會議或活動名稱</span>
         </div>
         <div>
           <button class="cover-start-btn" onclick="nextSlide()">開始瀏覽簡報 →</button>
@@ -968,502 +954,329 @@
       </div>
     </section>
 
-    <!-- Slide 2: 登入方式 (1) -->
-    <section class="slide" data-index="1">
+    <!-- 版型 2：網頁截圖／大圖展示頁（支援點擊放大） -->
+    <section class="slide">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">STEP 01｜進入平台</span>
-            <h2 class="slide-title">登入方式</h2>
+            <span class="slide-tag">STEP 01｜步驟標籤</span>
+            <h2 class="slide-title">大圖／系統畫面展示標題</h2>
           </div>
         </div>
         <div class="step-banner">
           <span>🧭</span>
-          <span>1. 點選校網頁 ＼ 校內連結 ＼ 學習歷程服務平台</span>
+          <span>操作說明提示文字（例如：1. 點選校網頁 ＼ 校內連結 ＼ 目標系統）</span>
         </div>
         <div class="screenshot-frame">
-          <img class="screenshot-img" src="images/slide-2.png" alt="校網頁校內連結學習歷程服務平台截圖"
+          <!-- 放入圖片後會自動隱藏虛線框並啟用點擊放大 -->
+          <img class="screenshot-img" src="images/slide-2.png" alt="畫面截圖說明"
                onload="this.parentElement.classList.add('has-image')"
                onerror="this.parentElement.classList.remove('has-image')">
           <div class="placeholder-guide">
             <span class="placeholder-icon">🖼️</span>
-            <div class="placeholder-title">預留網頁截圖區（第 2 頁：校網頁入口畫面）</div>
-            <div>請將第 2 頁的網頁截圖放入對應路徑，重新整理後將自動顯示並支援點擊放大檢視</div>
+            <div class="placeholder-title">預留截圖區</div>
+            <div>將圖片放入對應路徑後重新整理即可顯示，簡報時點擊圖片可全螢幕放大</div>
             <div class="placeholder-code">&lt;img src="images/slide-2.png"&gt;</div>
           </div>
         </div>
       </div>
       <div class="slide-footer">
-        <span>學生學習歷程說明會</span>
-        <span>第 2 頁 / 共 12 頁</span>
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
-    <!-- Slide 3: 登入方式 (2) -->
-    <section class="slide" data-index="2">
+    <!-- 版型 3：互動式流程圖（點擊節點切換下方說明） -->
+    <section class="slide">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">STEP 02｜選擇系統</span>
-            <h2 class="slide-title">登入方式</h2>
-          </div>
-        </div>
-        <div class="step-banner">
-          <span>🖱️</span>
-          <span>點選「學習歷程檔案系統入口」</span>
-        </div>
-        <div class="screenshot-frame">
-          <img class="screenshot-img" src="images/slide-3.png" alt="1Campus 學習歷程檔案系統入口截圖"
-               onload="this.parentElement.classList.add('has-image')"
-               onerror="this.parentElement.classList.remove('has-image')">
-          <div class="placeholder-guide">
-            <span class="placeholder-icon">🖼️</span>
-            <div class="placeholder-title">預留網頁截圖區（第 3 頁：1Campus 學習歷程檔案系統入口）</div>
-            <div>請將第 3 頁的網頁截圖放入對應路徑，重新整理後將自動顯示並支援點擊放大檢視</div>
-            <div class="placeholder-code">&lt;img src="images/slide-3.png"&gt;</div>
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>學生學習歷程說明會</span>
-        <span>第 3 頁 / 共 12 頁</span>
-      </div>
-    </section>
-
-    <!-- Slide 4: 操作手冊內容 -->
-    <section class="slide" data-index="3">
-      <div>
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag">HELP & SUPPORT｜系統資源</span>
-            <h2 class="slide-title">操作手冊內容</h2>
-          </div>
-        </div>
-        <div class="screenshot-frame" style="min-height: 410px;">
-          <img class="screenshot-img" src="images/slide-4.png" alt="系統操作手冊下載與廠商資訊截圖"
-               onload="this.parentElement.classList.add('has-image')"
-               onerror="this.parentElement.classList.remove('has-image')">
-          <div class="placeholder-guide">
-            <span class="placeholder-icon">🖼️</span>
-            <div class="placeholder-title">預留網頁截圖區（第 4 頁：系統操作說明下載畫面）</div>
-            <div>請將第 4 頁的網頁截圖放入對應路徑，重新整理後將自動顯示並支援點擊放大檢視</div>
-            <div class="placeholder-code">&lt;img src="images/slide-4.png"&gt;</div>
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>學生學習歷程說明會</span>
-        <span>第 4 頁 / 共 12 頁</span>
-      </div>
-    </section>
-
-    <!-- Slide 5: 學習歷程檔案櫃 -->
-    <section class="slide" data-index="4">
-      <div>
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag">DASHBOARD｜功能總覽</span>
-            <h2 class="slide-title">學習歷程檔案櫃</h2>
-          </div>
-        </div>
-        <div class="screenshot-frame" style="min-height: 410px;">
-          <img class="screenshot-img" src="images/slide-5.png" alt="學習歷程檔案櫃功能選單截圖"
-               onload="this.parentElement.classList.add('has-image')"
-               onerror="this.parentElement.classList.remove('has-image')">
-          <div class="placeholder-guide">
-            <span class="placeholder-icon">🖼️</span>
-            <div class="placeholder-title">預留網頁截圖區（第 5 頁：學習歷程檔案櫃系統畫面）</div>
-            <div>請將第 5 頁的網頁截圖放入對應路徑，重新整理後將自動顯示並支援點擊放大檢視</div>
-            <div class="placeholder-code">&lt;img src="images/slide-5.png"&gt;</div>
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>學生學習歷程說明會</span>
-        <span>第 5 頁 / 共 12 頁</span>
-      </div>
-    </section>
-
-    <!-- Slide 6: 課程學習成果流程 -->
-    <section class="slide" data-index="5">
-      <div>
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag">WORKFLOW 01｜點擊節點查看說明</span>
-            <h2 class="slide-title">課程學習成果流程</h2>
+            <span class="slide-tag">WORKFLOW｜點擊節點查看說明</span>
+            <h2 class="slide-title">互動式多角色流程圖</h2>
           </div>
         </div>
 
-        <div class="flow-container" id="courseFlow">
-          <div class="flow-step role-student active-step" onclick="selectFlow('course', 0, this)">
+        <div class="flow-container" id="flowGroup1">
+          <div class="flow-step role-green active-step" onclick="selectFlow('group1', 0, this)">
             <div>
-              <span class="role-badge">角色：學生</span>
-              <div class="flow-time">須於每學期上傳<br>日期區間內操作</div>
-              <div class="flow-box">上傳／編輯<br>課程學習成果檔案</div>
+              <span class="role-badge">角色 A</span>
+              <div class="flow-time">時間區間說明</div>
+              <div class="flow-box">階段一任務名稱</div>
             </div>
-            <div class="flow-quota">國教署預設每學期<br>學生可上傳 6 個檔案</div>
+            <div class="flow-quota">重點限制／件數標註</div>
           </div>
 
           <div class="flow-arrow">
-            <span>送出認證</span>
+            <span>送出審核</span>
             <span class="arr">➔</span>
           </div>
 
-          <div class="flow-step role-teacher" onclick="selectFlow('course', 1, this)">
+          <div class="flow-step role-red" onclick="selectFlow('group1', 1, this)">
             <div>
-              <span class="role-badge">角色：授課教師</span>
-              <div class="flow-time">須於每學期送出認證<br>日期區間內操作</div>
-              <div class="flow-box">認證</div>
+              <span class="role-badge">角色 B</span>
+              <div class="flow-time">時間區間說明</div>
+              <div class="flow-box">階段二審核名稱</div>
             </div>
             <div style="font-size:0.78rem; color:#b91c1c; background:#fee2e2; padding:6px; border-radius:8px; font-weight:700;">
-              若認證失敗：退回學生修改（認證意見為必填）
+              異常／退回處理說明
             </div>
           </div>
 
           <div class="flow-arrow">
-            <span>認證成功</span>
+            <span>審核通過</span>
             <span class="arr">➔</span>
           </div>
 
-          <div class="flow-step role-student" onclick="selectFlow('course', 2, this)">
+          <div class="flow-step role-amber" onclick="selectFlow('group1', 2, this)">
             <div>
-              <span class="role-badge">角色：學生</span>
-              <div class="flow-time">須於每學年勾選<br>日期區間內操作</div>
-              <div class="flow-box">勾選</div>
-            </div>
-            <div class="flow-quota">每學年最多勾選<br>6 個檔案</div>
-          </div>
-
-          <div class="flow-arrow">
-            <span>確認送出</span>
-            <span class="arr">➔</span>
-          </div>
-
-          <div class="flow-step role-admin" onclick="selectFlow('course', 3, this)">
-            <div>
-              <span class="role-badge">角色：課程學習成果提交人員</span>
-              <div class="flow-time">學校端彙整提交</div>
-              <div class="flow-box">提交至全國學生<br>學習歷程資料庫</div>
+              <span class="role-badge">角色 C</span>
+              <div class="flow-time">最終確認區間</div>
+              <div class="flow-box">階段三歸檔提交</div>
             </div>
             <div style="font-size:0.78rem; color:#92400e; background:#fef3c7; padding:6px; border-radius:8px; font-weight:700;">
-              完成該學年度官方存檔
+              完成官方存檔
             </div>
           </div>
         </div>
 
-        <div class="flow-detail-box" id="courseDetail">
-          💡 <strong>步驟 1（學生上傳）：</strong>國教署預設每學期學生最多可上傳 <strong>6 個</strong>課程學習成果檔案，務必於學校規定的「每學期上傳日期區間」內完成上傳並送出認證。
+        <div class="flow-detail-box" id="detail-group1">
+          💡 <strong>階段一說明：</strong>點擊上方任一流程方塊，此處會動態切換對應的詳細操作指引與注意事項。
         </div>
       </div>
       <div class="slide-footer">
-        <span>學生學習歷程說明會</span>
-        <span>第 6 頁 / 共 12 頁</span>
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
-    <!-- Slide 7: 課程學習成果提醒 -->
-    <section class="slide" data-index="6">
+    <!-- 版型 4：編號重點卡片 -->
+    <section class="slide">
       <div>
         <div class="slide-header">
           <div>
             <span class="slide-tag">IMPORTANT TIPS｜注意事項</span>
-            <h2 class="slide-title">課程學習成果提醒</h2>
+            <h2 class="slide-title">條列重點卡片版型</h2>
           </div>
         </div>
         <div class="tips-list">
           <div class="tip-card">
             <div class="tip-num">1</div>
             <div class="tip-text">
-              <strong>主動請教任課老師：</strong><br>
-              同學可向任課老師請教適合上傳的形式，或詢問是否有品質良好的範例可供參考。
+              <strong>重點標題一：</strong><br>
+              此處填寫第一項核心提醒說明文字，適合條列 3～4 個關鍵行動準則。
             </div>
           </div>
           <div class="tip-card">
             <div class="tip-num">2</div>
             <div class="tip-text">
-              <strong>注重歷程脈絡與品質（避免退件）：</strong><br>
-              同學上傳的課程學習成果，老師如果覺得品質不佳（如：只傳一張圖片，未清楚說明歷程），可以斟酌退件並建議學生修正方向。
+              <strong>重點標題二：</strong><br>
+              此處填寫第二項核心提醒說明文字，滑鼠移過卡片時會有微幅右移的互動回饋。
             </div>
           </div>
           <div class="tip-card">
             <div class="tip-num">3</div>
             <div class="tip-text">
-              <strong>系統自動寄信通知教師：</strong><br>
-              若有同學上傳課程學習成果，任課老師會收到 e-mail 提醒登入平台進行認證。
+              <strong>重點標題三：</strong><br>
+              此處填寫第三項核心提醒說明文字。
             </div>
           </div>
         </div>
       </div>
       <div class="slide-footer">
-        <span>學生學習歷程說明會</span>
-        <span>第 7 頁 / 共 12 頁</span>
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
-    <!-- Slide 8: 多元表現流程 -->
-    <section class="slide" data-index="7">
+    <!-- 版型 5：雙欄資訊與標籤雲 -->
+    <section class="slide">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">WORKFLOW 02｜點擊節點查看說明</span>
-            <h2 class="slide-title">多元表現流程</h2>
-          </div>
-        </div>
-
-        <div class="flow-container" id="multiFlow">
-          <div class="flow-step role-student active-step" onclick="selectFlow('multi', 0, this)">
-            <div>
-              <span class="role-badge">角色：學生</span>
-              <div class="flow-time">須於每學年上傳<br>日期區間內操作</div>
-              <div class="flow-box">上傳／編輯<br>多元學習表現檔案</div>
-            </div>
-            <div class="flow-quota">國教署預設每學年<br>學生可上傳 20 個檔案</div>
-          </div>
-
-          <div class="flow-arrow">
-            <span>無須教師認證</span>
-            <span class="arr">➔</span>
-          </div>
-
-          <div class="flow-step role-student" onclick="selectFlow('multi', 1, this)">
-            <div>
-              <span class="role-badge">角色：學生</span>
-              <div class="flow-time">須於每學年勾選<br>日期區間內操作</div>
-              <div class="flow-box">勾選</div>
-            </div>
-            <div class="flow-quota">每學年最多勾選<br>10 個檔案</div>
-          </div>
-
-          <div class="flow-arrow">
-            <span>確認送出</span>
-            <span class="arr">➔</span>
-          </div>
-
-          <div class="flow-step role-admin" onclick="selectFlow('multi', 2, this)">
-            <div>
-              <span class="role-badge">角色：多元表現提交人員</span>
-              <div class="flow-time">學校端彙整提交</div>
-              <div class="flow-box">提交至全國學生<br>學習歷程資料庫</div>
-            </div>
-            <div style="font-size:0.78rem; color:#92400e; background:#fef3c7; padding:6px; border-radius:8px; font-weight:700;">
-              完成該學年度官方存檔
-            </div>
-          </div>
-        </div>
-
-        <div class="flow-detail-box" id="multiDetail">
-          💡 <strong>步驟 1（學生上傳）：</strong>多元表現<strong>不需經過授課教師認證</strong>，以「學年」為單位計算。國教署預設每學年學生最多可上傳 <strong>20 個</strong>多元表現檔案。
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>學生學習歷程說明會</span>
-        <span>第 8 頁 / 共 12 頁</span>
-      </div>
-    </section>
-
-    <!-- Slide 9 (新增): 檔案規格限制與資料來源區分 -->
-    <section class="slide" data-index="8">
-      <div>
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag">SPECS & CATEGORIES｜實務操作重點</span>
-            <h2 class="slide-title">檔案上傳規格與資料來源區分</h2>
+            <span class="slide-tag">SPECS & CATEGORIES｜分類總覽</span>
+            <h2 class="slide-title">雙欄規格與分類標籤版型</h2>
           </div>
         </div>
 
         <div class="two-col-grid">
-          <!-- 左欄：檔案規格與百字簡述 -->
           <div class="info-panel">
-            <h3>📁 檔案格式、容量與百字簡述</h3>
+            <h3>📁 左欄標題（規格／條件）</h3>
             <div class="spec-item">
-              <span class="spec-badge">文件類</span>
-              <strong>建議統一轉為 PDF 格式</strong>（避免跑版），單一檔案上限通常為 <strong>4 MB</strong>（若圖片過多請先壓縮 PDF）。
+              <span class="spec-badge">項目 A</span>
+              <strong>規格標題：</strong>說明文字與數據限制。
             </div>
             <div class="spec-item">
-              <span class="spec-badge">影音類</span>
-              支援 <strong>MP4 / MP3</strong>（上限 <strong>10 MB</strong>）；高畫質影片可上傳至 YouTube 設「不公開」，將連結貼入 PDF 報告中。
+              <span class="spec-badge">項目 B</span>
+              <strong>規格標題：</strong>說明文字與替代方案。
             </div>
             <div class="spec-item" style="border-left: 4px solid var(--warn);">
-              <span class="spec-badge" style="background:var(--warn-bg); color:var(--warn);">關鍵欄位</span>
-              <strong>100 字內容簡述（摘要）：</strong>大學教授在審查清單第一眼會先看簡述，請精準寫出「動機、做法與收穫」，切勿留白或敷衍帶過。
+              <span class="spec-badge" style="background:var(--warn-bg); color:var(--warn);">重要提醒</span>
+              <strong>關鍵欄位：</strong>需要特別強調的注意事項。
             </div>
           </div>
 
-          <!-- 右欄：學校匯入 vs 學生自行上傳 -->
           <div class="info-panel">
-            <h3>🗂️ 資料來源：哪些要自己傳？</h3>
+            <h3>🗂️ 右欄標題（歸屬／類別）</h3>
             <div class="cat-group">
-              <div class="cat-group-title" style="color:#0369a1;">🏫 學校端統一匯入（學生負責核對即可）</div>
+              <div class="cat-group-title" style="color:#0369a1;">🏫 類別群組一</div>
               <div class="tag-cloud">
-                <span class="cat-tag school">修課紀錄（各科成績）</span>
-                <span class="cat-tag school">校內幹部經歷</span>
+                <span class="cat-tag blue">標籤項目 1</span>
+                <span class="cat-tag blue">標籤項目 2</span>
               </div>
             </div>
             <div class="cat-group">
-              <div class="cat-group-title" style="color:#0f766e;">✍️ 學生自行上傳（多元表現 10 大類別）</div>
+              <div class="cat-group-title" style="color:#0f766e;">✍️ 類別群組二</div>
               <div class="tag-cloud">
-                <span class="cat-tag student">幹部經歷暨事蹟</span>
-                <span class="cat-tag student">競賽參與紀錄</span>
-                <span class="cat-tag student">檢定證照紀錄</span>
-                <span class="cat-tag student">服務學習紀錄</span>
-                <span class="cat-tag student">彈性學習時間</span>
-                <span class="cat-tag student">團體活動時間</span>
-                <span class="cat-tag student">作品成果紀錄</span>
-                <span class="cat-tag student">大學及技專先修</span>
-                <span class="cat-tag student">職場學習紀錄</span>
-                <span class="cat-tag student">其他活動紀錄</span>
+                <span class="cat-tag teal">標籤項目 A</span>
+                <span class="cat-tag teal">標籤項目 B</span>
+                <span class="cat-tag teal">標籤項目 C</span>
+                <span class="cat-tag teal">標籤項目 D</span>
               </div>
             </div>
           </div>
         </div>
       </div>
       <div class="slide-footer">
-        <span>學生學習歷程說明會</span>
-        <span>第 9 頁 / 共 12 頁</span>
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
-    <!-- Slide 10 (新增): 學年重要期程與收訖明細 -->
-    <section class="slide" data-index="9">
+    <!-- 版型 6：時程／資料表格 -->
+    <section class="slide">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">SCHEDULE｜時間管理</span>
-            <h2 class="slide-title">每學年重要作業期程總覽</h2>
+            <span class="slide-tag">SCHEDULE｜期程一覽</span>
+            <h2 class="slide-title">重要作業期程表格版型</h2>
           </div>
         </div>
 
         <table class="timeline-table">
           <thead>
             <tr>
-              <th style="width: 24%;">作業階段</th>
-              <th style="width: 24%;">辦理時間（依校網公告）</th>
-              <th>學生應完成事項與注意事項</th>
+              <th style="width: 25%;">作業階段</th>
+              <th style="width: 25%;">辦理時間</th>
+              <th>應完成事項與注意事項</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>1. 上學期課程成果</strong></td>
-              <td>11/9(一)-2/3(三)</td>
-              <td>上傳上學期課程學習成果（至多 6 件）並<strong>送出教師認證</strong>。</td>
+              <td><strong>1. 第一階段作業</strong></td>
+              <td>時間區間一</td>
+              <td>說明第一階段應完成之任務內容。</td>
             </tr>
             <tr>
-              <td><strong>2. 下學期課程成果</strong></td>
-              <td>待定</td>
-              <td>上傳下學期課程學習成果（至多 6 件）並<strong>送出教師認證</strong>。</td>
-            </tr>
-            <tr>
-              <td><strong>3. 全學年多元表現</strong></td>
-              <td>11/9(一)-7/31(六)</td>
-              <td>陸續上傳該學年度校內外多元表現紀錄（至多 20 件，免教師認證）。</td>
+              <td><strong>2. 第二階段作業</strong></td>
+              <td>時間區間二</td>
+              <td>說明第二階段應完成之任務內容。</td>
             </tr>
             <tr class="highlight-row">
-              <td>⭐ 4. 學年勾選提交</td>
-              <td>高三 116 年 4 月;高一、二 116 年 10 月</td>
-              <td>勾選本學年「課程成果（至多 6 件）」與「多元表現（至多 10 件）」。</td>
+              <td>⭐ 3. 最關鍵截止日</td>
+              <td>重要公告區間</td>
+              <td>使用 highlight-row 類別突顯最容易遺漏的關鍵期限！</td>
             </tr>
             <tr>
-              <td><strong>5. 收訖明細確認</strong></td>
-              <td>高三 116 年 4 月;高一、二 116 年 10 月</td>
-              <td>登入平台檢視<strong>「收訖明細」</strong>，確認提交中央資料庫的檔案與成績完全無誤。</td>
+              <td><strong>4. 最終確認階段</strong></td>
+              <td>時間區間四</td>
+              <td>說明後續確認或查詢作業。</td>
             </tr>
           </tbody>
         </table>
 
         <div class="alert-strip">
-          ⚠️ 重要提醒：「上傳」不等於「提交」！若僅上傳或僅通過教師認證，卻未在暑假規定區間內完成【勾選】，檔案將不會送入中央資料庫，逾期系統自動關閉無法補救！
+          ⚠️ 底部醒目警示條：適合放全頁最重要的防呆提醒或逾期後果說明。
         </div>
       </div>
       <div class="slide-footer">
-        <span>學生學習歷程說明會</span>
-        <span>第 10 頁 / 共 12 頁</span>
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
-    <!-- Slide 11 (新增): 準備心法（三重二不）與高三時程釐清 -->
-    <section class="slide" data-index="10">
+    <!-- 版型 7：正反原則對照頁 -->
+    <section class="slide">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">STRATEGY｜備審心法</span>
-            <h2 class="slide-title">製作核心原則（三重二不）與常見迷思</h2>
+            <span class="slide-tag">PRINCIPLES｜核心觀念</span>
+            <h2 class="slide-title">正反原則對照與迷思釐清版型</h2>
           </div>
         </div>
 
         <div class="principle-grid">
           <div class="p-card do-card">
-            <h3>✅ 大學端審查「三重」原則</h3>
+            <h3>✅ 建議做法（Do's）</h3>
             <ul class="p-list">
-              <li><strong>1. 重視基本素養：</strong>展現問題解決、團隊合作、溝通表達與自主探究的能力。</li>
-              <li><strong>2. 重視校內學習活動：</strong>善用課堂報告、實作、探究與實作課程產出，不需花大錢參加校外營隊。</li>
-              <li><strong>3. 重視真實性與歷程：</strong>清楚呈現「為什麼做、遇到什麼困難、如何調整、學到什麼」，真實的反思遠勝華麗排版。</li>
+              <li><strong>1. 正向原則一：</strong>具體建議的做法說明。</li>
+              <li><strong>2. 正向原則二：</strong>具體建議的做法說明。</li>
+              <li><strong>3. 正向原則三：</strong>具體建議的做法說明。</li>
             </ul>
           </div>
 
           <div class="p-card dont-card">
-            <h3>🚫 避免「二不」迷思</h3>
+            <h3>🚫 避免迷思（Don'ts）</h3>
             <ul class="p-list">
-              <li><strong>1. 不是學系指定條件就不必硬湊：</strong>不必為了填滿空格而上傳與自己興趣或目標學群毫無關聯的零碎活動。</li>
-              <li><strong>2. 不是多就是好（質重於量）：</strong>不必強迫自己每年都一定要傳滿 6 件與 10 件；3 件深刻完整的作品，勝過 10 件只有照片與獎狀的流水帳。</li>
+              <li><strong>1. 常見誤區一：</strong>說明應該避免的錯誤觀念。</li>
+              <li><strong>2. 常見誤區二：</strong>說明應該避免的錯誤觀念。</li>
             </ul>
           </div>
         </div>
 
-        <div class="senior-banner">
-          💡 <strong>常見疑問：「多元表現綜整心得（800字）」與「學習歷程自述」現在要上傳嗎？</strong><br>
-          <strong>不用！</strong>高一、高二只需專注累積並勾選每學年的「課程學習成果」與「多元表現」；<strong>綜整心得</strong>與<strong>學習歷程自述</strong>是等到<strong>高三下學期申請入學報名時</strong>，才針對申請科系撰寫並上傳至甄選委員會系統。
+        <div class="note-banner">
+          💡 <strong>補充問答區塊：</strong>可用來放置最常被問到的 Q&A 或延伸補充說明。
         </div>
       </div>
       <div class="slide-footer">
-        <span>學生學習歷程說明會</span>
-        <span>第 11 頁 / 共 12 頁</span>
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
-    <!-- Slide 12: 參考資源與範例觀摩 -->
-    <section class="slide" data-index="11">
+    <!-- 版型 8：結尾參考資源與連結 -->
+    <section class="slide">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">REFERENCE｜觀摩資源</span>
-            <h2 class="slide-title">參考資源與範例觀摩</h2>
+            <span class="slide-tag">REFERENCE｜相關資源</span>
+            <h2 class="slide-title">參考資源與相關連結</h2>
           </div>
         </div>
         <div class="ref-box">
           <div style="font-size:1.1rem; font-weight:700; color:var(--text-main);">
-            官方審議計畫與各校學習歷程作品參考平台
+            資源平台或相關網站名稱
           </div>
           <div>
-            <a class="ref-url" href="https://www.108epo.com/courses.php" target="_blank" rel="noopener noreferrer">
-              🔗 教育部學習歷程檔案審議計畫
+            <a class="ref-url" href="https://example.com" target="_blank" rel="noopener noreferrer">
+              🔗 點擊前往相關資源網頁
             </a>
           </div>
           <div>
-            <span class="ref-warn">⚠️ 網站內作品僅供架構與呈現方式參考，非唯一標準範例！</span>
+            <span class="ref-warn">⚠️ 注意事項或補充警示標章</span>
           </div>
           <p style="margin-top:16px; font-size:0.92rem; color:var(--text-muted);">
-            實際製作時仍應依各課程性質、個人學習脈絡與任課老師指導進行調整。
+            頁尾補充引導說明文字。
           </p>
         </div>
       </div>
       <div class="slide-footer">
-        <span>學生學習歷程說明會</span>
-        <span>第 12 頁 / 共 12 頁</span>
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
   </div>
 </main>
 
-<!-- Bottom Navigation -->
+<!-- 底部懸浮導覽列 -->
 <nav class="bottom-nav" aria-label="簡報頁面導覽">
   <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
   <div class="dots-container" id="dotsContainer"></div>
-  <span class="page-counter" id="pageCounter">1 / 12</span>
+  <span class="page-counter" id="pageCounter">1 / 8</span>
   <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
 </nav>
 
-<!-- Lightbox for zooming screenshots -->
+<!-- 燈箱放大 Modal -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
   <img id="lightboxImg" src="" alt="放大檢視截圖">
 </div>
@@ -1479,14 +1292,19 @@
   const btnNext = document.getElementById('btnNext');
   const dotsContainer = document.getElementById('dotsContainer');
 
-  // Create navigation dots
-  for (let i = 0; i < totalSlides; i++) {
+  // 自動填入每頁頁尾頁碼與建立導覽圓點（增減投影片時不需手動改頁碼）
+  slides.forEach((slide, i) => {
+    const pageLabel = slide.querySelector('.footer-page');
+    if (pageLabel) {
+      pageLabel.textContent = `第 ${i + 1} 頁 / 共 ${totalSlides} 頁`;
+    }
+
     const dot = document.createElement('button');
     dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
     dot.setAttribute('aria-label', `前往第 ${i + 1} 頁`);
     dot.onclick = () => goToSlide(i);
     dotsContainer.appendChild(dot);
-  }
+  });
 
   function updateUI() {
     slides.forEach((s, idx) => {
@@ -1503,6 +1321,11 @@
     pageCounter.textContent = `${currentIndex + 1} / ${totalSlides}`;
     btnPrev.disabled = currentIndex === 0;
     btnNext.disabled = currentIndex === totalSlides - 1;
+
+    // 同步更新網址 Hash（支援分享指定頁數網址，如 #page=3）
+    if (history.replaceState) {
+      history.replaceState(null, null, `#page=${currentIndex + 1}`);
+    }
   }
 
   function goToSlide(index) {
@@ -1528,7 +1351,7 @@
     }
   }
 
-  // Click slide in overview mode to jump
+  // 總覽模式下點擊任意投影片直接跳轉
   slides.forEach((slide, idx) => {
     slide.addEventListener('click', () => {
       if (document.body.classList.contains('overview-mode')) {
@@ -1551,7 +1374,7 @@
     }
   }
 
-  // Lightbox zoom for screenshots
+  // 截圖點擊放大燈箱
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
 
@@ -1568,31 +1391,27 @@
     lightbox.classList.remove('open');
   }
 
-  // Interactive flowchart descriptions
+  // 互動流程圖說明資料（可依需求擴充 group2、group3）
   const flowDescriptions = {
-    course: [
-      '💡 <strong>步驟 1（學生上傳）：</strong>國教署預設每學期學生最多可上傳 <strong>6 個</strong>課程學習成果檔案，務必於學校規定的「每學期上傳日期區間」內完成上傳並送出認證。',
-      '👨‍🏫 <strong>步驟 2（授課教師認證）：</strong>教師於認證區間內審核。若選擇<strong>認證失敗</strong>，下方的「認證意見」欄位會變為必填，需請授課教師提供意見供學生修正。',
-      '✅ <strong>步驟 3（學生勾選）：</strong>僅「認證成功」的檔案才可勾選！學生須於每學年勾選日期區間內，從上下學期認證通過的檔案中，<strong>每學年最多勾選 6 個檔案</strong>。',
-      '🏛️ <strong>步驟 4（提交中央資料庫）：</strong>由學校「課程學習成果提交人員」將學生勾選之檔案提交至全國學生學習歷程資料庫。'
-    ],
-    multi: [
-      '💡 <strong>步驟 1（學生上傳）：</strong>多元表現<strong>不需經過授課教師認證</strong>，以「學年」為單位計算。國教署預設每學年學生最多可上傳 <strong>20 個</strong>多元表現檔案。',
-      '✅ <strong>步驟 2（學生勾選）：</strong>學生須於每學年勾選日期區間內，從已上傳的多元表現中，<strong>每學年最多勾選 10 個檔案</strong>（包含幹部、競賽、證照、志工等十大類）。',
-      '🏛️ <strong>步驟 3（提交中央資料庫）：</strong>由學校「多元表現提交人員」彙整並提交至全國學生學習歷程資料庫。'
+    group1: [
+      '💡 <strong>階段一說明：</strong>點擊上方任一流程方塊，此處會動態切換對應的詳細操作指引與注意事項。',
+      '🔍 <strong>階段二說明：</strong>此處填寫角色 B 審核或處理的詳細規則與退件機制。',
+      '🏛️ <strong>階段三說明：</strong>此處填寫最終提交與存檔確認的說明文字。'
     ]
   };
 
-  function selectFlow(type, stepIdx, el) {
-    const container = document.getElementById(type === 'course' ? 'courseFlow' : 'multiFlow');
+  function selectFlow(groupKey, stepIdx, el) {
+    const container = el.closest('.flow-container');
     container.querySelectorAll('.flow-step').forEach(s => s.classList.remove('active-step'));
     el.classList.add('active-step');
 
-    const detailBox = document.getElementById(type === 'course' ? 'courseDetail' : 'multiDetail');
-    detailBox.innerHTML = flowDescriptions[type][stepIdx];
+    const detailBox = document.getElementById(`detail-${groupKey}`);
+    if (detailBox && flowDescriptions[groupKey]) {
+      detailBox.innerHTML = flowDescriptions[groupKey][stepIdx];
+    }
   }
 
-  // Keyboard navigation
+  // 鍵盤快捷鍵控制
   document.addEventListener('keydown', (e) => {
     if (lightbox.classList.contains('open')) {
       if (e.key === 'Escape') closeLightbox();
@@ -1615,7 +1434,7 @@
     }
   });
 
-  // Touch swipe support
+  // 行動裝置左右滑動手勢
   let touchStartX = 0;
   document.addEventListener('touchstart', (e) => {
     touchStartX = e.changedTouches[0].screenX;
@@ -1630,7 +1449,17 @@
     }
   }, { passive: true });
 
-  updateUI();
+  // 初始化：支援從網址 #page=N 直接開啟指定頁數
+  (function init() {
+    const match = window.location.hash.match(/page=(\d+)/);
+    if (match) {
+      const targetPage = parseInt(match[1], 10) - 1;
+      if (targetPage >= 0 && targetPage < totalSlides) {
+        currentIndex = targetPage;
+      }
+    }
+    updateUI();
+  })();
 </script>
 </body>
 </html>
