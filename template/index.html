@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>簡報主標題｜通用互動簡報母版</title>
+<style>
+  :root {
+    --primary: #1a4b84;
+    --primary-light: #2b6cb0;
+    --primary-bg: #eef4fc;
+    --accent: #0d9488;
+    --accent-light: #ccfbf1;
+    --warn: #d97706;
+    --warn-bg: #fef3c7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --bg-canvas: #f1f5f9;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+    --radius: 18px;
+    --transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: var(--bg-canvas);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* 頂部導覽列 */
+  header.topbar {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-badge {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 5px 12px;
+    border-radius: 99px;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-main);
+  }
+
+  .controls-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-icon {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+  }
+
+  .btn-icon:hover {
+    background: var(--primary-bg);
+    border-color: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .btn-icon.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* 進度條 */
+  .progress-track {
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+    position: relative;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    width: 12.5%;
+    transition: width 0.4s ease;
+  }
+
+  /* 簡報主舞台 */
+  main.stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px 90px;
+  }
+
+  .slides-wrapper {
+    width: 100%;
+    max-width: 1060px;
+    position: relative;
+  }
+
+  .slide {
+    display: none;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 40px 48px;
+    min-height: 580px;
+    animation: slideEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  @keyframes slideEnter {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* 總覽模式 */
+  body.overview-mode main.stage {
+    align-items: flex-start;
+  }
+  body.overview-mode .slides-wrapper {
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+    gap: 28px;
+  }
+  body.overview-mode .slide {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 420px;
+    padding: 28px 32px;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  body.overview-mode .slide:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-light);
+  }
+  body.overview-mode .bottom-nav {
+    display: none;
+  }
+
+  /* 投影片頁首與頁尾 */
+  .slide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--primary-bg);
+  }
+
+  .slide-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-bg);
+    padding: 5px 14px;
+    border-radius: 99px;
+  }
+
+  .slide-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+    margin-top: 8px;
+  }
+
+  .slide-footer {
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* 版型 1：封面頁 */
+  .slide-cover {
+    background: linear-gradient(135deg, #0f294a 0%, #1a4b84 55%, #0d9488 100%);
+    color: #fff;
+    justify-content: center !important;
+    text-align: center;
+    border: none;
+  }
+
+  .slide-cover::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+    top: -120px;
+    right: -100px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .cover-school {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    padding: 8px 22px;
+    border-radius: 99px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255,255,255,0.22);
+  }
+
+  .cover-main-title {
+    font-size: 3.1rem;
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+
+  .cover-sub-title {
+    font-size: 1.65rem;
+    font-weight: 500;
+    color: #bae6fd;
+    margin-bottom: 40px;
+  }
+
+  .cover-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(15, 23, 42, 0.35);
+    padding: 14px 28px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .cover-start-btn {
+    margin-top: 36px;
+    background: #ffffff;
+    color: var(--primary);
+    border: none;
+    padding: 14px 34px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    border-radius: 99px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: var(--transition);
+  }
+
+  .cover-start-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    background: #f0f9ff;
+  }
+
+  /* 步驟提示條 */
+  .step-banner {
+    background: var(--primary-bg);
+    border-left: 5px solid var(--primary);
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* 版型 2：截圖預留與放大框 */
+  .screenshot-frame {
+    position: relative;
+    width: 100%;
+    min-height: 360px;
+    background: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: var(--transition);
+  }
+
+  .screenshot-frame:hover {
+    border-color: var(--primary-light);
+    background: #f1f5f9;
+  }
+
+  .screenshot-frame.has-image {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  .screenshot-frame.has-image .placeholder-guide {
+    display: none;
+  }
+
+  .screenshot-img {
+    display: none;
+    width: 100%;
+    max-height: 410px;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: transform 0.25s ease;
+  }
+
+  .screenshot-frame.has-image .screenshot-img {
+    display: block;
+  }
+
+  .screenshot-frame.has-image .screenshot-img:hover {
+    transform: scale(1.01);
+  }
+
+  .placeholder-guide {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--text-muted);
+    max-width: 520px;
+  }
+
+  .placeholder-icon {
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .placeholder-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 6px;
+  }
+
+  .placeholder-code {
+    display: inline-block;
+    margin-top: 10px;
+    background: #e2e8f0;
+    color: #334155;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.84rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+
+  /* 燈箱放大檢視 */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(6px);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+
+  .lightbox.open {
+    display: flex;
+  }
+
+  .lightbox img {
+    max-width: 95vw;
+    max-height: 92vh;
+    border-radius: 12px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    background: #fff;
+  }
+
+  /* 版型 3：互動式流程圖 */
+  .flow-container {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 18px 0;
+    position: relative;
+  }
+
+  .flow-step {
+    flex: 1;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .flow-step:hover, .flow-step.active-step {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+  }
+
+  .flow-step.role-green { border-color: #16a34a; }
+  .flow-step.role-green.active-step { background: #f0fdf4; }
+
+  .flow-step.role-red { border-color: #dc2626; }
+  .flow-step.role-red.active-step { background: #fef2f2; }
+
+  .flow-step.role-amber { border-color: #d97706; }
+  .flow-step.role-amber.active-step { background: #fffbeb; }
+
+  .role-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 99px;
+    margin-bottom: 12px;
+  }
+
+  .role-green .role-badge { background: #dcfce7; color: #15803d; }
+  .role-red .role-badge { background: #fee2e2; color: #b91c1c; }
+  .role-amber .role-badge { background: #fef3c7; color: #b45309; }
+
+  .flow-box {
+    background: #dbeafe;
+    color: #1e3a8a;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 18px 10px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+
+  .flow-time {
+    font-size: 0.78rem;
+    color: #1e40af;
+    background: #eff6ff;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .flow-quota {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #fff;
+    background: #991b1b;
+    padding: 6px 8px;
+    border-radius: 8px;
+  }
+
+  .flow-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    min-width: 54px;
+  }
+
+  .flow-arrow span.arr {
+    font-size: 1.5rem;
+    color: var(--primary);
+    line-height: 1;
+  }
+
+  .flow-detail-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid var(--primary);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--text-main);
+    margin-top: 8px;
+  }
+
+  /* 版型 4：條列重點卡片 */
+  .tips-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .tip-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--accent);
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    transition: var(--transition);
+  }
+
+  .tip-card:hover {
+    transform: translateX(6px);
+    border-left-color: var(--primary);
+  }
+
+  .tip-num {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 900;
+    font-size: 1.1rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .tip-text {
+    font-size: 1.04rem;
+    line-height: 1.6;
+    color: var(--text-main);
+  }
+
+  /* 版型 5：雙欄資訊與標籤雲 */
+  .two-col-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 6px;
+  }
+
+  .info-panel {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .info-panel h3 {
+    font-size: 1.12rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .spec-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .spec-badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-right: 6px;
+    background: var(--primary-bg);
+    color: var(--primary);
+  }
+
+  .cat-group {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .cat-group-title {
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cat-tag {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-weight: 600;
+  }
+
+  .cat-tag.blue { background: #e0f2fe; color: #0369a1; }
+  .cat-tag.teal { background: #ccfbf1; color: #0f766e; }
+
+  /* 版型 6：時程 / 規格表格 */
+  .timeline-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.93rem;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  .timeline-table th {
+    background: var(--primary);
+    color: #fff;
+    text-align: left;
+    padding: 12px 16px;
+    font-weight: 700;
+  }
+
+  .timeline-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+    line-height: 1.5;
+  }
+
+  .timeline-table tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  .timeline-table tr.highlight-row td {
+    background: #fef2f2;
+    color: #991b1b;
+    font-weight: 700;
+  }
+
+  .alert-strip {
+    margin-top: 14px;
+    background: var(--warn-bg);
+    border-left: 5px solid var(--warn);
+    color: #92400e;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  /* 版型 7：正反對照原則 */
+  .principle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 6px;
+  }
+
+  .p-card {
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+  }
+
+  .p-card.do-card { background: #f0fdf4; border-color: #86efac; }
+  .p-card.dont-card { background: #fff1f2; border-color: #fda4af; }
+
+  .p-card h3 {
+    font-size: 1.12rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .do-card h3 { color: #166534; }
+  .dont-card h3 { color: #9f1239; }
+
+  .p-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .p-list li {
+    background: #fff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+  }
+
+  .note-banner {
+    margin-top: 16px;
+    background: linear-gradient(135deg, #eff6ff, #f0fdfa);
+    border: 1px solid #93c5fd;
+    border-left: 6px solid var(--primary);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-main);
+  }
+
+  /* 版型 8：結尾資源連結 */
+  .ref-box {
+    background: linear-gradient(135deg, #f8fafc, #eef2ff);
+    border: 2px dashed #6366f1;
+    border-radius: 18px;
+    padding: 40px 30px;
+    text-align: center;
+    margin: auto 0;
+  }
+
+  .ref-url {
+    display: inline-block;
+    font-family: monospace;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #4338ca;
+    background: #fff;
+    padding: 16px 32px;
+    border-radius: 12px;
+    border: 1px solid #c7d2fe;
+    margin: 18px 0;
+    text-decoration: none;
+    box-shadow: 0 6px 15px rgba(67, 56, 202, 0.1);
+    transition: var(--transition);
+  }
+
+  .ref-url:hover {
+    transform: scale(1.03);
+    background: #eef2ff;
+  }
+
+  .ref-warn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--danger-bg);
+    color: var(--danger);
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 9px 20px;
+    border-radius: 99px;
+    margin-top: 8px;
+  }
+
+  /* 底部懸浮導覽列 */
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px);
+    padding: 8px 16px;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    z-index: 100;
+    color: #fff;
+  }
+
+  .nav-btn {
+    background: rgba(255,255,255,0.14);
+    border: none;
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+  }
+
+  .nav-btn:hover:not(:disabled) {
+    background: var(--accent);
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .dots-container {
+    display: flex;
+    gap: 6px;
+  }
+
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .nav-dot.active {
+    width: 22px;
+    border-radius: 99px;
+    background: #38bdf8;
+  }
+
+  .page-counter {
+    font-size: 0.84rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    min-width: 52px;
+    text-align: center;
+  }
+
+  /* 響應式適配 */
+  @media (max-width: 860px) {
+    .slide { padding: 28px 22px; min-height: auto; }
+    .cover-main-title { font-size: 2.1rem; }
+    .flow-container, .two-col-grid, .principle-grid { flex-direction: column; grid-template-columns: 1fr; }
+    .flow-arrow { transform: rotate(90deg); margin: 4px 0; }
+    body.overview-mode .slides-wrapper { grid-template-columns: 1fr; }
+  }
+
+  /* 列印匯出 PDF 自動分頁 */
+  @media print {
+    header.topbar, nav.bottom-nav, .progress-track { display: none !important; }
+    .slide {
+      display: flex !important;
+      page-break-after: always;
+      box-shadow: none;
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge">單位徽章（如：NEHS 實中教務處）</span>
+    <span class="brand-title">簡報主標題｜副標題</span>
+  </div>
+  <div class="controls-top">
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="切換總覽檢視 (O)">
+      <span>📑</span> 總覽模式
+    </button>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
+      <span>⛶</span> 全螢幕
+    </button>
+  </div>
+</header>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<main class="stage">
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- 版型 1：封面頁 -->
+    <section class="slide slide-cover active">
+      <div>
+        <div class="cover-school">主辦單位名稱（例如：國立新竹科學園區實驗高級中等學校 教務處）</div>
+        <h1 class="cover-main-title">簡報主標題</h1>
+        <div class="cover-sub-title">簡報副標題或對象說明</div>
+        <div class="cover-meta">
+          <span>👨‍💻 主講人／承辦組別</span>
+          <span>｜</span>
+          <span>🎓 會議或活動名稱</span>
+        </div>
+        <div>
+          <button class="cover-start-btn" onclick="nextSlide()">開始瀏覽簡報 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 版型 2：網頁截圖／大圖展示頁（支援點擊放大） -->
+    <section class="slide">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">STEP 01｜步驟標籤</span>
+            <h2 class="slide-title">大圖／系統畫面展示標題</h2>
+          </div>
+        </div>
+        <div class="step-banner">
+          <span>🧭</span>
+          <span>操作說明提示文字（例如：1. 點選校網頁 ＼ 校內連結 ＼ 目標系統）</span>
+        </div>
+        <div class="screenshot-frame">
+          <!-- 放入圖片後會自動隱藏虛線框並啟用點擊放大 -->
+          <img class="screenshot-img" src="images/slide-2.png" alt="畫面截圖說明"
+               onload="this.parentElement.classList.add('has-image')"
+               onerror="this.parentElement.classList.remove('has-image')">
+          <div class="placeholder-guide">
+            <span class="placeholder-icon">🖼️</span>
+            <div class="placeholder-title">預留截圖區</div>
+            <div>將圖片放入對應路徑後重新整理即可顯示，簡報時點擊圖片可全螢幕放大</div>
+            <div class="placeholder-code">&lt;img src="images/slide-2.png"&gt;</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- 版型 3：互動式流程圖（點擊節點切換下方說明） -->
+    <section class="slide">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">WORKFLOW｜點擊節點查看說明</span>
+            <h2 class="slide-title">互動式多角色流程圖</h2>
+          </div>
+        </div>
+
+        <div class="flow-container" id="flowGroup1">
+          <div class="flow-step role-green active-step" onclick="selectFlow('group1', 0, this)">
+            <div>
+              <span class="role-badge">角色 A</span>
+              <div class="flow-time">時間區間說明</div>
+              <div class="flow-box">階段一任務名稱</div>
+            </div>
+            <div class="flow-quota">重點限制／件數標註</div>
+          </div>
+
+          <div class="flow-arrow">
+            <span>送出審核</span>
+            <span class="arr">➔</span>
+          </div>
+
+          <div class="flow-step role-red" onclick="selectFlow('group1', 1, this)">
+            <div>
+              <span class="role-badge">角色 B</span>
+              <div class="flow-time">時間區間說明</div>
+              <div class="flow-box">階段二審核名稱</div>
+            </div>
+            <div style="font-size:0.78rem; color:#b91c1c; background:#fee2e2; padding:6px; border-radius:8px; font-weight:700;">
+              異常／退回處理說明
+            </div>
+          </div>
+
+          <div class="flow-arrow">
+            <span>審核通過</span>
+            <span class="arr">➔</span>
+          </div>
+
+          <div class="flow-step role-amber" onclick="selectFlow('group1', 2, this)">
+            <div>
+              <span class="role-badge">角色 C</span>
+              <div class="flow-time">最終確認區間</div>
+              <div class="flow-box">階段三歸檔提交</div>
+            </div>
+            <div style="font-size:0.78rem; color:#92400e; background:#fef3c7; padding:6px; border-radius:8px; font-weight:700;">
+              完成官方存檔
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-detail-box" id="detail-group1">
+          💡 <strong>階段一說明：</strong>點擊上方任一流程方塊，此處會動態切換對應的詳細操作指引與注意事項。
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- 版型 4：編號重點卡片 -->
+    <section class="slide">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">IMPORTANT TIPS｜注意事項</span>
+            <h2 class="slide-title">條列重點卡片版型</h2>
+          </div>
+        </div>
+        <div class="tips-list">
+          <div class="tip-card">
+            <div class="tip-num">1</div>
+            <div class="tip-text">
+              <strong>重點標題一：</strong><br>
+              此處填寫第一項核心提醒說明文字，適合條列 3～4 個關鍵行動準則。
+            </div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">2</div>
+            <div class="tip-text">
+              <strong>重點標題二：</strong><br>
+              此處填寫第二項核心提醒說明文字，滑鼠移過卡片時會有微幅右移的互動回饋。
+            </div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">3</div>
+            <div class="tip-text">
+              <strong>重點標題三：</strong><br>
+              此處填寫第三項核心提醒說明文字。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- 版型 5：雙欄資訊與標籤雲 -->
+    <section class="slide">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">SPECS & CATEGORIES｜分類總覽</span>
+            <h2 class="slide-title">雙欄規格與分類標籤版型</h2>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="info-panel">
+            <h3>📁 左欄標題（規格／條件）</h3>
+            <div class="spec-item">
+              <span class="spec-badge">項目 A</span>
+              <strong>規格標題：</strong>說明文字與數據限制。
+            </div>
+            <div class="spec-item">
+              <span class="spec-badge">項目 B</span>
+              <strong>規格標題：</strong>說明文字與替代方案。
+            </div>
+            <div class="spec-item" style="border-left: 4px solid var(--warn);">
+              <span class="spec-badge" style="background:var(--warn-bg); color:var(--warn);">重要提醒</span>
+              <strong>關鍵欄位：</strong>需要特別強調的注意事項。
+            </div>
+          </div>
+
+          <div class="info-panel">
+            <h3>🗂️ 右欄標題（歸屬／類別）</h3>
+            <div class="cat-group">
+              <div class="cat-group-title" style="color:#0369a1;">🏫 類別群組一</div>
+              <div class="tag-cloud">
+                <span class="cat-tag blue">標籤項目 1</span>
+                <span class="cat-tag blue">標籤項目 2</span>
+              </div>
+            </div>
+            <div class="cat-group">
+              <div class="cat-group-title" style="color:#0f766e;">✍️ 類別群組二</div>
+              <div class="tag-cloud">
+                <span class="cat-tag teal">標籤項目 A</span>
+                <span class="cat-tag teal">標籤項目 B</span>
+                <span class="cat-tag teal">標籤項目 C</span>
+                <span class="cat-tag teal">標籤項目 D</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- 版型 6：時程／資料表格 -->
+    <section class="slide">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">SCHEDULE｜期程一覽</span>
+            <h2 class="slide-title">重要作業期程表格版型</h2>
+          </div>
+        </div>
+
+        <table class="timeline-table">
+          <thead>
+            <tr>
+              <th style="width: 25%;">作業階段</th>
+              <th style="width: 25%;">辦理時間</th>
+              <th>應完成事項與注意事項</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 第一階段作業</strong></td>
+              <td>時間區間一</td>
+              <td>說明第一階段應完成之任務內容。</td>
+            </tr>
+            <tr>
+              <td><strong>2. 第二階段作業</strong></td>
+              <td>時間區間二</td>
+              <td>說明第二階段應完成之任務內容。</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>⭐ 3. 最關鍵截止日</td>
+              <td>重要公告區間</td>
+              <td>使用 highlight-row 類別突顯最容易遺漏的關鍵期限！</td>
+            </tr>
+            <tr>
+              <td><strong>4. 最終確認階段</strong></td>
+              <td>時間區間四</td>
+              <td>說明後續確認或查詢作業。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert-strip">
+          ⚠️ 底部醒目警示條：適合放全頁最重要的防呆提醒或逾期後果說明。
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- 版型 7：正反原則對照頁 -->
+    <section class="slide">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">PRINCIPLES｜核心觀念</span>
+            <h2 class="slide-title">正反原則對照與迷思釐清版型</h2>
+          </div>
+        </div>
+
+        <div class="principle-grid">
+          <div class="p-card do-card">
+            <h3>✅ 建議做法（Do's）</h3>
+            <ul class="p-list">
+              <li><strong>1. 正向原則一：</strong>具體建議的做法說明。</li>
+              <li><strong>2. 正向原則二：</strong>具體建議的做法說明。</li>
+              <li><strong>3. 正向原則三：</strong>具體建議的做法說明。</li>
+            </ul>
+          </div>
+
+          <div class="p-card dont-card">
+            <h3>🚫 避免迷思（Don'ts）</h3>
+            <ul class="p-list">
+              <li><strong>1. 常見誤區一：</strong>說明應該避免的錯誤觀念。</li>
+              <li><strong>2. 常見誤區二：</strong>說明應該避免的錯誤觀念。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note-banner">
+          💡 <strong>補充問答區塊：</strong>可用來放置最常被問到的 Q&A 或延伸補充說明。
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- 版型 8：結尾參考資源與連結 -->
+    <section class="slide">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">REFERENCE｜相關資源</span>
+            <h2 class="slide-title">參考資源與相關連結</h2>
+          </div>
+        </div>
+        <div class="ref-box">
+          <div style="font-size:1.1rem; font-weight:700; color:var(--text-main);">
+            資源平台或相關網站名稱
+          </div>
+          <div>
+            <a class="ref-url" href="https://example.com" target="_blank" rel="noopener noreferrer">
+              🔗 點擊前往相關資源網頁
+            </a>
+          </div>
+          <div>
+            <span class="ref-warn">⚠️ 注意事項或補充警示標章</span>
+          </div>
+          <p style="margin-top:16px; font-size:0.92rem; color:var(--text-muted);">
+            頁尾補充引導說明文字。
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- 底部懸浮導覽列 -->
+<nav class="bottom-nav" aria-label="簡報頁面導覽">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
+  <div class="dots-container" id="dotsContainer"></div>
+  <span class="page-counter" id="pageCounter">1 / 8</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
+</nav>
+
+<!-- 燈箱放大 Modal -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="放大檢視截圖">
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const totalSlides = slides.length;
+  let currentIndex = 0;
+
+  const progressFill = document.getElementById('progressFill');
+  const pageCounter = document.getElementById('pageCounter');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const dotsContainer = document.getElementById('dotsContainer');
+
+  // 自動填入每頁頁尾頁碼與建立導覽圓點（增減投影片時不需手動改頁碼）
+  slides.forEach((slide, i) => {
+    const pageLabel = slide.querySelector('.footer-page');
+    if (pageLabel) {
+      pageLabel.textContent = `第 ${i + 1} 頁 / 共 ${totalSlides} 頁`;
+    }
+
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `前往第 ${i + 1} 頁`);
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  });
+
+  function updateUI() {
+    slides.forEach((s, idx) => {
+      s.classList.toggle('active', idx === currentIndex);
+    });
+
+    const dots = document.querySelectorAll('.nav-dot');
+    dots.forEach((d, idx) => {
+      d.classList.toggle('active', idx === currentIndex);
+    });
+
+    const pct = ((currentIndex + 1) / totalSlides) * 100;
+    progressFill.style.width = pct + '%';
+    pageCounter.textContent = `${currentIndex + 1} / ${totalSlides}`;
+    btnPrev.disabled = currentIndex === 0;
+    btnNext.disabled = currentIndex === totalSlides - 1;
+
+    // 同步更新網址 Hash（支援分享指定頁數網址，如 #page=3）
+    if (history.replaceState) {
+      history.replaceState(null, null, `#page=${currentIndex + 1}`);
+    }
+  }
+
+  function goToSlide(index) {
+    if (index < 0 || index >= totalSlides) return;
+    currentIndex = index;
+    if (document.body.classList.contains('overview-mode')) {
+      toggleOverview();
+    }
+    updateUI();
+  }
+
+  function nextSlide() {
+    if (currentIndex < totalSlides - 1) {
+      currentIndex++;
+      updateUI();
+    }
+  }
+
+  function prevSlide() {
+    if (currentIndex > 0) {
+      currentIndex--;
+      updateUI();
+    }
+  }
+
+  // 總覽模式下點擊任意投影片直接跳轉
+  slides.forEach((slide, idx) => {
+    slide.addEventListener('click', () => {
+      if (document.body.classList.contains('overview-mode')) {
+        goToSlide(idx);
+      }
+    });
+  });
+
+  function toggleOverview() {
+    document.body.classList.toggle('overview-mode');
+    const btn = document.getElementById('btnOverview');
+    btn.classList.toggle('active');
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  // 截圖點擊放大燈箱
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+
+  document.querySelectorAll('.screenshot-img').forEach(img => {
+    img.addEventListener('click', (e) => {
+      if (document.body.classList.contains('overview-mode')) return;
+      e.stopPropagation();
+      lightboxImg.src = img.src;
+      lightbox.classList.add('open');
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+  }
+
+  // 互動流程圖說明資料（可依需求擴充 group2、group3）
+  const flowDescriptions = {
+    group1: [
+      '💡 <strong>階段一說明：</strong>點擊上方任一流程方塊，此處會動態切換對應的詳細操作指引與注意事項。',
+      '🔍 <strong>階段二說明：</strong>此處填寫角色 B 審核或處理的詳細規則與退件機制。',
+      '🏛️ <strong>階段三說明：</strong>此處填寫最終提交與存檔確認的說明文字。'
+    ]
+  };
+
+  function selectFlow(groupKey, stepIdx, el) {
+    const container = el.closest('.flow-container');
+    container.querySelectorAll('.flow-step').forEach(s => s.classList.remove('active-step'));
+    el.classList.add('active-step');
+
+    const detailBox = document.getElementById(`detail-${groupKey}`);
+    if (detailBox && flowDescriptions[groupKey]) {
+      detailBox.innerHTML = flowDescriptions[groupKey][stepIdx];
+    }
+  }
+
+  // 鍵盤快捷鍵控制
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.classList.contains('open')) {
+      if (e.key === 'Escape') closeLightbox();
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      if (!document.body.classList.contains('overview-mode')) {
+        e.preventDefault();
+        nextSlide();
+      }
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      if (!document.body.classList.contains('overview-mode')) {
+        e.preventDefault();
+        prevSlide();
+      }
+    } else if (e.key.toLowerCase() === 'o') {
+      toggleOverview();
+    } else if (e.key.toLowerCase() === 'f') {
+      toggleFullscreen();
+    }
+  });
+
+  // 行動裝置左右滑動手勢
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  document.addEventListener('touchend', (e) => {
+    if (document.body.classList.contains('overview-mode')) return;
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diff) > 50) {
+      if (diff < 0) nextSlide();
+      else prevSlide();
+    }
+  }, { passive: true });
+
+  // 初始化：支援從網址 #page=N 直接開啟指定頁數
+  (function init() {
+    const match = window.location.hash.match(/page=(\d+)/);
+    if (match) {
+      const targetPage = parseInt(match[1], 10) - 1;
+      if (targetPage >= 0 && targetPage < totalSlides) {
+        currentIndex = targetPage;
+      }
+    }
+    updateUI();
+  })();
+</script>
+</body>
+</html>
