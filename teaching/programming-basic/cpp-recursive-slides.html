@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ 語言基礎：遞迴 Recursion｜國立新竹科學園區實驗高級中等學校</title>
+<style>
+  :root {
+    --primary: #1a4b84;
+    --primary-light: #2b6cb0;
+    --primary-bg: #eef4fc;
+    --accent: #0d9488;
+    --accent-bg: #ccfbf1;
+    --warn: #d97706;
+    --warn-bg: #fef3c7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --bg-canvas: #f1f5f9;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --cover-grad: linear-gradient(135deg, #0f294a 0%, #1a4b84 55%, #0284c7 100%);
+    --shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+    --radius: 18px;
+    --transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: var(--bg-canvas);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Top Header Bar */
+  header.topbar {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.82rem;
+    padding: 5px 12px;
+    border-radius: 99px;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-title {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--text-main);
+  }
+
+  .controls-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-icon {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: var(--transition);
+  }
+
+  .btn-icon:hover {
+    background: var(--primary-bg);
+    border-color: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .btn-icon.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Progress Bar */
+  .progress-track {
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 7%;
+    transition: width 0.35s ease;
+  }
+
+  /* Main Presentation Stage */
+  main.stage {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    padding: 12px 24px 58px;
+  }
+
+  .slides-wrapper {
+    width: 96vw;
+    max-width: 1760px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .slide {
+    display: none;
+    flex: 1;
+    width: 100%;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 28px 44px;
+    min-height: calc(100vh - 112px);
+    animation: slideEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  @keyframes slideEnter {
+    from { opacity: 0; transform: translateY(14px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Overview Mode */
+  body.overview-mode main.stage { align-items: flex-start; }
+  body.overview-mode .slides-wrapper {
+    max-width: 1760px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+    gap: 24px;
+  }
+  body.overview-mode .slide {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 380px;
+    padding: 24px 28px;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  body.overview-mode .slide:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-light);
+  }
+  body.overview-mode .bottom-nav { display: none; }
+
+  /* Slide Header & Footer */
+  .slide-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-bg);
+  }
+
+  .slide-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-bg);
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+
+  .slide-title {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.4px;
+    margin-top: 8px;
+  }
+
+  .slide-footer {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* Cover Slide */
+  .slide-cover {
+    background: var(--cover-grad);
+    color: #fff;
+    justify-content: center !important;
+    text-align: center;
+    border: none;
+  }
+
+  .cover-pill {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    padding: 7px 20px;
+    border-radius: 99px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .cover-main-title {
+    font-size: 2.9rem;
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .cover-sub-title {
+    font-size: 1.45rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 34px;
+  }
+
+  .cover-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(15, 23, 42, 0.32);
+    padding: 12px 26px;
+    border-radius: 14px;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .cover-start-btn {
+    margin-top: 30px;
+    background: #ffffff;
+    color: var(--primary);
+    border: none;
+    padding: 13px 32px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    border-radius: 99px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transition: var(--transition);
+  }
+
+  .cover-start-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+  }
+
+  /* Goal / Concept Cards */
+  .goal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 8px;
+  }
+
+  .goal-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--primary);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .goal-num {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-bg);
+    padding: 3px 10px;
+    border-radius: 99px;
+    align-self: flex-start;
+  }
+
+  .goal-card h3 {
+    font-size: 1.15rem;
+    color: var(--text-main);
+  }
+
+  .goal-card p {
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    line-height: 1.58;
+  }
+
+  .callout-box {
+    margin-top: 14px;
+    background: var(--primary-bg);
+    border-left: 5px solid var(--primary);
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--text-main);
+  }
+
+  .warn-box {
+    margin-top: 12px;
+    background: var(--warn-bg);
+    border-left: 5px solid var(--warn);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: #78350f;
+  }
+
+  /* Code Split */
+  .code-split {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .code-window {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  }
+
+  .code-topbar {
+    background: #1e293b;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #334155;
+  }
+
+  .window-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    font-family: monospace;
+  }
+
+  .dot-r { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; }
+  .dot-y { width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; }
+  .dot-g { width: 10px; height: 10px; border-radius: 50%; background: #10b981; }
+
+  .btn-copy-code {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .btn-copy-code:hover {
+    background: var(--primary-light);
+  }
+
+  pre.code-body {
+    padding: 15px 18px;
+    font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+    font-size: 0.95rem;
+    line-height: 1.54;
+    overflow-x: auto;
+    tab-size: 4;
+  }
+
+  pre.code-compact {
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    line-height: 1.44;
+  }
+
+  .kw { color: #c084fc; font-weight: 600; }
+  .inc { color: #38bdf8; }
+  .str { color: #4ade80; }
+  .num { color: #fb923c; }
+  .cmt { color: #64748b; font-style: italic; }
+
+  .side-explain {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .console-box {
+    background: #1e293b;
+    color: #a7f3d0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-family: monospace;
+    font-size: 0.92rem;
+    line-height: 1.48;
+  }
+
+  .console-label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .note-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    line-height: 1.56;
+    flex: 1;
+  }
+
+  .note-card ul, .note-card ol {
+    margin-left: 18px;
+    margin-top: 6px;
+  }
+
+  .note-card li {
+    margin-bottom: 5px;
+  }
+
+  /* Compare Grid */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .compare-box {
+    border-radius: 14px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+  }
+
+  .compare-box h3 {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Interactive Call Stack Simulator */
+  .stack-demo {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .stack-box {
+    background: #0f172a;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 310px;
+    border: 2px solid #334155;
+    gap: 8px;
+  }
+
+  .stack-frame {
+    background: #1e293b;
+    border: 1px solid #38bdf8;
+    color: #f8fafc;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 0.92rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: fadeOnly 0.25s ease;
+  }
+
+  .stack-frame.base {
+    background: #065f46;
+    border-color: #34d399;
+  }
+
+  .stack-frame.resolved {
+    background: #1e3a8a;
+    border-color: #93c5fd;
+  }
+
+  .stack-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .btn-action {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .btn-action:hover { background: var(--primary-light); }
+  .btn-action.secondary { background: #e2e8f0; color: var(--text-main); }
+  .btn-action.secondary:hover { background: #cbd5e1; }
+
+  /* Interactive Hanoi Visualizer */
+  .hanoi-stage {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pegs-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    height: 170px;
+    align-items: flex-end;
+    padding: 12px 10px 0;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .peg-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    position: relative;
+  }
+
+  .peg-rod {
+    position: absolute;
+    bottom: 26px;
+    width: 6px;
+    height: 115px;
+    background: #94a3b8;
+    border-radius: 4px 4px 0 0;
+    z-index: 1;
+  }
+
+  .peg-disks {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 4px;
+    z-index: 2;
+    margin-bottom: 26px;
+    width: 100%;
+  }
+
+  .disk {
+    height: 22px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  }
+
+  .disk-1 { width: 38%; background: #0284c7; }
+  .disk-2 { width: 58%; background: #0d9488; }
+  .disk-3 { width: 78%; background: #d97706; }
+
+  .peg-base {
+    width: 90%;
+    height: 26px;
+    background: #1e293b;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  /* Maze Grid Visualizer */
+  .maze-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 46px);
+    grid-template-rows: repeat(5, 46px);
+    gap: 5px;
+    justify-content: center;
+    margin: 8px auto;
+  }
+
+  .maze-cell {
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: monospace;
+    font-weight: 800;
+    font-size: 0.95rem;
+    border: 1px solid var(--border);
+  }
+
+  .cell-wall { background: #1e293b; color: #94a3b8; }
+  .cell-open { background: #ffffff; color: #334155; }
+  .cell-path { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+  .cell-goal { background: #fef3c7; border-color: #d97706; color: #92400e; }
+
+  /* Tables */
+  .lab-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .lab-table th {
+    background: var(--primary);
+    color: #fff;
+    text-align: left;
+    padding: 9px 14px;
+  }
+
+  .lab-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+    line-height: 1.48;
+  }
+
+  .lab-table tr:nth-child(even) td { background: #f8fafc; }
+
+  code {
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.88em;
+  }
+
+  pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+  }
+
+  /* Quiz Box */
+  .quiz-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 26px;
+  }
+
+  .quiz-question {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .quiz-opt {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+    text-align: left;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text-main);
+  }
+
+  .quiz-opt:hover {
+    border-color: var(--primary-light);
+    background: var(--primary-bg);
+  }
+
+  .quiz-opt.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+  }
+
+  .quiz-opt.wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #7f1d1d;
+  }
+
+  .quiz-feedback {
+    display: none;
+    margin-top: 14px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .level-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .lvl-basic { background: #dcfce7; color: #166534; }
+  .lvl-adv   { background: #fef3c7; color: #92400e; }
+  .lvl-boss  { background: #fee2e2; color: #991b1b; }
+
+  .hint-drawer {
+    display: none;
+    margin-top: 10px;
+  }
+
+  /* Classroom Timer Widget */
+  .timer-widget {
+    display: none;
+    position: fixed;
+    top: 60px;
+    right: 22px;
+    background: #0f172a;
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.28);
+    z-index: 150;
+    text-align: center;
+    min-width: 210px;
+  }
+
+  .timer-widget.open { display: block; }
+
+  .timer-display {
+    font-family: monospace;
+    font-size: 2.1rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin: 6px 0 10px;
+    color: #38bdf8;
+  }
+
+  .timer-btns {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .timer-btns button {
+    background: rgba(255,255,255,0.14);
+    border: none;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .timer-btns button:hover { background: var(--primary-light); }
+
+  /* Bottom Navigation */
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px);
+    padding: 6px 14px;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    z-index: 100;
+    color: #fff;
+  }
+
+  .nav-btn {
+    background: rgba(255,255,255,0.14);
+    border: none;
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+  }
+
+  .nav-btn:hover:not(:disabled) { background: var(--primary-light); }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .dots-container { display: flex; gap: 6px; }
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .nav-dot.active { width: 22px; border-radius: 99px; background: #38bdf8; }
+
+  .page-counter {
+    font-size: 0.84rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    min-width: 52px;
+    text-align: center;
+  }
+
+  @keyframes fadeOnly {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (min-width: 1440px) {
+    html { font-size: 19px; }
+  }
+
+  @media (max-width: 860px) {
+    .slide { padding: 24px 20px; min-height: auto; }
+    .cover-main-title { font-size: 2rem; }
+    .goal-grid, .code-split, .compare-grid, .stack-demo, .quiz-options {
+      grid-template-columns: 1fr;
+    }
+    body.overview-mode .slides-wrapper { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge">C++ 程式設計基礎</span>
+    <span class="brand-title">遞迴 Recursion 與函式堆疊 Call Stack｜課堂教學簡報</span>
+  </div>
+  <div class="controls-top">
+    <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
+      <span>⏱️</span> 計時器
+    </button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
+      <span>📑</span> 總覽
+    </button>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
+      <span>⛶</span> 全螢幕
+    </button>
+  </div>
+</header>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- 課堂實作計時器小工具 -->
+<div class="timer-widget" id="timerWidget">
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習計時器</div>
+  <div class="timer-display" id="timerDisplay">05:00</div>
+  <div class="timer-btns">
+    <button onclick="setTimer(300)">5分</button>
+    <button onclick="setTimer(600)">10分</button>
+    <button onclick="startStopTimer()" id="timerToggleBtn">開始</button>
+    <button onclick="resetTimer()">重設</button>
+  </div>
+</div>
+
+<main class="stage">
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- =========================================================
+         Slide 1：課程封面
+         ========================================================= -->
+    <section class="slide slide-cover active" data-index="0">
+      <div>
+        <div class="cover-pill">國立新竹科學園區實驗高級中等學校｜課程講義</div>
+        <h1 class="cover-main-title">C++ 語言基礎：遞迴 (Recursion)</h1>
+        <div class="cover-sub-title">函式呼叫堆疊 (Call Stack)、階乘與費式數列、河內塔與迷宮求解</div>
+        <div class="cover-meta">
+          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>｜</span>
+          <span>💻 C++ 程式設計基礎</span>
+        </div>
+        <div>
+          <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 2：遞迴函式核心概念
+         ========================================================= -->
+    <section class="slide" data-index="1">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">01｜遞迴基本概念</span>
+            <h2 class="slide-title">什麼是遞迴函式 (Recursive Function)？</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <div class="goal-card">
+            <span class="goal-num">核心定義</span>
+            <h3>函式呼叫自己</h3>
+            <p>在一個函式的定義中，直接或間接<strong>呼叫函式自己</strong>，即稱之為遞迴函式。每次呼叫都會產生獨立的函式執行個體 (Function Calls)。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--accent);">
+            <span class="goal-num" style="background:var(--accent-bg); color:#115e59;">要件 1｜Base Case</span>
+            <h3>基底條件（終止條件）</h3>
+            <p>決定遞迴<strong>何時停止</strong>的最小已知答案。若缺少基底條件，函式將無限自我呼叫並導致堆疊溢位 (Stack Overflow)。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--warn);">
+            <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">要件 2｜Recursive Case</span>
+            <h3>遞迴關係（問題拆解）</h3>
+            <p>將原問題<strong>逐步簡化</strong>為規模更小的同類子問題，持續逼近並最終符合基底條件。</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          📚 <strong>記憶體運作機制：</strong>當函式呼叫自己時，系統會使用<strong>堆疊 (Stack)</strong> 結構（後進先出 LIFO）來管理每次呼叫的參數與區域變數狀態，直到觸發基底條件後才依序回溯完成計算。
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜遞迴 Recursion</span>
+        <span>第 2 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 3：範例 1：數值減半 (HalfIt)
+         ========================================================= -->
+    <section class="slide" data-index="2">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">02｜入門範例追蹤</span>
+            <h2 class="slide-title">範例 1：數值減半 (<code>halfIt</code>)</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">half_it.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">void</span> halfIt(<span class="kw">int</span> value) {
+    <span class="kw">if</span> (value == <span class="num">0</span>) <span class="kw">return</span>; <span class="cmt">// 基底條件 (Base Case)</span>
+    <span class="kw">else</span> {
+        value /= <span class="num">2</span>;
+        cout &lt;&lt; value &lt;&lt; endl;
+        halfIt(value);      <span class="cmt">// 遞迴呼叫 (Recursive Case)</span>
+    }
+}
+
+<span class="kw">int</span> main() {
+    halfIt(<span class="num">16</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="console-box">
+              <span class="console-label">執行輸出結果 (Console Output)</span>
+8<br>
+4<br>
+2<br>
+1<br>
+0
+            </div>
+            <div class="note-card">
+              <h3 style="color:var(--primary); margin-bottom:8px;">🔍 執行流程逐步追蹤</h3>
+              <p>假設呼叫 <code>halfIt(16)</code>，每次進入 <code>else</code> 先除以 2 並印出，再呼叫下一層：</p>
+              <p style="margin-top:8px; font-family:monospace; font-weight:700; color:var(--primary);">
+                16 → 8 → 4 → 2 → 1 → 0 (觸發 if (value == 0) return; 停止)
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜遞迴 Recursion</span>
+        <span>第 3 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 4：遞迴與函式堆疊 (Call Stack) 互動模擬
+         ========================================================= -->
+    <section class="slide" data-index="3">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">03｜函式呼叫堆疊視覺化（點擊按鈕逐步模擬）</span>
+            <h2 class="slide-title">遞迴與函式堆疊 (Call Stack)：手動追蹤 <code>factorial(5)</code></h2>
+          </div>
+        </div>
+
+        <div class="stack-demo">
+          <div>
+            <div class="stack-controls">
+              <button class="btn-action" onclick="stepStack(1)">⬇️ 推入下一步 (Push / Unwind)</button>
+              <button class="btn-action secondary" onclick="stepStack(-1)">⬆️ 上一步</button>
+              <button class="btn-action secondary" onclick="resetStack()">🔄 重設</button>
+            </div>
+            <div class="stack-box" id="stackBox">
+              <!-- 由 JS 動態產生堆疊狀態 -->
+            </div>
+          </div>
+
+          <div class="side-explain">
+            <div class="note-card">
+              <h3 style="color:var(--primary); margin-bottom:6px;">📉 遞迴展開階段 (Push)</h3>
+              <pre style="font-family:monospace; font-size:0.86rem; line-height:1.45; color:var(--text-main);">factorial(5) → 5 * factorial(4)
+factorial(4) → 4 * factorial(3)
+factorial(3) → 3 * factorial(2)
+factorial(2) → 2 * factorial(1)
+factorial(1) → 1 * factorial(0)
+factorial(0) = 1  (基底條件達成！)</pre>
+            </div>
+            <div class="note-card">
+              <h3 style="color:var(--accent); margin-bottom:6px;">📈 回溯計算階段 (Pop & Return)</h3>
+              <pre style="font-family:monospace; font-size:0.86rem; line-height:1.45; color:var(--text-main);">1 → 1 * 1 = 1
+  → 2 * 1 = 2
+  → 3 * 2 = 6
+  → 4 * 6 = 24
+  → 5 * 24 = 120 (最終回傳值)</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜遞迴 Recursion</span>
+        <span>第 4 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 5：遞迴函式的兩大類型
+         ========================================================= -->
+    <section class="slide" data-index="4">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">04｜遞迴分類</span>
+            <h2 class="slide-title">遞迴函式的類型：直接遞迴 vs. 間接遞迴</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <!-- 直接遞迴 -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">🔁 1. 直接遞迴 (Direct Recursion)</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">direct_recursion.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              </div>
+<pre class="code-body"><code><span class="kw">void</span> recursiveFunc() {
+    <span class="kw">if</span> (base_case)
+        <span class="kw">return</span>;
+    recursiveFunc(); <span class="cmt">// 函式直接呼叫自己</span>
+}</code></pre>
+            </div>
+            <div class="note-card" style="padding:12px 16px;">
+              當函式 <code>A</code> 在自己的函式主體中<strong>直接呼叫自己</strong>時，即稱為直接遞迴，是最常見的遞迴形式。
+            </div>
+          </div>
+
+          <!-- 間接遞迴 -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--accent);">🔄 2. 間接遞迴 (Indirect Recursion)</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">indirect_recursion.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              </div>
+<pre class="code-body"><code><span class="kw">void</span> A() {
+    <span class="kw">if</span> (condition) <span class="kw">return</span>;
+    B(); <span class="cmt">// A 呼叫 B</span>
+}
+<span class="kw">void</span> B() {
+    <span class="kw">if</span> (condition) <span class="kw">return</span>;
+    A(); <span class="cmt">// B 又回頭呼叫 A</span>
+}</code></pre>
+            </div>
+            <div class="note-card" style="padding:12px 16px;">
+              當函式 <code>A</code> 呼叫函式 <code>B</code>，而 <code>B</code> 又呼叫 <code>A</code>（形成循環呼叫鏈）時，即稱為間接遞迴。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜遞迴 Recursion</span>
+        <span>第 5 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 6：經典範例 2：階乘 (Factorial) 迴圈 vs 遞迴
+         ========================================================= -->
+    <section class="slide" data-index="5">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">05｜經典範例對照</span>
+            <h2 class="slide-title">範例 2：階乘 (Factorial) — 迴圈版本 vs. 遞迴版本</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <!-- 迴圈版本 -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--text-muted);">🔄 (1) 使用迴圈的方式計算階乘</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">factorial_loop.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              </div>
+<pre class="code-body"><code><span class="kw">int</span> main() {
+    <span class="kw">int</span> n = <span class="num">5</span>;
+    <span class="kw">int</span> fac = <span class="num">1</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= n; i++)
+        fac *= i;
+    cout &lt;&lt; n &lt;&lt; <span class="str">"! = "</span> &lt;&lt; fac &lt;&lt; endl;
+}</code></pre>
+            </div>
+            <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
+              由 <code>1</code> 累乘至 <code>n</code>，只使用單一變數 <code>fac</code>，不需額外的函式堆疊空間。
+            </div>
+          </div>
+
+          <!-- 遞迴版本 -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">✨ (2) 使用遞迴的方式計算階乘</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">factorial_rec.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              </div>
+<pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> factorial(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n == <span class="num">0</span>) <span class="kw">return</span> <span class="num">1</span>;        <span class="cmt">// Base Case</span>
+    <span class="kw">return</span> n * factorial(n - <span class="num">1</span>); <span class="cmt">// Recursive Case</span>
+}
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> n = <span class="num">5</span>;
+    cout &lt;&lt; n &lt;&lt; <span class="str">"! = "</span> &lt;&lt; factorial(n) &lt;&lt; endl;
+}</code></pre>
+            </div>
+            <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
+              直接對應數學定義：$0! = 1$，且 $n! = n \times (n-1)!$，程式碼簡潔直觀。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜遞迴 Recursion</span>
+        <span>第 6 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 7：經典範例 3：費式數列 (Fibonacci Sequence)
+         ========================================================= -->
+    <section class="slide" data-index="6">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">06｜雙分支遞迴對照</span>
+            <h2 class="slide-title">範例 3：費式數列 (Fibonacci Sequence) — 迴圈 vs. 遞迴</h2>
+          </div>
+        </div>
+
+        <div class="callout-box" style="margin-top:0; margin-bottom:14px;">
+          📐 <strong>數學遞迴定義：</strong> $F(1) = 1,\; F(2) = 1$（基底條件）；當 $n \ge 3$ 時，$F(n) = F(n-1) + F(n-2)$。
+        </div>
+
+        <div class="compare-grid">
+          <!-- 迴圈版本 -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="color:var(--accent);">⚡ (1) 迴圈版本（線性時間高效率）</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">fib_loop.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              </div>
+<pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> fibonacci(<span class="kw">int</span> n) {
+    <span class="kw">int</span> a = <span class="num">1</span>, b = <span class="num">1</span>, temp;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">3</span>; i &lt;= n; i++) {
+        temp = a + b;
+        a = b;
+        b = temp;
+    }
+    <span class="kw">return</span> b;
+}
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> n = <span class="num">10</span>;
+    cout &lt;&lt; <span class="str">"Fibonacci("</span> &lt;&lt; n &lt;&lt; <span class="str">") = "</span> &lt;&lt; fibonacci(n) &lt;&lt; endl;
+}</code></pre>
+            </div>
+          </div>
+
+          <!-- 遞迴版本 -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="color:var(--primary);">🌳 (2) 遞迴版本（樹狀展開呼叫）</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">fib_rec.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              </div>
+<pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> fibonacci(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n == <span class="num">1</span> || n == <span class="num">2</span>) <span class="kw">return</span> <span class="num">1</span>;
+    <span class="kw">return</span> fibonacci(n - <span class="num">1</span>) + fibonacci(n - <span class="num">2</span>);
+}
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> n = <span class="num">10</span>;
+    cout &lt;&lt; <span class="str">"Fibonacci("</span> &lt;&lt; n &lt;&lt; <span class="str">") = "</span> &lt;&lt; fibonacci(n) &lt;&lt; endl;
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜遞迴 Recursion</span>
+        <span>第 7 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 8：進階應用：河內塔 (Tower of Hanoi) 規則與互動模擬
+         ========================================================= -->
+    <section class="slide" data-index="7">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">07｜經典遞迴難題（互動模擬 $n=3$）</span>
+            <h2 class="slide-title">進階應用：河內塔 (Tower of Hanoi) 規則與搬移模擬</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <!-- 左側規則與分解思維 -->
+          <div class="side-explain">
+            <div class="note-card">
+              <h3 style="color:var(--primary); margin-bottom:8px;">📜 河內塔三大規則</h3>
+              <ul>
+                <li>每次<strong>只能移動一個</strong>最上方的圓盤。</li>
+                <li>任何時刻<strong>不能將較大的圓盤放在較小的圓盤上</strong>。</li>
+                <li>目標是將所有圓盤從起點柱 <code>A</code> 全部移到目標柱 <code>C</code>（可借助暫存柱 <code>B</code>）。</li>
+              </ul>
+            </div>
+            <div class="note-card">
+              <h3 style="color:var(--accent); margin-bottom:8px;">🧠 遞迴三步驟拆解 ($n$ 個圓盤)</h3>
+              <ol>
+                <li>將上方 <code>n - 1</code> 個圓盤從 <code>src</code> 移到暫存柱 <code>tmp</code>（借助 <code>des</code>）。</li>
+                <li>將第 <code>n</code> 個最大圓盤直接從 <code>src</code> 移到目標柱 <code>des</code>。</li>
+                <li>將 <code>n - 1</code> 個圓盤從 <code>tmp</code> 移到目標柱 <code>des</code>（借助 <code>src</code>）。</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 右側互動河內塔動畫 -->
+          <div class="hanoi-stage">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <strong style="color:var(--primary);">🗼 $n = 3$ 河內塔逐步演示（共 $2^3 - 1 = 7$ 步）</strong>
+              <div style="display:flex; gap:6px;">
+                <button class="btn-action" onclick="stepHanoi(1)">下一步搬移 →</button>
+                <button class="btn-action secondary" onclick="resetHanoi()">重設</button>
+              </div>
+            </div>
+
+            <div class="pegs-container">
+              <div class="peg-col">
+                <div class="peg-rod"></div>
+                <div class="peg-disks" id="pegA"></div>
+                <div class="peg-base">柱子 A (src)</div>
+              </div>
+              <div class="peg-col">
+                <div class="peg-rod"></div>
+                <div class="peg-disks" id="pegB"></div>
+                <div class="peg-base">柱子 B (tmp)</div>
+              </div>
+              <div class="peg-col">
+                <div class="peg-rod"></div>
+                <div class="peg-disks" id="pegC"></div>
+                <div class="peg-base">柱子 C (des)</div>
+              </div>
+            </div>
+
+            <div class="console-box" id="hanoiLog">
+              步驟 0 / 7：初始狀態，所有圓盤位於 A 柱。點擊「下一步搬移」開始觀察！
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜遞迴 Recursion</span>
+        <span>第 8 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 9：河內塔程式碼框架與解答切換
+         ========================================================= -->
+    <section class="slide" data-index="8">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">08｜河內塔程式實作</span>
+            <h2 class="slide-title">完成 <code>hanoi(int n, char src, char tmp, char des)</code></h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">hanoi.cpp</span></div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn-copy-code" onclick="toggleHanoiCode()" id="btnHanoiToggle">👁️ 顯示參考解答</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              </div>
+            </div>
+<pre class="code-body" id="hanoiCodeBlock"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">void</span> hanoi(<span class="kw">int</span> n, <span class="kw">char</span> src, <span class="kw">char</span> tmp, <span class="kw">char</span> des) {
+    <span class="cmt">// 請填入基底條件與三個遞迴步驟...</span>
+}
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> n = <span class="num">3</span>;
+    hanoi(n, <span class="str">'A'</span>, <span class="str">'B'</span>, <span class="str">'C'</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="note-card">
+              <h3 style="color:var(--primary); margin-bottom:8px;">💡 實作思考引導</h3>
+              <ul>
+                <li><strong>基底條件 (Base Case)：</strong>當 <code>n == 1</code> 時，只需直接印出 <code>Move disk 1 from src to des</code> 並 <code>return</code>。</li>
+                <li><strong>遞迴呼叫 1：</strong><code>hanoi(n - 1, src, des, tmp);</code>（注意目標柱與暫存柱參數位置互換！）。</li>
+                <li><strong>移動最大盤：</strong>印出 <code>Move disk n from src to des</code>。</li>
+                <li><strong>遞迴呼叫 2：</strong><code>hanoi(n - 1, tmp, src, des);</code>。</li>
+              </ul>
+            </div>
+            <div class="warn-box" style="margin-top:0;">
+              🔗 線上互動練習：<a href="https://www.mathsisfun.com/games/towerofhanoi.html" target="_blank" style="color:#92400e; font-weight:700;">Math is Fun — Tower of Hanoi</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜遞迴 Recursion</span>
+        <span>第 9 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 10：挑戰題：迷宮求解 (Maze Solving) 題目與地圖
+         ========================================================= -->
+    <section class="slide" data-index="9">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">09｜回溯法 (Backtracking) 挑戰題</span>
+            <h2 class="slide-title">挑戰題：迷宮求解 <code>solveMaze(int x, int y)</code></h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">maze_challenge.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="inc">#define N 5</span>
+
+<span class="kw">int</span> maze[N][N] = {
+    {<span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">1</span>},
+    {<span class="num">1</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>},
+    {<span class="num">0</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">1</span>},
+    {<span class="num">1</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">1</span>},
+    {<span class="num">1</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">1</span>}
+};
+
+<span class="kw">bool</span> solveMaze(<span class="kw">int</span> x, <span class="kw">int</span> y) {
+    <span class="cmt">// 試著設計遞迴演算法從 (0,0) 走到 (N-1, N-1)！</span>
+}
+
+<span class="kw">int</span> main() {
+    <span class="kw">if</span> (solveMaze(<span class="num">0</span>, <span class="num">0</span>))
+        cout &lt;&lt; <span class="str">"Solution found!"</span> &lt;&lt; endl;
+    <span class="kw">else</span>
+        cout &lt;&lt; <span class="str">"No solution!"</span> &lt;&lt; endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="note-card" style="text-align:center;">
+              <h3 style="color:var(--primary); margin-bottom:6px;">🗺️ 5×5 迷宮地圖配置（<code>1</code>=通路，<code>0</code>=牆壁）</h3>
+              <div class="maze-grid" id="mazeGrid"></div>
+              <div style="margin-top:8px; display:flex; gap:8px; justify-content:center;">
+                <button class="btn-action" onclick="toggleMazePath()" id="btnMazePath">✨ 顯示可行路徑</button>
+              </div>
+              <p style="margin-top:8px; font-size:0.86rem; color:var(--text-muted);">
+                起點 <code>(0,0)</code> → 終點 <code>(4,4)</code>，可往上下左右四個方向探索！
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜遞迴 Recursion</span>
+        <span>第 10 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 11：迷宮求解參考解答與回溯法解析
+         ========================================================= -->
+    <section class="slide" data-index="10">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">10｜挑戰題參考解析（點擊切換顯示解答）</span>
+            <h2 class="slide-title">迷宮求解參考程式碼與回溯 (Backtracking) 關鍵</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">maze_solution.cpp</span></div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn-copy-code" onclick="toggleMazeSolution()" id="btnMazeSol">👁️ 展開完整解答</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              </div>
+            </div>
+<pre class="code-body code-compact" id="mazeSolBlock"><code><span class="kw">bool</span> solveMaze(<span class="kw">int</span> x, <span class="kw">int</span> y) {
+    <span class="cmt">// 點擊右上角「展開完整解答」檢視參考實作</span>
+    <span class="kw">return</span> <span class="kw">false</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="note-card">
+              <h3 style="color:var(--primary); margin-bottom:8px;">🧩 回溯法四個核心步驟</h3>
+              <ol>
+                <li><strong>終點檢查（Base Case）：</strong>若 <code>x == N-1 && y == N-1</code>，代表抵達終點，回傳 <code>true</code>。</li>
+                <li><strong>合法位置檢查：</strong>確認 <code>(x, y)</code> 未超出邊界且 <code>maze[x][y] == 1</code>（未走過的通路）。</li>
+                <li><strong>標記已拜訪：</strong>設 <code>maze[x][y] = 2</code> 避免上下左右來回重複走動造成無窮遞迴。</li>
+                <li><strong>四方向探索與回溯：</strong>依序嘗試下、右、上、左；若四個方向皆走不通，將 <code>maze[x][y]</code> 恢復為 <code>1</code>（回溯）並回傳 <code>false</code>。</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜遞迴 Recursion</span>
+        <span>第 11 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 12：隨堂互動快問快答
+         ========================================================= -->
+    <section class="slide" data-index="11">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">11｜隨堂互動檢測（點擊選項揭曉答案）</span>
+            <h2 class="slide-title">遞迴 Recursion 觀念快問快答 (Quick Check)</h2>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-question">
+            Q：關於 C++ 遞迴函式 (Recursive Function) 的運作與設計，下列敘述何者<strong>完全正確</strong>？
+          </div>
+
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">A. 遞迴函式可以省略基底條件 (Base Case)，系統會自動在執行 100 次後停止</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 系統使用堆疊 (Stack) 暫存每次遞迴呼叫的狀態，直到基底條件達成後再依序回溯</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">C. 計算費式數列 F(n) 時，遞迴版本的執行效率一定比迴圈版本高</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">D. 函式 A 呼叫函式 B、函式 B 再呼叫函式 A 稱為直接遞迴 (Direct Recursion)</button>
+          </div>
+
+          <div class="quiz-feedback" id="quizFeedback"></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜遞迴 Recursion</span>
+        <span>第 12 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 13：課堂實作任務與延伸閱讀
+         ========================================================= -->
+    <section class="slide" data-index="12">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">12｜課堂上機練習與延伸閱讀（可開啟右上角 ⏱️ 計時器）</span>
+            <h2 class="slide-title">遞迴實作分級任務與延伸閱讀資源</h2>
+          </div>
+        </div>
+
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 16%;">難度分級</th>
+              <th style="width: 26%;">任務名稱</th>
+              <th>任務規格與目標</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="level-pill lvl-basic">基礎任務</span></td>
+              <td><strong>關卡 1：階乘與費式數列</strong></td>
+              <td>實作遞迴版 <code>factorial(n)</code> 與 <code>fibonacci(n)</code>，並嘗試加入全域計數器觀察 <code>fibonacci(10)</code> 總共被呼叫了幾次。</td>
+            </tr>
+            <tr>
+              <td><span class="level-pill lvl-adv">進階挑戰</span></td>
+              <td><strong>關卡 2：河內塔移動步驟</strong></td>
+              <td>完成 <code>hanoi(n, 'A', 'B', 'C')</code>，印出所有圓盤移動步驟並統計總移動次數是否符合 $2^n - 1$。</td>
+            </tr>
+            <tr>
+              <td><span class="level-pill lvl-boss">魔王加分題</span></td>
+              <td><strong>關卡 3：迷宮求解與路徑印出</strong></td>
+              <td>完成 <code>solveMaze(0, 0)</code> 並將最終走到終點的路徑座標（或標記為 <code>2</code> 的陣列地圖）印出在螢幕上！</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout-box">
+          🌐 <strong>延伸閱讀與視覺化工具：</strong><br>
+          • <strong>演算法筆記：</strong><a href="https://openhome.cc/Gossip/AlgorithmGossip/MultiColorHanoiTower.htm" target="_blank" style="color:var(--primary); font-weight:700;">雙色、三色河內塔問題解析</a><br>
+          • <strong>互動動畫演示：</strong><a href="https://visualgo.net/en/recursion" target="_blank" style="color:var(--primary); font-weight:700;">VisuAlgo 遞迴樹與 Call Stack 視覺化工具</a>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>國立新竹科學園區實驗高級中等學校｜C++ 程式設計基礎</span>
+        <span>第 13 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" aria-label="簡報頁面導覽">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
+  <div class="dots-container" id="dotsContainer"></div>
+  <span class="page-counter" id="pageCounter">1 / 13</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
+</nav>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const totalSlides = slides.length;
+  let currentIndex = 0;
+
+  const progressFill = document.getElementById('progressFill');
+  const pageCounter = document.getElementById('pageCounter');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const dotsContainer = document.getElementById('dotsContainer');
+
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `前往第 ${i + 1} 頁`);
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  }
+
+  function updateUI() {
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === currentIndex));
+    document.querySelectorAll('.nav-dot').forEach((d, idx) => d.classList.toggle('active', idx === currentIndex));
+    progressFill.style.width = (((currentIndex + 1) / totalSlides) * 100) + '%';
+    pageCounter.textContent = `${currentIndex + 1} / ${totalSlides}`;
+    btnPrev.disabled = currentIndex === 0;
+    btnNext.disabled = currentIndex === totalSlides - 1;
+  }
+
+  function goToSlide(index) {
+    if (index < 0 || index >= totalSlides) return;
+    currentIndex = index;
+    if (document.body.classList.contains('overview-mode')) toggleOverview();
+    updateUI();
+  }
+
+  function nextSlide() { if (currentIndex < totalSlides - 1) { currentIndex++; updateUI(); } }
+  function prevSlide() { if (currentIndex > 0) { currentIndex--; updateUI(); } }
+
+  slides.forEach((slide, idx) => {
+    slide.addEventListener('click', () => {
+      if (document.body.classList.contains('overview-mode')) goToSlide(idx);
+    });
+  });
+
+  function toggleOverview() {
+    document.body.classList.toggle('overview-mode');
+    document.getElementById('btnOverview').classList.toggle('active');
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  }
+
+  // 一鍵複製程式碼
+  function copyCodeBlock(btn) {
+    const codeText = btn.closest('.code-window').querySelector('pre code').innerText;
+    navigator.clipboard.writeText(codeText).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '✅ 已複製！';
+      setTimeout(() => { btn.textContent = orig; }, 1800);
+    });
+  }
+
+  // ==========================================
+  // Slide 4: Call Stack 互動模擬器
+  // ==========================================
+  const stackStates = [
+    [ { text: 'factorial(5)', status: '等待 5 * factorial(4)', cls: '' } ],
+    [
+      { text: 'factorial(5)', status: '等待 5 * factorial(4)', cls: '' },
+      { text: 'factorial(4)', status: '等待 4 * factorial(3)', cls: '' }
+    ],
+    [
+      { text: 'factorial(5)', status: '等待 5 * factorial(4)', cls: '' },
+      { text: 'factorial(4)', status: '等待 4 * factorial(3)', cls: '' },
+      { text: 'factorial(3)', status: '等待 3 * factorial(2)', cls: '' }
+    ],
+    [
+      { text: 'factorial(5)', status: '等待 5 * factorial(4)', cls: '' },
+      { text: 'factorial(4)', status: '等待 4 * factorial(3)', cls: '' },
+      { text: 'factorial(3)', status: '等待 3 * factorial(2)', cls: '' },
+      { text: 'factorial(2)', status: '等待 2 * factorial(1)', cls: '' }
+    ],
+    [
+      { text: 'factorial(5)', status: '等待 5 * factorial(4)', cls: '' },
+      { text: 'factorial(4)', status: '等待 4 * factorial(3)', cls: '' },
+      { text: 'factorial(3)', status: '等待 3 * factorial(2)', cls: '' },
+      { text: 'factorial(2)', status: '等待 2 * factorial(1)', cls: '' },
+      { text: 'factorial(1)', status: '等待 1 * factorial(0)', cls: '' }
+    ],
+    [
+      { text: 'factorial(5)', status: '等待 5 * factorial(4)', cls: '' },
+      { text: 'factorial(4)', status: '等待 4 * factorial(3)', cls: '' },
+      { text: 'factorial(3)', status: '等待 3 * factorial(2)', cls: '' },
+      { text: 'factorial(2)', status: '等待 2 * factorial(1)', cls: '' },
+      { text: 'factorial(1)', status: '等待 1 * factorial(0)', cls: '' },
+      { text: 'factorial(0)', status: '🎯 Base Case! 回傳 1', cls: 'base' }
+    ],
+    [
+      { text: 'factorial(5)', status: '等待 5 * factorial(4)', cls: '' },
+      { text: 'factorial(4)', status: '等待 4 * factorial(3)', cls: '' },
+      { text: 'factorial(3)', status: '等待 3 * factorial(2)', cls: '' },
+      { text: 'factorial(2)', status: '等待 2 * factorial(1)', cls: '' },
+      { text: 'factorial(1)', status: '回傳 1 * 1 = 1', cls: 'resolved' }
+    ],
+    [
+      { text: 'factorial(5)', status: '等待 5 * factorial(4)', cls: '' },
+      { text: 'factorial(4)', status: '等待 4 * factorial(3)', cls: '' },
+      { text: 'factorial(3)', status: '等待 3 * factorial(2)', cls: '' },
+      { text: 'factorial(2)', status: '回傳 2 * 1 = 2', cls: 'resolved' }
+    ],
+    [
+      { text: 'factorial(5)', status: '等待 5 * factorial(4)', cls: '' },
+      { text: 'factorial(4)', status: '等待 4 * factorial(3)', cls: '' },
+      { text: 'factorial(3)', status: '回傳 3 * 2 = 6', cls: 'resolved' }
+    ],
+    [
+      { text: 'factorial(5)', status: '等待 5 * factorial(4)', cls: '' },
+      { text: 'factorial(4)', status: '回傳 4 * 6 = 24', cls: 'resolved' }
+    ],
+    [
+      { text: 'factorial(5)', status: '✅ 完成！回傳 5 * 24 = 120', cls: 'base' }
+    ]
+  ];
+  let stackIdx = 0;
+
+  function renderStack() {
+    const box = document.getElementById('stackBox');
+    box.innerHTML = '';
+    const frames = stackStates[stackIdx];
+    frames.slice().reverse().forEach(f => {
+      const div = document.createElement('div');
+      div.className = 'stack-frame ' + f.cls;
+      div.innerHTML = `<span>${f.text}</span><span>${f.status}</span>`;
+      box.appendChild(div);
+    });
+  }
+
+  function stepStack(delta) {
+    stackIdx = Math.max(0, Math.min(stackStates.length - 1, stackIdx + delta));
+    renderStack();
+  }
+
+  function resetStack() {
+    stackIdx = 0;
+    renderStack();
+  }
+  renderStack();
+
+  // ==========================================
+  // Slide 8: 河內塔互動模擬
+  // ==========================================
+  const hanoiSteps = [
+    { A: [3,2,1], B: [], C: [], msg: '步驟 0 / 7：初始狀態，所有圓盤位於 A 柱。' },
+    { A: [3,2], B: [], C: [1], msg: '步驟 1 / 7：移動圓盤 1 從 A → C' },
+    { A: [3], B: [2], C: [1], msg: '步驟 2 / 7：移動圓盤 2 從 A → B' },
+    { A: [3], B: [2,1], C: [], msg: '步驟 3 / 7：移動圓盤 1 從 C → B（完成上方 2 盤移至暫存柱 B）' },
+    { A: [], B: [2,1], C: [3], msg: '步驟 4 / 7：移動最大圓盤 3 從 A → C' },
+    { A: [1], B: [2], C: [3], msg: '步驟 5 / 7：移動圓盤 1 從 B → A' },
+    { A: [1], B: [], C: [3,2], msg: '步驟 6 / 7：移動圓盤 2 從 B → C' },
+    { A: [], B: [], C: [3,2,1], msg: '步驟 7 / 7：移動圓盤 1 從 A → C（🎉 全部完成！）' }
+  ];
+  let hanoiStepIdx = 0;
+
+  function renderHanoi() {
+    const st = hanoiSteps[hanoiStepIdx];
+    ['A', 'B', 'C'].forEach(p => {
+      const container = document.getElementById('peg' + p);
+      container.innerHTML = '';
+      st[p].forEach(d => {
+        const diskEl = document.createElement('div');
+        diskEl.className = 'disk disk-' + d;
+        diskEl.textContent = '盤 ' + d;
+        container.appendChild(diskEl);
+      });
+    });
+    document.getElementById('hanoiLog').textContent = st.msg;
+  }
+
+  function stepHanoi(delta) {
+    hanoiStepIdx = (hanoiStepIdx + delta) % hanoiSteps.length;
+    renderHanoi();
+  }
+
+  function resetHanoi() {
+    hanoiStepIdx = 0;
+    renderHanoi();
+  }
+  renderHanoi();
+
+  // Slide 9: 河內塔程式碼切換
+  let hanoiSolved = false;
+  function toggleHanoiCode() {
+    hanoiSolved = !hanoiSolved;
+    const block = document.getElementById('hanoiCodeBlock');
+    const btn = document.getElementById('btnHanoiToggle');
+    if (hanoiSolved) {
+      btn.textContent = '🙈 隱藏解答';
+      block.innerHTML = `<code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">void</span> hanoi(<span class="kw">int</span> n, <span class="kw">char</span> src, <span class="kw">char</span> tmp, <span class="kw">char</span> des) {
+    <span class="kw">if</span> (n == <span class="num">1</span>) {
+        cout &lt;&lt; <span class="str">"Move disk 1 from "</span> &lt;&lt; src &lt;&lt; <span class="str">" to "</span> &lt;&lt; des &lt;&lt; endl;
+        <span class="kw">return</span>;
+    }
+    hanoi(n - <span class="num">1</span>, src, des, tmp);
+    cout &lt;&lt; <span class="str">"Move disk "</span> &lt;&lt; n &lt;&lt; <span class="str">" from "</span> &lt;&lt; src &lt;&lt; <span class="str">" to "</span> &lt;&lt; des &lt;&lt; endl;
+    hanoi(n - <span class="num">1</span>, tmp, src, des);
+}
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> n = <span class="num">3</span>;
+    hanoi(n, <span class="str">'A'</span>, <span class="str">'B'</span>, <span class="str">'C'</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code>`;
+    } else {
+      btn.textContent = '👁️ 顯示參考解答';
+      block.innerHTML = `<code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">void</span> hanoi(<span class="kw">int</span> n, <span class="kw">char</span> src, <span class="kw">char</span> tmp, <span class="kw">char</span> des) {
+    <span class="cmt">// 請填入基底條件與三個遞迴步驟...</span>
+}
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> n = <span class="num">3</span>;
+    hanoi(n, <span class="str">'A'</span>, <span class="str">'B'</span>, <span class="str">'C'</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code>`;
+    }
+  }
+
+  // ==========================================
+  // Slide 10 & 11: 迷宮地圖與解答切換
+  // ==========================================
+  const mazeData = [
+    [1, 0, 1, 1, 1],
+    [1, 1, 1, 0, 1],
+    [0, 0, 1, 1, 1],
+    [1, 1, 0, 0, 1],
+    [1, 1, 1, 1, 1]
+  ];
+  const solutionCoords = new Set([
+    '0,0','1,0','1,1','1,2','2,2','2,3','2,4','3,4','4,4'
+  ]);
+  let showMazePathFlag = false;
+
+  function renderMaze() {
+    const grid = document.getElementById('mazeGrid');
+    grid.innerHTML = '';
+    for (let r = 0; r < 5; r++) {
+      for (let c = 0; c < 5; c++) {
+        const cell = document.createElement('div');
+        const val = mazeData[r][c];
+        const key = `${r},${c}`;
+        cell.className = 'maze-cell ' + (val === 0 ? 'cell-wall' : 'cell-open');
+        if (showMazePathFlag && solutionCoords.has(key)) {
+          cell.className = 'maze-cell cell-path';
+        }
+        if (r === 4 && c === 4) {
+          cell.className = 'maze-cell cell-goal';
+          cell.textContent = '終';
+        } else if (r === 0 && c === 0) {
+          cell.textContent = '起';
+        } else {
+          cell.textContent = val;
+        }
+        grid.appendChild(cell);
+      }
+    }
+  }
+
+  function toggleMazePath() {
+    showMazePathFlag = !showMazePathFlag;
+    document.getElementById('btnMazePath').textContent = showMazePathFlag ? '🙈 隱藏路徑' : '✨ 顯示可行路徑';
+    renderMaze();
+  }
+  renderMaze();
+
+  let mazeSolved = false;
+  function toggleMazeSolution() {
+    mazeSolved = !mazeSolved;
+    const block = document.getElementById('mazeSolBlock');
+    const btn = document.getElementById('btnMazeSol');
+    if (mazeSolved) {
+      btn.textContent = '🙈 隱藏解答';
+      block.innerHTML = `<code><span class="kw">bool</span> solveMaze(<span class="kw">int</span> x, <span class="kw">int</span> y) {
+    <span class="kw">if</span> (x == N - <span class="num">1</span> &amp;&amp; y == N - <span class="num">1</span>) {
+        <span class="kw">return</span> <span class="kw">true</span>;
+    }
+    <span class="kw">if</span> (x &gt;= <span class="num">0</span> &amp;&amp; x &lt; N &amp;&amp; y &gt;= <span class="num">0</span> &amp;&amp; y &lt; N &amp;&amp; maze[x][y] == <span class="num">1</span>) {
+        maze[x][y] = <span class="num">2</span>; <span class="cmt">// 標記為已走過的路徑</span>
+        <span class="kw">if</span> (solveMaze(x + <span class="num">1</span>, y) || solveMaze(x, y + <span class="num">1</span>) ||
+            solveMaze(x - <span class="num">1</span>, y) || solveMaze(x, y - <span class="num">1</span>))
+            <span class="kw">return</span> <span class="kw">true</span>;
+        maze[x][y] = <span class="num">1</span>; <span class="cmt">// 死路回溯 (Backtrack)</span>
+    }
+    <span class="kw">return</span> <span class="kw">false</span>;
+}</code>`;
+    } else {
+      btn.textContent = '👁️ 展開完整解答';
+      block.innerHTML = `<code><span class="kw">bool</span> solveMaze(<span class="kw">int</span> x, <span class="kw">int</span> y) {
+    <span class="cmt">// 點擊右上角「展開完整解答」檢視參考實作</span>
+    <span class="kw">return</span> <span class="kw">false</span>;
+}</code>`;
+    }
+  }
+
+  // 隨堂測驗互動
+  function answerQuiz(btn, isCorrect) {
+    const parent = btn.closest('.quiz-box');
+    parent.querySelectorAll('.quiz-opt').forEach(opt => opt.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+
+    const fb = parent.querySelector('.quiz-feedback');
+    fb.style.display = 'block';
+    fb.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+    fb.style.color = isCorrect ? '#14532d' : '#7f1d1d';
+    if (!isCorrect) {
+      fb.innerHTML = '❌ <strong>再想一下喔！</strong>沒有基底條件會導致無限遞迴 (Stack Overflow)；雙分支遞迴版費式數列有大量重複計算，效率低於迴圈版；A 呼叫 B、B 呼叫 A 屬於間接遞迴。';
+    } else {
+      fb.innerHTML = '✅ <strong>正解為 B！</strong><br>每次遞迴呼叫都會在系統堆疊 (Call Stack) 推入新的執行狀態，直到基底條件達成後再依序彈出回溯計算。';
+    }
+  }
+
+  // 課堂計時器控制
+  let timerSeconds = 300;
+  let timerInterval = null;
+
+  function toggleTimer() {
+    document.getElementById('timerWidget').classList.toggle('open');
+  }
+
+  function renderTimer() {
+    const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+    const s = String(timerSeconds % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+  }
+
+  function setTimer(sec) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    document.getElementById('timerToggleBtn').textContent = '開始';
+    timerSeconds = sec;
+    renderTimer();
+  }
+
+  function startStopTimer() {
+    const btn = document.getElementById('timerToggleBtn');
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = '繼續';
+    } else {
+      btn.textContent = '暫停';
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          renderTimer();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = '時間到！';
+          document.getElementById('timerDisplay').style.color = '#ef4444';
+        }
+      }, 1000);
+    }
+  }
+
+  function resetTimer() {
+    document.getElementById('timerDisplay').style.color = '#38bdf8';
+    setTimer(300);
+  }
+
+  // 鍵盤快捷鍵
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      if (!document.body.classList.contains('overview-mode')) { e.preventDefault(); nextSlide(); }
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      if (!document.body.classList.contains('overview-mode')) { e.preventDefault(); prevSlide(); }
+    } else if (e.key.toLowerCase() === 'o') {
+      toggleOverview();
+    } else if (e.key.toLowerCase() === 'f') {
+      toggleFullscreen();
+    } else if (e.key.toLowerCase() === 't') {
+      toggleTimer();
+    }
+  });
+
+  updateUI();
+</script>
+</body>
+</html>

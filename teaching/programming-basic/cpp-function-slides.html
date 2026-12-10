@@ -1,0 +1,1874 @@
+html_content = """<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++語言基礎 函式 Function｜國立新竹科學園區實驗高級中等學校</title>
+<style>
+  :root {
+    --primary: #1a4b84;
+    --primary-light: #2b6cb0;
+    --primary-bg: #eef4fc;
+    --accent: #0d9488;
+    --accent-bg: #ccfbf1;
+    --warn: #d97706;
+    --warn-bg: #fef3c7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --bg-canvas: #f1f5f9;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --cover-grad: linear-gradient(135deg, #0f294a 0%, #1a4b84 55%, #0284c7 100%);
+    --shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+    --radius: 18px;
+    --transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: var(--bg-canvas);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Top Header Bar */
+  header.topbar {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.82rem;
+    padding: 5px 12px;
+    border-radius: 99px;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-title {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--text-main);
+  }
+
+  .controls-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-icon {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: var(--transition);
+  }
+
+  .btn-icon:hover {
+    background: var(--primary-bg);
+    border-color: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .btn-icon.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Progress Bar */
+  .progress-track {
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 6%;
+    transition: width 0.35s ease;
+  }
+
+  /* Main Presentation Stage */
+  main.stage {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    padding: 12px 24px 58px;
+  }
+
+  .slides-wrapper {
+    width: 96vw;
+    max-width: 1760px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .slide {
+    display: none;
+    flex: 1;
+    width: 100%;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 28px 44px;
+    min-height: calc(100vh - 112px);
+    animation: slideEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  @keyframes slideEnter {
+    from { opacity: 0; transform: translateY(14px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Overview Mode */
+  body.overview-mode main.stage { align-items: flex-start; }
+  body.overview-mode .slides-wrapper {
+    max-width: 1760px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+    gap: 24px;
+  }
+  body.overview-mode .slide {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 380px;
+    padding: 24px 28px;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  body.overview-mode .slide:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-light);
+  }
+  body.overview-mode .bottom-nav { display: none; }
+
+  /* Slide Header & Footer */
+  .slide-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-bg);
+  }
+
+  .slide-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-bg);
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+
+  .slide-title {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.4px;
+    margin-top: 8px;
+  }
+
+  .slide-footer {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* Cover Slide */
+  .slide-cover {
+    background: var(--cover-grad);
+    color: #fff;
+    justify-content: center !important;
+    text-align: center;
+    border: none;
+  }
+
+  .cover-pill {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    padding: 7px 20px;
+    border-radius: 99px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .cover-main-title {
+    font-size: 2.9rem;
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .cover-sub-title {
+    font-size: 1.45rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 34px;
+  }
+
+  .cover-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(15, 23, 42, 0.32);
+    padding: 12px 26px;
+    border-radius: 14px;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .cover-start-btn {
+    margin-top: 30px;
+    background: #ffffff;
+    color: var(--primary);
+    border: none;
+    padding: 13px 32px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    border-radius: 99px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transition: var(--transition);
+  }
+
+  .cover-start-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+  }
+
+  /* Goal / Concept Cards */
+  .goal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 8px;
+  }
+
+  .goal-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--primary);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .goal-num {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-bg);
+    padding: 3px 10px;
+    border-radius: 99px;
+    align-self: flex-start;
+  }
+
+  .goal-card h3 {
+    font-size: 1.15rem;
+    color: var(--text-main);
+  }
+
+  .goal-card p {
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    line-height: 1.58;
+  }
+
+  .callout-box {
+    margin-top: 14px;
+    background: var(--primary-bg);
+    border-left: 5px solid var(--primary);
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--text-main);
+  }
+
+  .warn-box {
+    margin-top: 12px;
+    background: var(--warn-bg);
+    border-left: 5px solid var(--warn);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: #78350f;
+  }
+
+  .danger-box {
+    margin-top: 12px;
+    background: var(--danger-bg);
+    border-left: 5px solid var(--danger);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: #7f1d1d;
+  }
+
+  /* Code Split */
+  .code-split {
+    display: grid;
+    grid-template-columns: 1.32fr 0.98fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .code-window {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  }
+
+  .code-topbar {
+    background: #1e293b;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #334155;
+  }
+
+  .window-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    font-family: monospace;
+  }
+
+  .dot-r { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; }
+  .dot-y { width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; }
+  .dot-g { width: 10px; height: 10px; border-radius: 50%; background: #10b981; }
+
+  .btn-copy-code {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .btn-copy-code:hover {
+    background: var(--primary-light);
+  }
+
+  pre.code-body {
+    padding: 15px 18px;
+    font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+    font-size: 0.96rem;
+    line-height: 1.56;
+    overflow-x: auto;
+    tab-size: 4;
+  }
+
+  pre.code-compact {
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    line-height: 1.44;
+  }
+
+  .kw { color: #c084fc; font-weight: 600; }
+  .inc { color: #38bdf8; }
+  .str { color: #4ade80; }
+  .num { color: #fb923c; }
+  .cmt { color: #64748b; font-style: italic; }
+
+  .side-explain {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .console-box {
+    background: #1e293b;
+    color: #a7f3d0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-family: monospace;
+    font-size: 0.92rem;
+    line-height: 1.48;
+  }
+
+  .console-label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .note-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 0.96rem;
+    line-height: 1.58;
+    flex: 1;
+  }
+
+  .note-card ul, .note-card ol {
+    margin-left: 18px;
+    margin-top: 6px;
+  }
+
+  .note-card li {
+    margin-bottom: 5px;
+  }
+
+  /* Interactive Tabs (Stepper) */
+  .stepper-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .step-tab {
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .step-tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .stepper-panel {
+    display: none;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    animation: fadeOnly 0.25s ease;
+  }
+
+  .stepper-panel.active {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  @keyframes fadeOnly {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Compare Grid */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .compare-box {
+    border-radius: 14px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+  }
+
+  .compare-box h3 {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Tables */
+  .lab-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .lab-table th {
+    background: var(--primary);
+    color: #fff;
+    text-align: left;
+    padding: 9px 14px;
+  }
+
+  .lab-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+    line-height: 1.48;
+  }
+
+  .lab-table tr:nth-child(even) td { background: #f8fafc; }
+
+  code {
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.88em;
+  }
+
+  pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+  }
+
+  /* Quiz Box */
+  .quiz-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 26px;
+  }
+
+  .quiz-question {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .quiz-opt {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+    text-align: left;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text-main);
+  }
+
+  .quiz-opt:hover {
+    border-color: var(--primary-light);
+    background: var(--primary-bg);
+  }
+
+  .quiz-opt.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+  }
+
+  .quiz-opt.wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #7f1d1d;
+  }
+
+  .quiz-feedback {
+    display: none;
+    margin-top: 14px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .level-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .lvl-basic { background: #dcfce7; color: #166534; }
+  .lvl-adv   { background: #fef3c7; color: #92400e; }
+  .lvl-boss  { background: #fee2e2; color: #991b1b; }
+
+  /* Classroom Timer Widget */
+  .timer-widget {
+    display: none;
+    position: fixed;
+    top: 60px;
+    right: 22px;
+    background: #0f172a;
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.28);
+    z-index: 150;
+    text-align: center;
+    min-width: 210px;
+  }
+
+  .timer-widget.open { display: block; }
+
+  .timer-display {
+    font-family: monospace;
+    font-size: 2.1rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin: 6px 0 10px;
+    color: #38bdf8;
+  }
+
+  .timer-btns {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .timer-btns button {
+    background: rgba(255,255,255,0.14);
+    border: none;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .timer-btns button:hover { background: var(--primary-light); }
+
+  /* Bottom Navigation */
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px);
+    padding: 6px 14px;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    z-index: 100;
+    color: #fff;
+  }
+
+  .nav-btn {
+    background: rgba(255,255,255,0.14);
+    border: none;
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+  }
+
+  .nav-btn:hover:not(:disabled) { background: var(--primary-light); }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .dots-container { display: flex; gap: 6px; }
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .nav-dot.active { width: 22px; border-radius: 99px; background: #38bdf8; }
+
+  .page-counter {
+    font-size: 0.84rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    min-width: 52px;
+    text-align: center;
+  }
+
+  @media (min-width: 1440px) {
+    html { font-size: 19px; }
+  }
+
+  @media (max-width: 860px) {
+    .slide { padding: 24px 20px; min-height: auto; }
+    .cover-main-title { font-size: 2rem; }
+    .goal-grid, .code-split, .stepper-panel.active, .compare-grid, .quiz-options {
+      grid-template-columns: 1fr;
+    }
+    body.overview-mode .slides-wrapper { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge" id="courseBadge">C++ 程式設計基礎</span>
+    <span class="brand-title">函式 Function 與變數範圍 Scope｜課堂教學簡報</span>
+  </div>
+  <div class="controls-top">
+    <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
+      <span>⏱️</span> 計時器
+    </button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
+      <span>📑</span> 總覽
+    </button>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
+      <span>⛶</span> 全螢幕
+    </button>
+  </div>
+</header>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- 課堂實作計時器小工具 -->
+<div class="timer-widget" id="timerWidget">
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習計時器</div>
+  <div class="timer-display" id="timerDisplay">05:00</div>
+  <div class="timer-btns">
+    <button onclick="setTimer(300)">5分</button>
+    <button onclick="setTimer(600)">10分</button>
+    <button onclick="startStopTimer()" id="timerToggleBtn">開始</button>
+    <button onclick="resetTimer()">重設</button>
+  </div>
+</div>
+
+<main class="stage">
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- =========================================================
+         Slide 1：課程封面
+         ========================================================= -->
+    <section class="slide slide-cover active" data-index="0">
+      <div>
+        <div class="cover-pill">國立新竹科學園區實驗高級中等學校｜課程講義</div>
+        <h1 class="cover-main-title">C++ 語言基礎：函式 (Function)</h1>
+        <div class="cover-sub-title">內建函式、亂數生成器 rand()、自定義函式三要件與變數範圍 (Scope)</div>
+        <div class="cover-meta">
+          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>｜</span>
+          <span>💻 C++ 程式設計基礎</span>
+        </div>
+        <div>
+          <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 2：函式核心概念與學習地圖
+         ========================================================= -->
+    <section class="slide" data-index="1">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">01｜單元學習地圖</span>
+            <h2 class="slide-title">什麼是函式 (Function)？模組化程式設計</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <div class="goal-card">
+            <span class="goal-num">Part 1</span>
+            <h3>內建函式 (Predefined Functions)</h3>
+            <p>善用 C++ 標準函式庫（<code>&lt;cmath&gt;</code>、<code>&lt;cstdlib&gt;</code>），包含數學運算函式與亂數生成器 <code>rand()</code>。</p>
+          </div>
+
+          <div class="goal-card">
+            <span class="goal-num">Part 2</span>
+            <h3>自定義函式 (Programmer-defined)</h3>
+            <p>掌握<strong>函式宣告、定義、呼叫</strong>三要件，區分有回傳值函式與無回傳值的 <code>void</code> 函式。</p>
+          </div>
+
+          <div class="goal-card">
+            <span class="goal-num">Part 3</span>
+            <h3>變數的範圍 (Scope)</h3>
+            <p>理解<strong>區域變數</strong>、<strong>全域變數</strong>與<strong>程式區塊 (Block Scope)</strong> 的可見範圍與生命週期。</p>
+          </div>
+        </div>
+
+        <div class="compare-grid" style="margin-top:16px;">
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:6px;">🧱 程式的基本區塊 (Building Block)</h3>
+            <p>一個程式由許多各自完成特定功能（輸入、計算、輸出）的部分組成，遵循 <strong>Input → Process → Output (I-P-O)</strong> 模型。在其他語言中也常稱為程序 (procedure)、副程式 (subprogram) 或方法 (method)。</p>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--accent); margin-bottom:6px;">📐 數學代數 vs. C++ 函式</h3>
+            <p>數學代數中：$f(x) = 2x + 5$，代入引數 $1, 2, 3$ 對應至唯一結果 $7, 9, 11$。<br>C++ 中函式執行後可<strong>回傳值</strong>，也可<strong>不回傳任何結果</strong>（稱為 <code>void</code> 函式）。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜函式 Function</span>
+        <span>第 2 頁 / 共 15 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 3：內建函式庫與數學運算函式
+         ========================================================= -->
+    <section class="slide" data-index="2">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">02｜內建函式 (Predefined Functions)</span>
+            <h2 class="slide-title">常用函式庫與數值運算函式</h2>
+          </div>
+        </div>
+
+        <div class="stepper-tabs">
+          <button class="step-tab active" onclick="showStep(0, this)">常用函式庫與 sqrt()</button>
+          <button class="step-tab" onclick="showStep(1, this)">pow() 次方與 ceil / floor 進位捨去</button>
+          <button class="step-tab" onclick="showStep(2, this)">abs / labs / fabs 絕對值</button>
+        </div>
+
+        <!-- Tab 0 -->
+        <div class="stepper-panel active">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">cmath_sqrt.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="inc">#include &lt;cmath&gt;</span>
+
+<span class="kw">double</span> theRoot = sqrt(<span class="num">9.0</span>);
+<span class="kw">double</span> bonus = sqrt(sales) / <span class="num">10</span>;</code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">📚 常用三大標頭檔</h3>
+            <ul>
+              <li><code>&lt;cmath&gt;</code>：數學相關函式（如 <code>sqrt</code>、<code>pow</code>、<code>floor</code>）。</li>
+              <li><code>&lt;cstdlib&gt;</code>：標準函式庫（一般工具程式，如 <code>abs</code>、<code>rand</code>、<code>exit</code>）。</li>
+              <li><code>&lt;iostream&gt;</code>：標準輸入與輸出 (I/O) 函式庫。</li>
+            </ul>
+            <p style="margin-top:8px;">小括弧內的<strong>引數 (Argument)</strong> 可為常數、變數或運算式，回傳值可直接參與後續運算。</p>
+          </div>
+        </div>
+
+        <!-- Tab 1 -->
+        <div class="stepper-panel">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">pow_round.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="inc">#include &lt;cmath&gt;</span>
+
+<span class="kw">double</span> x = <span class="num">3.0</span>, y = <span class="num">2.0</span>;
+<span class="kw">double</span> result = pow(x, y); <span class="cmt">// 輸出 9.0</span>
+
+<span class="kw">double</span> val = <span class="num">49.50</span>;
+cout &lt;&lt; ceil(val) &lt;&lt; <span class="str">" vs. "</span> &lt;&lt; floor(val);
+<span class="cmt">// 輸出: 50 vs. 49</span></code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">🔢 次方與取整函式</h3>
+            <ul>
+              <li><code>pow(x, y)</code>：需要 2 個參數，計算 $x^y$，回傳 <code>double</code>。</li>
+              <li><code>ceil(x)</code>：回傳 $\ge x$ 的<strong>無條件進位</strong>結果（<code>double</code>）。</li>
+              <li><code>floor(x)</code>：回傳 $\le x$ 的<strong>無條件捨去</strong>結果（<code>double</code>）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab 2 -->
+        <div class="stepper-panel">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">abs_family.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="inc">#include &lt;cstdlib&gt;</span> <span class="cmt">// 提供 abs, labs</span>
+<span class="inc">#include &lt;cmath&gt;</span>   <span class="cmt">// 提供 fabs</span>
+
+<span class="kw">int</span> a = abs(<span class="num">-7</span>);        <span class="cmt">// 7</span>
+<span class="kw">long</span> b = labs(<span class="num">-100000L</span>);
+<span class="kw">double</span> c = fabs(<span class="num">-3.14</span>); <span class="cmt">// 3.14</span></code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">⚠️ 注意標頭檔差異！</h3>
+            <ul>
+              <li><code>abs(x)</code>：回傳<strong>整數 <code>int</code></strong> 絕對值（位於 <code>&lt;cstdlib&gt;</code>）。</li>
+              <li><code>labs(x)</code>：回傳<strong>長整數 <code>long</code></strong> 絕對值（位於 <code>&lt;cstdlib&gt;</code>）。</li>
+              <li><code>fabs(x)</code>：回傳<strong>浮點數 <code>double</code></strong> 絕對值（位於 <strong><code>&lt;cmath&gt;</code></strong>！）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜函式 Function</span>
+        <span>第 3 頁 / 共 15 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 4：常用內建函式總整理與 void 內建函式
+         ========================================================= -->
+    <section class="slide" data-index="3">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">03｜內建函式速查表</span>
+            <h2 class="slide-title">常用回傳值函式對照表與無回傳值 <code>void</code> 函式</h2>
+          </div>
+        </div>
+
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th>函式名稱</th>
+              <th>功能說明</th>
+              <th>參數型態</th>
+              <th>回傳型態</th>
+              <th>範例與回傳值</th>
+              <th>所屬函式庫</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>sqrt</code></td>
+              <td>Square root（平方根）</td>
+              <td><code>double</code></td>
+              <td><code>double</code></td>
+              <td><code>sqrt(4.0)</code> → <code>2.0</code></td>
+              <td><code>&lt;cmath&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>pow</code></td>
+              <td>Powers（次方運算）</td>
+              <td><code>double, double</code></td>
+              <td><code>double</code></td>
+              <td><code>pow(2.0, 3.0)</code> → <code>8.0</code></td>
+              <td><code>&lt;cmath&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>abs</code></td>
+              <td>Absolute value for int（整數絕對值）</td>
+              <td><code>int</code></td>
+              <td><code>int</code></td>
+              <td><code>abs(-7)</code> → <code>7</code></td>
+              <td><code>&lt;cstdlib&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>ceil</code></td>
+              <td>Ceiling（無條件進位）</td>
+              <td><code>double</code></td>
+              <td><code>double</code></td>
+              <td><code>ceil(3.2)</code> → <code>4</code></td>
+              <td><code>&lt;cmath&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>floor</code></td>
+              <td>Floor（無條件捨去）</td>
+              <td><code>double</code></td>
+              <td><code>double</code></td>
+              <td><code>floor(3.9)</code> → <code>3</code></td>
+              <td><code>&lt;cmath&gt;</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout-box">
+          🛑 <strong>不需回傳值的內建函式 (Predefined <code>void</code> Functions)：</strong><br>
+          <code>void</code> 函式執行特定工作後<strong>不回傳任何值</strong>，呼叫時不需指派變數接收結果。例如 <code>exit(1);</code>（位於 <code>&lt;cstdlib&gt;</code>），呼叫後會立即結束程式。
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜函式 Function</span>
+        <span>第 4 頁 / 共 15 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 5：隨機數字產生器 rand() 與範圍調整
+         ========================================================= -->
+    <section class="slide" data-index="4">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">04｜隨機數模擬</span>
+            <h2 class="slide-title">隨機數字產生器 <code>rand()</code> 與範圍縮放平移</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">🎲 <code>rand()</code> 與 <code>RAND_MAX</code></h3>
+            <div class="note-card">
+              <ul>
+                <li>定義於 <code>&lt;cstdlib&gt;</code> 標頭檔中，無需傳入引數，根據全域狀態產生隨機整數。</li>
+                <li>回傳值介於 <code>0</code> 到 <code>RAND_MAX</code> 之間。</li>
+                <li><code>RAND_MAX</code> 為定義於 <code>&lt;cstdlib&gt;</code> 的常數，大部分系統至少為 <strong><code>32767</code></strong>（2 bytes 正整數最大值）。</li>
+                <li>常用於模擬擲骰子、擲硬幣或隨機抽樣。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--accent);">📐 兩大基礎範圍調整公式</h3>
+            <div class="note-card">
+              <p style="margin-bottom:8px;"><strong>應用 1：縮放亂數範圍 <code>rand() % N</code></strong></p>
+              <ul>
+                <li>將亂數壓縮至 <code>[0, N - 1]</code> 範圍。</li>
+                <li>範例：<code>rand() % 6</code> 產生 <code>0 ~ 5</code>。</li>
+              </ul>
+              <p style="margin:12px 0 8px;"><strong>應用 2：平移亂數範圍 <code>rand() % N + b</code></strong></p>
+              <ul>
+                <li>以 <code>b</code> 為起點基準，將範圍平移至 <code>[b, b + N - 1]</code>。</li>
+                <li>範例：<code>rand() % 6 + 1</code> 產生 <code>1 ~ 6</code>（標準六面骰子）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜函式 Function</span>
+        <span>第 5 頁 / 共 15 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 6：偽隨機亂數偏差與分桶法 (Bucket) 進階應用
+         ========================================================= -->
+    <section class="slide" data-index="5">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">05｜亂數均勻分佈進階技巧（點擊切換範例）</span>
+            <h2 class="slide-title">解決 <code>RAND_MAX</code> 機率不均：分桶法 (Bucket)</h2>
+          </div>
+        </div>
+
+        <div class="stepper-tabs">
+          <button class="step-tab active" onclick="showStep(0, this)">分桶法原理與 Ex 1：[0, 99]</button>
+          <button class="step-tab" onclick="showStep(1, this)">Ex 2：產生 [13, 26] 隨機整數</button>
+          <button class="step-tab" onclick="showStep(2, this)">Ex 3：產生 [0.0, 3.0] 隨機浮點數</button>
+        </div>
+
+        <!-- Tab 0 -->
+        <div class="stepper-panel active">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">rand_bucket_0_99.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="cmt">// Ex 1: 產生範圍 [0, 99] 的均勻隨機數</span>
+<span class="kw">const int</span> bucket = RAND_MAX / <span class="num">100</span>;
+<span class="kw">int</span> r;
+<span class="kw">do</span> {
+    r = rand() / bucket;
+} <span class="kw">while</span> (r &gt;= <span class="num">100</span>);</code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">🪣 為什麼需要分桶 (Bucket)？</h3>
+            <ul>
+              <li><code>rand()</code> 屬於偽隨機亂數生成器 (PRNG)，當目標範圍 <code>N</code> 較大（如 <code>N=20000</code>）且無法整除 <code>RAND_MAX + 1</code> 時，直接使用 <code>% N</code> 會導致較小的數字出現機率偏高。</li>
+              <li><strong>解決方式：</strong>將 <code>RAND_MAX</code> 均分為 <code>N</code> 個等寬桶子（<code>bucket = RAND_MAX / N</code>），若 <code>r &gt;= N</code> 則重新抽取直到落在有效範圍內。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab 1 -->
+        <div class="stepper-panel">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">rand_bucket_13_26.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="cmt">// Ex 2: 產生範圍 [13, 26] 的隨機數（共 14 個整數）</span>
+<span class="kw">const int</span> bucket = RAND_MAX / <span class="num">14</span>;
+<span class="kw">int</span> r;
+<span class="kw">do</span> {
+    r = rand() / bucket;
+} <span class="kw">while</span> (r &gt;= <span class="num">14</span>);
+r += <span class="num">13</span>;</code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">🧮 計算區間個數</h3>
+            <p>從 <code>13</code> 到 <code>26</code> 總共有 $26 - 13 + 1 = 14$ 個整數，因此先用分桶法均勻產生 <code>[0, 13]</code>，最後再加上起始偏移量 <code>13</code> 即可得到 <code>[13, 26]</code>。</p>
+          </div>
+        </div>
+
+        <!-- Tab 2 -->
+        <div class="stepper-panel">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">rand_float.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="cmt">// Ex 3: 產生範圍 [0.0, 3.0] 的隨機浮點數</span>
+<span class="kw">double</span> r = ((RAND_MAX - rand()) / <span class="kw">static_cast</span>&lt;<span class="kw">double</span>&gt;(RAND_MAX)) * <span class="num">3.0</span>;</code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">🎯 <code>static_cast&lt;double&gt;</code> 強制轉型</h3>
+            <p>因為 <code>RAND_MAX</code> 與 <code>rand()</code> 都是整數，若直接相除會發生<strong>整數無條件捨去</strong>（結果變成 0）。必須使用 <code>static_cast&lt;double&gt;(RAND_MAX)</code> 轉為浮點數，才能確保 <code>[0.0, 1.0]</code> 比例再乘上 <code>3.0</code> 的計算精度！</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜函式 Function</span>
+        <span>第 6 頁 / 共 15 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 7：自定義函式目的與三要件
+         ========================================================= -->
+    <section class="slide" data-index="6">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">06｜自定義函式 (Programmer-defined Functions)</span>
+            <h2 class="slide-title">為什麼要自定義函式？使用函式的三要件</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <div class="goal-card">
+            <span class="goal-num">目的 1｜Divide and Conquer</span>
+            <h3>分而治之</h3>
+            <p>將複雜的大問題拆解為多個獨立的小函式，讓程式邏輯架構更清晰、容易分工與除錯。</p>
+          </div>
+
+          <div class="goal-card">
+            <span class="goal-num">目的 2｜Readability</span>
+            <h3>提升可讀性</h3>
+            <p>透過語意明確的函式名稱（如 <code>totalCost</code>），讓主程式流程一目了然、更容易閱讀理解。</p>
+          </div>
+
+          <div class="goal-card">
+            <span class="goal-num">目的 3｜Reusability</span>
+            <h3>高度可重複使用</h3>
+            <p>寫好一次功能後，可在程式不同地方重複呼叫使用，大幅減少重複複製貼上的程式碼。</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          🔑 <strong>使用自定義函式的三要件：</strong><br>
+          <strong>1. 函式宣告 (Function Declaration)</strong>：在 <code>main()</code> 之前告知編譯器函式名稱、回傳型態與參數列表。<br>
+          <strong>2. 函式定義 (Function Definition)</strong>：撰寫函式的實際執行內容與 <code>return</code> 運算結果（通常放在 <code>main()</code> 之後或獨立 <code>.cpp</code> 檔）。<br>
+          <strong>3. 函式呼叫 (Function Call)</strong>：在需要執行該功能處寫出函式名稱並傳入實際引數。
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜函式 Function</span>
+        <span>第 7 頁 / 共 15 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 8：自定義函式完整範例 (totalCost)
+         ========================================================= -->
+    <section class="slide" data-index="7">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">07｜自定義函式完整實作</span>
+            <h2 class="slide-title">範例解析：計算含稅總金額 <code>totalCost</code></h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">total_cost.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="cmt">// 1. 函式宣告 (Function Declaration)</span>
+<span class="kw">double</span> totalCost(<span class="kw">int</span> numberParameter, <span class="kw">double</span> priceParameter);
+
+<span class="kw">int</span> main() {
+    <span class="kw">double</span> price, bill;
+    <span class="kw">int</span> number;
+    
+    cout &lt;&lt; <span class="str">"Enter the number of items purchased: "</span>;
+    cin &gt;&gt; number;
+    cout &lt;&lt; <span class="str">"Enter the price per item: $"</span>;
+    cin &gt;&gt; price;
+    
+    <span class="cmt">// 3. 函式呼叫 (Function Call)</span>
+    bill = totalCost(number, price);
+    
+    cout &lt;&lt; number &lt;&lt; <span class="str">" items at $"</span> &lt;&lt; price &lt;&lt; <span class="str">" each.\n"</span>
+         &lt;&lt; <span class="str">"Final bill, including tax, is $"</span> &lt;&lt; bill &lt;&lt; endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="cmt">// 2. 函式定義 (Function Definition)</span>
+<span class="kw">double</span> totalCost(<span class="kw">int</span> numberParameter, <span class="kw">double</span> priceParameter) {
+    <span class="kw">const double</span> TAXRATE = <span class="num">0.05</span>; <span class="cmt">// 5% 銷售稅</span>
+    <span class="kw">double</span> subtotal = priceParameter * numberParameter;
+    <span class="kw">return</span> subtotal + subtotal * TAXRATE;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="note-card">
+              <h3 style="color:var(--primary); margin-bottom:8px;">🔍 三要件對應位置</h3>
+              <ol>
+                <li><strong>函式宣告（第 5 行）：</strong>以分號 <code>;</code> 結尾，讓編譯器在讀到 <code>main()</code> 時先認識 <code>totalCost</code> 的型態介面。</li>
+                <li><strong>函式呼叫（第 17 行）：</strong>將使用者輸入的 <code>number</code> 與 <code>price</code> 傳入函式，並用 <code>bill</code> 接收回傳值。</li>
+                <li><strong>函式定義（第 25–29 行）：</strong>內部不得再巢狀定義其他函式，最後透過 <code>return</code> 回傳含 5% 稅金的總額。</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜函式 Function</span>
+        <span>第 8 頁 / 共 15 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 9：形式參數 vs 實際引數 & void 自定義函式
+         ========================================================= -->
+    <section class="slide" data-index="8">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">08｜參數傳遞與 void 函式</span>
+            <h2 class="slide-title">形式參數 vs. 實際引數 ＆ 無回傳值 <code>void</code> 函式</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <!-- 左側：Parameter vs Argument -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">🏷️ 形式參數 (Parameter) vs. 實際引數 (Argument)</h3>
+            <table class="lab-table">
+              <thead>
+                <tr>
+                  <th>名稱</th>
+                  <th>說明與出現位置</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>形式參數<br>(Formal Parameter)</strong></td>
+                  <td>定義函式時的參數佔位符（出現在<strong>函式宣告</strong>與<strong>函式定義</strong>中）。</td>
+                </tr>
+                <tr>
+                  <td><strong>實際引數<br>(Actual Argument)</strong></td>
+                  <td><strong>呼叫函式</strong>時實際傳入的值（可為常數、變數或運算式）。</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="code-window">
+<pre class="code-body code-compact"><code><span class="kw">double</span> totalCost(<span class="kw">int</span> iNumber, <span class="kw">double</span> dPrice); <span class="cmt">// Parameter</span>
+bill = totalCost(<span class="num">5</span>, <span class="num">10.0</span>);                    <span class="cmt">// Argument</span></code></pre>
+            </div>
+          </div>
+
+          <!-- 右側：void 函式 -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--accent);">📢 <code>void</code> 函式（無回傳值的自定義函式）</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">void_func.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+              </div>
+<pre class="code-body code-compact"><code><span class="cmt">// 宣告</span>
+<span class="kw">void</span> showResults(<span class="kw">double</span> fDegrees, <span class="kw">double</span> cDegrees);
+
+<span class="cmt">// 定義</span>
+<span class="kw">void</span> showResults(<span class="kw">double</span> fDegrees, <span class="kw">double</span> cDegrees) {
+    cout &lt;&lt; fDegrees &lt;&lt; <span class="str">" degrees Fahrenheit equals\n"</span>
+         &lt;&lt; cDegrees &lt;&lt; <span class="str">" degrees Celsius.\n"</span>;
+}</code></pre>
+            </div>
+            <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
+              💡 <code>void</code> 函式只負責執行動作（如印出畫面），不回傳結果。內部通常不寫 <code>return</code>，但可用 <code>return;</code> 提前強制結束函式。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜函式 Function</span>
+        <span>第 9 頁 / 共 15 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 10：變數的範圍 (Scope) 概念總覽
+         ========================================================= -->
+    <section class="slide" data-index="9">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">09｜變數的範圍 (Variable Scope)</span>
+            <h2 class="slide-title">變數在程式中的可見範圍與生命週期</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <div class="goal-card">
+            <span class="goal-num">1. 區域變數 (Local)</span>
+            <h3>定義在函式或特定區塊內</h3>
+            <p>只能在宣告它的函式或區塊內存取；不同函式可使用相同變數名稱互不影響。生命週期從進入區塊開始，離開區塊即銷毀。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--warn);">
+            <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">2. 全域變數 (Global)</span>
+            <h3>定義在所有函式外部</h3>
+            <p>全程式所有函式皆可存取，生命週期貫穿整個程式執行期間。通常僅用來定義 <code>const</code> 全域常數，應謹慎避免濫用。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--accent);">
+            <span class="goal-num" style="background:var(--accent-bg); color:#115e59;">3. 程式區塊 (Block Scope)</span>
+            <h3>定義在 <code>{ }</code> 大括號內</h3>
+            <p>包含 <code>if</code>、<code>for</code> 迴圈或巢狀 <code>{ }</code> 內的變數，作用範圍僅限於該組大括號內，且內部同名變數會遮蔽外部變數。</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          🧭 <strong>Scope 核心定義：</strong>變數的範圍 (Scope) 指的是變數在程式中的<strong>可見範圍</strong>（即該變數可以被合法存取的程式碼區域），而生命週期 (Lifetime) 則是指該變數在記憶體中存活的時間區段。
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜函式 Function</span>
+        <span>第 10 頁 / 共 15 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 11：區域變數 vs 全域變數 程式範例
+         ========================================================= -->
+    <section class="slide" data-index="10">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">10｜Scope 實例對照</span>
+            <h2 class="slide-title">區域變數 (Local) vs. 全域變數 (Global) 程式碼範例</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <!-- Local -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">🏠 範例：區域變數 (Local Variables)</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">local_scope.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+              </div>
+<pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> summationX(<span class="kw">int</span> start, <span class="kw">int</span> end) {
+    <span class="kw">int</span> sum = <span class="num">0</span>; <span class="cmt">// 區域變數 sum</span>
+    <span class="kw">for</span> (<span class="kw">int</span> i = start; i &lt;= end; i++)
+        sum += i;
+    <span class="kw">return</span> sum;
+}
+
+<span class="kw">int</span> main() {
+    cout &lt;&lt; summationX(<span class="num">1</span>, <span class="num">100</span>); <span class="cmt">// 輸出 5050</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+            </div>
+            <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
+              <code>sum</code>、<code>start</code>、<code>end</code> 皆屬於 <code>summationX</code> 的區域變數，在 <code>main()</code> 中無法直接存取。
+            </div>
+          </div>
+
+          <!-- Global -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--warn);">🌐 範例：全域變數 (Global Variables)</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">global_scope.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+              </div>
+<pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> globalVar = <span class="num">10</span>; <span class="cmt">// 全域變數</span>
+<span class="kw">void</span> printGlobal() {
+    cout &lt;&lt; <span class="str">"Global Variable: "</span> &lt;&lt; globalVar &lt;&lt; endl;
+}
+
+<span class="kw">int</span> main() {
+    printGlobal();      <span class="cmt">// 輸出 10</span>
+    globalVar = <span class="num">20</span>;     <span class="cmt">// 修改全域變數</span>
+    printGlobal();      <span class="cmt">// 輸出 20</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+            </div>
+            <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
+              <code>globalVar</code> 宣告在所有函式外部，因此 <code>main()</code> 與 <code>printGlobal()</code> 都能讀寫同一個變數。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜函式 Function</span>
+        <span>第 11 頁 / 共 15 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 12：程式區塊與巢狀範圍 (Block & Nested Scope)
+         ========================================================= -->
+    <section class="slide" data-index="11">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">11｜區塊作用域與變數遮蔽</span>
+            <h2 class="slide-title">程式區塊範圍 (Block Scope) 與巢狀遮蔽 (Shadowing)</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <!-- 迴圈區塊 -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--danger);">🚫 迴圈區塊範圍範例（編譯錯誤陷阱）</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">loop_scope.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+              </div>
+<pre class="code-body"><code><span class="kw">int</span> sum = <span class="num">0</span>;
+<span class="kw">for</span> (<span class="kw">int</span> ctr = <span class="num">0</span>; ctr &lt; <span class="num">10</span>; ctr++) {
+    <span class="cmt">// ctr 的範圍僅限於此迴圈內</span>
+    sum += ctr;
+}
+cout &lt;&lt; ctr; <span class="cmt">// ❌ 錯誤！ctr 超出了作用範圍</span></code></pre>
+            </div>
+            <div class="danger-box" style="margin-top:0;">
+              在 <code>for (...)</code> 括號內宣告的控制變數 <code>ctr</code>，一旦離開迴圈的大括號 <code>}</code> 就會被銷毀，外部無法再存取。
+            </div>
+          </div>
+
+          <!-- 巢狀區塊遮蔽 -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">🪆 巢狀區塊範例（變數遮蔽 Shadow）</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">nested_scope.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+              </div>
+<pre class="code-body"><code>{
+    <span class="kw">int</span> var = <span class="num">100</span>; <span class="cmt">// 外部區塊 var</span>
+    {
+        <span class="kw">int</span> var = <span class="num">200</span>; <span class="cmt">// 內部區塊同名 var</span>
+        cout &lt;&lt; <span class="str">"內部區塊 var: "</span> &lt;&lt; var &lt;&lt; endl; <span class="cmt">// 200</span>
+    }
+    cout &lt;&lt; <span class="str">"外部區塊 var: "</span> &lt;&lt; var &lt;&lt; endl; <span class="cmt">// 100</span>
+}</code></pre>
+            </div>
+            <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
+              ⚠️ <strong>變數遮蔽 (Shadow)：</strong>內部區塊宣告同名變數時，會暫時遮蔽外部的 <code>var</code>；離開內部區塊後，外部的 <code>var</code>（100）依然不受影響。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜函式 Function</span>
+        <span>第 12 頁 / 共 15 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 13：變數範圍使用四大黃金原則
+         ========================================================= -->
+    <section class="slide" data-index="12">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">12｜良好程式設計規範</span>
+            <h2 class="slide-title">變數範圍 (Scope) 使用四大原則</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="goal-card" style="border-top-color:var(--primary);">
+            <span class="goal-num">原則 1</span>
+            <h3>優先使用區域變數</h3>
+            <p>儘量將變數宣告在需要它的函式或最小區塊內，避免宣告不必要的全域變數，降低函式間的耦合度。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--accent);">
+            <span class="goal-num">原則 2</span>
+            <h3>使用 <code>const</code> 宣告全域常數</h3>
+            <p>若確實需要跨函式共用的數值（如稅率 <code>TAXRATE</code>、圓周率 <code>PI</code>），請加上 <code>const</code> 宣告為唯讀常數，避免意外被修改。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--warn);">
+            <span class="goal-num">原則 3</span>
+            <h3>清楚區分變數作用範圍</h3>
+            <p>避免在巢狀區塊或內外層使用完全相同的變數名稱造成遮蔽 (Shadowing)，減少閱讀與追蹤數值的混淆。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--danger);">
+            <span class="goal-num">原則 4</span>
+            <h3>避免過度使用全域變數</h3>
+            <p>可任意修改的全域變數會讓任何函式都能更動狀態，使程式在大型專案中極難維護與除錯。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜函式 Function</span>
+        <span>第 13 頁 / 共 15 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 14：隨堂互動快問快答
+         ========================================================= -->
+    <section class="slide" data-index="13">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">13｜隨堂互動檢測（點擊選項揭曉答案）</span>
+            <h2 class="slide-title">函式與 Scope 觀念快問快答 (Quick Check)</h2>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-question">
+            Q：下列關於 C++ 函式與變數範圍 (Scope) 的敘述，何者<strong>完全正確</strong>？
+          </div>
+
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">A. 在 main() 內部可以再定義另一個自定義函式</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">B. void 函式呼叫時必須寫成 int x = showResults(10, 20);</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, true)">C. 內部區塊宣告與外部同名的變數時，會暫時遮蔽 (Shadow) 外部變數</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">D. for (int ctr = 0; ctr &lt; 10; ctr++) 結束後，在迴圈外仍可印出 ctr</button>
+          </div>
+
+          <div class="quiz-feedback" id="quizFeedback"></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜函式 Function</span>
+        <span>第 14 頁 / 共 15 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 15：課堂實作任務與分級挑戰
+         ========================================================= -->
+    <section class="slide" data-index="14">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">14｜課堂動手寫程式（可開啟右上角 ⏱️ 計時器）</span>
+            <h2 class="slide-title">函式 Function 與亂數上機實作任務</h2>
+          </div>
+        </div>
+
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 16%;">難度分級</th>
+              <th style="width: 26%;">任務名稱</th>
+              <th>任務規格與提示</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="level-pill lvl-basic">基礎任務</span></td>
+              <td><strong>關卡 1：含稅結帳計算機</strong></td>
+              <td>
+                完整實作講義的 <code>totalCost(int number, double price)</code> 函式（含宣告、定義、呼叫），並將稅率改為全域常數 <code>const double TAXRATE = 0.05;</code>。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="level-pill lvl-adv">進階挑戰</span></td>
+              <td><strong>關卡 2：華氏轉攝氏雙函式</strong></td>
+              <td>
+                撰寫一個有回傳值的函式 <code>double toCelsius(double f)</code> 計算 $(F - 32) \times \frac{5}{9}$，再呼叫無回傳值的 <code>void showResults(double f, double c)</code> 輸出結果。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="level-pill lvl-boss">魔王加分題</span></td>
+              <td><strong>關卡 3：均勻亂數骰子模擬器</strong></td>
+              <td>
+                使用分桶法 <code>bucket = RAND_MAX / 6</code> 撰寫函式 <code>int rollDice()</code> 均勻產生 <code>1 ~ 6</code> 點數，模擬投擲 6000 次並統計各點數出現次數！
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>國立新竹科學園區實驗高級中等學校｜C++ 程式設計基礎</span>
+        <span>第 15 頁 / 共 15 頁</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" aria-label="簡報頁面導覽">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
+  <div class="dots-container" id="dotsContainer"></div>
+  <span class="page-counter" id="pageCounter">1 / 15</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
+</nav>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const totalSlides = slides.length;
+  let currentIndex = 0;
+
+  const progressFill = document.getElementById('progressFill');
+  const pageCounter = document.getElementById('pageCounter');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const dotsContainer = document.getElementById('dotsContainer');
+
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `前往第 ${i + 1} 頁`);
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  }
+
+  function updateUI() {
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === currentIndex));
+    document.querySelectorAll('.nav-dot').forEach((d, idx) => d.classList.toggle('active', idx === currentIndex));
+    progressFill.style.width = (((currentIndex + 1) / totalSlides) * 100) + '%';
+    pageCounter.textContent = `${currentIndex + 1} / ${totalSlides}`;
+    btnPrev.disabled = currentIndex === 0;
+    btnNext.disabled = currentIndex === totalSlides - 1;
+  }
+
+  function goToSlide(index) {
+    if (index < 0 || index >= totalSlides) return;
+    currentIndex = index;
+    if (document.body.classList.contains('overview-mode')) toggleOverview();
+    updateUI();
+  }
+
+  function nextSlide() { if (currentIndex < totalSlides - 1) { currentIndex++; updateUI(); } }
+  function prevSlide() { if (currentIndex > 0) { currentIndex--; updateUI(); } }
+
+  slides.forEach((slide, idx) => {
+    slide.addEventListener('click', () => {
+      if (document.body.classList.contains('overview-mode')) goToSlide(idx);
+    });
+  });
+
+  function toggleOverview() {
+    document.body.classList.toggle('overview-mode');
+    document.getElementById('btnOverview').classList.toggle('active');
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  }
+
+  // 一鍵複製程式碼
+  function copyCodeBlock(btn) {
+    const codeText = btn.closest('.code-window').querySelector('pre code').innerText;
+    navigator.clipboard.writeText(codeText).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '✅ 已複製！';
+      setTimeout(() => { btn.textContent = orig; }, 1800);
+    });
+  }
+
+  // 互動分頁切換
+  function showStep(stepIndex, btn) {
+    const container = btn.closest('.slide');
+    container.querySelectorAll('.step-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    container.querySelectorAll('.stepper-panel').forEach((p, idx) => {
+      p.classList.toggle('active', idx === stepIndex);
+    });
+  }
+
+  // 隨堂測驗互動
+  function answerQuiz(btn, isCorrect) {
+    const parent = btn.closest('.quiz-box');
+    parent.querySelectorAll('.quiz-opt').forEach(opt => opt.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+
+    const fb = parent.querySelector('.quiz-feedback');
+    fb.style.display = 'block';
+    fb.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+    fb.style.color = isCorrect ? '#14532d' : '#7f1d1d';
+    if (!isCorrect) {
+      fb.innerHTML = '❌ <strong>再想一下喔！</strong>C++ 不允許在函式內部定義其他函式；<code>void</code> 函式無回傳值不能指派給變數；<code>for</code> 括號內宣告的變數離開迴圈就會失效。';
+    } else {
+      fb.innerHTML = '✅ <strong>正解為 C！</strong><br>在巢狀程式區塊中，內部區塊宣告同名變數時會暫時遮蔽 (Shadow) 外部變數，直到離開內部區塊後外部變數才恢復可見。';
+    }
+  }
+
+  // 課堂計時器控制
+  let timerSeconds = 300;
+  let timerInterval = null;
+
+  function toggleTimer() {
+    document.getElementById('timerWidget').classList.toggle('open');
+  }
+
+  function renderTimer() {
+    const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+    const s = String(timerSeconds % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+  }
+
+  function setTimer(sec) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    document.getElementById('timerToggleBtn').textContent = '開始';
+    timerSeconds = sec;
+    renderTimer();
+  }
+
+  function startStopTimer() {
+    const btn = document.getElementById('timerToggleBtn');
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = '繼續';
+    } else {
+      btn.textContent = '暫停';
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          renderTimer();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = '時間到！';
+          document.getElementById('timerDisplay').style.color = '#ef4444';
+        }
+      }, 1000);
+    }
+  }
+
+  function resetTimer() {
+    document.getElementById('timerDisplay').style.color = '#38bdf8';
+    setTimer(300);
+  }
+
+  // 鍵盤快捷鍵
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      if (!document.body.classList.contains('overview-mode')) { e.preventDefault(); nextSlide(); }
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      if (!document.body.classList.contains('overview-mode')) { e.preventDefault(); prevSlide(); }
+    } else if (e.key.toLowerCase() === 'o') {
+      toggleOverview();
+    } else if (e.key.toLowerCase() === 'f') {
+      toggleFullscreen();
+    } else if (e.key.toLowerCase() === 't') {
+      toggleTimer();
+    }
+  });
+
+  updateUI();
+</script>
+</body>
+</html>
+"""
+
+with open("cpp-function-slides-1080p.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("cpp-function-slides-1080p.html created successfully.")
