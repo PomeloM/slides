@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>簡報資源中心｜國立新竹科學園區實驗高級中等學校 教務處</title>
+<title>簡報與教學資源中心｜國立新竹科學園區實驗高級中等學校</title>
 <style>
   :root {
     --primary: #1a4b84;
@@ -11,6 +11,8 @@
     --primary-bg: #eef4fc;
     --accent: #0d9488;
     --accent-light: #ccfbf1;
+    --teach: #7c3aed;
+    --teach-bg: #f3e8ff;
     --text-main: #1e293b;
     --text-muted: #64748b;
     --bg-canvas: #f1f5f9;
@@ -39,9 +41,9 @@
 
   /* Hero Header */
   header.hero {
-    background: linear-gradient(135deg, #0f294a 0%, #1a4b84 55%, #0d9488 100%);
+    background: linear-gradient(135deg, #0f294a 0%, #1a4b84 52%, #0d9488 100%);
     color: #fff;
-    padding: 52px 24px 64px;
+    padding: 48px 24px 66px;
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -68,21 +70,21 @@
     font-size: 0.92rem;
     font-weight: 600;
     letter-spacing: 0.5px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     border: 1px solid rgba(255, 255, 255, 0.25);
   }
 
   .hero-title {
-    font-size: 2.3rem;
+    font-size: 2.25rem;
     font-weight: 900;
     letter-spacing: 1px;
     margin-bottom: 10px;
   }
 
   .hero-subtitle {
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     color: #bae6fd;
-    max-width: 600px;
+    max-width: 640px;
     margin: 0 auto;
     line-height: 1.6;
   }
@@ -90,41 +92,85 @@
   /* Main Container */
   main.container {
     width: 100%;
-    max-width: 1100px;
-    margin: -34px auto 48px;
+    max-width: 1120px;
+    margin: -36px auto 48px;
     padding: 0 20px;
     flex: 1;
     position: relative;
     z-index: 10;
   }
 
-  /* Search & Filter Toolbar */
+  /* Two-Level Navigation Toolbar */
   .toolbar {
     background: var(--card-bg);
     border-radius: var(--radius);
-    padding: 16px 20px;
+    padding: 18px 22px;
     box-shadow: var(--shadow-sm);
     border: 1px solid var(--border);
+    margin-bottom: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .toolbar-top {
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 28px;
+  }
+
+  /* Primary Domain Tabs (全部 / 課堂教學 / 行政與學生宣導 / 公版) */
+  .domain-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .domain-btn {
+    background: #f1f5f9;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .domain-btn:hover {
+    background: var(--primary-bg);
+    color: var(--primary);
+  }
+
+  .domain-btn.active {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .domain-btn[data-domain="teaching"].active {
+    background: var(--teach);
+    color: #fff;
   }
 
   .search-box {
+    min-width: 260px;
     flex: 1;
-    min-width: 240px;
+    max-width: 360px;
     position: relative;
   }
 
   .search-box input {
     width: 100%;
-    padding: 10px 14px 10px 38px;
+    padding: 9px 14px 9px 36px;
     border: 1px solid var(--border);
     border-radius: 10px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     color: var(--text-main);
     background: #f8fafc;
     outline: none;
@@ -142,42 +188,69 @@
     left: 12px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 1rem;
+    font-size: 0.95rem;
     color: var(--text-muted);
   }
 
-  .filter-pills {
+  /* Secondary Sub-tags (課程單元 / 對象篩選) */
+  .sub-tags-row {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
   }
 
-  .filter-btn {
-    background: #f1f5f9;
-    border: 1px solid transparent;
+  .sub-label {
+    font-size: 0.82rem;
+    font-weight: 700;
     color: var(--text-muted);
-    padding: 7px 15px;
+    margin-right: 4px;
+  }
+
+  .tag-pill {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 4px 12px;
     border-radius: 99px;
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
     transition: var(--transition);
   }
 
-  .filter-btn:hover {
-    background: var(--primary-bg);
+  .tag-pill:hover {
+    border-color: var(--primary-light);
     color: var(--primary);
   }
 
-  .filter-btn.active {
-    background: var(--primary);
-    color: #fff;
+  .tag-pill.active {
+    background: var(--primary-bg);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* Section Header with Counter */
+  .section-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding: 0 4px;
+  }
+
+  .section-status {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-muted);
   }
 
   /* Cards Grid */
   .slides-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
     gap: 22px;
   }
 
@@ -192,7 +265,6 @@
     box-shadow: var(--shadow-sm);
     transition: var(--transition);
     position: relative;
-    overflow: hidden;
   }
 
   .slide-card:hover {
@@ -209,6 +281,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     margin-bottom: 14px;
   }
 
@@ -221,6 +294,11 @@
     color: var(--primary);
   }
 
+  .cat-badge.teaching {
+    background: var(--teach-bg);
+    color: var(--teach);
+  }
+
   .cat-badge.teal {
     background: var(--accent-light);
     color: #0f766e;
@@ -231,13 +309,14 @@
     color: #475569;
   }
 
-  .card-date {
+  .card-meta {
     font-size: 0.8rem;
     color: var(--text-muted);
+    font-weight: 600;
   }
 
   .card-title {
-    font-size: 1.25rem;
+    font-size: 1.22rem;
     font-weight: 800;
     color: var(--text-main);
     margin-bottom: 8px;
@@ -248,7 +327,7 @@
     font-size: 0.92rem;
     color: var(--text-muted);
     line-height: 1.6;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
 
   .card-actions {
@@ -273,6 +352,14 @@
 
   .btn-open:hover {
     background: var(--primary-light);
+  }
+
+  .btn-open.teach-btn {
+    background: var(--teach);
+  }
+
+  .btn-open.teach-btn:hover {
+    background: #6d28d9;
   }
 
   .btn-qr {
@@ -395,65 +482,131 @@
 <body>
 
 <header class="hero">
-  <div class="school-pill">國立新竹科學園區實驗高級中等學校｜教務處資訊組</div>
-  <h1 class="hero-title">線上簡報與說明會資源中心</h1>
-  <p class="hero-subtitle">彙整校內資訊系統操作說明、學習歷程檔案指引與各項宣導簡報，支援手機、平板與電腦免安裝直接瀏覽。</p>
+  <div class="school-pill">國立新竹科學園區實驗高級中等學校｜廖祐梓組長</div>
+  <h1 class="hero-title">數位教學與校務簡報資源中心</h1>
+  <p class="hero-subtitle">整合資訊科技課程教材、實作講義與校內系統操作說明，支援課堂投影及師生手機掃描即時查閱。</p>
 </header>
 
 <main class="container">
-  <!-- 搜尋與分類工具列 -->
+  <!-- 雙層分類與搜尋工具列 -->
   <div class="toolbar">
-    <div class="search-box">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="搜尋簡報標題或關鍵字（例如：學習歷程、登入）..." oninput="filterCards()">
+    <div class="toolbar-top">
+      <div class="domain-tabs" id="domainTabs">
+        <button class="domain-btn active" data-domain="all" onclick="setDomain('all', this)">📚 全部資源</button>
+        <button class="domain-btn" data-domain="teaching" onclick="setDomain('teaching', this)">🧑‍🏫 課堂教學簡報</button>
+        <button class="domain-btn" data-domain="admin" onclick="setDomain('admin', this)">🏛️ 行政與學生宣導</button>
+        <button class="domain-btn" data-domain="template" onclick="setDomain('template', this)">🛠️ 公版母版</button>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="搜尋課程單元、章節或關鍵字..." oninput="filterCards()">
+      </div>
     </div>
-    <div class="filter-pills" id="filterPills">
-      <button class="filter-btn active" data-cat="all" onclick="setCategory('all', this)">全部簡報</button>
-      <button class="filter-btn" data-cat="student" onclick="setCategory('student', this)">學生宣導</button>
-      <button class="filter-btn" data-cat="system" onclick="setCategory('system', this)">系統操作</button>
-      <button class="filter-btn" data-cat="template" onclick="setCategory('template', this)">公版資源</button>
+
+    <!-- 次分類標籤（可依你的授課科目或年級自由增減） -->
+    <div class="sub-tags-row" id="subTagsRow">
+      <span class="sub-label">主題標籤：</span>
+      <button class="tag-pill active" data-tag="all" onclick="setTag('all', this)">全部</button>
+      <button class="tag-pill" data-tag="程式設計" onclick="setTag('程式設計', this)">程式設計</button>
+      <button class="tag-pill" data-tag="AI與資訊科學" onclick="setTag('AI與資訊科學', this)">AI與資訊科學</button>
+      <button class="tag-pill" data-tag="網路與資安" onclick="setTag('網路與資安', this)">網路與資安</button>
+      <button class="tag-pill" data-tag="學習歷程" onclick="setTag('學習歷程', this)">學習歷程</button>
+      <button class="tag-pill" data-tag="系統指引" onclick="setTag('系統指引', this)">系統指引</button>
     </div>
   </div>
 
-  <!-- 簡報卡片列表（新增簡報時，只需複製一個 <article class="slide-card"> 區塊貼上即可） -->
+  <div class="section-bar">
+    <span class="section-status" id="sectionStatus">顯示全部資源</span>
+  </div>
+
+  <!-- 簡報卡片列表 -->
   <section class="slides-grid" id="slidesGrid">
 
-    <!-- 卡片 1：學習歷程檔案平台學生端使用說明 -->
-    <article class="slide-card" data-category="student">
+    <!-- 【教學類卡片 1】範例：程式設計單元 -->
+    <article class="slide-card" data-domain="teaching" data-tags="程式設計">
       <div>
         <div class="card-top">
-          <span class="cat-badge">學生宣導</span>
-          <span class="card-date">共 12 頁｜含互動流程</span>
+          <span class="cat-badge teaching">課堂教學｜程式設計</span>
+          <span class="card-meta">高一資訊科技｜範例</span>
+        </div>
+        <h2 class="card-title">CH1 演算法思維與 Python 基礎語法</h2>
+        <p class="card-desc">介紹流程圖設計、變數與資料型態、條件判斷與迴圈結構，內含課堂隨堂練習與程式執行邏輯圖解。（請替換為實際教學簡報路徑）</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/python-ch1/index.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('CH1 演算法思維與 Python 基礎語法', 'teaching/python-ch1/index.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <!-- 【教學類卡片 2】範例：AI 與資訊科學 -->
+    <article class="slide-card" data-domain="teaching" data-tags="AI與資訊科學">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">課堂教學｜AI與資訊科學</span>
+          <span class="card-meta">多元選修｜範例</span>
+        </div>
+        <h2 class="card-title">生成式 AI 原理與提示工程（Prompt Engineering）實務</h2>
+        <p class="card-desc">解析大型語言模型運作概念、結構化提問技巧、AI 倫理與學習歷程專題探究應用案例。（請替換為實際教學簡報路徑）</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/ai-prompt/index.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('生成式 AI 原理與提示工程實務', 'teaching/ai-prompt/index.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <!-- 【教學類卡片 3】範例：網路與資安 -->
+    <article class="slide-card" data-domain="teaching" data-tags="網路與資安">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">課堂教學｜網路與資安</span>
+          <span class="card-meta">高一資訊科技｜範例</span>
+        </div>
+        <h2 class="card-title">網際網路運作原理與資訊安全防護</h2>
+        <p class="card-desc">從 IP 位址、DNS 解析、HTTPS 加密連線到常見社交工程與帳號安全防護實務演練。（請替換為實際教學簡報路徑）</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/network-security/index.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('網際網路運作原理與資訊安全防護', 'teaching/network-security/index.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <!-- 【行政宣導卡片 1】學習歷程檔案平台學生端使用說明 -->
+    <article class="slide-card" data-domain="admin" data-tags="學習歷程,系統指引">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge">行政宣導｜學習歷程</span>
+          <span class="card-meta">共 12 頁｜含互動流程</span>
         </div>
         <h2 class="card-title">學習歷程檔案平台｜學生端使用說明</h2>
         <p class="card-desc">完整介紹校網與 1Campus 登入路徑、檔案櫃功能、課程學習成果與多元表現流程、上傳規格限制及學年重要期程。</p>
       </div>
       <div class="card-actions">
-        <a class="btn-open" href="E-portfolio/index.html">開啟簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('學習歷程檔案平台｜學生端使用說明', 'E-portfolio/index.html')" title="產生 QR Code 與分享連結">📱 分享</button>
+        <a class="btn-open" href="admin/e-portfolio/index.html">開啟簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('學習歷程檔案平台｜學生端使用說明', 'admin/e-portfolio/index.html')">📱 分享</button>
       </div>
     </article>
 
-    <!-- 卡片 4：通用簡報母版 -->
-    <article class="slide-card" data-category="template">
+    <!-- 【公版資源卡片】通用簡報母版 -->
+    <article class="slide-card" data-domain="template" data-tags="系統指引">
       <div>
         <div class="card-top">
           <span class="cat-badge slate">公版資源</span>
-          <span class="card-date">維護專用</span>
+          <span class="card-meta">備課與製作專用</span>
         </div>
         <h2 class="card-title">HTML 互動簡報通用母版（Template）</h2>
-        <p class="card-desc">內建封面、大圖截圖放大框、互動式流程圖、重點卡片、時程表與雙欄對照版型，供製作新簡報時複製套用。</p>
+        <p class="card-desc">內建封面、大圖截圖放大框、互動式流程圖、重點卡片、時程表與雙欄對照版型，供製作新教學或宣導簡報時複製套用。</p>
       </div>
       <div class="card-actions">
-        <a class="btn-open" href="template/index.html" style="background:#475569;">檢視母版 →</a>
-        <button class="btn-qr" onclick="openShareModal('HTML 互動簡報通用母版', 'template/index.html')">📱 分享</button>
+        <a class="btn-open" href="template.html" style="background:#475569;">檢視母版 →</a>
+        <button class="btn-qr" onclick="openShareModal('HTML 互動簡報通用母版', 'template.html')">📱 分享</button>
       </div>
     </article>
 
   </section>
 
   <div class="empty-state" id="emptyState">
-    找不到符合關鍵字的簡報，請嘗試其他搜尋詞或切換分類。
+    找不到符合條件的簡報，請嘗試清除搜尋關鍵字或切換回「全部資源」。
   </div>
 </main>
 
@@ -461,7 +614,7 @@
 <div class="modal-backdrop" id="shareModal" onclick="closeShareModal(event)">
   <div class="modal-box" onclick="event.stopPropagation()">
     <div class="modal-title" id="modalTitle">簡報分享</div>
-    <div style="font-size:0.85rem; color:var(--text-muted);">現場說明會可直接投影此 QR Code 供師生掃描</div>
+    <div style="font-size:0.85rem; color:var(--text-muted);">上課或說明會可直接投影此 QR Code 供學生掃描</div>
     <div class="qr-img-wrap">
       <img id="qrImage" src="" alt="QR Code" width="180" height="180">
     </div>
@@ -474,15 +627,23 @@
 </div>
 
 <footer class="site-footer">
-  國立新竹科學園區實驗高級中等學校 教務處資訊組 ｜ Powered by GitHub Pages
+  國立新竹科學園區實驗高級中等學校 教務處資訊組 ｜ 數位教學與校務簡報平台
 </footer>
 
 <script>
-  let currentCategory = 'all';
+  let currentDomain = 'all';
+  let currentTag = 'all';
 
-  function setCategory(cat, btn) {
-    currentCategory = cat;
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  function setDomain(domain, btn) {
+    currentDomain = domain;
+    document.querySelectorAll('.domain-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterCards();
+  }
+
+  function setTag(tag, btn) {
+    currentTag = tag;
+    document.querySelectorAll('.tag-pill').forEach(t => t.classList.remove('active'));
     btn.classList.add('active');
     filterCards();
   }
@@ -493,12 +654,15 @@
     let visibleCount = 0;
 
     cards.forEach(card => {
-      const cat = card.getAttribute('data-category');
+      const domain = card.getAttribute('data-domain');
+      const tags = (card.getAttribute('data-tags') || '').split(',');
       const text = card.innerText.toLowerCase();
-      const matchCat = (currentCategory === 'all') || (cat === currentCategory);
+
+      const matchDomain = (currentDomain === 'all') || (domain === currentDomain);
+      const matchTag = (currentTag === 'all') || tags.includes(currentTag);
       const matchText = !keyword || text.includes(keyword);
 
-      if (matchCat && matchText) {
+      if (matchDomain && matchTag && matchText) {
         card.classList.remove('hidden');
         visibleCount++;
       } else {
@@ -506,6 +670,7 @@
       }
     });
 
+    document.getElementById('sectionStatus').textContent = `共顯示 ${visibleCount} 份簡報資源`;
     document.getElementById('emptyState').style.display = visibleCount === 0 ? 'block' : 'none';
   }
 
@@ -537,6 +702,8 @@
       setTimeout(() => { btn.textContent = '複製網址'; }, 2000);
     });
   }
+
+  filterCards();
 </script>
 </body>
 </html>
