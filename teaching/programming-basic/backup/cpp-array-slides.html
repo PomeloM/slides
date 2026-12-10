@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++語言基礎 陣列 Array｜國立新竹科學園區實驗高級中等學校</title>
+<style>
+  :root {
+    --primary: #1a4b84;
+    --primary-light: #2b6cb0;
+    --primary-bg: #eef4fc;
+    --accent: #0d9488;
+    --accent-bg: #ccfbf1;
+    --warn: #d97706;
+    --warn-bg: #fef3c7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --bg-canvas: #f1f5f9;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --cover-grad: linear-gradient(135deg, #0f294a 0%, #1a4b84 55%, #0284c7 100%);
+    --shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+    --radius: 18px;
+    --transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: var(--bg-canvas);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Top Header Bar */
+  header.topbar {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.82rem;
+    padding: 5px 12px;
+    border-radius: 99px;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-title {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--text-main);
+  }
+
+  .controls-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-icon {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: var(--transition);
+  }
+
+  .btn-icon:hover {
+    background: var(--primary-bg);
+    border-color: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .btn-icon.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Progress Bar */
+  .progress-track {
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 8%;
+    transition: width 0.35s ease;
+  }
+
+  /* Main Presentation Stage */
+  main.stage {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    padding: 12px 24px 58px;
+  }
+
+  .slides-wrapper {
+    width: 96vw;
+    max-width: 1760px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .slide {
+    display: none;
+    flex: 1;
+    width: 100%;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 28px 44px;
+    min-height: calc(100vh - 112px);
+    animation: slideEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  @keyframes slideEnter {
+    from { opacity: 0; transform: translateY(14px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Overview Mode */
+  body.overview-mode main.stage { align-items: flex-start; }
+  body.overview-mode .slides-wrapper {
+    max-width: 1760px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+    gap: 24px;
+  }
+  body.overview-mode .slide {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 380px;
+    padding: 24px 28px;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  body.overview-mode .slide:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-light);
+  }
+  body.overview-mode .bottom-nav { display: none; }
+
+  /* Slide Header & Footer */
+  .slide-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-bg);
+  }
+
+  .slide-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-bg);
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+
+  .slide-title {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.4px;
+    margin-top: 8px;
+  }
+
+  .slide-footer {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* Cover Slide */
+  .slide-cover {
+    background: var(--cover-grad);
+    color: #fff;
+    justify-content: center !important;
+    text-align: center;
+    border: none;
+  }
+
+  .cover-pill {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    padding: 7px 20px;
+    border-radius: 99px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .cover-main-title {
+    font-size: 2.9rem;
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .cover-sub-title {
+    font-size: 1.45rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 34px;
+  }
+
+  .cover-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(15, 23, 42, 0.32);
+    padding: 12px 26px;
+    border-radius: 14px;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .cover-start-btn {
+    margin-top: 30px;
+    background: #ffffff;
+    color: var(--primary);
+    border: none;
+    padding: 13px 32px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    border-radius: 99px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transition: var(--transition);
+  }
+
+  .cover-start-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+  }
+
+  /* Goal / Concept Cards */
+  .goal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 8px;
+  }
+
+  .goal-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--primary);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .goal-num {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-bg);
+    padding: 3px 10px;
+    border-radius: 99px;
+    align-self: flex-start;
+  }
+
+  .goal-card h3 {
+    font-size: 1.15rem;
+    color: var(--text-main);
+  }
+
+  .goal-card p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .callout-box {
+    margin-top: 14px;
+    background: var(--primary-bg);
+    border-left: 5px solid var(--primary);
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--text-main);
+  }
+
+  .danger-box {
+    margin-top: 12px;
+    background: var(--danger-bg);
+    border-left: 5px solid var(--danger);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: #7f1d1d;
+  }
+
+  /* Code Split */
+  .code-split {
+    display: grid;
+    grid-template-columns: 1.32fr 0.98fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .code-window {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  }
+
+  .code-topbar {
+    background: #1e293b;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #334155;
+  }
+
+  .window-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    font-family: monospace;
+  }
+
+  .dot-r { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; }
+  .dot-y { width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; }
+  .dot-g { width: 10px; height: 10px; border-radius: 50%; background: #10b981; }
+
+  .btn-copy-code {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .btn-copy-code:hover {
+    background: var(--primary-light);
+  }
+
+  pre.code-body {
+    padding: 15px 18px;
+    font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+    font-size: 0.96rem;
+    line-height: 1.56;
+    overflow-x: auto;
+    tab-size: 4;
+  }
+
+  pre.code-compact {
+    padding: 12px 16px;
+    font-size: 0.84rem;
+    line-height: 1.44;
+  }
+
+  .kw { color: #c084fc; font-weight: 600; }
+  .inc { color: #38bdf8; }
+  .str { color: #4ade80; }
+  .num { color: #fb923c; }
+  .cmt { color: #64748b; font-style: italic; }
+
+  .side-explain {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .console-box {
+    background: #1e293b;
+    color: #a7f3d0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-family: monospace;
+    font-size: 0.92rem;
+    line-height: 1.48;
+  }
+
+  .console-label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .note-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 0.96rem;
+    line-height: 1.58;
+    flex: 1;
+  }
+
+  .note-card ul {
+    margin-left: 18px;
+    margin-top: 6px;
+  }
+
+  .note-card li {
+    margin-bottom: 5px;
+  }
+
+  /* Interactive Tabs (Stepper) */
+  .stepper-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .step-tab {
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .step-tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .stepper-panel {
+    display: none;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    animation: fadeOnly 0.25s ease;
+  }
+
+  .stepper-panel.active {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  @keyframes fadeOnly {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Media Layout (Memory Diagram) */
+  .media-layout {
+    display: grid;
+    grid-template-columns: 1.28fr 0.92fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .screenshot-frame {
+    position: relative;
+    width: 100%;
+    min-height: 300px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 12px;
+  }
+
+  .screenshot-img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    cursor: zoom-in;
+  }
+
+  /* Array Visual Slots */
+  .array-slots {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .slot-item {
+    background: #fff;
+    border: 2px solid var(--primary-light);
+    border-radius: 10px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .slot-idx {
+    background: var(--primary);
+    color: #fff;
+    font-family: monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 0;
+  }
+
+  .slot-val {
+    font-family: monospace;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-main);
+    padding: 8px 0;
+  }
+
+  /* Compare Grid */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .compare-box {
+    border-radius: 14px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+  }
+
+  .compare-box h3 {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Tables */
+  .lab-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.96rem;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .lab-table th {
+    background: var(--primary);
+    color: #fff;
+    text-align: left;
+    padding: 10px 14px;
+  }
+
+  .lab-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+    line-height: 1.5;
+  }
+
+  .lab-table tr:nth-child(even) td { background: #f8fafc; }
+
+  code {
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.88em;
+  }
+
+  pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+  }
+
+  /* Quiz Box */
+  .quiz-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 26px;
+  }
+
+  .quiz-question {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .quiz-opt {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+    text-align: left;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text-main);
+  }
+
+  .quiz-opt:hover {
+    border-color: var(--primary-light);
+    background: var(--primary-bg);
+  }
+
+  .quiz-opt.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+  }
+
+  .quiz-opt.wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #7f1d1d;
+  }
+
+  .quiz-feedback {
+    display: none;
+    margin-top: 14px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .level-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .lvl-basic { background: #dcfce7; color: #166534; }
+  .lvl-adv   { background: #fef3c7; color: #92400e; }
+  .lvl-boss  { background: #fee2e2; color: #991b1b; }
+
+  /* Classroom Timer Widget */
+  .timer-widget {
+    display: none;
+    position: fixed;
+    top: 60px;
+    right: 22px;
+    background: #0f172a;
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.28);
+    z-index: 150;
+    text-align: center;
+    min-width: 210px;
+  }
+
+  .timer-widget.open { display: block; }
+
+  .timer-display {
+    font-family: monospace;
+    font-size: 2.1rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin: 6px 0 10px;
+    color: #38bdf8;
+  }
+
+  .timer-btns {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .timer-btns button {
+    background: rgba(255,255,255,0.14);
+    border: none;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .timer-btns button:hover { background: var(--primary-light); }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.88);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 12px; background: #fff; }
+
+  /* Bottom Navigation */
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px);
+    padding: 6px 14px;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    z-index: 100;
+    color: #fff;
+  }
+
+  .nav-btn {
+    background: rgba(255,255,255,0.14);
+    border: none;
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+  }
+
+  .nav-btn:hover:not(:disabled) { background: var(--primary-light); }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .dots-container { display: flex; gap: 6px; }
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .nav-dot.active { width: 22px; border-radius: 99px; background: #38bdf8; }
+
+  .page-counter {
+    font-size: 0.84rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    min-width: 52px;
+    text-align: center;
+  }
+
+  @media (min-width: 1440px) {
+    html { font-size: 19px; }
+  }
+
+  @media (max-width: 860px) {
+    .slide { padding: 24px 20px; min-height: auto; }
+    .cover-main-title { font-size: 2rem; }
+    .goal-grid, .code-split, .stepper-panel.active, .media-layout, .compare-grid, .quiz-options {
+      grid-template-columns: 1fr;
+    }
+    body.overview-mode .slides-wrapper { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge" id="courseBadge">C++ 程式設計基礎</span>
+    <span class="brand-title">陣列 Array 與基礎排序演算法｜課堂教學簡報</span>
+  </div>
+  <div class="controls-top">
+    <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
+      <span>⏱️</span> 計時器
+    </button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
+      <span>📑</span> 總覽
+    </button>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
+      <span>⛶</span> 全螢幕
+    </button>
+  </div>
+</header>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- 課堂實作計時器小工具 -->
+<div class="timer-widget" id="timerWidget">
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習計時器</div>
+  <div class="timer-display" id="timerDisplay">05:00</div>
+  <div class="timer-btns">
+    <button onclick="setTimer(300)">5分</button>
+    <button onclick="setTimer(600)">10分</button>
+    <button onclick="startStopTimer()" id="timerToggleBtn">開始</button>
+    <button onclick="resetTimer()">重設</button>
+  </div>
+</div>
+
+<main class="stage">
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- =========================================================
+         Slide 1：課程封面
+         ========================================================= -->
+    <section class="slide slide-cover active" data-index="0">
+      <div>
+        <div class="cover-pill">國立新竹科學園區實驗高級中等學校｜課程講義</div>
+        <h1 class="cover-main-title">C++ 語言基礎：陣列 (Array)</h1>
+        <div class="cover-sub-title">一維與二維陣列宣告初始化、索引存取、記憶體位址與排序演算法</div>
+        <div class="cover-meta">
+          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>｜</span>
+          <span>💻 C++ 程式設計基礎</span>
+        </div>
+        <div>
+          <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 2：陣列資料結構與表示方式
+         ========================================================= -->
+    <section class="slide" data-index="1">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">01｜陣列核心概念</span>
+            <h2 class="slide-title">什麼是陣列 (Array)？表示方式與索引規則</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <div class="goal-card">
+            <span class="goal-num">定義</span>
+            <h3>相同資料型態的集合</h3>
+            <p>陣列是一種資料結構化的實作方式，利用<strong>單一變數名稱</strong>代表整體資料，並透過<strong>索引值 (index)</strong> 來存取其中的元素。</p>
+          </div>
+
+          <div class="goal-card">
+            <span class="goal-num">一維陣列語法</span>
+            <h3><code>型態 名稱[陣列大小];</code></h3>
+            <p>例如 <code>int score[5];</code> 代表宣告 5 個整數變數：<code>score[0]</code> ~ <code>score[4]</code>。</p>
+          </div>
+
+          <div class="goal-card">
+            <span class="goal-num">二維陣列語法</span>
+            <h3><code>型態 名稱[列數][行數];</code></h3>
+            <p>例如 <code>int z[3][4];</code> 可用來表示表格或矩陣資料（3 列 4 行，共 12 個整數元素）。</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          📌 <strong>關鍵索引規則：</strong>在 C/C++ 語言中，陣列的<strong>索引起始值永遠為 <code>0</code></strong>！若宣告大小為 $N$ 的陣列，其合法索引值範圍為 <code>0</code> 到 <code>N - 1</code>。
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜陣列 Array</span>
+        <span>第 2 頁 / 共 11 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 3：陣列宣告與三種初始化方式
+         ========================================================= -->
+    <section class="slide" data-index="2">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">02｜宣告與初始化（點擊切換方式）</span>
+            <h2 class="slide-title">陣列宣告與給予初始值</h2>
+          </div>
+        </div>
+
+        <div class="stepper-tabs">
+          <button class="step-tab active" onclick="showStep(0, this)">方式 1：僅宣告大小</button>
+          <button class="step-tab" onclick="showStep(1, this)">方式 2：宣告時一併給予初始值</button>
+          <button class="step-tab" onclick="showStep(2, this)">方式 3：搭配 for 迴圈初始化</button>
+        </div>
+
+        <!-- Tab 0 -->
+        <div class="stepper-panel active">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">declare_only.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="cmt">// 宣告由五個整數所組成的陣列</span>
+<span class="kw">int</span> score[<span class="num">5</span>];</code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">📦 等同於宣告 5 個相同型態的變數</h3>
+            <div class="array-slots">
+              <div class="slot-item"><div class="slot-idx">score[0]</div><div class="slot-val">?</div></div>
+              <div class="slot-item"><div class="slot-idx">score[1]</div><div class="slot-val">?</div></div>
+              <div class="slot-item"><div class="slot-idx">score[2]</div><div class="slot-val">?</div></div>
+              <div class="slot-item"><div class="slot-idx">score[3]</div><div class="slot-val">?</div></div>
+              <div class="slot-item"><div class="slot-idx">score[4]</div><div class="slot-val">?</div></div>
+            </div>
+            <p>若未初始化，區域變數陣列中的元素內容會是<strong>未定義的殘留值</strong>。</p>
+          </div>
+        </div>
+
+        <!-- Tab 1 -->
+        <div class="stepper-panel">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">init_list.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="kw">int</span> x[<span class="num">5</span>] = {<span class="num">-45</span>, <span class="num">6</span>, <span class="num">0</span>, <span class="num">72</span>, <span class="num">1543</span>};
+<span class="kw">int</span> y[] = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>};
+<span class="kw">int</span> z[<span class="num">3</span>][<span class="num">4</span>] = {
+    {<span class="num">1</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">1</span>},
+    {<span class="num">2</span>, <span class="num">2</span>, <span class="num">2</span>, <span class="num">2</span>},
+    {<span class="num">3</span>, <span class="num">3</span>, <span class="num">3</span>, <span class="num">3</span>}
+};</code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">✨ 初始化列表規則</h3>
+            <ul>
+              <li><code>x[5]</code>：明確指定大小為 5，並依序填入 <code>x[0]</code> ~ <code>x[4]</code>。</li>
+              <li><code>y[]</code>：省略大小時，編譯器會自動依據大括弧內的元素個數決定陣列大小（此例為 3）。</li>
+              <li><code>z[3][4]</code>：二維陣列可用巢狀大括弧依列填入初始值。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab 2 -->
+        <div class="stepper-panel">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">init_loop.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="kw">int</span> x[<span class="num">5</span>];
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++)
+    x[i] = <span class="num">0</span>;</code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">🔄 迴圈批次設定初值</h3>
+            <p style="margin-bottom:10px;">當陣列元素數量龐大時，最常搭配 <code>for (int i = 0; i &lt; N; i++)</code> 逐一走訪每個索引位置並設為 <code>0</code> 或指定規律數值。</p>
+            <p><strong>區分重點：</strong>在宣告語句中，<code>[5]</code> 代表<strong>陣列大小</strong>；在其他程式敘述中，<code>x[i]</code> 的中括弧皆是指<strong>索引值</strong>。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜陣列 Array</span>
+        <span>第 3 頁 / 共 11 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 4：陣列的應用與重要提醒
+         ========================================================= -->
+    <section class="slide" data-index="3">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">03｜陣列應用場景與邊界提醒</span>
+            <h2 class="slide-title">陣列常見應用與索引越界警告</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">🚀 陣列常見的程式應用</h3>
+            <div class="note-card">
+              <ul>
+                <li>針對一群相同類型資料的<strong>第 $i$ 個元素</strong>進行隨機存取。</li>
+                <li>讓使用者透過迴圈<strong>逐一輸入資料</strong>並保存。</li>
+                <li>列出陣列中的所有元素進行統計或比較。</li>
+                <li>找出一群資料中的<strong>最大值 (Max)</strong> 或<strong>最小值 (Min)</strong>。</li>
+                <li>經典演算法實作：
+                  <ul>
+                    <li><strong>線性搜尋 (Linear search)</strong></li>
+                    <li><strong>插入排序法 (Insertion sort)</strong></li>
+                    <li><strong>選擇排序法 (Selection sort)</strong></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--danger);">🚨 務必牢記的三大提醒</h3>
+            <div class="danger-box" style="margin-top:0;">
+              <strong>1. 陣列索引值從 <code>0</code> 開始</strong><br>
+              第一個元素是 <code>arr[0]</code>，不是 <code>arr[1]</code>！
+            </div>
+            <div class="danger-box" style="margin-top:0;">
+              <strong>2. 索引值範圍從 <code>(0)</code> 到 <code>(陣列大小 - 1)</code></strong><br>
+              宣告 <code>int a[5];</code> 時，最大合法索引為 <code>a[4]</code>，不存在 <code>a[5]</code>。
+            </div>
+            <div class="danger-box" style="margin-top:0;">
+              <strong>3. C/C++ 允許索引值超過陣列大小（不檢查邊界）</strong><br>
+              編譯器不會阻止你寫 <code>a[5]</code> 或 <code>a[10]</code>，但這會讀寫到其他變數的記憶體空間，造成嚴重錯誤（Out-of-Bounds / RE）！
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜陣列 Array</span>
+        <span>第 4 頁 / 共 11 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 5：陣列實戰範例（最高分與分差計算）
+         ========================================================= -->
+    <section class="slide" data-index="4">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">04｜完整程式範例</span>
+            <h2 class="slide-title">實戰演練：找出 5 筆成績最高分與分差</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">score_max_diff.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main()
+{
+    <span class="kw">int</span> i, score[<span class="num">5</span>], max;
+    
+    cout &lt;&lt; <span class="str">"Enter 5 scores:
+"</span>;
+    cin &gt;&gt; score[<span class="num">0</span>];
+    max = score[<span class="num">0</span>];
+    <span class="kw">for</span> (i = <span class="num">1</span>; i &lt; <span class="num">5</span>; i++)
+    {
+        cin &gt;&gt; score[i];
+        <span class="kw">if</span> (score[i] &gt; max)
+            max = score[i];
+    }
+    
+    cout &lt;&lt; <span class="str">"The highest score is "</span> &lt;&lt; max &lt;&lt; endl
+         &lt;&lt; <span class="str">"The scores and their
+"</span>
+         &lt;&lt; <span class="str">"differences from the highest are:
+"</span>;
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++)
+        cout &lt;&lt; score[i] &lt;&lt; <span class="str">" off by "</span>
+             &lt;&lt; (max - score[i]) &lt;&lt; endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="console-box">
+              <span class="console-label">🖥️ 執行輸入與輸出結果</span>
+              Enter 5 scores:<br>
+              <strong style="color:#fff;">5 9 2 10 6</strong><br>
+              The highest score is 10<br>
+              The scores and their<br>
+              differences from the highest are:<br>
+              5 off by 5<br>
+              9 off by 1<br>
+              2 off by 8<br>
+              10 off by 0<br>
+              6 off by 4
+            </div>
+            <div class="note-card">
+              <strong>💡 為什麼一定要用陣列？</strong><br>
+              因為我們必須先讀完所有 5 個分數才能確定最大值 <code>max</code>，之後還需要再次用到原本的 5 個分數計算 <code>max - score[i]</code>，陣列能完整保留這 5 筆資料。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜陣列 Array</span>
+        <span>第 5 頁 / 共 11 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 6：陣列在記憶體中的位址
+         ========================================================= -->
+    <section class="slide" data-index="5">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">05｜底層記憶體架構</span>
+            <h2 class="slide-title">陣列在記憶體中的連續配置與位址</h2>
+          </div>
+        </div>
+
+        <div class="media-layout">
+          <div class="screenshot-frame">
+            <img class="screenshot-img" src="https://i.imgur.com/94EbAxp.png" alt="陣列在記憶體中的配置示意圖">
+          </div>
+
+          <div class="side-explain">
+            <div class="note-card">
+              <h3 style="color:var(--primary); margin-bottom:6px;">🧠 變數儲存的兩項資訊</h3>
+              <p style="margin-bottom:6px;">記憶體是以<strong>位元組 (byte)</strong> 為單位的連續空間，每個變數包含：</p>
+              <ul>
+                <li><strong>記憶體位址 (Address)：</strong>記錄變數在記憶體中的起始位址。</li>
+                <li><strong>變數資料型態：</strong>決定該變數在記憶體中所佔據的 bytes 大小。</li>
+              </ul>
+            </div>
+
+            <div class="note-card">
+              <h3 style="color:var(--accent); margin-bottom:6px;">📏 連續記憶體空間：<code>int a[6];</code></h3>
+              <p>系統會配置足夠存放 6 個整數的<strong>連續記憶體空間</strong>，並記錄起始位址（即 <code>a[0]</code> 的位址），其餘元素則依索引順序緊接在後排列。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜陣列 Array</span>
+        <span>第 6 頁 / 共 11 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 7：排序演算法概觀（插入排序 vs 選擇排序）
+         ========================================================= -->
+    <section class="slide" data-index="6">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">06｜陣列經典演算法</span>
+            <h2 class="slide-title">基礎排序演算法比較：插入排序 vs. 選擇排序</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">🃏 插入排序法 (Insertion Sort)</h3>
+            <div class="note-card">
+              <ul>
+                <li><strong>核心概念：</strong>如同整理手中的撲克牌，將陣列分為「已排序區」與「未排序區」。</li>
+                <li><strong>運作步驟：</strong>
+                  <ol style="margin-left:18px; margin-top:4px;">
+                    <li>從第 2 個元素（<code>next = 1</code>）開始取出，暫存於 <code>insert</code>。</li>
+                    <li>由右往左比較已排序區，只要元素比 <code>insert</code> 大，就<strong>往右移一格</strong>（<code>data[moveItem] = data[moveItem - 1]</code>）。</li>
+                    <li>找到正確位置後，將 <code>insert</code> 插入該空位。</li>
+                  </ol>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--accent);">🎯 選擇排序法 (Selection Sort)</h3>
+            <div class="note-card">
+              <ul>
+                <li><strong>核心概念：</strong>每一回合從尚未排序的區間中，挑選出<strong>最小值</strong>放到最前面。</li>
+                <li><strong>運作步驟：</strong>
+                  <ol style="margin-left:18px; margin-top:4px;">
+                    <li>假設目前位置 <code>i</code> 的元素為最小值（記錄 <code>min</code> 與索引 <code>at</code>）。</li>
+                    <li>用內層迴圈掃描後方 <code>j = i + 1</code> 到結尾，找出真正的最小值位置 <code>at</code>。</li>
+                    <li>若 <code>at != i</code>，將 <code>data[i]</code> 與 <code>data[at]</code> <strong>交換 (Swap)</strong>。</li>
+                  </ol>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          📊 <strong>範例資料測試：</strong>原始未排序陣列 <code>{34, 56, 4, 10, 77, 51, 93, 30, 5, 52}</code> 經由這兩種排序法處理後，都會輸出由小到大排列的 <code>4 5 10 30 34 51 52 56 77 93</code>。
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜陣列 Array</span>
+        <span>第 7 頁 / 共 11 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 8：插入排序法 (Insertion Sort) 程式碼解析
+         ========================================================= -->
+    <section class="slide" data-index="7">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">07｜演算法實作 1</span>
+            <h2 class="slide-title">插入排序法 (Insertion Sort) 完整範例</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">insertion_sort.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="inc">#include &lt;iomanip&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main()
+{
+    <span class="kw">const int</span> arraySize = <span class="num">10</span>;
+    <span class="kw">int</span> data[arraySize] = {<span class="num">34</span>, <span class="num">56</span>, <span class="num">4</span>, <span class="num">10</span>, <span class="num">77</span>, <span class="num">51</span>, <span class="num">93</span>, <span class="num">30</span>, <span class="num">5</span>, <span class="num">52</span>};
+    <span class="kw">int</span> insert;
+
+    <span class="cmt">// insertion sort</span>
+    <span class="kw">for</span> (<span class="kw">int</span> next = <span class="num">1</span>; next &lt; arraySize; next++)
+    {
+        insert = data[next];
+        <span class="kw">int</span> moveItem = next;
+        <span class="kw">while</span> ((moveItem &gt; <span class="num">0</span>) &amp;&amp; (data[moveItem - <span class="num">1</span>] &gt; insert))
+        {
+            data[moveItem] = data[moveItem - <span class="num">1</span>];
+            moveItem--;
+        }
+        data[moveItem] = insert;
+    }
+
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; arraySize; i++)
+        cout &lt;&lt; setw(<span class="num">4</span>) &lt;&lt; data[i];
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="console-box">
+              <span class="console-label">🖥️ 輸出結果（搭配 setw(4) 對齊）</span>
+              Unsorted array:<br>
+              &nbsp;&nbsp;34&nbsp;&nbsp;56&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;10&nbsp;&nbsp;77&nbsp;&nbsp;51&nbsp;&nbsp;93&nbsp;&nbsp;30&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;52<br>
+              Sorted array:<br>
+              &nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;10&nbsp;&nbsp;30&nbsp;&nbsp;34&nbsp;&nbsp;51&nbsp;&nbsp;52&nbsp;&nbsp;56&nbsp;&nbsp;77&nbsp;&nbsp;93
+            </div>
+            <div class="note-card">
+              <strong>🔍 程式關鍵細節：</strong>
+              <ul>
+                <li><code>#include &lt;iomanip&gt;</code> 與 <code>setw(4)</code>：設定每個數字輸出佔 4 格寬度，讓排版整齊。</li>
+                <li><code>while ((moveItem &gt; 0) &amp;&amp; (data[moveItem - 1] &gt; insert))</code>：只要還沒退到索引 0 且左邊元素較大，就持續向右搬移。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜陣列 Array</span>
+        <span>第 8 頁 / 共 11 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 9：選擇排序法 (Selection Sort) 程式碼解析
+         ========================================================= -->
+    <section class="slide" data-index="8">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">08｜演算法實作 2</span>
+            <h2 class="slide-title">選擇排序法 (Selection Sort) 完整範例</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">selection_sort.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="inc">#include &lt;iomanip&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main()
+{
+    <span class="kw">const int</span> arraySize = <span class="num">10</span>;
+    <span class="kw">int</span> data[arraySize] = {<span class="num">34</span>, <span class="num">56</span>, <span class="num">4</span>, <span class="num">10</span>, <span class="num">77</span>, <span class="num">51</span>, <span class="num">93</span>, <span class="num">30</span>, <span class="num">5</span>, <span class="num">52</span>};
+    <span class="kw">int</span> min;
+
+    <span class="cmt">// selection sort</span>
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; arraySize; i++)
+    {
+        min = data[i];
+        <span class="kw">int</span> at = i;
+        <span class="kw">for</span> (<span class="kw">int</span> j = i + <span class="num">1</span>; j &lt; arraySize; j++)
+        {
+            <span class="kw">if</span> (data[j] &lt; min)
+            {
+                min = data[j];
+                at = j;
+            }
+        }
+        <span class="kw">if</span> (at != i)
+        {
+            <span class="kw">int</span> tmp = data[i];
+            data[i] = min;
+            data[at] = tmp;
+        }
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="note-card">
+              <strong>🔍 程式關鍵細節：</strong>
+              <ul>
+                <li><strong>外層迴圈 <code>i</code>：</strong>代表目前要決定第 <code>i</code> 個位置的最終最小值。</li>
+                <li><strong>內層迴圈 <code>j</code>：</strong>從 <code>i + 1</code> 往後尋找比 <code>min</code> 更小的數，更新 <code>min</code> 與位置 <code>at</code>。</li>
+                <li><strong>三變數交換 (Swap)：</strong>當 <code>at != i</code> 時，透過暫存變數 <code>tmp</code> 將最小值與 <code>data[i]</code> 對調。</li>
+              </ul>
+            </div>
+            <div class="callout-box" style="margin-top:0;">
+              💡 <strong>思考比較：</strong>選擇排序每回合最多只做 <strong>1 次交換</strong>，而插入排序則是在內部進行連續的<strong>元素平移</strong>。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜陣列 Array</span>
+        <span>第 9 頁 / 共 11 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 10：隨堂互動快問快答
+         ========================================================= -->
+    <section class="slide" data-index="9">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">09｜隨堂互動檢測（點擊選項揭曉答案）</span>
+            <h2 class="slide-title">陣列觀念快問快答 (Quick Check)</h2>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-question">
+            Q：在 C++ 程式中宣告 <code>int score[5] = {80, 90, 75, 60, 100};</code>，下列關於此陣列的敘述何者正確？
+          </div>
+
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">A. score[5] 的值是 100</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 合法索引值範圍是 0 到 4，且在記憶體中連續存放</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">C. 存取 score[5] 時編譯器會直接顯示編譯錯誤</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">D. score[1] 代表第一個元素 80</button>
+          </div>
+
+          <div class="quiz-feedback" id="quizFeedback"></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言基礎｜陣列 Array</span>
+        <span>第 10 頁 / 共 11 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 11：課堂實作任務與分級挑戰
+         ========================================================= -->
+    <section class="slide" data-index="10">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">10｜課堂動手寫程式（可開啟右上角 ⏱️ 計時器）</span>
+            <h2 class="slide-title">陣列與排序上機實作任務</h2>
+          </div>
+        </div>
+
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 16%;">難度分級</th>
+              <th style="width: 26%;">任務名稱</th>
+              <th>任務規格與提示</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="level-pill lvl-basic">基礎任務</span></td>
+              <td><strong>關卡 1：最高分與分差統計</strong></td>
+              <td>
+                完成講義範例程式，輸入 5 筆成績（如 <code>5 9 2 10 6</code>），印出最高分及每位同學與最高分的差距。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="level-pill lvl-adv">進階挑戰</span></td>
+              <td><strong>關卡 2：線性搜尋與反轉輸出</strong></td>
+              <td>
+                讀取 <code>N</code> 個整數存入陣列，先將陣列<strong>由後往前反轉輸出</strong>，再輸入一個目標值，搜尋它出現在哪個索引位置（找不到輸出 -1）。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="level-pill lvl-boss">魔王加分題</span></td>
+              <td><strong>關卡 3：排序演算法改寫</strong></td>
+              <td>
+                修改講義的<strong>插入排序</strong>或<strong>選擇排序</strong>程式碼，讓使用者自行輸入 10 個整數，並改為<strong>由大到小（遞減）</strong>排序輸出！
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>國立新竹科學園區實驗高級中等學校｜C++ 程式設計基礎</span>
+        <span>第 11 頁 / 共 11 頁</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" aria-label="簡報頁面導覽">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
+  <div class="dots-container" id="dotsContainer"></div>
+  <span class="page-counter" id="pageCounter">1 / 11</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
+</nav>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="放大檢視圖片">
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const totalSlides = slides.length;
+  let currentIndex = 0;
+
+  const progressFill = document.getElementById('progressFill');
+  const pageCounter = document.getElementById('pageCounter');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const dotsContainer = document.getElementById('dotsContainer');
+
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `前往第 ${i + 1} 頁`);
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  }
+
+  function updateUI() {
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === currentIndex));
+    document.querySelectorAll('.nav-dot').forEach((d, idx) => d.classList.toggle('active', idx === currentIndex));
+    progressFill.style.width = (((currentIndex + 1) / totalSlides) * 100) + '%';
+    pageCounter.textContent = `${currentIndex + 1} / ${totalSlides}`;
+    btnPrev.disabled = currentIndex === 0;
+    btnNext.disabled = currentIndex === totalSlides - 1;
+  }
+
+  function goToSlide(index) {
+    if (index < 0 || index >= totalSlides) return;
+    currentIndex = index;
+    if (document.body.classList.contains('overview-mode')) toggleOverview();
+    updateUI();
+  }
+
+  function nextSlide() { if (currentIndex < totalSlides - 1) { currentIndex++; updateUI(); } }
+  function prevSlide() { if (currentIndex > 0) { currentIndex--; updateUI(); } }
+
+  slides.forEach((slide, idx) => {
+    slide.addEventListener('click', () => {
+      if (document.body.classList.contains('overview-mode')) goToSlide(idx);
+    });
+  });
+
+  function toggleOverview() {
+    document.body.classList.toggle('overview-mode');
+    document.getElementById('btnOverview').classList.toggle('active');
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  }
+
+  // 一鍵複製程式碼
+  function copyCodeBlock(btn) {
+    const codeText = btn.closest('.code-window').querySelector('pre code').innerText;
+    navigator.clipboard.writeText(codeText).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '✅ 已複製！';
+      setTimeout(() => { btn.textContent = orig; }, 1800);
+    });
+  }
+
+  // 互動分頁切換
+  function showStep(stepIndex, btn) {
+    const container = btn.closest('.slide');
+    container.querySelectorAll('.step-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    container.querySelectorAll('.stepper-panel').forEach((p, idx) => {
+      p.classList.toggle('active', idx === stepIndex);
+    });
+  }
+
+  // 隨堂測驗互動
+  function answerQuiz(btn, isCorrect) {
+    const parent = btn.closest('.quiz-box');
+    parent.querySelectorAll('.quiz-opt').forEach(opt => opt.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+
+    const fb = parent.querySelector('.quiz-feedback');
+    fb.style.display = 'block';
+    fb.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+    fb.style.color = isCorrect ? '#14532d' : '#7f1d1d';
+    if (!isCorrect) {
+      fb.innerHTML = '❌ <strong>再想一下喔！</strong>C/C++ 陣列索引從 <code>0</code> 開始，大小為 5 的陣列只有 <code>score[0]</code> ~ <code>score[4]</code>，且 C/C++ 編譯器不會自動檢查索引是否越界！';
+    } else {
+      fb.innerHTML = '✅ <strong>正解為 B！</strong><br>C++ 陣列索引從 <code>0</code> 開始到 <code>陣列大小 - 1</code>（即 <code>0 ~ 4</code>），且所有元素會依序配置在<strong>連續的記憶體空間</strong>中。';
+    }
+  }
+
+  // 課堂計時器控制
+  let timerSeconds = 300;
+  let timerInterval = null;
+
+  function toggleTimer() {
+    document.getElementById('timerWidget').classList.toggle('open');
+  }
+
+  function renderTimer() {
+    const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+    const s = String(timerSeconds % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+  }
+
+  function setTimer(sec) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    document.getElementById('timerToggleBtn').textContent = '開始';
+    timerSeconds = sec;
+    renderTimer();
+  }
+
+  function startStopTimer() {
+    const btn = document.getElementById('timerToggleBtn');
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = '繼續';
+    } else {
+      btn.textContent = '暫停';
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          renderTimer();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = '時間到！';
+          document.getElementById('timerDisplay').style.color = '#ef4444';
+        }
+      }, 1000);
+    }
+  }
+
+  function resetTimer() {
+    document.getElementById('timerDisplay').style.color = '#38bdf8';
+    setTimer(300);
+  }
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.screenshot-img').forEach(img => {
+    img.addEventListener('click', (e) => {
+      if (document.body.classList.contains('overview-mode')) return;
+      e.stopPropagation();
+      lightboxImg.src = img.src;
+      lightbox.classList.add('open');
+    });
+  });
+  function closeLightbox() { lightbox.classList.remove('open'); }
+
+  // 鍵盤快捷鍵
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.classList.contains('open')) {
+      if (e.key === 'Escape') closeLightbox();
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      if (!document.body.classList.contains('overview-mode')) { e.preventDefault(); nextSlide(); }
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      if (!document.body.classList.contains('overview-mode')) { e.preventDefault(); prevSlide(); }
+    } else if (e.key.toLowerCase() === 'o') {
+      toggleOverview();
+    } else if (e.key.toLowerCase() === 'f') {
+      toggleFullscreen();
+    } else if (e.key.toLowerCase() === 't') {
+      toggleTimer();
+    }
+  });
+
+  updateUI();
+</script>
+</body>
+</html>

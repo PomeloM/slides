@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++程式語言 Part II 流程控制｜國立新竹科學園區實驗高級中等學校</title>
+<style>
+  :root {
+    --primary: #1a4b84;
+    --primary-light: #2b6cb0;
+    --primary-bg: #eef4fc;
+    --accent: #0d9488;
+    --accent-bg: #ccfbf1;
+    --warn: #d97706;
+    --warn-bg: #fef3c7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --bg-canvas: #f1f5f9;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --cover-grad: linear-gradient(135deg, #0f294a 0%, #1a4b84 55%, #0284c7 100%);
+    --shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+    --radius: 18px;
+    --transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: var(--bg-canvas);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Top Header Bar */
+  header.topbar {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.82rem;
+    padding: 5px 12px;
+    border-radius: 99px;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-title {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--text-main);
+  }
+
+  .controls-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-icon {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: var(--transition);
+  }
+
+  .btn-icon:hover {
+    background: var(--primary-bg);
+    border-color: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .btn-icon.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Progress Bar */
+  .progress-track {
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 7%;
+    transition: width 0.35s ease;
+  }
+
+  /* Main Presentation Stage */
+  main.stage {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    padding: 12px 24px 58px;
+  }
+
+  .slides-wrapper {
+    width: 96vw;
+    max-width: 1760px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .slide {
+    display: none;
+    flex: 1;
+    width: 100%;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 28px 44px;
+    min-height: calc(100vh - 112px);
+    animation: slideEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  @keyframes slideEnter {
+    from { opacity: 0; transform: translateY(14px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Overview Mode */
+  body.overview-mode main.stage { align-items: flex-start; }
+  body.overview-mode .slides-wrapper {
+    max-width: 1760px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+    gap: 24px;
+  }
+  body.overview-mode .slide {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 380px;
+    padding: 24px 28px;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  body.overview-mode .slide:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-light);
+  }
+  body.overview-mode .bottom-nav { display: none; }
+
+  /* Slide Header & Footer */
+  .slide-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-bg);
+  }
+
+  .slide-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-bg);
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+
+  .slide-title {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.4px;
+    margin-top: 8px;
+  }
+
+  .slide-footer {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* Cover Slide */
+  .slide-cover {
+    background: var(--cover-grad);
+    color: #fff;
+    justify-content: center !important;
+    text-align: center;
+    border: none;
+  }
+
+  .cover-pill {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    padding: 7px 20px;
+    border-radius: 99px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .cover-main-title {
+    font-size: 2.9rem;
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .cover-sub-title {
+    font-size: 1.45rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 34px;
+  }
+
+  .cover-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(15, 23, 42, 0.32);
+    padding: 12px 26px;
+    border-radius: 14px;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .cover-start-btn {
+    margin-top: 30px;
+    background: #ffffff;
+    color: var(--primary);
+    border: none;
+    padding: 13px 32px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    border-radius: 99px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transition: var(--transition);
+  }
+
+  .cover-start-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+  }
+
+  /* Goal / Concept Cards */
+  .goal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 8px;
+  }
+
+  .goal-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--primary);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .goal-num {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-bg);
+    padding: 3px 10px;
+    border-radius: 99px;
+    align-self: flex-start;
+  }
+
+  .goal-card h3 {
+    font-size: 1.15rem;
+    color: var(--text-main);
+  }
+
+  .goal-card p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .callout-box {
+    margin-top: 16px;
+    background: var(--primary-bg);
+    border-left: 5px solid var(--primary);
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--text-main);
+  }
+
+  .warn-box {
+    margin-top: 14px;
+    background: var(--warn-bg);
+    border-left: 5px solid var(--warn);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: #78350f;
+  }
+
+  /* Code Split */
+  .code-split {
+    display: grid;
+    grid-template-columns: 1.32fr 0.98fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .code-window {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  }
+
+  .code-topbar {
+    background: #1e293b;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #334155;
+  }
+
+  .window-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    font-family: monospace;
+  }
+
+  .dot-r { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; }
+  .dot-y { width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; }
+  .dot-g { width: 10px; height: 10px; border-radius: 50%; background: #10b981; }
+
+  .btn-copy-code {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .btn-copy-code:hover {
+    background: var(--primary-light);
+  }
+
+  pre.code-body {
+    padding: 16px 20px;
+    font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+    font-size: 1rem;
+    line-height: 1.62;
+    overflow-x: auto;
+    tab-size: 4;
+  }
+
+  .kw { color: #c084fc; font-weight: 600; }
+  .inc { color: #38bdf8; }
+  .str { color: #4ade80; }
+  .num { color: #fb923c; }
+  .cmt { color: #64748b; font-style: italic; }
+
+  .side-explain {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .console-box {
+    background: #1e293b;
+    color: #a7f3d0;
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-family: monospace;
+    font-size: 0.96rem;
+    line-height: 1.5;
+  }
+
+  .console-label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+    display: block;
+  }
+
+  .note-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .note-card ul {
+    margin-left: 18px;
+    margin-top: 6px;
+  }
+
+  .note-card li {
+    margin-bottom: 5px;
+  }
+
+  /* Interactive Tabs (Stepper) */
+  .stepper-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .step-tab {
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .step-tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .stepper-panel {
+    display: none;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    animation: fadeOnly 0.25s ease;
+  }
+
+  .stepper-panel.active {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  @keyframes fadeOnly {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Media Layout (Flowchart / Diagram) */
+  .media-layout {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .screenshot-frame {
+    position: relative;
+    width: 100%;
+    min-height: 310px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 12px;
+  }
+
+  .screenshot-img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    cursor: zoom-in;
+  }
+
+  /* Compare Grid */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .compare-box {
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+  }
+
+  .compare-box h3 {
+    font-size: 1.08rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .compare-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .compare-list li {
+    background: #fff;
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    line-height: 1.5;
+  }
+
+  /* Tables */
+  .lab-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.96rem;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .lab-table th {
+    background: var(--primary);
+    color: #fff;
+    text-align: left;
+    padding: 10px 14px;
+  }
+
+  .lab-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+    line-height: 1.5;
+  }
+
+  .lab-table tr:nth-child(even) td { background: #f8fafc; }
+
+  code {
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.88em;
+  }
+
+  pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+  }
+
+  /* Quiz Box */
+  .quiz-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 26px;
+  }
+
+  .quiz-question {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .quiz-opt {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+    text-align: left;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text-main);
+  }
+
+  .quiz-opt:hover {
+    border-color: var(--primary-light);
+    background: var(--primary-bg);
+  }
+
+  .quiz-opt.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+  }
+
+  .quiz-opt.wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #7f1d1d;
+  }
+
+  .quiz-feedback {
+    display: none;
+    margin-top: 14px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .level-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .lvl-basic { background: #dcfce7; color: #166534; }
+  .lvl-adv   { background: #fef3c7; color: #92400e; }
+  .lvl-boss  { background: #fee2e2; color: #991b1b; }
+
+  /* Classroom Timer Widget */
+  .timer-widget {
+    display: none;
+    position: fixed;
+    top: 60px;
+    right: 22px;
+    background: #0f172a;
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.28);
+    z-index: 150;
+    text-align: center;
+    min-width: 210px;
+  }
+
+  .timer-widget.open { display: block; }
+
+  .timer-display {
+    font-family: monospace;
+    font-size: 2.1rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin: 6px 0 10px;
+    color: #38bdf8;
+  }
+
+  .timer-btns {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .timer-btns button {
+    background: rgba(255,255,255,0.14);
+    border: none;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .timer-btns button:hover { background: var(--primary-light); }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.88);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 12px; background: #fff; }
+
+  /* Bottom Navigation */
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px);
+    padding: 6px 14px;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    z-index: 100;
+    color: #fff;
+  }
+
+  .nav-btn {
+    background: rgba(255,255,255,0.14);
+    border: none;
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+  }
+
+  .nav-btn:hover:not(:disabled) { background: var(--primary-light); }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .dots-container { display: flex; gap: 6px; }
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .nav-dot.active { width: 22px; border-radius: 99px; background: #38bdf8; }
+
+  .page-counter {
+    font-size: 0.84rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    min-width: 52px;
+    text-align: center;
+  }
+
+  @media (min-width: 1440px) {
+    html { font-size: 19px; }
+  }
+
+  @media (max-width: 860px) {
+    .slide { padding: 24px 20px; min-height: auto; }
+    .cover-main-title { font-size: 2rem; }
+    .goal-grid, .code-split, .stepper-panel.active, .media-layout, .compare-grid, .quiz-options {
+      grid-template-columns: 1fr;
+    }
+    body.overview-mode .slides-wrapper { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge" id="courseBadge">C++ 程式設計基礎</span>
+    <span class="brand-title">Part II 流程控制｜課堂教學簡報</span>
+  </div>
+  <div class="controls-top">
+    <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
+      <span>⏱️</span> 計時器
+    </button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
+      <span>📑</span> 總覽
+    </button>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
+      <span>⛶</span> 全螢幕
+    </button>
+  </div>
+</header>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- 課堂實作計時器小工具 -->
+<div class="timer-widget" id="timerWidget">
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習計時器</div>
+  <div class="timer-display" id="timerDisplay">05:00</div>
+  <div class="timer-btns">
+    <button onclick="setTimer(300)">5分</button>
+    <button onclick="setTimer(600)">10分</button>
+    <button onclick="startStopTimer()" id="timerToggleBtn">開始</button>
+    <button onclick="resetTimer()">重設</button>
+  </div>
+</div>
+
+<main class="stage">
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- =========================================================
+         Slide 1：課程封面
+         ========================================================= -->
+    <section class="slide slide-cover active" data-index="0">
+      <div>
+        <div class="cover-pill">國立新竹科學園區實驗高級中等學校｜課程講義</div>
+        <h1 class="cover-main-title">C++ 程式語言 Part II 流程控制</h1>
+        <div class="cover-sub-title">選擇結構（if / switch）、重複結構（while / for）、break &amp; continue 與巢狀迴圈</div>
+        <div class="cover-meta">
+          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>｜</span>
+          <span>💻 C++ 程式設計基礎</span>
+        </div>
+        <div>
+          <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 2：選擇結構概觀與布林運算式
+         ========================================================= -->
+    <section class="slide" data-index="1">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">01｜選擇結構 (Selection Structure)</span>
+            <h2 class="slide-title">選擇結構概觀與布林運算式</h2>
+          </div>
+        </div>
+
+        <div class="media-layout">
+          <div class="screenshot-frame has-image">
+            <img class="screenshot-img" src="https://i.imgur.com/6A4Qc06.png" alt="選擇結構流程圖">
+          </div>
+
+          <div class="side-explain">
+            <div class="note-card">
+              <h3 style="color:var(--primary); margin-bottom:8px;">🔀 選擇結構三大類型</h3>
+              <p>單向選擇、雙向選擇及多重選擇，皆可使用 <code>if</code> 敘述語法結構來實現。</p>
+            </div>
+
+            <div class="note-card">
+              <h3 style="color:var(--primary); margin-bottom:8px;">⚖️ 布林運算式 (Boolean expression)</h3>
+              <p>大部分選擇結構由<strong>布林運算式</strong>來控制。布林運算式指可判斷對或錯（<code>true</code> 或 <code>false</code>）的算式，例如變數或常數間的比較（如 <code>score &gt;= 60</code>）。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 程式語言 Part II 流程控制</span>
+        <span>第 2 頁 / 共 14 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 3：單向選擇結構（語法與範例切換）
+         ========================================================= -->
+    <section class="slide" data-index="2">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">02｜選擇結構（點擊切換範例）</span>
+            <h2 class="slide-title">單向選擇結構：<code>if</code> 敘述</h2>
+          </div>
+        </div>
+
+        <div class="stepper-tabs">
+          <button class="step-tab active" onclick="showStep(0, this)">語法架構與基本範例</button>
+          <button class="step-tab" onclick="showStep(1, this)">範例 1：及格判斷</button>
+          <button class="step-tab" onclick="showStep(2, this)">範例 2：計算絕對值</button>
+        </div>
+
+        <!-- Tab 0 -->
+        <div class="stepper-panel active">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">if_single.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="cmt">// 單向選擇語法結構：</span>
+<span class="kw">if</span> (decision_maker)
+    action_statement;
+
+<span class="cmt">// 範例：</span>
+<span class="kw">int</span> a = <span class="num">10</span>, b = <span class="num">20</span>;
+<span class="kw">bool</span> result = (a &lt; b); <span class="cmt">// result 為 true</span>
+<span class="kw">if</span> (result)
+    cout &lt;&lt; <span class="str">"a 小於 b"</span> &lt;&lt; endl;</code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">📌 運作原理</h3>
+            <ul>
+              <li><code>decision_maker</code> 為一個邏輯運算式（布林運算式）。</li>
+              <li>當條件成立（<code>true</code>）時，執行 <code>action_statement</code>；若不成立（<code>false</code>），則直接跳過不執行。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab 1 -->
+        <div class="stepper-panel">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">if_ex1.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="kw">if</span> (score &gt;= <span class="num">60</span>)
+    cout &lt;&lt; <span class="str">"pass!"</span> &lt;&lt; endl;</code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">📝 範例 1 解析</h3>
+            <p>當變數 <code>score</code> 大於或等於 <code>60</code> 時，螢幕會印出 <code>pass!</code>；若未滿 60 分，則不會有任何輸出。</p>
+          </div>
+        </div>
+
+        <!-- Tab 2 -->
+        <div class="stepper-panel">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">if_ex2.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="kw">if</span> (var &lt; <span class="num">0</span>)
+    var = -var;
+cout &lt;&lt; var &lt;&lt; endl;</code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">📝 範例 2 解析（取絕對值）</h3>
+            <p>若 <code>var</code> 小於 0（負數），就將它變號為正數 <code>-var</code>；若原本就是正數或 0，則跳過變號步驟，最後統一輸出 <code>var</code>。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 程式語言 Part II 流程控制</span>
+        <span>第 3 頁 / 共 14 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 4：雙向選擇結構（if-else 與複合指令）
+         ========================================================= -->
+    <section class="slide" data-index="3">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">03｜選擇結構（點擊切換範例）</span>
+            <h2 class="slide-title">雙向選擇結構 (<code>if-else</code>) 與複合指令</h2>
+          </div>
+        </div>
+
+        <div class="stepper-tabs">
+          <button class="step-tab active" onclick="showStep(0, this)">語法與範例 1（及格/不及格）</button>
+          <button class="step-tab" onclick="showStep(1, this)">範例 2（加班費計算）</button>
+          <button class="step-tab" onclick="showStep(2, this)">複合指令 { } 規則</button>
+        </div>
+
+        <!-- Tab 0 -->
+        <div class="stepper-panel active">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">ifelse_ex1.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="cmt">// 雙向選擇語法結構：</span>
+<span class="kw">if</span> (decision_maker)
+    action_statement_yes;
+<span class="kw">else</span>
+    action_statement_no;
+
+<span class="cmt">// 範例 1：</span>
+<span class="kw">if</span> (score &gt;= <span class="num">60</span>)
+    cout &lt;&lt; <span class="str">"pass!"</span> &lt;&lt; endl;
+<span class="kw">else</span>
+    cout &lt;&lt; <span class="str">"fail!!"</span> &lt;&lt; endl;</code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">⚖️ 雙向選擇結構</h3>
+            <p>基於邏輯運算式，二選一執行其中一條路徑：</p>
+            <ul>
+              <li>條件為 <code>true</code>：執行 <code>if</code> 下方的敘述。</li>
+              <li>條件為 <code>false</code>：執行 <code>else</code> 下方的敘述。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab 1 -->
+        <div class="stepper-panel">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">ifelse_ex2.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="kw">if</span> (hours &gt; <span class="num">40</span>)
+    pay = rate * <span class="num">40</span> + <span class="num">1.5</span> * rate * (hours - <span class="num">40</span>);
+<span class="kw">else</span>
+    pay = rate * hours;</code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">💰 範例 2 解析（工時薪資）</h3>
+            <ul>
+              <li>當工時 <code>hours &gt; 40</code> 時，前 40 小時以原時薪計算，超過 40 小時的部分給予 <strong>1.5 倍</strong>加班費。</li>
+              <li>否則（<code>hours &lt;= 40</code>），直接以 <code>rate * hours</code> 計算。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab 2 -->
+        <div class="stepper-panel">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">compound.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="kw">if</span> (age &gt;= <span class="num">18</span>)
+{
+    cout &lt;&lt; <span class="str">"Eligible to vote."</span> &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"No longer a minor."</span> &lt;&lt; endl;
+}</code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">📦 複合指令 (Compound Statement)</h3>
+            <p>當選擇結構中需要執行<strong>兩個以上指令</strong>時，稱為複合指令。此時必須使用<strong>大括弧 <code>{ }</code></strong> 將指令包起來，代表大括弧範圍內屬於同一結構。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 程式語言 Part II 流程控制</span>
+        <span>第 4 頁 / 共 14 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 5：巢狀 if 與 if 鏈 (Nested if & if chain)
+         ========================================================= -->
+    <section class="slide" data-index="4">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">04｜多重選擇結構</span>
+            <h2 class="slide-title">巢狀 if 結構 (Nested if) 與 if 鏈 (if chain)</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <!-- 巢狀 if -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">🪆 巢狀 if 結構（結構包在另一個結構中）</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">nested_if.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+              </div>
+<pre class="code-body"><code><span class="kw">if</span> (score_A &gt; score_B)
+    <span class="kw">if</span> (score_C &gt; score_A)
+        MAX = score_C;
+    <span class="kw">else</span>
+        MAX = score_A;
+<span class="kw">else</span>
+    <span class="kw">if</span> (score_C &gt; score_B)
+        MAX = score_C;
+    <span class="kw">else</span>
+        MAX = score_B;</code></pre>
+            </div>
+            <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
+              ⚠️ <strong>配對原則：</strong>每個 <code>else</code> 會在和它<strong>前面最接近的 <code>if</code></strong> 產生配對。
+            </div>
+          </div>
+
+          <!-- if chain -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--accent);">⛓️ if 鏈（<code>if / else if / else</code> 多重選擇）</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">if_chain.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+              </div>
+<pre class="code-body"><code><span class="kw">if</span> (score &gt;= <span class="num">80.0</span>)
+    grade = <span class="str">'A'</span>;
+<span class="kw">else if</span> (score &gt;= <span class="num">70</span>)
+    grade = <span class="str">'B'</span>;
+<span class="kw">else if</span> (score &gt;= <span class="num">60</span>)
+    grade = <span class="str">'C'</span>;
+<span class="kw">else</span>
+    grade = <span class="str">'F'</span>;</code></pre>
+            </div>
+            <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
+              📌 <strong>規則：</strong>第一個條件用 <code>if</code>，中間條件皆用 <code>else if</code>，最後收尾用 <code>else</code>，程式將從中<strong>擇一執行</strong>。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 程式語言 Part II 流程控制</span>
+        <span>第 5 頁 / 共 14 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 6：switch 選擇結構與比較
+         ========================================================= -->
+    <section class="slide" data-index="5">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">05｜多重選擇結構（點擊切換檢視）</span>
+            <h2 class="slide-title"><code>switch</code> 選擇結構 vs. <code>if</code> 鏈</h2>
+          </div>
+        </div>
+
+        <div class="stepper-tabs">
+          <button class="step-tab active" onclick="showStep(0, this)">switch 語法結構與關鍵字</button>
+          <button class="step-tab" onclick="showStep(1, this)">實戰對照：月份轉換（if 鏈 vs switch）</button>
+        </div>
+
+        <!-- Tab 0 -->
+        <div class="stepper-panel active">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">switch_syntax.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="kw">switch</span> (control_expr)
+{ <span class="cmt">// 複合結構開始</span>
+<span class="kw">case</span> literal_1:      <span class="cmt">// 冒號結尾</span>
+    statement_1;
+    statement_2;
+    <span class="kw">break</span>;
+<span class="kw">case</span> literal_2:      <span class="cmt">// 冒號結尾</span>
+    statement_3;
+    <span class="kw">break</span>;
+...
+<span class="kw">default</span>:
+    statement_n;
+}</code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">🔑 四大重要關鍵字</h3>
+            <ul>
+              <li><code>switch</code>：判斷單一變數或運算式 <code>control_expr</code> 的值。</li>
+              <li><code>case</code>：依序比較常數值（注意後面是<strong>冒號 <code>:</code></strong>）。</li>
+              <li><code>break</code>：執行完該區塊指令後，立即跳出整個 <code>switch</code> 結構。</li>
+              <li><code>default</code>：若找不到任何符合的 <code>case</code>，則執行 <code>default</code> 區塊。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab 1 -->
+        <div class="stepper-panel">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">month_switch.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="kw">switch</span> (month)
+{
+    <span class="kw">case</span> <span class="num">1</span>: cout &lt;&lt; <span class="str">"Jan"</span> &lt;&lt; endl; <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">2</span>: cout &lt;&lt; <span class="str">"Feb"</span> &lt;&lt; endl; <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">3</span>: cout &lt;&lt; <span class="str">"Mar"</span> &lt;&lt; endl; <span class="kw">break</span>;
+    ...
+    <span class="kw">case</span> <span class="num">12</span>: cout &lt;&lt; <span class="str">"Dec"</span> &lt;&lt; endl; <span class="kw">break</span>;
+    <span class="kw">default</span>: cout &lt;&lt; <span class="str">"wrong month"</span> &lt;&lt; endl;
+}</code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">🆚 為什麼改用 switch？</h3>
+            <p style="margin-bottom:10px;">若使用 <code>if (month == 1) ... else if (month == 2) ...</code> 寫滿 12 個月，需要寫非常多重複的比較式。</p>
+            <p>當條件是針對<strong>單一變數比對多個固定常數值</strong>時，<code>switch</code> 結構更精簡清晰！</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 程式語言 Part II 流程控制</span>
+        <span>第 6 頁 / 共 14 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 7：重複結構概觀（三種迴圈）
+         ========================================================= -->
+    <section class="slide" data-index="6">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">06｜重複結構 (Repetition Structure)</span>
+            <h2 class="slide-title">C++ 三種迴圈結構總覽</h2>
+          </div>
+        </div>
+
+        <div class="media-layout">
+          <div class="screenshot-frame has-image">
+            <img class="screenshot-img" src="https://i.imgur.com/M5B3RwS.png" alt="重複結構流程圖">
+          </div>
+
+          <div class="side-explain">
+            <div class="goal-card" style="border-top-color:var(--primary);">
+              <span class="goal-num">前測試迴圈 (Pre-test)</span>
+              <h3><code>while</code> 迴圈 與 <code>for</code> 迴圈</h3>
+              <p>先檢查條件是否成立，成立才進入執行迴圈內容。兩者屬於<strong>前測試迴圈</strong>，語法上可以互相替代。</p>
+            </div>
+
+            <div class="goal-card" style="border-top-color:var(--accent);">
+              <span class="goal-num">後測試迴圈 (Post-test)</span>
+              <h3><code>do-while</code> 迴圈</h3>
+              <p>先執行一次迴圈主體，再檢查條件是否繼續，屬於<strong>後測試迴圈</strong>（至少會執行一次）。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 程式語言 Part II 流程控制</span>
+        <span>第 7 頁 / 共 14 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 8：while 迴圈與無窮迴圈
+         ========================================================= -->
+    <section class="slide" data-index="7">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">07｜重複結構（點擊切換範例）</span>
+            <h2 class="slide-title"><code>while</code> 迴圈語法與執行追蹤</h2>
+          </div>
+        </div>
+
+        <div class="stepper-tabs">
+          <button class="step-tab active" onclick="showStep(0, this)">while 語法與無窮迴圈</button>
+          <button class="step-tab" onclick="showStep(1, this)">while 範例 1（輸出結果？）</button>
+          <button class="step-tab" onclick="showStep(2, this)">while 範例 2（陷阱題！）</button>
+        </div>
+
+        <!-- Tab 0 -->
+        <div class="stepper-panel active">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">while_syntax.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="kw">while</span> (entry_condition)
+{
+    statement_while;
+}</code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">🔄 運作流程與無窮迴圈</h3>
+            <ul>
+              <li><code>entry_condition</code> 為進入迴圈的邏輯運算式，成立時執行 <code>statement_while</code>，完畢後再次評估條件，直到不再是 <code>true</code>（若為單行指令，<code>{ }</code> 可省略）。</li>
+              <li><strong>無窮迴圈：</strong>當條件判斷<strong>恆真</strong>時將無止盡執行，必須加入更新控制變數或跳出條件來避免。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab 1 -->
+        <div class="stepper-panel">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">while_ex1.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="kw">int</span> idx = <span class="num">0</span>;
+<span class="kw">while</span> (idx &lt; <span class="num">10</span>)
+{
+    cout &lt;&lt; <span class="num">2</span> * idx &lt;&lt; <span class="str">" "</span>;
+    idx += <span class="num">2</span>; <span class="cmt">// idx = idx + 2;</span>
+}
+cout &lt;&lt; endl;</code></pre>
+          </div>
+          <div class="side-explain">
+            <div class="console-box">
+              <span class="console-label">🖥️ 執行結果 (Output)</span>
+              0 4 8 12 16
+            </div>
+            <div class="note-card">
+              <strong>🔍 追蹤過程：</strong><br>
+              <code>idx</code> 依序為 <code>0, 2, 4, 6, 8</code>（皆小於 10），輸出 <code>2 * idx</code> 即為 <code>0 4 8 12 16</code>；當 <code>idx</code> 變成 <code>10</code> 時結束迴圈。
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2 -->
+        <div class="stepper-panel">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">while_ex2.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="kw">int</span> idx = <span class="num">20</span>;
+<span class="kw">while</span> (idx &lt; <span class="num">20</span>)
+{
+    cout &lt;&lt; idx &lt;&lt; <span class="str">" "</span>;
+    idx += <span class="num">5</span>;
+}
+cout &lt;&lt; endl;</code></pre>
+          </div>
+          <div class="side-explain">
+            <div class="console-box">
+              <span class="console-label">🖥️ 執行結果 (Output)</span>
+              （無任何數字輸出，僅換行）
+            </div>
+            <div class="note-card">
+              <strong>💡 為什麼沒輸出？</strong><br>
+              因為 <code>while</code> 是<strong>前測試迴圈</strong>，一開始 <code>idx = 20</code> 就不滿足 <code>idx &lt; 20</code>，迴圈主體<strong>一次都不會執行</strong>！
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 程式語言 Part II 流程控制</span>
+        <span>第 8 頁 / 共 14 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 9：經典例題 ZeroJudge a024 最大公因數 (GCD)
+         ========================================================= -->
+    <section class="slide" data-index="8">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">08｜迴圈實戰演練</span>
+            <h2 class="slide-title">經典例題：ZeroJudge a024 最大公因數 (GCD)</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="note-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h3 style="color:var(--primary); margin-bottom:10px;">📋 題目說明</h3>
+              <p style="margin-bottom:14px;">給定兩個整數，請求出它們的最大公因數（Greatest Common Divisor）。</p>
+
+              <div class="compare-grid" style="gap:12px;">
+                <div class="console-box">
+                  <span class="console-label">📥 範例輸入</span>
+                  12 15<br>1 100
+                </div>
+                <div class="console-box">
+                  <span class="console-label">📤 範例輸出</span>
+                  3<br>1
+                </div>
+              </div>
+            </div>
+
+            <div class="callout-box" style="margin-top:14px;">
+              💡 <strong>思考提示（輾轉相除法）：</strong><br>
+              利用 <code>while (b != 0)</code> 搭配取餘數運算子 <code>%</code>，反覆將 <code>a % b</code> 交給下一輪計算，直到餘數為 0！
+            </div>
+          </div>
+
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">zj_a024_gcd.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製參考解答</button>
+            </div>
+<pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> a, b;
+    <span class="kw">while</span> (cin &gt;&gt; a &gt;&gt; b) {
+        <span class="kw">while</span> (b != <span class="num">0</span>) {
+            <span class="kw">int</span> r = a % b;
+            a = b;
+            b = r;
+        }
+        cout &lt;&lt; a &lt;&lt; endl;
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 程式語言 Part II 流程控制</span>
+        <span>第 9 頁 / 共 14 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 10：for 迴圈語法與變形
+         ========================================================= -->
+    <section class="slide" data-index="9">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">09｜重複結構</span>
+            <h2 class="slide-title"><code>for</code> 迴圈語法結構與寫法變化</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">🧱 <code>for</code> 迴圈標準結構</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">for_syntax.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+              </div>
+<pre class="code-body"><code><span class="kw">for</span> (init_stmt; loop_cond; update_stmt)
+{
+    stmt_for;
+}</code></pre>
+            </div>
+            <div class="note-card">
+              <ul>
+                <li><code>init_stmt</code>：初始化控制變數（僅在開始前執行一次）。</li>
+                <li><code>loop_cond</code>：比較控制條件（為真才執行）。</li>
+                <li><code>update_stmt</code>：每輪結束後更新控制變數。</li>
+                <li><code>stmt_for</code>：迴圈執行內容（單行時 <code>{ }</code> 可省略）。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--accent);">✨ 範例 1 與預先宣告寫法</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">for_ex1.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+              </div>
+<pre class="code-body"><code><span class="cmt">// 寫法 A：在 for 括號內宣告控制變數</span>
+<span class="kw">for</span> (<span class="kw">int</span> count = <span class="num">2</span>; count &lt;= <span class="num">20</span>; count += <span class="num">2</span>)
+{
+    cout &lt;&lt; count &lt;&lt; <span class="str">" "</span>;
+}
+
+<span class="cmt">// 寫法 B：在迴圈前預先宣告（分號不可省略）</span>
+<span class="kw">int</span> count = <span class="num">2</span>;
+<span class="kw">for</span> ( ; count &lt;= <span class="num">20</span>; count += <span class="num">2</span>)
+{
+    cout &lt;&lt; count &lt;&lt; <span class="str">" "</span>;
+}</code></pre>
+            </div>
+            <div class="console-box">
+              <span class="console-label">🖥️ 輸出結果</span>
+              2 4 6 8 10 12 14 16 18 20
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 程式語言 Part II 流程控制</span>
+        <span>第 10 頁 / 共 14 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 11：break 和 continue 流程強制控制
+         ========================================================= -->
+    <section class="slide" data-index="10">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">10｜迴圈流程控制</span>
+            <h2 class="slide-title"><code>break</code> 強制跳出 vs. <code>continue</code> 跳至下一回合</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <!-- break -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--danger);">🛑 <code>break</code>：強制結束整個結構</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">break_demo.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+              </div>
+<pre class="code-body"><code><span class="kw">for</span> (<span class="kw">int</span> idx = <span class="num">2</span>; idx &lt;= <span class="num">30</span>; idx += <span class="num">2</span>)
+{
+    <span class="kw">if</span> (idx % <span class="num">10</span> == <span class="num">0</span>)
+        <span class="kw">break</span>;
+    cout &lt;&lt; idx &lt;&lt; <span class="str">" "</span>;
+}</code></pre>
+            </div>
+            <div class="console-box">
+              <span class="console-label">🖥️ 執行輸出</span>
+              2 4 6 8
+            </div>
+            <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
+              可用於 <code>switch</code>、<code>while</code>、<code>for</code>、<code>do-while</code>。當 <code>idx == 10</code> 時觸發 <code>break</code>，整個迴圈立刻終止。
+            </div>
+          </div>
+
+          <!-- continue -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--warn);">⏭️ <code>continue</code>：略過本輪剩餘指令</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">continue_demo.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+              </div>
+<pre class="code-body"><code><span class="kw">int</span> idx = <span class="num">0</span>;
+<span class="kw">while</span> (idx &lt; <span class="num">10</span>)
+{
+    idx++;
+    <span class="kw">if</span> (idx == <span class="num">5</span>)
+        <span class="kw">continue</span>;
+    cout &lt;&lt; idx &lt;&lt; <span class="str">" "</span>;
+}</code></pre>
+            </div>
+            <div class="console-box">
+              <span class="console-label">🖥️ 執行輸出</span>
+              1 2 3 4 6 7 8 9 10
+            </div>
+            <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
+              只能用在 <code>while</code>、<code>for</code>、<code>do-while</code>。當 <code>idx == 5</code> 時跳過 <code>cout</code>，直接回到迴圈開頭繼續下一輪（因此少了 5）。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 程式語言 Part II 流程控制</span>
+        <span>第 11 頁 / 共 14 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 12：巢狀迴圈（九九乘法表範例）
+         ========================================================= -->
+    <section class="slide" data-index="11">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">11｜巢狀迴圈 (Nested Loops)</span>
+            <h2 class="slide-title">巢狀迴圈：九九乘法表範例</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">multiplication_table.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="kw">for</span> (<span class="kw">int</span> idx = <span class="num">1</span>; idx &lt;= <span class="num">9</span>; idx++) <span class="cmt">// outer loop</span>
+{
+    cout &lt;&lt; idx &lt;&lt; <span class="str">"-multiples: "</span> &lt;&lt; endl;
+    <span class="kw">for</span> (<span class="kw">int</span> jdx = <span class="num">1</span>; jdx &lt;= <span class="num">9</span>; jdx++) <span class="cmt">// inner loop</span>
+    {
+        cout &lt;&lt; idx * jdx &lt;&lt; <span class="str">" "</span>;
+    } <span class="cmt">// end of inner loop</span>
+    cout &lt;&lt; endl;
+} <span class="cmt">// end of outer loop</span></code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="console-box">
+              <span class="console-label">🖥️ 執行輸出片段</span>
+              1-multiples:<br>
+              1 2 3 4 5 6 7 8 9<br>
+              2-multiples:<br>
+              2 4 6 8 10 12 14 16 18<br>
+              ...
+            </div>
+            <div class="note-card">
+              <strong>🔍 巢狀迴圈執行規則：</strong>
+              <ul>
+                <li><strong>外層迴圈 (Outer Loop)：</strong>控制列數（<code>idx</code> 從 1 到 9）。</li>
+                <li><strong>內層迴圈 (Inner Loop)：</strong>外層每執行 1 次，內層就會完整跑完 <code>jdx = 1 ~ 9</code> 共 9 次。</li>
+                <li>總共會執行 $9 	imes 9 = 81$ 次乘法輸出。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 程式語言 Part II 流程控制</span>
+        <span>第 12 頁 / 共 14 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 13：隨堂互動快問快答
+         ========================================================= -->
+    <section class="slide" data-index="12">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">12｜隨堂互動檢測（點擊選項揭曉答案）</span>
+            <h2 class="slide-title">觀念快問快答 (Quick Check)</h2>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-question">
+            Q：在 <code>while</code> 迴圈中，若忘記更新控制變數（例如 <code>while (idx &lt; 5) { idx++; if (idx == 3) continue; ... }</code> 若把 <code>idx++</code> 寫在 <code>continue</code> 之後），會發生什麼事？
+          </div>
+
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">A. 程式會自動跳出迴圈並正常結束</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 造成無窮迴圈（Infinite Loop）</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">C. 編譯器會顯示語法錯誤</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">D. 只會跳過 3 並繼續印出 4 和 5</button>
+          </div>
+
+          <div class="quiz-feedback" id="quizFeedback"></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 程式語言 Part II 流程控制</span>
+        <span>第 13 頁 / 共 14 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 14：課堂實作任務與分級挑戰
+         ========================================================= -->
+    <section class="slide" data-index="13">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">13｜課堂動手寫程式（可開啟右上角 ⏱️ 計時器）</span>
+            <h2 class="slide-title">Part II 流程控制上機實作任務</h2>
+          </div>
+        </div>
+
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 16%;">難度分級</th>
+              <th style="width: 26%;">任務名稱</th>
+              <th>任務規格與提示</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="level-pill lvl-basic">基礎任務</span></td>
+              <td><strong>關卡 1：成績等第轉換器</strong></td>
+              <td>
+                輸入分數 <code>score</code>，使用 <code>if / else if / else</code> 判斷並輸出等第（A: &ge;80、B: &ge;70、C: &ge;60、F: &lt;60）。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="level-pill lvl-adv">進階挑戰</span></td>
+              <td><strong>關卡 2：ZeroJudge a024 GCD</strong></td>
+              <td>
+                使用 <code>while</code> 迴圈實作最大公因數計算，通過 <code>12 15</code> → <code>3</code> 與 <code>1 100</code> → <code>1</code> 測資。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="level-pill lvl-boss">魔王加分題</span></td>
+              <td><strong>關卡 3：星號金字塔 / 乘法表</strong></td>
+              <td>
+                使用<strong>巢狀 <code>for</code> 迴圈</strong>，輸入整數 <code>N</code>，印出高度為 <code>N</code> 層的直角三角形或格式對齊的九九乘法表！
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>國立新竹科學園區實驗高級中等學校｜C++ 程式設計基礎</span>
+        <span>第 14 頁 / 共 14 頁</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" aria-label="簡報頁面導覽">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
+  <div class="dots-container" id="dotsContainer"></div>
+  <span class="page-counter" id="pageCounter">1 / 14</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
+</nav>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="放大檢視圖片">
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const totalSlides = slides.length;
+  let currentIndex = 0;
+
+  const progressFill = document.getElementById('progressFill');
+  const pageCounter = document.getElementById('pageCounter');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const dotsContainer = document.getElementById('dotsContainer');
+
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `前往第 ${i + 1} 頁`);
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  }
+
+  function updateUI() {
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === currentIndex));
+    document.querySelectorAll('.nav-dot').forEach((d, idx) => d.classList.toggle('active', idx === currentIndex));
+    progressFill.style.width = (((currentIndex + 1) / totalSlides) * 100) + '%';
+    pageCounter.textContent = `${currentIndex + 1} / ${totalSlides}`;
+    btnPrev.disabled = currentIndex === 0;
+    btnNext.disabled = currentIndex === totalSlides - 1;
+  }
+
+  function goToSlide(index) {
+    if (index < 0 || index >= totalSlides) return;
+    currentIndex = index;
+    if (document.body.classList.contains('overview-mode')) toggleOverview();
+    updateUI();
+  }
+
+  function nextSlide() { if (currentIndex < totalSlides - 1) { currentIndex++; updateUI(); } }
+  function prevSlide() { if (currentIndex > 0) { currentIndex--; updateUI(); } }
+
+  slides.forEach((slide, idx) => {
+    slide.addEventListener('click', () => {
+      if (document.body.classList.contains('overview-mode')) goToSlide(idx);
+    });
+  });
+
+  function toggleOverview() {
+    document.body.classList.toggle('overview-mode');
+    document.getElementById('btnOverview').classList.toggle('active');
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  }
+
+  // 一鍵複製程式碼
+  function copyCodeBlock(btn) {
+    const codeText = btn.closest('.code-window').querySelector('pre code').innerText;
+    navigator.clipboard.writeText(codeText).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '✅ 已複製！';
+      setTimeout(() => { btn.textContent = orig; }, 1800);
+    });
+  }
+
+  // 互動分頁切換
+  function showStep(stepIndex, btn) {
+    const container = btn.closest('.slide');
+    container.querySelectorAll('.step-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    container.querySelectorAll('.stepper-panel').forEach((p, idx) => {
+      p.classList.toggle('active', idx === stepIndex);
+    });
+  }
+
+  // 隨堂測驗互動
+  function answerQuiz(btn, isCorrect) {
+    const parent = btn.closest('.quiz-box');
+    parent.querySelectorAll('.quiz-opt').forEach(opt => opt.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+
+    const fb = parent.querySelector('.quiz-feedback');
+    fb.style.display = 'block';
+    fb.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+    fb.style.color = isCorrect ? '#14532d' : '#7f1d1d';
+    if (!isCorrect) {
+      fb.innerHTML = '❌ <strong>再想一下喔！</strong>在 <code>while</code> 迴圈執行 <code>continue</code> 時，會直接跳回頂端檢查條件，若更新變數寫在後面就會永遠卡在同一個數值！';
+    } else {
+      fb.innerHTML = '✅ <strong>正解為 B（造成無窮迴圈）！</strong><br>因為 <code>while</code> 遇到 <code>continue</code> 會直接跳回開頭檢查 <code>idx &lt; 5</code>，如果 <code>idx++</code> 放在後面沒被執行到，<code>idx</code> 就會永遠停留在 3，形成無窮迴圈。';
+    }
+  }
+
+  // 課堂計時器控制
+  let timerSeconds = 300;
+  let timerInterval = null;
+
+  function toggleTimer() {
+    document.getElementById('timerWidget').classList.toggle('open');
+  }
+
+  function renderTimer() {
+    const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+    const s = String(timerSeconds % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+  }
+
+  function setTimer(sec) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    document.getElementById('timerToggleBtn').textContent = '開始';
+    timerSeconds = sec;
+    renderTimer();
+  }
+
+  function startStopTimer() {
+    const btn = document.getElementById('timerToggleBtn');
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = '繼續';
+    } else {
+      btn.textContent = '暫停';
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          renderTimer();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = '時間到！';
+          document.getElementById('timerDisplay').style.color = '#ef4444';
+        }
+      }, 1000);
+    }
+  }
+
+  function resetTimer() {
+    document.getElementById('timerDisplay').style.color = '#38bdf8';
+    setTimer(300);
+  }
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.screenshot-img').forEach(img => {
+    img.addEventListener('click', (e) => {
+      if (document.body.classList.contains('overview-mode')) return;
+      e.stopPropagation();
+      lightboxImg.src = img.src;
+      lightbox.classList.add('open');
+    });
+  });
+  function closeLightbox() { lightbox.classList.remove('open'); }
+
+  // 鍵盤快捷鍵
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.classList.contains('open')) {
+      if (e.key === 'Escape') closeLightbox();
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      if (!document.body.classList.contains('overview-mode')) { e.preventDefault(); nextSlide(); }
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      if (!document.body.classList.contains('overview-mode')) { e.preventDefault(); prevSlide(); }
+    } else if (e.key.toLowerCase() === 'o') {
+      toggleOverview();
+    } else if (e.key.toLowerCase() === 'f') {
+      toggleFullscreen();
+    } else if (e.key.toLowerCase() === 't') {
+      toggleTimer();
+    }
+  });
+
+  updateUI();
+</script>
+</body>
+</html>

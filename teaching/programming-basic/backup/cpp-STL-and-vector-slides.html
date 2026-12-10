@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>程式中的資料容器：Vector STL 簡介｜國立新竹科學園區實驗高級中等學校</title>
+<style>
+  :root {
+    --primary: #1a4b84;
+    --primary-light: #2b6cb0;
+    --primary-bg: #eef4fc;
+    --accent: #0d9488;
+    --accent-bg: #ccfbf1;
+    --warn: #d97706;
+    --warn-bg: #fef3c7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --bg-canvas: #f1f5f9;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --cover-grad: linear-gradient(135deg, #0f294a 0%, #1a4b84 55%, #0284c7 100%);
+    --shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+    --radius: 18px;
+    --transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: var(--bg-canvas);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Top Header Bar */
+  header.topbar {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.82rem;
+    padding: 5px 12px;
+    border-radius: 99px;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-title {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--text-main);
+  }
+
+  .controls-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-icon {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: var(--transition);
+  }
+
+  .btn-icon:hover {
+    background: var(--primary-bg);
+    border-color: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .btn-icon.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Progress Bar */
+  .progress-track {
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 7%;
+    transition: width 0.35s ease;
+  }
+
+  /* Main Presentation Stage */
+  main.stage {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    padding: 12px 24px 58px;
+  }
+
+  .slides-wrapper {
+    width: 96vw;
+    max-width: 1760px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .slide {
+    display: none;
+    flex: 1;
+    width: 100%;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 28px 44px;
+    min-height: calc(100vh - 112px);
+    animation: slideEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  @keyframes slideEnter {
+    from { opacity: 0; transform: translateY(14px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Overview Mode */
+  body.overview-mode main.stage { align-items: flex-start; }
+  body.overview-mode .slides-wrapper {
+    max-width: 1760px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+    gap: 24px;
+  }
+  body.overview-mode .slide {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 380px;
+    padding: 24px 28px;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  body.overview-mode .slide:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-light);
+  }
+  body.overview-mode .bottom-nav { display: none; }
+
+  /* Slide Header & Footer */
+  .slide-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-bg);
+  }
+
+  .slide-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-bg);
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+
+  .slide-title {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.4px;
+    margin-top: 8px;
+  }
+
+  .slide-footer {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* Cover Slide */
+  .slide-cover {
+    background: var(--cover-grad);
+    color: #fff;
+    justify-content: center !important;
+    text-align: center;
+    border: none;
+  }
+
+  .cover-pill {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    padding: 7px 20px;
+    border-radius: 99px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .cover-main-title {
+    font-size: 2.9rem;
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .cover-sub-title {
+    font-size: 1.45rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 34px;
+  }
+
+  .cover-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(15, 23, 42, 0.32);
+    padding: 12px 26px;
+    border-radius: 14px;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .cover-start-btn {
+    margin-top: 30px;
+    background: #ffffff;
+    color: var(--primary);
+    border: none;
+    padding: 13px 32px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    border-radius: 99px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transition: var(--transition);
+  }
+
+  .cover-start-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+  }
+
+  /* Goal / Concept Cards */
+  .goal-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .goal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 8px;
+  }
+
+  .goal-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--primary);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .goal-num {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-bg);
+    padding: 3px 10px;
+    border-radius: 99px;
+    align-self: flex-start;
+  }
+
+  .goal-card h3 {
+    font-size: 1.15rem;
+    color: var(--text-main);
+  }
+
+  .goal-card p, .goal-card ul {
+    font-size: 0.96rem;
+    color: var(--text-muted);
+    line-height: 1.56;
+  }
+
+  .goal-card ul {
+    margin-left: 18px;
+  }
+
+  .callout-box {
+    margin-top: 14px;
+    background: var(--primary-bg);
+    border-left: 5px solid var(--primary);
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--text-main);
+  }
+
+  .quote-box {
+    margin-top: 14px;
+    background: #f8fafc;
+    border-left: 5px solid var(--accent);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    line-height: 1.58;
+    color: var(--text-main);
+    font-style: italic;
+  }
+
+  /* Code Split */
+  .code-split {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .code-window {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  }
+
+  .code-topbar {
+    background: #1e293b;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #334155;
+  }
+
+  .window-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    font-family: monospace;
+  }
+
+  .dot-r { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; }
+  .dot-y { width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; }
+  .dot-g { width: 10px; height: 10px; border-radius: 50%; background: #10b981; }
+
+  .btn-copy-code {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .btn-copy-code:hover {
+    background: var(--primary-light);
+  }
+
+  pre.code-body {
+    padding: 15px 18px;
+    font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+    font-size: 0.95rem;
+    line-height: 1.54;
+    overflow-x: auto;
+    tab-size: 4;
+  }
+
+  pre.code-compact {
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    line-height: 1.44;
+  }
+
+  .kw { color: #c084fc; font-weight: 600; }
+  .inc { color: #38bdf8; }
+  .str { color: #4ade80; }
+  .num { color: #fb923c; }
+  .cmt { color: #64748b; font-style: italic; }
+
+  .side-explain {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .console-box {
+    background: #1e293b;
+    color: #a7f3d0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-family: monospace;
+    font-size: 0.92rem;
+    line-height: 1.48;
+  }
+
+  .console-label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .note-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    line-height: 1.56;
+    flex: 1;
+  }
+
+  .note-card ul, .note-card ol {
+    margin-left: 18px;
+    margin-top: 6px;
+  }
+
+  .note-card li {
+    margin-bottom: 5px;
+  }
+
+  /* Compare Grid */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .compare-box {
+    border-radius: 14px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+  }
+
+  .compare-box h3 {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Interactive Vector Visualizer */
+  .vec-simulator {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-top: 12px;
+  }
+
+  .vec-cells-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+    padding: 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    min-height: 105px;
+  }
+
+  .vec-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    animation: fadeOnly 0.25s ease;
+  }
+
+  .vec-iter-tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    min-height: 20px;
+  }
+
+  .tag-begin { background: #dcfce7; color: #166534; }
+  .tag-end   { background: #fee2e2; color: #991b1b; }
+
+  .vec-box {
+    width: 66px;
+    height: 46px;
+    border-radius: 9px;
+    background: var(--primary-bg);
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    font-family: monospace;
+    font-size: 1.05rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .vec-box.end-sentinel {
+    background: #f1f5f9;
+    border: 2px dashed #94a3b8;
+    color: #94a3b8;
+    font-size: 0.8rem;
+  }
+
+  .vec-box.inserted {
+    background: #fef3c7;
+    border-color: #d97706;
+    color: #92400e;
+  }
+
+  .vec-idx {
+    font-family: monospace;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .btn-action {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .btn-action:hover { background: var(--primary-light); }
+  .btn-action.accent { background: var(--accent); }
+  .btn-action.accent:hover { background: #0f766e; }
+  .btn-action.secondary { background: #e2e8f0; color: var(--text-main); }
+  .btn-action.secondary:hover { background: #cbd5e1; }
+
+  /* Tables */
+  .lab-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .lab-table th {
+    background: var(--primary);
+    color: #fff;
+    text-align: left;
+    padding: 9px 14px;
+  }
+
+  .lab-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+    line-height: 1.48;
+  }
+
+  .lab-table tr:nth-child(even) td { background: #f8fafc; }
+
+  code {
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.88em;
+  }
+
+  pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+  }
+
+  .big-o {
+    font-family: "Times New Roman", Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+  }
+
+  a.ext-link {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px dashed var(--primary-light);
+  }
+  a.ext-link:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Quiz Box */
+  .quiz-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 26px;
+  }
+
+  .quiz-question {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .quiz-opt {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+    text-align: left;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text-main);
+  }
+
+  .quiz-opt:hover {
+    border-color: var(--primary-light);
+    background: var(--primary-bg);
+  }
+
+  .quiz-opt.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+  }
+
+  .quiz-opt.wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #7f1d1d;
+  }
+
+  .quiz-feedback {
+    display: none;
+    margin-top: 14px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  /* Classroom Timer Widget */
+  .timer-widget {
+    display: none;
+    position: fixed;
+    top: 60px;
+    right: 22px;
+    background: #0f172a;
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.28);
+    z-index: 150;
+    text-align: center;
+    min-width: 210px;
+  }
+
+  .timer-widget.open { display: block; }
+
+  .timer-display {
+    font-family: monospace;
+    font-size: 2.1rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin: 6px 0 10px;
+    color: #38bdf8;
+  }
+
+  .timer-btns {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .timer-btns button {
+    background: rgba(255,255,255,0.14);
+    border: none;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .timer-btns button:hover { background: var(--primary-light); }
+
+  /* Bottom Navigation */
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px);
+    padding: 6px 14px;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    z-index: 100;
+    color: #fff;
+  }
+
+  .nav-btn {
+    background: rgba(255,255,255,0.14);
+    border: none;
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+  }
+
+  .nav-btn:hover:not(:disabled) { background: var(--primary-light); }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .dots-container { display: flex; gap: 6px; }
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .nav-dot.active { width: 22px; border-radius: 99px; background: #38bdf8; }
+
+  .page-counter {
+    font-size: 0.84rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    min-width: 52px;
+    text-align: center;
+  }
+
+  @keyframes fadeOnly {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (min-width: 1440px) {
+    html { font-size: 19px; }
+  }
+
+  @media (max-width: 860px) {
+    .slide { padding: 24px 20px; min-height: auto; }
+    .cover-main-title { font-size: 2rem; }
+    .goal-grid, .goal-grid-4, .code-split, .compare-grid, .quiz-options {
+      grid-template-columns: 1fr;
+    }
+    body.overview-mode .slides-wrapper { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge">C++ 程式設計基礎</span>
+    <span class="brand-title">程式中的資料容器：Vector STL 簡介｜課堂教學簡報</span>
+  </div>
+  <div class="controls-top">
+    <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
+      <span>⏱️</span> 計時器
+    </button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
+      <span>📑</span> 總覽
+    </button>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
+      <span>⛶</span> 全螢幕
+    </button>
+  </div>
+</header>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- 課堂實作計時器小工具 -->
+<div class="timer-widget" id="timerWidget">
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習計時器</div>
+  <div class="timer-display" id="timerDisplay">05:00</div>
+  <div class="timer-btns">
+    <button onclick="setTimer(300)">5分</button>
+    <button onclick="setTimer(600)">10分</button>
+    <button onclick="startStopTimer()" id="timerToggleBtn">開始</button>
+    <button onclick="resetTimer()">重設</button>
+  </div>
+</div>
+
+<main class="stage">
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- =========================================================
+         Slide 1：課程封面
+         ========================================================= -->
+    <section class="slide slide-cover active" data-index="0">
+      <div>
+        <div class="cover-pill">國立新竹科學園區實驗高級中等學校｜課程講義</div>
+        <h1 class="cover-main-title">程式中的資料容器：Vector STL 簡介</h1>
+        <div class="cover-sub-title">C++ 標準模板庫 (STL) 四大核心組成、動態陣列特性與常用成員函式</div>
+        <div class="cover-meta">
+          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>｜</span>
+          <span>💻 C++ 程式設計基礎</span>
+        </div>
+        <div>
+          <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 2：C++ STL 簡介與四大組成
+         ========================================================= -->
+    <section class="slide" data-index="1">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">01｜標準模板庫概觀</span>
+            <h2 class="slide-title">C++ STL 簡介與四大核心組成</h2>
+          </div>
+        </div>
+
+        <div class="callout-box" style="margin-top:0; margin-bottom:14px;">
+          📦 <strong>Standard Template Library (標準模板庫)：</strong>C++ 內建提供常見資料結構與演算法功能的強大函式庫（如 Lists、Stacks、Dynamic Arrays 等）。
+        </div>
+
+        <div class="goal-grid-4">
+          <div class="goal-card">
+            <span class="goal-num">組成 1</span>
+            <h3>Algorithms 演算法</h3>
+            <p>針對元素範圍設計的通用操作函式，如排序、搜尋、反轉與極值尋找。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--accent);">
+            <span class="goal-num" style="background:var(--accent-bg); color:#115e59;">組成 2</span>
+            <h3>Containers 資料容器</h3>
+            <p>用來儲存物件與資料的結構類別，例如本單元的主角 <code>vector</code>。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--warn);">
+            <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">組成 3</span>
+            <h3>Functors 函式物件</h3>
+            <p>可像函式一樣被呼叫的物件（重載 <code>operator()</code>），常用於自訂比較規則。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:#6366f1;">
+            <span class="goal-num" style="background:#e0e7ff; color:#3730a3;">組成 4</span>
+            <h3>Iterators 迭代器</h3>
+            <p>扮演演算法與容器之間的橋樑，讓程式設計師能依序走訪容器中的元素。</p>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          "In computer programming, an iterator is an object that enables a programmer to traverse a container." — Wikipedia
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>程式中的資料容器｜Vector STL 簡介</span>
+        <span>第 2 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 3：STL 核心：Algorithms & Containers 分類
+         ========================================================= -->
+    <section class="slide" data-index="2">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">02｜STL 兩大基石</span>
+            <h2 class="slide-title">STL 核心：Algorithms 演算法 ＆ Containers 容器分類</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <!-- 左側 Algorithms -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">⚙️ STL 核心：Algorithms (演算法)</h3>
+            <div class="note-card">
+              <p>演算法定義了一系列專門設計用於<strong>元素範圍 (Iterator Range)</strong> 的函式，為各種容器提供標準化的操作行為：</p>
+              <ul>
+                <li><strong>排序 (Sorting)</strong>：如 <code>sort()</code></li>
+                <li><strong>搜尋 (Searching)</strong>：如 <code>find()</code>、<code>binary_search()</code></li>
+                <li><strong>資料反轉 (Reversing)</strong>：如 <code>reverse()</code></li>
+                <li><strong>尋找極值</strong>：最大值 <code>max_element()</code> / 最小值 <code>min_element()</code></li>
+                <li>其他常見資料處理操作</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 右側 Containers -->
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--accent);">🗄️ STL 核心：Containers (資料容器三大類)</h3>
+            <div class="note-card">
+              <ol>
+                <li>
+                  <strong>序列容器 (Sequence Containers)</strong>：元素依線性順序排列<br>
+                  <code>vector</code>, <code>list</code>, <code>deque</code>, <code>array</code>
+                </li>
+                <li style="margin-top:8px;">
+                  <strong>容器轉接器 (Container Adaptors)</strong>：提供特定存取介面<br>
+                  <code>queue</code>, <code>stack</code>, <code>priority_queue</code>
+                </li>
+                <li style="margin-top:8px;">
+                  <strong>關聯性容器 (Associative Containers)</strong>：依鍵值自動排序與快速查找<br>
+                  <code>set</code>, <code>map</code>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>程式中的資料容器｜Vector STL 簡介</span>
+        <span>第 3 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 4：Vector 簡介與效能操作分析
+         ========================================================= -->
+    <section class="slide" data-index="3">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">03｜認識動態陣列 Vector</span>
+            <h2 class="slide-title"><a class="ext-link" href="https://zh.wikipedia.org/wiki/Vector_(STL)" target="_blank">Vector</a> 的三大特性與時間複雜度效能</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <div class="goal-card">
+            <span class="goal-num">特性 1</span>
+            <h3>動態陣列 (Dynamic Array)</h3>
+            <p>突破傳統陣列固定長度的限制，具備在插入或刪除元素時<strong>自動調整大小</strong>的能力。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--accent);">
+            <span class="goal-num" style="background:var(--accent-bg); color:#115e59;">特性 2</span>
+            <h3>自動管理記憶體</h3>
+            <p>容器會自動處理記憶體空間的配置 (Allocation) 與釋放 (Deallocation)，無需手動 <code>new</code> / <code>delete</code>。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--warn);">
+            <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">特性 3</span>
+            <h3>記憶體連續配置</h3>
+            <p>所有元素皆放置於<strong>連續記憶體區塊</strong>中，支援索引隨機存取，利於快速存取 (Accessed) 與遍歷 (Traversed)。</p>
+          </div>
+        </div>
+
+        <div class="compare-grid" style="margin-top:16px;">
+          <div class="note-card" style="border-left:5px solid #16a34a;">
+            <h3 style="color:#166534; margin-bottom:6px;">🚀 尾端插入與刪除：<span class="big-o">O(1)</span> 常數時間</h3>
+            <ul>
+              <li>新增元素會直接插入到容器最末端（<code>push_back</code>）。</li>
+              <li>刪除最後一個元素（<code>pop_back</code>）不需搬移其他資料，所需時間為<strong>常數時間 <span class="big-o">O(1)</span></strong>。</li>
+            </ul>
+          </div>
+
+          <div class="note-card" style="border-left:5px solid var(--warn);">
+            <h3 style="color:#92400e; margin-bottom:6px;">🐢 任意位置操作：<span class="big-o">O(n)</span> 線性時間</h3>
+            <ul>
+              <li>在開頭或中間進行插入（<code>insert</code>）與刪除（<code>erase</code>）時，後方所有元素都必須向後或向前搬移。</li>
+              <li>因此所需時間為<strong>線性時間 <span class="big-o">O(n)</span></strong>。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>程式中的資料容器｜Vector STL 簡介</span>
+        <span>第 4 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 5：Vector 常用成員函式總整理
+         ========================================================= -->
+    <section class="slide" data-index="4">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">04｜成員函式速查表</span>
+            <h2 class="slide-title">Vector 常用成員函式 (Member Functions) 一覽</h2>
+          </div>
+        </div>
+
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 24%;">成員函式</th>
+              <th>功能說明</th>
+              <th style="width: 28%;">回傳值 / 特性</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>begin()</code></td>
+              <td>回傳指向<strong>第一個元素</strong>的迭代器 (Iterator)</td>
+              <td>Bidirectional iterator</td>
+            </tr>
+            <tr>
+              <td><code>end()</code></td>
+              <td>回傳指向最後一個元素<strong>下一個位置</strong>的迭代器</td>
+              <td>Bidirectional iterator（哨兵位置）</td>
+            </tr>
+            <tr>
+              <td><code>size()</code></td>
+              <td>回傳目前容器中的<strong>元素數量</strong></td>
+              <td>整數（元素個數）</td>
+            </tr>
+            <tr>
+              <td><code>empty()</code></td>
+              <td>回傳容器<strong>是否為空</strong></td>
+              <td><code>true</code>（空） / <code>false</code>（非空）</td>
+            </tr>
+            <tr>
+              <td><code>at(g)</code></td>
+              <td>回傳索引位置 <code>g</code> 的元素直接引用（具邊界檢查）</td>
+              <td>Direct reference</td>
+            </tr>
+            <tr>
+              <td><code>push_back(v)</code></td>
+              <td>將元素 <code>v</code> 新增至容器<strong>最末端</strong></td>
+              <td>無回傳值 (<code>void</code>)</td>
+            </tr>
+            <tr>
+              <td><code>insert(pos, val)</code></td>
+              <td>在指定迭代器位置 <code>pos</code> 插入元素 <code>val</code></td>
+              <td>指向新插入元素的迭代器</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>程式中的資料容器｜Vector STL 簡介</span>
+        <span>第 5 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 6：函式語法：begin() / end()
+         ========================================================= -->
+    <section class="slide" data-index="5">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">05｜迭代器邊界概念</span>
+            <h2 class="slide-title">函式語法：<code>begin()</code> 與 <code>end()</code></h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">vec_begin_end.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="inc">#include &lt;vector&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main() {
+    vector&lt;<span class="kw">int</span>&gt; vec = {<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>};
+
+    <span class="cmt">// begin(): 回傳指向第一個元素的迭代器</span>
+    <span class="kw">auto</span> itStart = vec.begin();
+
+    <span class="cmt">// end(): 回傳指向最後一個元素「下一個位置」的迭代器</span>
+    <span class="kw">auto</span> itEnd = vec.end();
+
+    <span class="kw">for</span> (<span class="kw">auto</span> it = vec.begin(); it != vec.end(); ++it) {
+        cout &lt;&lt; *it &lt;&lt; <span class="str">" "</span>;
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="note-card">
+              <h3 style="color:var(--primary); margin-bottom:8px;">🧭 <code>begin()</code> 與 <code>end()</code> 規格</h3>
+              <ul>
+                <li><strong>Parameters：</strong>None（無需傳入參數）。</li>
+                <li><strong>Returns：</strong>Bidirectional iterator（雙向迭代器）。</li>
+                <li><strong>左閉右開區間 <code>[begin(), end())</code>：</strong><code>end()</code> 並不是指向最後一個元素 <code>40</code>，而是指向 <code>40</code> <strong>後方的虛擬結束位置</strong>！</li>
+              </ul>
+              <p style="margin-top:10px;">
+                🔗 線上執行：<a class="ext-link" href="https://onlinegdb.com/ySafVCJSA" target="_blank">OnlineGDB 範例程式</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>程式中的資料容器｜Vector STL 簡介</span>
+        <span>第 6 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 7：函式語法：size() / empty()
+         ========================================================= -->
+    <section class="slide" data-index="6">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">06｜容器狀態查詢</span>
+            <h2 class="slide-title">函式語法：<code>size()</code> 與 <code>empty()</code></h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">vec_size_empty.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="inc">#include &lt;vector&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main() {
+    vector&lt;<span class="kw">int</span>&gt; v;
+
+    <span class="cmt">// empty(): 回傳容器是否為空</span>
+    <span class="kw">if</span> (v.empty()) {
+        cout &lt;&lt; <span class="str">"Vector 目前是空的！"</span> &lt;&lt; endl;
+    }
+
+    v.push_back(<span class="num">100</span>);
+    v.push_back(<span class="num">200</span>);
+
+    <span class="cmt">// size(): 回傳容器中的元素數量</span>
+    cout &lt;&lt; <span class="str">"元素數量: "</span> &lt;&lt; v.size() &lt;&lt; endl; <span class="cmt">// 輸出 2</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="note-card">
+              <h3 style="color:var(--primary); margin-bottom:8px;">📊 狀態查詢函式說明</h3>
+              <ul>
+                <li>
+                  <strong><code>size()</code>：</strong>回傳容器目前實際存放的元素數量（Number of elements）。<br>
+                  🔗 <a class="ext-link" href="https://onlinegdb.com/fXIFWAUnc" target="_blank">OnlineGDB <code>size()</code> 範例程式</a>
+                </li>
+                <li style="margin-top:10px;">
+                  <strong><code>empty()</code>：</strong>檢查容器是否沒有任何元素，回傳 <code>true</code>（若為空）或 <code>false</code>（若非空）。在判斷是否為空時，建議優先使用 <code>v.empty()</code> 而非 <code>v.size() == 0</code>。<br>
+                  🔗 <a class="ext-link" href="https://onlinegdb.com/ErX-cL3ms" target="_blank">OnlineGDB <code>empty()</code> 範例程式</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>程式中的資料容器｜Vector STL 簡介</span>
+        <span>第 7 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 8：函式語法：at() / push_back()
+         ========================================================= -->
+    <section class="slide" data-index="7">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">07｜元素存取與尾端新增</span>
+            <h2 class="slide-title">函式語法：<code>at()</code> 與 <code>push_back()</code></h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">vec_at_push.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="inc">#include &lt;vector&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main() {
+    vector&lt;<span class="kw">int</span>&gt; v;
+
+    <span class="cmt">// push_back(): 將元素新增至最末端</span>
+    v.push_back(<span class="num">10</span>);
+    v.push_back(<span class="num">20</span>);
+    v.push_back(<span class="num">30</span>);
+
+    <span class="cmt">// at(): 取得指定位置的元素 (索引從 0 開始)</span>
+    cout &lt;&lt; v.at(<span class="num">1</span>) &lt;&lt; endl; <span class="cmt">// 輸出 20</span>
+    v.at(<span class="num">1</span>) = <span class="num">99</span>;           <span class="cmt">// 可直接透過 reference 修改值</span>
+    cout &lt;&lt; v.at(<span class="num">1</span>) &lt;&lt; endl; <span class="cmt">// 輸出 99</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="note-card">
+              <h3 style="color:var(--primary); margin-bottom:8px;">🎯 存取與新增規格</h3>
+              <ul>
+                <li>
+                  <strong><code>at(position)</code>：</strong>回傳該位置元素的 <strong>Direct reference</strong>（可直接讀取或賦值修改）。若索引超出有效範圍會拋出 <code>out_of_range</code> 例外，比 <code>v[i]</code> 更安全。<br>
+                  🔗 <a class="ext-link" href="https://onlinegdb.com/kCrlhtHKz" target="_blank">OnlineGDB <code>at()</code> 範例程式</a>
+                </li>
+                <li style="margin-top:10px;">
+                  <strong><code>push_back(value)</code>：</strong>將元素新增至容器最末端，<strong>無回傳值 (None / <code>void</code>)</strong>。<br>
+                  🔗 <a class="ext-link" href="https://onlinegdb.com/BkIGmcjWu" target="_blank">OnlineGDB <code>push_back()</code> 範例程式</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>程式中的資料容器｜Vector STL 簡介</span>
+        <span>第 8 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 9：函式語法：insert() 與互動式操作模擬器
+         ========================================================= -->
+    <section class="slide" data-index="8">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">08｜指定位置插入與視覺化模擬</span>
+            <h2 class="slide-title">函式語法：<code>insert(iterator position, const value_type&amp; val)</code></h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:6px;">📌 <code>insert()</code> 參數與回傳值</h3>
+            <ul>
+              <li><strong><code>position</code>：</strong>必須傳入 <strong>iterator</strong>（例如 <code>v.begin() + 1</code>）指向欲插入的位置。</li>
+              <li><strong><code>val</code>：</strong>欲插入的元素數值，原本位於該位置及之後的元素會自動往後順移一格。</li>
+              <li><strong>Returns：</strong>回傳指向<strong>新插入元素</strong>的迭代器 (iterator)。</li>
+            </ul>
+          </div>
+
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">vec_insert.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body code-compact"><code>vector&lt;<span class="kw">int</span>&gt; v = {<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>};
+<span class="cmt">// 在索引 1 (20 之前) 插入 15</span>
+<span class="kw">auto</span> it = v.insert(v.begin() + <span class="num">1</span>, <span class="num">15</span>);
+<span class="cmt">// v 變成 {10, 15, 20, 30}，*it 為 15</span></code></pre>
+          </div>
+        </div>
+
+        <!-- 互動式 Vector 視覺化模擬器 -->
+        <div class="vec-simulator">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="color:var(--primary);">🧪 Vector 記憶體與迭代器即時操作台</strong>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-action" onclick="simPushBack()"><code>push_back(val)</code></button>
+              <button class="btn-action accent" onclick="simInsertAt1()"><code>insert(begin()+1, 99)</code></button>
+              <button class="btn-action secondary" onclick="simPopBack()"><code>pop_back()</code></button>
+              <button class="btn-action secondary" onclick="simReset()">重設</button>
+            </div>
+          </div>
+          <div class="vec-cells-row" id="vecCellsRow"></div>
+          <div style="font-size:0.88rem; color:var(--text-muted); font-family:monospace;" id="vecStatusLine">
+            size() = 3 | empty() = false
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>程式中的資料容器｜Vector STL 簡介</span>
+        <span>第 9 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 10：課堂實作練習題目與提示
+         ========================================================= -->
+    <section class="slide" data-index="9">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">09｜課堂動手實作（可開啟右上角 ⏱️ 計時器）</span>
+            <h2 class="slide-title">實作練習：相鄰元素插入平均值</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="note-card">
+            <h3 style="color:var(--primary); margin-bottom:8px;">📝 題目要求</h3>
+            <ol>
+              <li>建立一個存放 <code>float</code> 型態的 <code>vector</code> 容器（<code>vector&lt;float&gt;</code>）。</li>
+              <li>輸入 <strong>5 筆數字</strong>放入容器中。</li>
+              <li>在容器<strong>每兩相鄰元素中間插入兩數的平均值</strong>。</li>
+              <li>輸出容器中的所有元素。</li>
+            </ol>
+
+            <div class="console-box" style="margin-top:14px;">
+              <span class="console-label">範例輸入與輸出 (Sample I/O)</span>
+              輸入：10 20 30 40 50<br>
+              輸出：10 15 20 25 30 35 40 45 50
+            </div>
+          </div>
+
+          <div class="note-card">
+            <h3 style="color:var(--warn); margin-bottom:8px;">⚠️ 實作關鍵提示（避免索引／迭代器陷阱！）</h3>
+            <ul>
+              <li>原本有 5 個元素，每兩相鄰元素間插入 1 個平均值，總共會插入 4 個新元素，最終長度為 <strong>9</strong>。</li>
+              <li><strong>陷阱提醒：</strong>每當呼叫 <code>insert()</code> 插入一個元素後，容器長度會增加 1，原本後方的元素索引都會<strong>往後移動一格</strong>！</li>
+              <li><strong>解法建議：</strong>
+                <ul>
+                  <li>方法 A：從前往後走訪時，索引每次跳兩格（<code>i += 2</code>），在 <code>v.begin() + i + 1</code> 插入 <code>(v.at(i) + v.at(i + 1)) / 2.0</code>。</li>
+                  <li>方法 B：從後往前走訪（<code>i = v.size() - 2</code> 遞減至 <code>0</code>），後方元素位移不會影響尚未處理的前方索引！</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>程式中的資料容器｜Vector STL 簡介</span>
+        <span>第 10 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 11：實作練習參考程式碼（可切換顯示解答）
+         ========================================================= -->
+    <section class="slide" data-index="10">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">10｜實作練習參考解答</span>
+            <h2 class="slide-title">相鄰元素插入平均值 — 參考實作解析</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">insert_avg.cpp</span></div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn-copy-code" onclick="togglePracticeSol()" id="btnPracticeSol">👁️ 顯示參考解答</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              </div>
+            </div>
+<pre class="code-body code-compact" id="practiceSolBlock"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="inc">#include &lt;vector&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main() {
+    vector&lt;<span class="kw">float</span>&gt; v;
+    <span class="cmt">// 點擊右上角「顯示參考解答」檢視完整程式碼</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="note-card">
+              <h3 style="color:var(--primary); margin-bottom:8px;">🔍 程式執行步驟追蹤</h3>
+              <p>以輸入 <code>10 20 30 40 50</code> 為例（使用 <code>i += 2</code> 步進）：</p>
+              <ol>
+                <li><code>i = 0</code>：在 <code>begin() + 1</code> 插入 <code>(10+20)/2 = 15</code> → <code>{10, 15, 20, 30, 40, 50}</code></li>
+                <li><code>i = 2</code>：在 <code>begin() + 3</code> 插入 <code>(20+30)/2 = 25</code> → <code>{10, 15, 20, 25, 30, 40, 50}</code></li>
+                <li><code>i = 4</code>：在 <code>begin() + 5</code> 插入 <code>(30+40)/2 = 35</code> → <code>{10, 15, 20, 25, 30, 35, 40, 50}</code></li>
+                <li><code>i = 6</code>：在 <code>begin() + 7</code> 插入 <code>(40+50)/2 = 45</code> → 完成！</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>程式中的資料容器｜Vector STL 簡介</span>
+        <span>第 11 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 12：隨堂互動快問快答
+         ========================================================= -->
+    <section class="slide" data-index="11">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">11｜隨堂互動檢測（點擊選項揭曉答案）</span>
+            <h2 class="slide-title">Vector STL 觀念快問快答 (Quick Check)</h2>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-question">
+            Q：關於 C++ <code>std::vector</code> 容器的特性與成員函式，下列敘述何者<strong>完全正確</strong>？
+          </div>
+
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">A. vec.end() 回傳指向容器中最後一個元素的迭代器</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">B. 在 vector 最前端插入元素的時間複雜度為常數時間 O(1)</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, true)">C. vector 元素配置於連續記憶體中，在尾端使用 push_back() 新增元素為 O(1)</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">D. vec.insert(2, 99) 可以直接傳入整數 2 作為第一個參數來插入數值</button>
+          </div>
+
+          <div class="quiz-feedback" id="quizFeedback"></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>程式中的資料容器｜Vector STL 簡介</span>
+        <span>第 12 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 13：延伸閱讀與線上參考資源
+         ========================================================= -->
+    <section class="slide" data-index="12">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">12｜課後複習與進階閱讀</span>
+            <h2 class="slide-title">延伸閱讀與官方參考文件</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <div class="goal-card">
+            <span class="goal-num">中文攻略</span>
+            <h3>C/C++ - Vector (STL) 用法與心得完全攻略</h3>
+            <p>詳細整理 <code>vector</code> 宣告初始化、容量擴充機制 (<code>capacity</code> vs <code>size</code>) 與二維 <code>vector</code> 應用。</p>
+            <a class="ext-link" href="https://mropengate.blogspot.com/2015/07/cc-vector-stl.html" target="_blank" style="margin-top:auto;">前往閱讀文章 →</a>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--accent);">
+            <span class="goal-num" style="background:var(--accent-bg); color:#115e59;">英文教學</span>
+            <h3>GeeksforGeeks - Vector in C++ STL</h3>
+            <p>包含豐富的成員函式範例（Iterators、Capacity、Modifiers、Element access）與時間複雜度比較。</p>
+            <a class="ext-link" href="https://www.geeksforgeeks.org/vector-in-cpp-stl/" target="_blank" style="margin-top:auto;">前往 GeeksforGeeks →</a>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--warn);">
+            <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">官方文件</span>
+            <h3><code>&lt;vector&gt;</code> - C++ Reference</h3>
+            <p>查詢最完整的 <code>std::vector</code> 函式簽章、參數型態、回傳值與例外處理規格說明。</p>
+            <a class="ext-link" href="https://www.cplusplus.com/reference/vector/" target="_blank" style="margin-top:auto;">前往 C++ Reference →</a>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          🎓 <strong>本單元重點回顧：</strong>當題目需要「動態長度、支援索引快速存取、主要在尾端新增/刪除資料」時，<code>std::vector</code> 是 C++ STL 中最首選的序列容器！
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>國立新竹科學園區實驗高級中等學校｜C++ 程式設計基礎</span>
+        <span>第 13 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" aria-label="簡報頁面導覽">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
+  <div class="dots-container" id="dotsContainer"></div>
+  <span class="page-counter" id="pageCounter">1 / 13</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
+</nav>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const totalSlides = slides.length;
+  let currentIndex = 0;
+
+  const progressFill = document.getElementById('progressFill');
+  const pageCounter = document.getElementById('pageCounter');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const dotsContainer = document.getElementById('dotsContainer');
+
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `前往第 ${i + 1} 頁`);
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  }
+
+  function updateUI() {
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === currentIndex));
+    document.querySelectorAll('.nav-dot').forEach((d, idx) => d.classList.toggle('active', idx === currentIndex));
+    progressFill.style.width = (((currentIndex + 1) / totalSlides) * 100) + '%';
+    pageCounter.textContent = `${currentIndex + 1} / ${totalSlides}`;
+    btnPrev.disabled = currentIndex === 0;
+    btnNext.disabled = currentIndex === totalSlides - 1;
+  }
+
+  function goToSlide(index) {
+    if (index < 0 || index >= totalSlides) return;
+    currentIndex = index;
+    if (document.body.classList.contains('overview-mode')) toggleOverview();
+    updateUI();
+  }
+
+  function nextSlide() { if (currentIndex < totalSlides - 1) { currentIndex++; updateUI(); } }
+  function prevSlide() { if (currentIndex > 0) { currentIndex--; updateUI(); } }
+
+  slides.forEach((slide, idx) => {
+    slide.addEventListener('click', () => {
+      if (document.body.classList.contains('overview-mode')) goToSlide(idx);
+    });
+  });
+
+  function toggleOverview() {
+    document.body.classList.toggle('overview-mode');
+    document.getElementById('btnOverview').classList.toggle('active');
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  }
+
+  // 一鍵複製程式碼
+  function copyCodeBlock(btn) {
+    const codeText = btn.closest('.code-window').querySelector('pre code').innerText;
+    navigator.clipboard.writeText(codeText).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '✅ 已複製！';
+      setTimeout(() => { btn.textContent = orig; }, 1800);
+    });
+  }
+
+  // ==========================================
+  // Slide 9: Vector 互動模擬器
+  // ==========================================
+  let simVec = [
+    { val: 10, highlight: false },
+    { val: 20, highlight: false },
+    { val: 30, highlight: false }
+  ];
+
+  function renderSimVec() {
+    const row = document.getElementById('vecCellsRow');
+    row.innerHTML = '';
+    simVec.forEach((item, idx) => {
+      const slot = document.createElement('div');
+      slot.className = 'vec-slot';
+      const topTag = idx === 0 ? '<span class="vec-iter-tag tag-begin">begin()</span>' : '<span class="vec-iter-tag"></span>';
+      slot.innerHTML = `
+        ${topTag}
+        <div class="vec-box ${item.highlight ? 'inserted' : ''}">${item.val}</div>
+        <span class="vec-idx">at(${idx})</span>
+      `;
+      row.appendChild(slot);
+    });
+    // 繪製 end() 哨兵格
+    const endSlot = document.createElement('div');
+    endSlot.className = 'vec-slot';
+    endSlot.innerHTML = `
+      <span class="vec-iter-tag tag-end">end()</span>
+      <div class="vec-box end-sentinel">PAST-END</div>
+      <span class="vec-idx">尾端之後</span>
+    `;
+    row.appendChild(endSlot);
+
+    document.getElementById('vecStatusLine').textContent =
+      `size() = ${simVec.length} | empty() = ${simVec.length === 0}`;
+  }
+
+  function simPushBack() {
+    if (simVec.length >= 9) return;
+    simVec.forEach(x => x.highlight = false);
+    const nextVal = (simVec.length + 1) * 10;
+    simVec.push({ val: nextVal, highlight: true });
+    renderSimVec();
+  }
+
+  function simInsertAt1() {
+    if (simVec.length >= 9) return;
+    simVec.forEach(x => x.highlight = false);
+    const pos = Math.min(1, simVec.length);
+    simVec.splice(pos, 0, { val: 99, highlight: true });
+    renderSimVec();
+  }
+
+  function simPopBack() {
+    if (simVec.length === 0) return;
+    simVec.pop();
+    renderSimVec();
+  }
+
+  function simReset() {
+    simVec = [
+      { val: 10, highlight: false },
+      { val: 20, highlight: false },
+      { val: 30, highlight: false }
+    ];
+    renderSimVec();
+  }
+  renderSimVec();
+
+  // ==========================================
+  // Slide 11: 實作練習參考解答切換
+  // ==========================================
+  let practiceSolved = false;
+  function togglePracticeSol() {
+    practiceSolved = !practiceSolved;
+    const block = document.getElementById('practiceSolBlock');
+    const btn = document.getElementById('btnPracticeSol');
+    if (practiceSolved) {
+      btn.textContent = '🙈 隱藏解答';
+      block.innerHTML = `<code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="inc">#include &lt;vector&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main() {
+    vector&lt;<span class="kw">float</span>&gt; v;
+    <span class="kw">float</span> num;
+
+    <span class="cmt">// 1 &amp; 2. 輸入 5 筆數字放入容器中</span>
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++) {
+        cin &gt;&gt; num;
+        v.push_back(num);
+    }
+
+    <span class="cmt">// 3. 在每兩相鄰元素中間插入平均值 (注意索引每次 +2)</span>
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; v.size() - <span class="num">1</span>; i += <span class="num">2</span>) {
+        <span class="kw">float</span> avg = (v.at(i) + v.at(i + <span class="num">1</span>)) / <span class="num">2.0</span>;
+        v.insert(v.begin() + i + <span class="num">1</span>, avg);
+    }
+
+    <span class="cmt">// 4. 輸出容器中的所有元素</span>
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; v.size(); i++) {
+        cout &lt;&lt; v.at(i) &lt;&lt; <span class="str">" "</span>;
+    }
+    cout &lt;&lt; endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code>`;
+    } else {
+      btn.textContent = '👁️ 顯示參考解答';
+      block.innerHTML = `<code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="inc">#include &lt;vector&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main() {
+    vector&lt;<span class="kw">float</span>&gt; v;
+    <span class="cmt">// 點擊右上角「顯示參考解答」檢視完整程式碼</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code>`;
+    }
+  }
+
+  // 隨堂測驗互動
+  function answerQuiz(btn, isCorrect) {
+    const parent = btn.closest('.quiz-box');
+    parent.querySelectorAll('.quiz-opt').forEach(opt => opt.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+
+    const fb = parent.querySelector('.quiz-feedback');
+    fb.style.display = 'block';
+    fb.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+    fb.style.color = isCorrect ? '#14532d' : '#7f1d1d';
+    if (!isCorrect) {
+      fb.innerHTML = '❌ <strong>再想一下喔！</strong><code>end()</code> 指向最後一個元素的「下一個位置」；開頭插入需搬移所有元素為 <span class="big-o">O(n)</span>；<code>insert()</code> 的第一個參數必須是迭代器 (Iterator)。';
+    } else {
+      fb.innerHTML = '✅ <strong>正解為 C！</strong><br><code>vector</code> 底層採用連續記憶體配置，支援快速隨機存取，且在尾端使用 <code>push_back()</code> 新增元素為常數時間 <span class="big-o">O(1)</span>。';
+    }
+  }
+
+  // 課堂計時器控制
+  let timerSeconds = 300;
+  let timerInterval = null;
+
+  function toggleTimer() {
+    document.getElementById('timerWidget').classList.toggle('open');
+  }
+
+  function renderTimer() {
+    const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+    const s = String(timerSeconds % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+  }
+
+  function setTimer(sec) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    document.getElementById('timerToggleBtn').textContent = '開始';
+    timerSeconds = sec;
+    renderTimer();
+  }
+
+  function startStopTimer() {
+    const btn = document.getElementById('timerToggleBtn');
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = '繼續';
+    } else {
+      btn.textContent = '暫停';
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          renderTimer();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = '時間到！';
+          document.getElementById('timerDisplay').style.color = '#ef4444';
+        }
+      }, 1000);
+    }
+  }
+
+  function resetTimer() {
+    document.getElementById('timerDisplay').style.color = '#38bdf8';
+    setTimer(300);
+  }
+
+  // 鍵盤快捷鍵
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      if (!document.body.classList.contains('overview-mode')) { e.preventDefault(); nextSlide(); }
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      if (!document.body.classList.contains('overview-mode')) { e.preventDefault(); prevSlide(); }
+    } else if (e.key.toLowerCase() === 'o') {
+      toggleOverview();
+    } else if (e.key.toLowerCase() === 'f') {
+      toggleFullscreen();
+    } else if (e.key.toLowerCase() === 't') {
+      toggleTimer();
+    }
+  });
+
+  updateUI();
+</script>
+</body>
+</html>
