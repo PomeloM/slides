@@ -41,12 +41,12 @@ body.theme-admin .progress-fill {
 }
 
 body.theme-algo {
-  --primary: #5b21b6;
-  --primary-light: #7c3aed;
-  --primary-bg: #f3e8ff;
-  --accent: #2563eb;
+  --primary: #0a0a0a;
+  --primary-light: #0a0a0a;
+  --primary-bg: #f8f7f4;
+  --accent: #c41e2a;
   --accent-bg: #dbeafe;
-  --cover-grad: linear-gradient(135deg, #2e1065 0%, #5b21b6 55%, #7c3aed 100%);
+  --cover-grad: #0a0a0a;
 }
 
 body.theme-game {

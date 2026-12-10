@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>單元八：二元樹 (Binary Tree)｜國立新竹科學園區實驗高級中等學校</title>
+<link rel="stylesheet" href="../../assets/slide-theme.css">
+<style>
+  /* 單元八專屬視覺化補充樣式（二元樹節點圖解與走訪路徑互動器） */
+  .tree-playground {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .tree-svg-wrap {
+    width: 100%;
+    max-width: 340px;
+    margin: 4px auto;
+  }
+  .tree-node-circle {
+    fill: #fff;
+    stroke: var(--primary);
+    stroke-width: 2.5;
+    transition: all 0.25s ease;
+  }
+  .tree-node-circle.active-node {
+    fill: #ccfbf1;
+    stroke: #0d9488;
+    stroke-width: 3.5;
+  }
+  .tree-node-text {
+    font-family: monospace;
+    font-weight: 800;
+    font-size: 14px;
+    fill: var(--text-main);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .tree-edge {
+    stroke: #94a3b8;
+    stroke-width: 2;
+  }
+  .trav-seq-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .trav-chip {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-weight: 800;
+    font-size: 0.92rem;
+    background: var(--primary-bg);
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    transition: all 0.2s ease;
+  }
+  .trav-chip.current {
+    background: #0d9488;
+    color: #fff;
+    border-color: #0d9488;
+    transform: scale(1.1);
+  }
+</style>
+</head>
+<body class="theme-algo">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge" id="courseBadge">進階程式設計｜資料結構與演算法</span>
+    <span class="brand-title">單元八：二元樹 (Binary Tree)</span>
+  </div>
+  <div class="controls-top">
+    <!-- <select class="theme-select" id="themeSelect" onchange="switchTheme(this.value)" title="切換課程主題色">
+      <option value="theme-algo" selected>🟣 主題：進階程式設計（科技紫）</option>
+      <option value="theme-cpp">🔵 主題：C++ 程式設計基礎</option>
+      <option value="theme-game">🟢 主題：數位遊戲實作專題</option>
+      <option value="theme-darts">🟠 主題：基礎軟式飛鏢</option>
+    </select> -->
+    <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
+      <span>⏱️</span> 計時器
+    </button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
+      <span>📑</span> 總覽
+    </button>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
+      <span>⛶</span> 全螢幕
+    </button>
+  </div>
+</header>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- 課堂實作計時器小工具 -->
+<div class="timer-widget" id="timerWidget">
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習／分組計時器</div>
+  <div class="timer-display" id="timerDisplay">05:00</div>
+  <div class="timer-btns">
+    <button onclick="setTimer(300)">5分</button>
+    <button onclick="setTimer(600)">10分</button>
+    <button onclick="startStopTimer()" id="timerToggleBtn">開始</button>
+    <button onclick="resetTimer()">重設</button>
+  </div>
+</div>
+
+<main class="stage">
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- =========================================================
+         Slide 1：單元八封面
+         ========================================================= -->
+    <section class="slide slide-cover active" data-index="0">
+      <div>
+        <div class="cover-pill">國立新竹科學園區實驗高級中等學校｜進階程式設計</div>
+        <h1 class="cover-main-title">單元八：二元樹 (Binary Tree)</h1>
+        <div class="cover-sub-title">階層式資料結構、節點設計、前／中／後序遞迴走訪、Level Order 與二元搜尋樹 (BST)</div>
+        <div class="cover-meta">
+          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>｜</span>
+          <span>🟣 進階程式設計／資料結構與演算法</span>
+        </div>
+        <div>
+          <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 2：單元目標
+         ========================================================= -->
+    <section class="slide" data-index="1">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">01｜單元目標 (Unit Objectives)</span>
+            <h2 class="slide-title">單元八四大核心學習目標</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid-4">
+          <div class="goal-card">
+            <span class="goal-num">目標 01</span>
+            <h3>了解樹狀結構概念</h3>
+            <p>了解非線性樹狀資料結構與二元樹（Binary Tree）的階層特性與應用場景。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--accent);">
+            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">目標 02</span>
+            <h3>認識二元樹專有名詞</h3>
+            <p>認識<strong>節點（Node）</strong>、<strong>根節點（Root）</strong>、<strong>葉節點（Leaf）</strong>與左右子樹等結構名詞。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:#0d9488;">
+            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">目標 03</span>
+            <h3>理解三種走訪方式</h3>
+            <p>掌握<strong>前序（Preorder）</strong>、<strong>中序（Inorder）</strong>與<strong>後序（Postorder）</strong>走訪順序與遞迴寫法。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--warn);">
+            <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">目標 04</span>
+            <h3>建樹與二元搜尋樹</h3>
+            <p>能手動與程式化（Level Order / <strong>BST</strong>）建立二元樹並進行走訪驗證。</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          🧭 <strong>結構躍進：</strong>從一對一的線性結構（陣列、串列、堆疊、佇列），正式跨入一對多的<strong>階層式非線性資料結構</strong>！
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元八：二元樹 (Binary Tree)</span>
+        <span class="footer-page">第 2 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 3：為什麼需要樹狀結構？
+         ========================================================= -->
+    <section class="slide" data-index="2">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">02｜資料結構演進對照</span>
+            <h2 class="slide-title">為什麼需要樹狀結構？（Tree vs. 線性結構）</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid" style="margin-bottom:14px;">
+          <div class="goal-card">
+            <span class="goal-num">線性結構 01</span>
+            <h3>陣列（Array）</h3>
+            <p>適合<strong>連續資料</strong>與固定長度的快速索引查詢，但無法直接表達上下層包含或分支關係。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--accent);">
+            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">線性結構 02</span>
+            <h3>連結串列（Linked List）</h3>
+            <p>適合<strong>線性動態資料</strong>，每個節點只有一條單向或雙向路徑，搜尋仍需從頭一路走訪。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:#0d9488;">
+            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">非線性結構</span>
+            <h3>樹狀結構（Tree）</h3>
+            <p><strong>適合階層關係（Hierarchy）</strong>，透過分支節點自然呈現「從屬、分類與決策路徑」。</p>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box">
+            <h3 style="color:var(--primary); font-size:1rem;">📁 生活中的樹狀結構實際例子</h3>
+            <ul class="compare-list" style="margin-top:8px;">
+              <li><strong>檔案系統資料夾：</strong>根目錄（C:\ 或 /）底下包含多個子資料夾與檔案。</li>
+              <li><strong>家族族譜：</strong>由祖先向下開枝散葉記錄世代親屬關係。</li>
+              <li><strong>遊戲角色技能樹：</strong>解鎖前置基礎技能後，才能往不同分支點選進階天賦。</li>
+            </ul>
+          </div>
+          <div class="compare-box">
+            <h3 style="color:#0d9488; font-size:1rem;">🌳 資訊科學中的核心地位</h3>
+            <p style="font-size:0.93rem; line-height:1.6; margin-top:8px;">
+              除了表達階層關係外，具備大小排序規則的樹狀結構（如<strong>二元搜尋樹 BST</strong>）還能將資料搜尋效率從線性 <strong>O(n)</strong> 大幅提升至對數級別 <strong>O(log n)</strong>！
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元八：二元樹 (Binary Tree)</span>
+        <span class="footer-page">第 3 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 4：二元樹的基本概念與示意圖
+         ========================================================= -->
+    <section class="slide" data-index="3">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">03｜核心定義與專有名詞</span>
+            <h2 class="slide-title">二元樹（Binary Tree）基本概念與架構圖</h2>
+          </div>
+        </div>
+
+        <div class="media-layout">
+          <div class="screenshot-frame">
+            <img class="screenshot-img" src="https://hackmd.io/_uploads/H1k25AemZx.png" alt="二元樹示意圖"
+                 onload="this.parentElement.classList.add('has-image')"
+                 onerror="this.parentElement.classList.remove('has-image')">
+            <div class="placeholder-guide">
+              <div style="font-size:2rem; margin-bottom:4px;">🌲</div>
+              <strong>範例二元樹結構示意（點擊圖片可放大）</strong>
+              <svg class="tree-svg-wrap" viewBox="0 0 300 185">
+                <line class="tree-edge" x1="150" y1="28" x2="85" y2="85"/>
+                <line class="tree-edge" x1="150" y1="28" x2="215" y2="85"/>
+                <line class="tree-edge" x1="85" y1="85" x2="45" y2="145"/>
+                <line class="tree-edge" x1="85" y1="85" x2="125" y2="145"/>
+                <line class="tree-edge" x1="215" y1="85" x2="255" y2="145"/>
+                <circle class="tree-node-circle" cx="150" cy="28" r="18"/><text class="tree-node-text" x="150" y="28">10</text>
+                <circle class="tree-node-circle" cx="85" cy="85" r="18"/><text class="tree-node-text" x="85" y="85">5</text>
+                <circle class="tree-node-circle" cx="215" cy="85" r="18"/><text class="tree-node-text" x="215" y="85">15</text>
+                <circle class="tree-node-circle" cx="45" cy="145" r="18"/><text class="tree-node-text" x="45" y="145">3</text>
+                <circle class="tree-node-circle" cx="125" cy="145" r="18"/><text class="tree-node-text" x="125" y="145">7</text>
+                <circle class="tree-node-circle" cx="255" cy="145" r="18"/><text class="tree-node-text" x="255" y="145">20</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="checklist-panel">
+            <h3 style="font-size:1.05rem; color:var(--primary);">📌 二元樹四大核心名詞</h3>
+            <div class="check-item">
+              <strong>1. 最多兩個子節點：</strong>每個節點最多只能有<strong>兩個</strong>子節點（分支度 &le; 2），嚴格區分左右順序：
+              <br>• <strong>左子樹（Left Child）</strong>
+              <br>• <strong>右子樹（Right Child）</strong>
+            </div>
+            <div class="check-item">
+              <strong>2. 根節點（Root）：</strong>整棵樹最上方的唯一起始節點（如範例中的 <code>10</code>），沒有父節點。
+            </div>
+            <div class="check-item">
+              <strong>3. 葉節點（Leaf）：</strong>沒有任何子節點（左右指標皆為 <code>nullptr</code>）的末端節點（如 <code>3, 7, 20</code>）。
+            </div>
+            <div class="check-item">
+              <strong>4. 遞迴子樹特性：</strong>任一節點的左下方或右下方所有節點，各自構成一棵獨立的「左子樹」與「右子樹」。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元八：二元樹 (Binary Tree)</span>
+        <span class="footer-page">第 4 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 5：節點結構設計與手動建立簡單二元樹
+         ========================================================= -->
+    <section class="slide" data-index="4">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">04｜節點結構與手動建樹</span>
+            <h2 class="slide-title">節點結構設計（<code>struct Node</code>）與建立簡單二元樹</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">binary_tree_node.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body" style="font-size:0.86rem; line-height:1.45;"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">struct</span> Node {
+    <span class="kw">int</span> data;      <span class="cmt">// 儲存資料</span>
+    Node* left;    <span class="cmt">// 指向左子節點的指標</span>
+    Node* right;   <span class="cmt">// 指向右子節點的指標</span>
+    Node(<span class="kw">int</span> val) : data(val), left(<span class="kw">nullptr</span>), right(<span class="kw">nullptr</span>) {}
+};
+
+<span class="kw">int</span> main() {
+    Node* root = <span class="kw">new</span> Node(<span class="num">10</span>);       <span class="cmt">// 1. 先建立根節點</span>
+    root-&gt;left = <span class="kw">new</span> Node(<span class="num">5</span>);      <span class="cmt">// 2. 指定左子節點</span>
+    root-&gt;right = <span class="kw">new</span> Node(<span class="num">15</span>);    <span class="cmt">// 3. 指定右子節點</span>
+    root-&gt;left-&gt;left = <span class="kw">new</span> Node(<span class="num">3</span>);
+    root-&gt;left-&gt;right = <span class="kw">new</span> Node(<span class="num">7</span>);
+    root-&gt;right-&gt;right = <span class="kw">new</span> Node(<span class="num">20</span>);
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="note-card">
+              <strong>🔍 節點設計與初始化重點：</strong>
+              <ul style="margin-left:18px; margin-top:8px;">
+                <li><strong>雙指標結構：</strong>相較於單向連結串列只有一個 <code>next</code> 指標，二元樹節點同時擁有 <code>left</code> 與 <code>right</code> 兩個自我參考指標。</li>
+                <li><strong>建構子輔助（Constructor）：</strong>在 <code>struct Node</code> 中寫上 <code>Node(int val) : data(val), left(nullptr), right(nullptr) {}</code>，每次 <code>new Node(10)</code> 時就能自動將左右指標設為 <code>nullptr</code>，大幅減少遺漏初始化的錯誤！</li>
+              </ul>
+            </div>
+            <div class="callout-box" style="margin-top:0;">
+              📌 <strong>建樹步驟：</strong>先建立根節點（<code>root</code>），再依序指定左子節點（<code>left</code>）與右子節點（<code>right</code>）。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元八：二元樹 (Binary Tree)</span>
+        <span class="footer-page">第 5 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 6：二元樹走訪（Traversal）三大順序對照與互動模擬
+         ========================================================= -->
+    <section class="slide" data-index="5">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">05｜深度優先走訪（點擊按鈕逐步模擬走訪順序）</span>
+            <h2 class="slide-title">二元樹走訪（Traversal）：前序、中序與後序</h2>
+          </div>
+        </div>
+
+        <div class="media-layout">
+          <div class="tree-playground">
+            <div style="font-weight:800; color:var(--primary); font-size:0.98rem;">
+              🧭 互動式走訪模擬器（範例樹：根節點 10）
+            </div>
+            <svg class="tree-svg-wrap" viewBox="0 0 300 175">
+              <line class="tree-edge" x1="150" y1="26" x2="85" y2="80"/>
+              <line class="tree-edge" x1="150" y1="26" x2="215" y2="80"/>
+              <line class="tree-edge" x1="85" y1="80" x2="45" y2="140"/>
+              <line class="tree-edge" x1="85" y1="80" x2="125" y2="140"/>
+              <line class="tree-edge" x1="215" y1="80" x2="255" y2="140"/>
+              <circle class="tree-node-circle" id="tNode10" cx="150" cy="26" r="18"/><text class="tree-node-text" x="150" y="26">10</text>
+              <circle class="tree-node-circle" id="tNode5" cx="85" cy="80" r="18"/><text class="tree-node-text" x="85" y="80">5</text>
+              <circle class="tree-node-circle" id="tNode15" cx="215" cy="80" r="18"/><text class="tree-node-text" x="215" y="80">15</text>
+              <circle class="tree-node-circle" id="tNode3" cx="45" cy="140" r="18"/><text class="tree-node-text" x="45" y="140">3</text>
+              <circle class="tree-node-circle" id="tNode7" cx="125" cy="140" r="18"/><text class="tree-node-text" x="125" y="140">7</text>
+              <circle class="tree-node-circle" id="tNode20" cx="255" cy="140" r="18"/><text class="tree-node-text" x="255" y="140">20</text>
+            </svg>
+            <div class="trav-seq-bar" id="travChipsBar"></div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-top:10px;">
+              <button class="btn-icon" onclick="selectTreeTrav('pre')">前序 (Pre)</button>
+              <button class="btn-icon" onclick="selectTreeTrav('in')">中序 (In)</button>
+              <button class="btn-icon" onclick="selectTreeTrav('post')">後序 (Post)</button>
+              <button class="btn-action" onclick="stepTreeTrav()">▶ 下一步</button>
+            </div>
+          </div>
+
+          <div class="checklist-panel">
+            <h3 style="font-size:1.05rem; color:var(--primary);">📌 走訪口訣：看「目前節點 (Root)」何時印出！</h3>
+            <div class="check-item">
+              <strong>1. 前序走訪（Preorder）：中 &rarr; 左 &rarr; 右</strong><br>
+              先拜訪<strong>目前節點</strong>，再走訪左子樹，最後右子樹。<br>
+              範例結果：<code>10 &rarr; 5 &rarr; 3 &rarr; 7 &rarr; 15 &rarr; 20</code>
+            </div>
+            <div class="check-item">
+              <strong>2. 中序走訪（Inorder）：左 &rarr; 中 &rarr; 右</strong><br>
+              先走訪左子樹，再拜訪<strong>目前節點</strong>，最後右子樹。<br>
+              範例結果：<code>3 &rarr; 5 &rarr; 7 &rarr; 10 &rarr; 15 &rarr; 20</code>
+            </div>
+            <div class="check-item">
+              <strong>3. 後序走訪（Postorder）：左 &rarr; 右 &rarr; 中</strong><br>
+              先走訪左子樹，再走訪右子樹，最後拜訪<strong>目前節點</strong>。<br>
+              範例結果：<code>3 &rarr; 7 &rarr; 5 &rarr; 20 &rarr; 15 &rarr; 10</code>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元八：二元樹 (Binary Tree)</span>
+        <span class="footer-page">第 6 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 7：為什麼走訪常搭配遞迴？（三種走訪程式碼）
+         ========================================================= -->
+    <section class="slide" data-index="6">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">06｜遞迴結構與 C++ 實作</span>
+            <h2 class="slide-title">為什麼走訪常搭配遞迴？三種走訪函式寫法</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">tree_traversals.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body" style="font-size:0.84rem; line-height:1.45;"><code><span class="cmt">// 1. 前序走訪 (Preorder: 中 -&gt; 左 -&gt; 右)</span>
+<span class="kw">void</span> preorder(Node* root) {
+    <span class="kw">if</span> (root == <span class="kw">nullptr</span>) <span class="kw">return</span>;
+    cout &lt;&lt; root-&gt;data &lt;&lt; <span class="str">" "</span>;
+    preorder(root-&gt;left);
+    preorder(root-&gt;right);
+}
+
+<span class="cmt">// 2. 中序走訪 (Inorder: 左 -&gt; 中 -&gt; 右)</span>
+<span class="kw">void</span> inorder(Node* root) {
+    <span class="kw">if</span> (root == <span class="kw">nullptr</span>) <span class="kw">return</span>;
+    inorder(root-&gt;left);
+    cout &lt;&lt; root-&gt;data &lt;&lt; <span class="str">" "</span>;
+    inorder(root-&gt;right);
+}
+
+<span class="cmt">// 3. 後序走訪 (Postorder: 左 -&gt; 右 -&gt; 中)</span>
+<span class="kw">void</span> postorder(Node* root) {
+    <span class="kw">if</span> (root == <span class="kw">nullptr</span>) <span class="kw">return</span>;
+    postorder(root-&gt;left);
+    postorder(root-&gt;right);
+    cout &lt;&lt; root-&gt;data &lt;&lt; <span class="str">" "</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="note-card">
+              <strong>🔍 為什麼走訪常搭配遞迴？</strong>
+              <ul style="margin-left:18px; margin-top:8px;">
+                <li><strong>自我相似性（Self-Similar）：</strong>樹的結構本身具有「<strong>自己包含自己</strong>」的特性，左子樹與右子樹本身又是一棵完整的二元樹。</li>
+                <li><strong>終止條件（Base Case）：</strong>只要遇到空指標 <code>if (root == nullptr) return;</code> 就立刻返回，程式碼極度精簡優雅！</li>
+                <li><strong>觀察對稱美感：</strong>三個函式完全只有 <code>cout &lt;&lt; root-&gt;data</code> 擺放的位置（上、中、下）不同！</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元八：二元樹 (Binary Tree)</span>
+        <span class="footer-page">第 7 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 8：Level Order 新增節點（一般二元樹 + Queue）
+         ========================================================= -->
+    <section class="slide" data-index="7">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">07｜廣度優先建樹：結合單元七 Queue</span>
+            <h2 class="slide-title">Level Order 新增節點（一般二元樹）</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">insert_level_order.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body" style="font-size:0.81rem; line-height:1.4;"><code><span class="inc">#include &lt;queue&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">void</span> insertLevelOrder(Node* &amp;root, <span class="kw">int</span> value) {
+    Node* newNode = <span class="kw">new</span> Node(value);
+    <span class="kw">if</span> (root == <span class="kw">nullptr</span>) { root = newNode; <span class="kw">return</span>; }
+
+    queue&lt;Node*&gt; q;
+    q.push(root);
+
+    <span class="kw">while</span> (!q.empty()) {
+        Node* current = q.front();
+        q.pop();
+
+        <span class="kw">if</span> (current-&gt;left == <span class="kw">nullptr</span>) {
+            current-&gt;left = newNode; <span class="kw">return</span>;
+        } <span class="kw">else</span> q.push(current-&gt;left);
+
+        <span class="kw">if</span> (current-&gt;right == <span class="kw">nullptr</span>) {
+            current-&gt;right = newNode; <span class="kw">return</span>;
+        } <span class="kw">else</span> q.push(current-&gt;right);
+    }
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="note-card">
+              <strong>📌 Level Order 新增節點三大特點：</strong>
+              <ul style="margin-left:18px; margin-top:8px;">
+                <li><strong>不比較數值大小：</strong>純粹依照樹的外觀位置填滿。</li>
+                <li><strong>最上層、最左邊的空位：</strong>由上而下、由左而右依序尋找第一個出現的空子節點位置插入（可建立完全二元樹 Complete Binary Tree）。</li>
+                <li><strong>必須使用佇列（Queue）：</strong>利用單元七學過的 FIFO 特性，按層級依序檢查每個節點的 <code>left</code> 與 <code>right</code>，一找到空位立刻接上並 <code>return</code>！</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元八：二元樹 (Binary Tree)</span>
+        <span class="footer-page">第 8 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 9：二元搜尋樹（Binary Search Tree, BST）概念
+         ========================================================= -->
+    <section class="slide" data-index="8">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">08｜有序樹狀結構：快速搜尋</span>
+            <h2 class="slide-title">二元搜尋樹（Binary Search Tree, BST）</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box">
+            <h3 style="color:var(--primary); margin-bottom:10px;">📐 BST 核心定義（大小不變性）</h3>
+            <ul class="compare-list">
+              <li><strong>左小右大原則：</strong>對於樹中的<strong>任一節點</strong>：
+                <br>• <strong>左子樹</strong>的所有節點值都<strong>小於（&lt;）</strong>該節點
+                <br>• <strong>右子樹</strong>的所有節點值都<strong>大於（&gt;）</strong>該節點
+              </li>
+              <li><strong>遞迴成立：</strong>左子樹與右子樹本身也各自是一棵合格的 BST。</li>
+              <li><strong>神奇性質：</strong>對 BST 執行<strong>中序走訪（左 &rarr; 中 &rarr; 右）</strong>，輸出的序列必定是由小到大<strong>嚴格遞增排序</strong>！</li>
+            </ul>
+          </div>
+
+          <div class="compare-box">
+            <h3 style="color:#0d9488; margin-bottom:10px;">🧭 BST 新增節點四步驟</h3>
+            <ul class="compare-list">
+              <li><strong>步驟 1：</strong>從根節點（<code>root</code>）開始比較大小。</li>
+              <li><strong>步驟 2：</strong>新值<strong>小於</strong>目前節點 &rarr; 往<strong>左子樹</strong>前進。</li>
+              <li><strong>步驟 3：</strong>新值<strong>大於</strong>目前節點 &rarr; 往<strong>右子樹</strong>前進。</li>
+              <li><strong>步驟 4：</strong>一路往下直到遇見空指標（<code>nullptr</code>）的位置插入新節點。</li>
+            </ul>
+            <div class="callout-box" style="margin-top:12px; padding:10px 14px; font-size:0.88rem;">
+              ⚠️ <strong>重要對比：</strong>BST <strong>不是</strong> Level Order！BST 的插入位置完全由「<strong>數值大小關係</strong>」決定。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元八：二元樹 (Binary Tree)</span>
+        <span class="footer-page">第 9 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 10：BST 與一般二元樹差異比較 + BST 遞迴插入程式碼
+         ========================================================= -->
+    <section class="slide" data-index="9">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">09｜架構比較與遞迴實作</span>
+            <h2 class="slide-title">BST 與一般二元樹差異比較 &amp; 遞迴插入</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div>
+            <table class="lab-table" style="font-size:0.92rem;">
+              <thead>
+                <tr>
+                  <th style="width: 26%;">比較項目</th>
+                  <th style="width: 37%;">一般二元樹</th>
+                  <th style="width: 37%;">二元搜尋樹 (BST)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>是否比較大小</strong></td>
+                  <td>否（不限制左右大小）</td>
+                  <td><strong>是（左小右大）</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>插入方式</strong></td>
+                  <td>Level Order（Queue 填滿）</td>
+                  <td><strong>依大小遞迴比較插入</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>中序走訪結果</strong></td>
+                  <td>不一定排序</td>
+                  <td><strong>一定由小到大遞增</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>搜尋效率</strong></td>
+                  <td>較低，需走訪整棵樹 <strong>O(n)</strong></td>
+                  <td><strong>較高，每次淘汰一半 O(log n)</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">insert_bst.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body" style="font-size:0.86rem; line-height:1.45;"><code>Node* insertBST(Node* root, <span class="kw">int</span> value) {
+    <span class="kw">if</span> (root == <span class="kw">nullptr</span>)
+        <span class="kw">return new</span> Node(value);
+
+    <span class="kw">if</span> (value &lt; root-&gt;data)
+        root-&gt;left = insertBST(root-&gt;left, value);
+    <span class="kw">else</span>
+        root-&gt;right = insertBST(root-&gt;right, value);
+
+    <span class="kw">return</span> root;
+}</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元八：二元樹 (Binary Tree)</span>
+        <span class="footer-page">第 10 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 11：隨堂互動快問快答
+         ========================================================= -->
+    <section class="slide" data-index="10">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">10｜隨堂互動檢測（點擊選項即時回饋）</span>
+            <h2 class="slide-title">觀念快問快答（Quick Check）</h2>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-question">
+            Q：有一棵<strong>二元搜尋樹（BST）</strong>包含數值 <code>{10, 5, 15, 3, 7, 20}</code>，若對這棵樹執行<strong>中序走訪（Inorder Traversal：左 &rarr; 中 &rarr; 右）</strong>，請問輸出結果為何？
+          </div>
+
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>這是前序走訪（Preorder）的結果喔！</strong>前序走訪才是先印根節點 <code>10</code>。">A. 10 &rarr; 5 &rarr; 3 &rarr; 7 &rarr; 15 &rarr; 20</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 3 &rarr; 5 &rarr; 7 &rarr; 10 &rarr; 15 &rarr; 20</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>這是後序走訪（Postorder）的結果喔！</strong>後序走訪會把根節點 <code>10</code> 留到最後才印。">C. 3 &rarr; 7 &rarr; 5 &rarr; 20 &rarr; 15 &rarr; 10</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>這是層序走訪（Level Order）的結果喔！</strong>題目問的是中序走訪（左 &rarr; 中 &rarr; 右）。">D. 10 &rarr; 5 &rarr; 15 &rarr; 3 &rarr; 7 &rarr; 20</button>
+          </div>
+
+          <div class="quiz-feedback" id="quizFeedback" data-default-correct="✅ <strong>正解為 B（3 &rarr; 5 &rarr; 7 &rarr; 10 &rarr; 15 &rarr; 20）！</strong><br>因為二元搜尋樹（BST）滿足「左子樹 &lt; 根節點 &lt; 右子樹」，所以按照「左 &rarr; 中 &rarr; 右」的<strong>中序走訪</strong>拜訪所有節點，結果必定是由小到大嚴格遞增的排序序列！"></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元八：二元樹 (Binary Tree)</span>
+        <span class="footer-page">第 11 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 12：課堂綜合實作任務
+         ========================================================= -->
+    <section class="slide" data-index="11">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">11｜課堂動手實作（可開啟右上角 ⏱️ 計時器）</span>
+            <h2 class="slide-title">課堂練習 ⌨️：二元樹三種走訪與 BST 建樹實作</h2>
+          </div>
+        </div>
+
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 16%;">關卡</th>
+              <th style="width: 28%;">實作項目</th>
+              <th>任務規格與完成標準</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="level-pill lvl-basic">練習 1</span></td>
+              <td><strong>二元樹三種走訪實作</strong></td>
+              <td>
+                手動建立範例二元樹（根節點 <code>10</code>，左子樹 <code>5 &rarr; (3, 7)</code>，右子樹 <code>15 &rarr; (nullptr, 20)</code>），分別實作並呼叫 <code>preorder</code>、<code>inorder</code>、<code>postorder</code> 驗證輸出結果。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="level-pill lvl-adv">練習 2</span></td>
+              <td><strong>BST 遞迴新增節點練習</strong></td>
+              <td>
+                完成 <code>Node* insertBST(Node* root, int value)</code> 函式，依序插入 <code>{40, 20, 60, 10, 30, 50, 70}</code>，並呼叫 <code>inorder(root)</code> 確認輸出為 <code>10 20 30 40 50 60 70</code>。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元八：二元樹 (Binary Tree)</span>
+        <span class="footer-page">第 12 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 13：今日小結
+         ========================================================= -->
+    <section class="slide" data-index="12">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">12｜單元重點總結</span>
+            <h2 class="slide-title">今日小結 (Summary)</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid-4">
+          <div class="goal-card">
+            <span class="goal-num">重點 01</span>
+            <h3>重要非線性結構</h3>
+            <p>二元樹是一種表達階層關係的非線性資料結構，以 <code>root</code> 為起點、<code>nullptr</code> 為葉節點終點。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--accent);">
+            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">重點 02</span>
+            <h3>最多兩個子節點</h3>
+            <p>每個節點最多有<strong>左子樹（<code>left</code>）</strong>與<strong>右子樹（<code>right</code>）</strong>兩個分支。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:#0d9488;">
+            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">重點 03</span>
+            <h3>三種走訪與遞迴</h3>
+            <p><strong>前序、中序、後序</strong>走訪順序不同，因樹具有自我包含特性，通常使用<strong>遞迴</strong>實作。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--warn);">
+            <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">重點 04</span>
+            <h3>Level Order vs. BST</h3>
+            <p>一般二元樹用 <strong>Queue</strong> 依層級填滿；<strong>二元搜尋樹（BST）</strong>依左小右大插入，中序走訪即排序。</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          🚀 <strong>課程全系列成就達成：</strong>從 C++ 指標、記憶體管理、連結串列、堆疊、佇列一路到二元樹與 BST，恭喜建立完整的資料結構與演算法核心基礎！
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>國立新竹科學園區實驗高級中等學校｜進階程式設計</span>
+        <span class="footer-page">第 13 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" aria-label="簡報頁面導覽">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
+  <div class="dots-container" id="dotsContainer"></div>
+  <span class="page-counter" id="pageCounter">1 / 13</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
+</nav>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="放大檢視圖片">
+</div>
+
+<script src="../../assets/slide-engine.js"></script>
+<script>
+  // Slide 6: 二元樹前序/中序/後序走訪互動模擬器
+  const treeOrders = {
+    pre:  [10, 5, 3, 7, 15, 20],
+    in:   [3, 5, 7, 10, 15, 20],
+    post: [3, 7, 5, 20, 15, 10]
+  };
+  let currentTreeMode = 'pre';
+  let currentTreeStep = 0;
+
+  function renderTreeTraversal() {
+    const seq = treeOrders[currentTreeMode];
+    const bar = document.getElementById('travChipsBar');
+    if (!bar) return;
+
+    bar.innerHTML = seq.map((val, idx) => {
+      return `<span class="trav-chip ${idx === currentTreeStep ? 'current' : ''}">${val}</span>`;
+    }).join('');
+
+    [10, 5, 15, 3, 7, 20].forEach(val => {
+      const circle = document.getElementById('tNode' + val);
+      if (circle) {
+        circle.classList.toggle('active-node', val === seq[currentTreeStep]);
+      }
+    });
+  }
+
+  function selectTreeTrav(mode) {
+    currentTreeMode = mode;
+    currentTreeStep = 0;
+    renderTreeTraversal();
+  }
+
+  function stepTreeTrav() {
+    const seq = treeOrders[currentTreeMode];
+    currentTreeStep = (currentTreeStep + 1) % seq.length;
+    renderTreeTraversal();
+  }
+
+  document.addEventListener('DOMContentLoaded', renderTreeTraversal);
+</script>
+</body>
+</html>

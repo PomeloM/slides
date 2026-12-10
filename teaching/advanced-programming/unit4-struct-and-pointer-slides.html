@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>單元四：結構與指標｜國立新竹科學園區實驗高級中等學校</title>
+<link rel="stylesheet" href="../../assets/slide-theme.css">
+<style>
+  /* 單元四專屬視覺化補充樣式 */
+  .struct-card-diagram {
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+  .struct-field-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    margin-top: 8px;
+    border-radius: 8px;
+    background: var(--primary-bg);
+    border: 1px solid var(--primary-light);
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.92rem;
+  }
+  .op-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-family: monospace;
+  }
+</style>
+</head>
+<body class="theme-algo">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge" id="courseBadge">進階程式設計｜資料結構與演算法</span>
+    <span class="brand-title">單元四：結構與指標 (Struct &amp; Pointers)</span>
+  </div>
+  <div class="controls-top">
+    <!-- <select class="theme-select" id="themeSelect" onchange="switchTheme(this.value)" title="切換課程主題色">
+      <option value="theme-algo" selected>🟣 主題：進階程式設計（科技紫）</option>
+      <option value="theme-cpp">🔵 主題：C++ 程式設計基礎</option>
+      <option value="theme-game">🟢 主題：數位遊戲實作專題</option>
+      <option value="theme-darts">🟠 主題：基礎軟式飛鏢</option>
+    </select> -->
+    <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
+      <span>⏱️</span> 計時器
+    </button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
+      <span>📑</span> 總覽
+    </button>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
+      <span>⛶</span> 全螢幕
+    </button>
+  </div>
+</header>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- 課堂實作計時器小工具 -->
+<div class="timer-widget" id="timerWidget">
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習／分組計時器</div>
+  <div class="timer-display" id="timerDisplay">05:00</div>
+  <div class="timer-btns">
+    <button onclick="setTimer(300)">5分</button>
+    <button onclick="setTimer(600)">10分</button>
+    <button onclick="startStopTimer()" id="timerToggleBtn">開始</button>
+    <button onclick="resetTimer()">重設</button>
+  </div>
+</div>
+
+<main class="stage">
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- =========================================================
+         Slide 1：單元四封面
+         ========================================================= -->
+    <section class="slide slide-cover active" data-index="0">
+      <div>
+        <div class="cover-pill">國立新竹科學園區實驗高級中等學校｜進階程式設計</div>
+        <h1 class="cover-main-title">單元四：結構與指標 (Struct &amp; Pointers)</h1>
+        <div class="cover-sub-title">自訂複合資料型態、箭號運算子 (<code>-&gt;</code>)、動態配置結構與結構陣列</div>
+        <div class="cover-meta">
+          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>｜</span>
+          <span>🟣 進階程式設計／資料結構與演算法</span>
+        </div>
+        <div>
+          <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 2：單元目標
+         ========================================================= -->
+    <section class="slide" data-index="1">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">01｜單元目標 (Unit Objectives)</span>
+            <h2 class="slide-title">單元四四大核心學習目標</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid-4">
+          <div class="goal-card">
+            <span class="goal-num">目標 01</span>
+            <h3>理解 <code>struct</code> 用途與宣告</h3>
+            <p>理解結構（<code>struct</code>）如何將不同資料型態打包成自訂複合型態，並掌握其宣告語法。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--accent);">
+            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">目標 02</span>
+            <h3>指標操作結構成員</h3>
+            <p>學會建立指向結構的指標（<code>Struct*</code>），並透過指標讀取或修改結構內部成員資料。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:#0d9488;">
+            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">目標 03</span>
+            <h3>熟悉 <code>-&gt;</code> 與 <code>.</code> 差異</h3>
+            <p>區分結構變數與結構指標在存取成員時的運算子差異，理解運算子優先權陷阱。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--warn);">
+            <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">目標 04</span>
+            <h3>動態結構與結構陣列</h3>
+            <p>能夠使用 <code>new</code> / <code>new[]</code> 動態配置單一結構與結構陣列，並正確釋放記憶體。</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          🧭 <strong>課程銜接：</strong>結合前三個單元學到的<strong>指標</strong>與<strong>動態記憶體配置</strong>，本單元正式邁入自訂資料型態，為下一階段的<strong>鏈結串列（Linked List）節點設計</strong>打下關鍵基礎！
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元四：結構與指標</span>
+        <span class="footer-page">第 2 頁 / 共 10 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 3：為什麼需要 Struct？
+         ========================================================= -->
+    <section class="slide" data-index="2">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">02｜學習動機與資料封裝</span>
+            <h2 class="slide-title">為什麼需要 Struct？（複合資料管理）</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid" style="align-items:center;">
+          <div class="compare-box">
+            <h3 style="color:var(--primary);">🤔 情境挑戰：如何記錄完整學生資料？</h3>
+            <ul class="compare-list">
+              <li><strong>多欄位異質資料：</strong>若要記錄一位學生的完整資料，包含姓名（<code>string</code>）、學號（<code>int</code>）、成績（<code>double</code>）。</li>
+              <li><strong>獨立變數太分散：</strong>宣告 <code>name1, id1, score1</code> 等分散變數，在傳遞參數或排序時極難管理且容易對錯位。</li>
+              <li><strong>陣列型態受限：</strong>一般陣列（Array）只能儲存「<strong>相同資料型態</strong>」的元素，無法把 <code>string</code>、<code>int</code> 與 <code>double</code> 放進同一個陣列。</li>
+              <li><strong><code>struct</code> 解決方案：</strong>允許我們將不同型態的資料<span class="mark-hl">打包成一個自訂新型態</span>！</li>
+            </ul>
+          </div>
+
+          <div class="struct-card-diagram">
+            <div style="font-weight:800; color:var(--primary); font-size:1.05rem;">
+              📦 自訂型態封裝示意：<code>struct Student</code>
+            </div>
+            <div style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
+              將不同型態的相關屬性整合在同一個邏輯單位中：
+            </div>
+            <div class="struct-field-row">
+              <span><strong>string</strong> name;</span>
+              <span style="color:var(--primary);">"Alice"</span>
+            </div>
+            <div class="struct-field-row">
+              <span><strong>int</strong> id;</span>
+              <span style="color:#1e40af;">113001</span>
+            </div>
+            <div class="struct-field-row">
+              <span><strong>double</strong> score;</span>
+              <span style="color:#0f766e;">90.5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元四：結構與指標</span>
+        <span class="footer-page">第 3 頁 / 共 10 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 4：結構的宣告與使用
+         ========================================================= -->
+    <section class="slide" data-index="3">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">03｜基礎語法實作</span>
+            <h2 class="slide-title">結構的宣告與使用（點運算子 <code>.</code>）</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">struct_basic.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="inc">#include &lt;string&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">struct</span> Student {
+    string name;
+    <span class="kw">double</span> score;
+}; <span class="cmt">// ⚠️ 注意：大括號結尾必須加上分號 ;</span>
+
+<span class="kw">int</span> main() {
+    Student s1 = {<span class="str">"Alice"</span>, <span class="num">90.5</span>};
+    cout &lt;&lt; s1.name &lt;&lt; <span class="str">" "</span> &lt;&lt; s1.score &lt;&lt; endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="console-box">
+              <span class="console-label">▶ 執行輸出結果 (Console Output)</span>
+              Alice 90.5
+            </div>
+            <div class="note-card">
+              <strong>🔍 語法三大重點：</strong>
+              <ul style="margin-left:18px; margin-top:8px;">
+                <li><code>struct</code> 用來定義自訂資料型態，定義完之後 <code>Student</code> 就可以像 <code>int</code>、<code>double</code> 一樣用來宣告變數。</li>
+                <li>結尾右大括號 <code>};</code> 的<strong>分號不可省略</strong>。</li>
+                <li>一般結構變數使用<strong>成員存取運算子 <code>.</code></strong>（點運算子）來讀寫成員（member），例如 <code>s1.name</code>。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元四：結構與指標</span>
+        <span class="footer-page">第 4 頁 / 共 10 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 5：結構指標與 -> 運算子
+         ========================================================= -->
+    <section class="slide" data-index="4">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">04｜結構指標操作</span>
+            <h2 class="slide-title">結構指標與箭號運算子 (<code>-&gt;</code>)</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">struct_pointer.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body" style="font-size:0.93rem;"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="inc">#include &lt;string&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">struct</span> Student {
+    string name;
+    <span class="kw">int</span> score;
+};
+
+<span class="kw">int</span> main() {
+    Student s1 = {<span class="str">"Bob"</span>, <span class="num">88</span>};
+    Student* ptr = &amp;s1; <span class="cmt">// 指向結構的指標</span>
+
+    <span class="cmt">// 方法 1：解參考後存取 (較冗長)</span>
+    cout &lt;&lt; (*ptr).name &lt;&lt; endl;
+
+    <span class="cmt">// 方法 2：箭號運算子 (推薦！語法糖)</span>
+    cout &lt;&lt; ptr-&gt;name &lt;&lt; endl;
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="console-box">
+              <span class="console-label">▶ 執行輸出結果 (Console Output)</span>
+              Bob<br>
+              Bob
+            </div>
+            <div class="note-card">
+              <strong>⚠️ 運算子優先權陷阱與對照：</strong>
+              <ul style="margin-left:18px; margin-top:8px;">
+                <li>使用指標存取成員時，推薦使用 <code>-&gt;</code> 運算子（<code>ptr-&gt;name</code> 等價於 <code>(*ptr).name</code>）。</li>
+                <li>因為 <code>.</code> 的優先權高於 <code>*</code>，若誤寫成 <code>*ptr.name</code> 會被編譯器解析為 <code>*(ptr.name)</code>，導致<strong>編譯錯誤</strong>！</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元四：結構與指標</span>
+        <span class="footer-page">第 5 頁 / 共 10 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 6：動態配置結構
+         ========================================================= -->
+    <section class="slide" data-index="5">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">05｜Heap 區配置單一結構</span>
+            <h2 class="slide-title">動態配置結構：<code>new Struct</code> 與 <code>-&gt;</code> 賦值</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">dynamic_struct.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="inc">#include &lt;string&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">struct</span> Student {
+    string name;
+    <span class="kw">int</span> score;
+};
+
+<span class="kw">int</span> main() {
+    Student* p = <span class="kw">new</span> Student;
+    p-&gt;name = <span class="str">"Charlie"</span>;
+    p-&gt;score = <span class="num">88</span>;
+
+    cout &lt;&lt; p-&gt;name &lt;&lt; <span class="str">" "</span> &lt;&lt; p-&gt;score &lt;&lt; endl;
+    <span class="kw">delete</span> p; <span class="cmt">// 釋放記憶體</span>
+    p = <span class="kw">nullptr</span>;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="console-box">
+              <span class="console-label">▶ 執行輸出結果 (Console Output)</span>
+              Charlie 88
+            </div>
+            <div class="note-card">
+              <strong>🔍 動態結構實作要點：</strong>
+              <ul style="margin-left:18px; margin-top:8px;">
+                <li><code>Student* p = new Student;</code> 在 Heap 配置一個完整的 <code>Student</code> 物件並回傳位址。</li>
+                <li>因為 <code>p</code> 是指標，初始化與讀取成員一律使用 <code>p-&gt;name</code> 與 <code>p-&gt;score</code>。</li>
+                <li>使用完畢務必成對執行 <code>delete p;</code> 並將 <code>p = nullptr;</code>，避免記憶體洩漏。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元四：結構與指標</span>
+        <span class="footer-page">第 6 頁 / 共 10 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 7：結構陣列與指標
+         ========================================================= -->
+    <section class="slide" data-index="6">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">06｜動態結構陣列</span>
+            <h2 class="slide-title">結構陣列與指標：<code>new Struct[n]</code> 與 <code>delete[]</code></h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">dynamic_struct_array.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body" style="font-size:0.92rem;"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="inc">#include &lt;string&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">struct</span> Student {
+    string name;
+    <span class="kw">int</span> score;
+};
+
+<span class="kw">int</span> main() {
+    Student* arr = <span class="kw">new</span> Student[<span class="num">3</span>];
+    arr[<span class="num">0</span>] = {<span class="str">"Amy"</span>, <span class="num">78</span>};
+    arr[<span class="num">1</span>] = {<span class="str">"Ben"</span>, <span class="num">85</span>};
+    arr[<span class="num">2</span>] = {<span class="str">"Cathy"</span>, <span class="num">92</span>};
+
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">3</span>; i++) {
+        cout &lt;&lt; arr[i].name &lt;&lt; <span class="str">" "</span> &lt;&lt; arr[i].score &lt;&lt; endl;
+    }
+
+    <span class="kw">delete</span>[] arr;
+    arr = <span class="kw">nullptr</span>;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="console-box">
+              <span class="console-label">▶ 執行輸出結果 (Console Output)</span>
+              Amy 78<br>
+              Ben 85<br>
+              Cathy 92
+            </div>
+            <div class="note-card">
+              <strong>💡 為什麼這裡用 <code>arr[i].name</code> 而不是 <code>-&gt;</code>？</strong>
+              <ul style="margin-left:18px; margin-top:8px;">
+                <li><code>arr</code> 本身是指標（<code>Student*</code>），但加上索引 <code>arr[i]</code>（等同 <code>*(arr + i)</code>）後，取出的是<strong>第 <code>i</code> 個 <code>Student</code> 結構實體</strong>，因此要用點運算子 <code>.</code>！</li>
+                <li>若改用指標算術 <code>(arr + i)-&gt;name</code> 則因為左邊是指標，就要用箭號 <code>-&gt;</code>。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元四：結構與指標</span>
+        <span class="footer-page">第 7 頁 / 共 10 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 8：隨堂互動快問快答
+         ========================================================= -->
+    <section class="slide" data-index="7">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">07｜隨堂互動檢測（點擊選項即時回饋）</span>
+            <h2 class="slide-title">觀念快問快答（Quick Check）</h2>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-question">
+            Q：已知 <code>Student* arr = new Student[3];</code>，請問下列哪一種寫法<strong>無法通過編譯</strong>（語法錯誤）？<br>
+            <span style="font-size:0.88rem; font-weight:500; color:var(--text-muted);">（提示：請留意運算子優先權與變數型態是「結構實體」還是「結構指標」）</span>
+          </div>
+
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>這個寫法是合法的！</strong><code>arr[0]</code> 是第 0 個 <code>Student</code> 結構實體，因此搭配點運算子 <code>.name</code> 完全正確。">A. <code>cout &lt;&lt; arr[0].name;</code></button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>這個寫法是合法的！</strong><code>(arr + 1)</code> 是指向第 1 個元素的 <code>Student*</code> 指標，因此使用 <code>-&gt;name</code> 正確無誤。">B. <code>cout &lt;&lt; (arr + 1)-&gt;name;</code></button>
+            <button class="quiz-opt" onclick="answerQuiz(this, true)">C. <code>cout &lt;&lt; *arr.name;</code></button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>這個寫法是合法的！</strong>用括號強制先執行 <code>(*arr)</code> 取得結構實體，再以 <code>.name</code> 存取成員是可以編譯通過的。">D. <code>cout &lt;&lt; (*arr).name;</code></button>
+          </div>
+
+          <div class="quiz-feedback" id="quizFeedback" data-default-correct="✅ <strong>正解為 C（<code>*arr.name</code> 會編譯錯誤）！</strong><br>因為成員運算子 <code>.</code> 的優先權高於解參考 <code>*</code>，編譯器會先計算 <code>arr.name</code>，但 <code>arr</code> 是指標而非結構實體，因此直接報錯；必須寫成 <code>(*arr).name</code> 或 <code>arr-&gt;name</code>。"></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元四：結構與指標</span>
+        <span class="footer-page">第 8 頁 / 共 10 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 9：課堂練習
+         ========================================================= -->
+    <section class="slide" data-index="8">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">08｜課堂動手實作（可開啟右上角 ⏱️ 計時器）</span>
+            <h2 class="slide-title">課堂練習 ⌨️：<code>Book</code> 結構與動態陣列搜尋</h2>
+          </div>
+        </div>
+
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 16%;">步驟</th>
+              <th style="width: 28%;">練習項目</th>
+              <th>任務規格與實作要求</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="level-pill lvl-basic">任務 1</span></td>
+              <td><strong>建立 <code>Book</code> 結構與動態陣列</strong></td>
+              <td>
+                定義一個 <code>Book</code> 結構，包含<strong>書名</strong>（<code>string title</code>）與<strong>價格</strong>（<code>int</code> 或 <code>double price</code>），並使用指標建立動態陣列 <code>Book* books = new Book[5];</code> 儲存 <strong>5 本書</strong>的資訊（可由使用者輸入或直接初始化）。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="level-pill lvl-adv">任務 2</span></td>
+              <td><strong>找出最低價格的一本書</strong></td>
+              <td>
+                撰寫程式走訪這 5 本書，找出所有書籍中<strong>價格最低</strong>的一本書，輸出該本書的<strong>書名與價格</strong>（程式結束前請記得執行 <code>delete[] books; books = nullptr;</code>）。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout-box">
+          💡 <strong>實作小提示：</strong>尋找最小值時，可以宣告一個指標 <code>Book* minBook = &amp;books[0];</code>（或記錄索引 <code>int minIdx = 0;</code>），走訪比較 <code>books[i].price &lt; minBook-&gt;price</code> 來即時更新最便宜的書籍！
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元四：結構與指標</span>
+        <span class="footer-page">第 9 頁 / 共 10 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 10：今日小結
+         ========================================================= -->
+    <section class="slide" data-index="9">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">09｜單元重點總結</span>
+            <h2 class="slide-title">今日小結 (Summary)</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <div class="goal-card">
+            <span class="goal-num">重點 01｜複合型態封裝</span>
+            <h3>結構自訂資料型態</h3>
+            <p><code>struct</code> 可將多種不同型態的相關屬性打包成自訂資料型態，方便統一管理複合資料。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--accent);">
+            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">重點 02｜成員存取運算子</span>
+            <h3>點 <code>.</code> 與箭號 <code>-&gt;</code> 分工</h3>
+            <p>結構實體用 <code>.</code> 存取成員；結構指標則用 <code>-&gt;</code> 存取成員（避免 <code>*ptr.name</code> 優先權錯誤）。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:#0d9488;">
+            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">重點 03｜動態結構與陣列</span>
+            <h3>彈性管理資料量</h3>
+            <p>透過 <code>new Struct</code> 與 <code>new Struct[n]</code> 可在執行期彈性配置空間，用畢成對 <code>delete</code> / <code>delete[]</code> 歸還。</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          🚀 <strong>下節預告：</strong>當結構內部包含一個「<strong>指向相同結構型態的指標（<code>Node* next</code>）</strong>」時，就能把散落在記憶體各處的節點串接起來——下一單元正式進入<strong>鏈結串列（Linked List）</strong>！
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>國立新竹科學園區實驗高級中等學校｜進階程式設計</span>
+        <span class="footer-page">第 10 頁 / 共 10 頁</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" aria-label="簡報頁面導覽">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
+  <div class="dots-container" id="dotsContainer"></div>
+  <span class="page-counter" id="pageCounter">1 / 10</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
+</nav>
+
+<script src="../../assets/slide-engine.js"></script>
+</body>
+</html>

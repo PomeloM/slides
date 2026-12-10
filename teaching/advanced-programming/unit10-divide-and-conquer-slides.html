@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>單元十：分而治之演算法 (Divide and Conquer)｜國立新竹科學園區實驗高級中等學校</title>
+<link rel="stylesheet" href="../../assets/slide-theme.css">
+<style>
+  /* 單元十專屬視覺化補充樣式（Divide-Conquer-Combine 流程圖、L型瓷磚示意、Merge 合併模擬器） */
+  .dc-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .dc-node {
+    padding: 7px 16px;
+    border-radius: 9px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-align: center;
+    border: 2px solid var(--primary);
+    background: var(--primary-bg);
+    color: var(--primary);
+  }
+  .dc-node.sub {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+    color: #1e40af;
+  }
+  .dc-node.leaf {
+    border-color: #0d9488;
+    background: #ccfbf1;
+    color: #115e59;
+  }
+  .dc-arrow {
+    font-weight: 800;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+  .merge-sim-box {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .arr-strip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .arr-cell {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-weight: 800;
+    font-size: 0.98rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+  }
+  .arr-cell.left-part {
+    border-color: var(--primary);
+    background: var(--primary-bg);
+    color: var(--primary);
+  }
+  .arr-cell.right-part {
+    border-color: #0d9488;
+    background: #ccfbf1;
+    color: #115e59;
+  }
+  .arr-cell.merged-part {
+    border-color: #f59e0b;
+    background: #fef3c7;
+    color: #92400e;
+  }
+  .arr-cell.used {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  .link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--primary-bg);
+    color: var(--primary);
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none;
+    border: 1.5px solid var(--primary);
+    margin-top: 6px;
+  }
+  .link-pill:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+</style>
+</head>
+<body class="theme-algo">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge" id="courseBadge">進階程式設計｜資料結構與演算法</span>
+    <span class="brand-title">單元十：分而治之演算法 (Divide and Conquer)</span>
+  </div>
+  <div class="controls-top">
+    <select class="theme-select" id="themeSelect" onchange="switchTheme(this.value)" title="切換課程主題色">
+      <option value="theme-algo" selected>🟣 主題：進階程式設計（科技紫）</option>
+      <option value="theme-cpp">🔵 主題：C++ 程式設計基礎</option>
+      <option value="theme-game">🟢 主題：數位遊戲實作專題</option>
+      <option value="theme-darts">🟠 主題：基礎軟式飛鏢</option>
+    </select>
+    <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
+      <span>⏱️</span> 計時器
+    </button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
+      <span>📑</span> 總覽
+    </button>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
+      <span>⛶</span> 全螢幕
+    </button>
+  </div>
+</header>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- 課堂實作計時器小工具 -->
+<div class="timer-widget" id="timerWidget">
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習／分組計時器</div>
+  <div class="timer-display" id="timerDisplay">05:00</div>
+  <div class="timer-btns">
+    <button onclick="setTimer(300)">5分</button>
+    <button onclick="setTimer(600)">10分</button>
+    <button onclick="startStopTimer()" id="timerToggleBtn">開始</button>
+    <button onclick="resetTimer()">重設</button>
+  </div>
+</div>
+
+<main class="stage">
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- =========================================================
+         Slide 1：單元封面
+         ========================================================= -->
+    <section class="slide slide-cover active" data-index="0">
+      <div>
+        <div class="cover-pill">國立新竹科學園區實驗高級中等學校｜進階程式設計</div>
+        <h1 class="cover-main-title">單元十：分而治之演算法 (Divide and Conquer)</h1>
+        <div class="cover-sub-title">分解・解決・合併三大步驟、遞迴終止條件、貼 L 形瓷磚問題與合併排序 (Merge Sort)</div>
+        <div class="cover-meta">
+          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>｜</span>
+          <span>🟣 進階程式設計／資料結構與演算法</span>
+        </div>
+        <div>
+          <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 2：學習目標與問題思考
+         ========================================================= -->
+    <section class="slide" data-index="1">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">01｜學習目標與問題思考</span>
+            <h2 class="slide-title">單元十學習目標 &amp; 100 萬筆資料排序思考</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid-4" style="margin-bottom:14px;">
+          <div class="goal-card">
+            <span class="goal-num">目標 01</span>
+            <h3>認識分而治之</h3>
+            <p>認識什麼是分而治之演算法（Divide and Conquer），理解它是一種通用解題策略。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--accent);">
+            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">目標 02</span>
+            <h3>理解三大核心步驟</h3>
+            <p>掌握 <strong>Divide（分解）</strong>、<strong>Conquer（解決）</strong>、<strong>Combine（合併）</strong>的運作順序。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:#0d9488;">
+            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">目標 03</span>
+            <h3>遞迴與終止條件</h3>
+            <p>理解為何分而治之常搭配遞迴實作，並掌握避免無限呼叫的<strong>終止條件</strong>。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--warn);">
+            <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">目標 04</span>
+            <h3>經典題型與策略關聯</h3>
+            <p>透過<strong>貼 L 形瓷磚</strong>與 <strong>Merge Sort</strong> 實戰，並認識分而治之與動態規劃（DP）的關聯。</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          🤔 <strong>問題思考：</strong>如果要排序 <strong>100 萬筆資料</strong>，一次全部硬排（如氣泡排序 O(n&sup2;) 需約 10<sup>12</sup> 次比較）好，還是「<strong>分成很多小部分各自排好，再兩兩合併</strong>（O(n log n) 僅約 2&times;10<sup>7</sup> 次）」比較好？
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元十：分而治之演算法 (Divide and Conquer)</span>
+        <span class="footer-page">第 2 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 3：分而治之的核心想法與三大步驟
+         ========================================================= -->
+    <section class="slide" data-index="2">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">02｜核心理念與三階段架構</span>
+            <h2 class="slide-title">分而治之三大步驟：Divide・Conquer・Combine</h2>
+          </div>
+        </div>
+
+        <div class="media-layout">
+          <div class="dc-flow">
+            <div style="font-weight:800; color:var(--primary); font-size:0.95rem;">🔄 分而治之視覺化流程</div>
+            <div class="dc-node">大問題（Original Problem）</div>
+            <div class="dc-arrow">⬇️ Divide（分解）</div>
+            <div class="dc-node sub">分成多個小問題（Subproblems）</div>
+            <div class="dc-arrow">⬇️ 繼續拆解</div>
+            <div class="dc-node sub">分成更小問題（直到 Base Case）</div>
+            <div class="dc-arrow">⬇️ Conquer（解決）</div>
+            <div class="dc-node leaf">直接解決最小子問題</div>
+            <div class="dc-arrow">⬆️ Combine（合併）</div>
+            <div class="dc-node">層層往上合併，得到最終答案</div>
+          </div>
+
+          <div class="checklist-panel">
+            <h3 style="font-size:1.05rem; color:var(--primary);">📌 核心想法：拆小 &rarr; 解決 &rarr; 合併</h3>
+            <div class="check-item">
+              <strong>1. Divide（分解）：</strong><br>
+              將原本規模龐大的複雜問題，拆解成數個結構相同但規模較小的子問題。
+            </div>
+            <div class="check-item">
+              <strong>2. Conquer（解決）：</strong><br>
+              解決這些小問題（通常使用<strong>遞迴</strong>持續往下拆解，直到小問題簡單到可以直接求解）。
+            </div>
+            <div class="check-item">
+              <strong>3. Combine（合併）：</strong><br>
+              將各個小問題的答案有條理地合併起來，推導出原大問題的最終解答。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元十：分而治之演算法 (Divide and Conquer)</span>
+        <span class="footer-page">第 3 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 4：為什麼使用分而治之？優點、定位與常見演算法
+         ========================================================= -->
+    <section class="slide" data-index="3">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">03｜演算法定位與典型代表</span>
+            <h2 class="slide-title">為什麼要使用分而治之？四大優點與常見演算法</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid" style="margin-bottom:14px;">
+          <div class="compare-box">
+            <h3 style="color:var(--primary); margin-bottom:8px;">✨ 為什麼要使用分而治之？（四大優點）</h3>
+            <ul class="compare-list">
+              <li><strong>簡化問題：</strong>把難以一次處理的龐大問題，化整為零變成容易理解的小問題。</li>
+              <li><strong>提高效率：</strong>將原本 O(n&sup2;) 的暴力處理大幅降階為高效的 O(n log n) 或 O(log n)。</li>
+              <li><strong>容易實作：</strong>透過遞迴結構，程式碼邏輯清晰、結構對稱。</li>
+              <li><strong>適合大型問題：</strong>子問題彼此獨立，非常適合處理大規模資料與平行運算。</li>
+            </ul>
+          </div>
+
+          <div class="compare-box">
+            <h3 style="color:#0d9488; margin-bottom:8px;">🧭 常見使用「分而治之」的經典演算法</h3>
+            <ul class="compare-list">
+              <li><strong>排序（Sorting）：</strong><br>
+                • <strong>Merge Sort（合併排序）</strong>：先對半切、各自排序後再合併。<br>
+                • <strong>Quick Sort（快速排序）</strong>：選基準點（Pivot）分左右兩堆各自遞迴。
+              </li>
+              <li><strong>搜尋（Searching）：</strong><br>
+                • <strong>Binary Search（二分搜尋法）</strong>：每次排除一半區間，在已排序陣列中快速定位目標。
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          💡 <strong>重要觀念定位：</strong>分而治之是「<strong>一種通用的解題策略（Paradigm）</strong>」，而<strong>不是單一某個演算法</strong>；此外，若拆解出的子問題會<strong>重複出現</strong>，則可進一步結合記憶化成為<strong>動態規劃（Dynamic Programming）</strong>！
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元十：分而治之演算法 (Divide and Conquer)</span>
+        <span class="footer-page">第 4 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 5：分而治之與遞迴的關係 & 數列加總範例
+         ========================================================= -->
+    <section class="slide" data-index="4">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">04｜遞迴思考模式與終止條件</span>
+            <h2 class="slide-title">分而治之與遞迴的關係（範例：數列加總）</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="side-explain">
+            <div class="note-card">
+              <strong>🔁 遞迴的關鍵要素：必須有「終止條件」！</strong>
+              <p style="margin-top:6px;">分而治之通常使用<strong>遞迴</strong>實作。每次把問題拆成更小問題，直到小到可以直接解（Base Case）；若忘記寫終止條件，程式將會無限呼叫導致堆疊溢位（Stack Overflow）。</p>
+            </div>
+
+            <div class="callout-box" style="margin-top:0; font-size:0.9rem;">
+              📐 <strong>範例概念：計算 1 + 2 + 3 + 4 + 5</strong><br>
+              • <code>sum(5) = 5 + sum(4)</code><br>
+              • <code>sum(4) = 4 + sum(3)</code><br>
+              • <code>sum(3) = 3 + sum(2)</code><br>
+              • <code>sum(2) = 2 + sum(1)</code><br>
+              • <strong>終止條件：</strong><code>sum(1) = 1</code>（直接回傳！）
+            </div>
+          </div>
+
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">recursive_sum.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body" style="font-size:0.86rem; line-height:1.48;"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> sum(<span class="kw">int</span> n) {
+    <span class="cmt">// 1. 終止條件（Base Case）：最小問題直接解</span>
+    <span class="kw">if</span> (n == <span class="num">1</span>) <span class="kw">return</span> <span class="num">1</span>;
+
+    <span class="cmt">// 2. 分解 (Divide) 與 合併 (Combine)</span>
+    <span class="kw">return</span> n + sum(n - <span class="num">1</span>);
+}
+
+<span class="kw">int</span> main() {
+    cout &lt;&lt; <span class="str">"1+2+3+4+5 = "</span> &lt;&lt; sum(<span class="num">5</span>) &lt;&lt; endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元十：分而治之演算法 (Divide and Conquer)</span>
+        <span class="footer-page">第 5 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 6：經典範例一：貼 L 形瓷磚問題（題目與暴力法困境）
+         ========================================================= -->
+    <section class="slide" data-index="5">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">05｜經典分治幾何題（一）</span>
+            <h2 class="slide-title">貼 L 形瓷磚問題（Domino / Tromino Tiling）</h2>
+          </div>
+        </div>
+
+        <div class="media-layout">
+          <div class="screenshot-frame">
+            <img class="screenshot-img" src="https://hackmd.io/_uploads/ByiUi8MtZg.png" alt="貼L形瓷磚問題題目示意圖"
+                 onload="this.parentElement.classList.add('has-image')"
+                 onerror="this.parentElement.classList.remove('has-image')">
+            <div class="placeholder-guide">
+              <div style="font-size:2rem; margin-bottom:4px;">🧩</div>
+              <strong>2<sup>n</sup> &times; 2<sup>n</sup> 棋盤與四種方向 L 形瓷磚（點擊圖片可放大）</strong>
+              <p style="font-size:0.84rem; margin-top:6px;">
+                圖片網址：<code>https://hackmd.io/_uploads/ByiUi8MtZg.png</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="checklist-panel">
+            <h3 style="font-size:1.05rem; color:var(--primary);">📋 題目規則與暴力窮舉困境</h3>
+            <div class="check-item">
+              <strong>1. 盤面規格：</strong>在一個 <code>2<sup>n</sup> &times; 2<sup>n</sup></code> 的平面上，有一個 <code>1 &times; 1</code> 的特殊缺口（灰色格子）。
+            </div>
+            <div class="check-item">
+              <strong>2. 填補工具：</strong>其餘 <code>(2<sup>n</sup> &times; 2<sup>n</sup>) - 1</code> 的空間，要用 3 格組成的 <strong>L 形瓷磚</strong>（紅、綠、藍、黃四種旋轉方向）完全填滿且不可重疊。
+            </div>
+            <div class="check-item" style="border-left-color:#dc2626; background:#fef2f2;">
+              <strong>3. 為什麼不能用暴力窮舉法？</strong><br>
+              如果隨意亂貼，很容易在角落留下孤立的 <code>?</code> 格子無法填補；但當問題縮小成 <strong><code>2 &times; 2</code></strong> 時，只需直接從四種瓷磚選一個貼上即可！
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元十：分而治之演算法 (Divide and Conquer)</span>
+        <span class="footer-page">第 6 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 7：貼 L 形瓷磚問題（中心補磚巧思與遞迴拆解）
+         ========================================================= -->
+    <section class="slide" data-index="6">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">06｜經典分治幾何題（二）：化異為同的關鍵巧思</span>
+            <h2 class="slide-title">貼 L 形瓷磚拆解：在中心交接處補上一塊 L 磚！</h2>
+          </div>
+        </div>
+
+        <div class="media-layout">
+          <div class="screenshot-frame">
+            <img class="screenshot-img" src="https://hackmd.io/_uploads/ryiBhLGtWx.png" alt="8x8盤面拆解成四個4x4子盤面示意圖"
+                 onload="this.parentElement.classList.add('has-image')"
+                 onerror="this.parentElement.classList.remove('has-image')">
+            <div class="placeholder-guide">
+              <div style="font-size:2rem; margin-bottom:4px;">🟥🟩🟦🟨</div>
+              <strong>8&times;8 拆解為四個 4&times;4 子盤面（點擊圖片可放大）</strong>
+              <p style="font-size:0.84rem; margin-top:6px;">
+                圖片網址：<code>https://hackmd.io/_uploads/ryiBhLGtWx.png</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="checklist-panel">
+            <h3 style="font-size:1.05rem; color:#0d9488;">💡 神來一筆的分治拆解技巧</h3>
+            <div class="check-item">
+              <strong>步驟 1（Divide 對半切四塊）：</strong><br>
+              將 <code>8 &times; 8</code> 大盤面分成四個 <code>4 &times; 4</code> 子盤面，此時只有「其中一塊」原本就含有缺口，另外三塊是完整的。
+            </div>
+            <div class="check-item">
+              <strong>步驟 2（中心交接處貼 1 塊 L 形磚）：</strong><br>
+              在四個子盤面的<strong>正中央交接處</strong>貼上一塊 L 形瓷磚，剛好蓋住<strong>三個沒有缺口的盤面各 1 格</strong>！
+            </div>
+            <div class="check-item" style="border-left-color:#0d9488; background:#f0fdfa;">
+              <strong>步驟 3（Conquer 遞迴縮小到 2&times;2）：</strong><br>
+              這麼一來，<strong>四個 4&times;4 子盤面全都各自擁有 1 個缺口</strong>，變成四個一模一樣的子問題，一路遞迴縮小直到 <code>2 &times; 2</code> 終止條件！<br>
+              <a class="link-pill" href="https://onlinegdb.com/Jetw-UurP" target="_blank" rel="noopener">🔗 OnlineGDB 完整範例程式</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元十：分而治之演算法 (Divide and Conquer)</span>
+        <span class="footer-page">第 7 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 8：實際應用範例：合併排序（Merge Sort）概念與架構
+         ========================================================= -->
+    <section class="slide" data-index="7">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">07｜經典排序演算法：O(n log n)</span>
+            <h2 class="slide-title">合併排序（Merge Sort）概念、架構與停止條件</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid" style="margin-bottom:14px;">
+          <div class="goal-card">
+            <span class="goal-num">函式 01：Divide &amp; Conquer</span>
+            <h3><code>mergeSort()</code> 的功能</h3>
+            <p>負責將陣列不斷對半切割成<strong>左半邊</strong>與<strong>右半邊</strong>，並各自遞迴呼叫 <code>mergeSort</code> 進行排序。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--accent);">
+            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">終止條件：Base Case</span>
+            <h3>陣列大小為 1 時停止</h3>
+            <p><strong>重要觀念：</strong>當陣列切割到<strong>只剩下 1 個元素（<code>left &gt;= right</code>）</strong>時停止遞迴，因為單一元素天然視為「已排序」！</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:#0d9488;">
+            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">函式 02：Combine</span>
+            <h3><code>merge()</code> 的功能</h3>
+            <p>負責將<strong>兩個已經各自排好序的子陣列</strong>，依序比較大小並合併成一條完整的有序陣列。</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          🔄 <strong>執行流程圖：</strong><code>mergeSort</code>（對半切割） &rarr; <code>mergeSort(left)</code> &amp; <code>mergeSort(right)</code>（遞迴排序） &rarr; <code>merge</code>（雙指標合併） &rarr; 完成排序（時間複雜度穩定為 <strong>O(n log n)</strong>）！
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元十：分而治之演算法 (Divide and Conquer)</span>
+        <span class="footer-page">第 8 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 9：Merge 合併步驟互動模擬器
+         ========================================================= -->
+    <section class="slide" data-index="8">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">08｜互動模擬：點擊「下一步」觀察雙指標合併過程</span>
+            <h2 class="slide-title"><code>merge()</code> 合併運作原理：左 <code>[3, 8]</code> 與右 <code>[2, 6]</code></h2>
+          </div>
+        </div>
+
+        <div class="media-layout">
+          <div class="merge-sim-box">
+            <div style="font-weight:800; color:var(--primary); font-size:0.98rem;">
+              🧪 互動式 Merge 合併模擬器
+            </div>
+            <div>
+              <div style="font-size:0.84rem; font-weight:700; color:var(--primary); margin-bottom:4px;">已排序左子陣列 (Left)：</div>
+              <div class="arr-strip" id="leftArrStrip"></div>
+            </div>
+            <div>
+              <div style="font-size:0.84rem; font-weight:700; color:#0d9488; margin-bottom:4px;">已排序右子陣列 (Right)：</div>
+              <div class="arr-strip" id="rightArrStrip"></div>
+            </div>
+            <div>
+              <div style="font-size:0.84rem; font-weight:700; color:#92400e; margin-bottom:4px;">合併結果陣列 (Merged)：</div>
+              <div class="arr-strip" id="mergedArrStrip"></div>
+            </div>
+            <div style="font-size:0.86rem; color:var(--text-main); background:#f8fafc; padding:8px 10px; border-radius:8px;" id="mergeStatusText"></div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-action" onclick="stepMergeSim()">▶ 下一步比較</button>
+              <button class="btn-icon" onclick="resetMergeSim()">↺ 重新開始</button>
+            </div>
+          </div>
+
+          <div class="checklist-panel">
+            <h3 style="font-size:1.05rem; color:var(--primary);">📌 <code>merge()</code> 雙指標合併三步驟</h3>
+            <div class="check-item">
+              <strong>1. 各自準備指標：</strong>左陣列指標 <code>i = 0</code> 指向 <code>3</code>，右陣列指標 <code>j = 0</code> 指向 <code>2</code>。
+            </div>
+            <div class="check-item">
+              <strong>2. 誰小誰先放進結果陣列：</strong><br>
+              • <code>2 &lt; 3</code> &rarr; 放入 <code>2</code>，右指標前進<br>
+              • <code>3 &lt; 6</code> &rarr; 放入 <code>3</code>，左指標前進<br>
+              • <code>6 &lt; 8</code> &rarr; 放入 <code>6</code>，右指標結束
+            </div>
+            <div class="check-item" style="border-left-color:#0d9488; background:#f0fdfa;">
+              <strong>3. 收尾剩餘元素：</strong>右陣列已全部放完，直接把左陣列剩下的 <code>8</code> 接到最後，得到 <code>[2, 3, 6, 8]</code>！
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元十：分而治之演算法 (Divide and Conquer)</span>
+        <span class="footer-page">第 9 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 10：Merge Sort 完整 C++ 程式碼實作
+         ========================================================= -->
+    <section class="slide" data-index="9">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">09｜C++ 完整實作：Step 1 ~ Step 4</span>
+            <h2 class="slide-title">Merge Sort 程式實作與執行範例</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">merge_sort.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body" style="font-size:0.79rem; line-height:1.38;"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="inc">#include &lt;vector&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">void</span> merge(vector&lt;<span class="kw">int</span>&gt;&amp; arr, <span class="kw">int</span> l, <span class="kw">int</span> mid, <span class="kw">int</span> r) {
+    vector&lt;<span class="kw">int</span>&gt; tmp;
+    <span class="kw">int</span> i = l, j = mid + <span class="num">1</span>;
+    <span class="kw">while</span> (i &lt;= mid &amp;&amp; j &lt;= r)
+        tmp.push_back(arr[i] &lt;= arr[j] ? arr[i++] : arr[j++]);
+    <span class="kw">while</span> (i &lt;= mid) tmp.push_back(arr[i++]);
+    <span class="kw">while</span> (j &lt;= r)   tmp.push_back(arr[j++]);
+    <span class="kw">for</span> (<span class="kw">int</span> k = <span class="num">0</span>; k &lt; (<span class="kw">int</span>)tmp.size(); k++) arr[l + k] = tmp[k];
+}
+
+<span class="kw">void</span> mergeSort(vector&lt;<span class="kw">int</span>&gt;&amp; arr, <span class="kw">int</span> l, <span class="kw">int</span> r) {
+    <span class="kw">if</span> (l &gt;= r) <span class="kw">return</span>;          <span class="cmt">// 陣列大小為 1 時停止</span>
+    <span class="kw">int</span> mid = l + (r - l) / <span class="num">2</span>;
+    mergeSort(arr, l, mid);      <span class="cmt">// 排左半</span>
+    mergeSort(arr, mid + <span class="num">1</span>, r);  <span class="cmt">// 排右半</span>
+    merge(arr, l, mid, r);       <span class="cmt">// 合併左右兩半</span>
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="note-card">
+              <strong>🛠️ 程式實作四步驟：</strong>
+              <ul style="margin-left:18px; margin-top:6px;">
+                <li><strong>Step 1：</strong>建立 <code>mergeSort</code> 函式（寫好 <code>l &gt;= r</code> 停止條件與左右遞迴）。</li>
+                <li><strong>Step 2：</strong>建立 <code>merge</code> 函式，使用暫存陣列 <code>tmp</code> 合併兩段有序區間。</li>
+                <li><strong>Step 3 &amp; 4：</strong>在 <code>main</code> 呼叫 <code>mergeSort(arr, 0, n - 1)</code> 並輸出結果。</li>
+              </ul>
+            </div>
+            <div class="callout-box" style="margin-top:0; font-size:0.88rem;">
+              💻 <strong>執行範例測試（O(n log n)）：</strong><br>
+              輸入：<code>38 27 43 3 9 82 10</code><br>
+              輸出：<code>3 9 10 27 38 43 82</code><br>
+              <a class="link-pill" href="https://onlinegdb.com/vDNBYj7gtn" target="_blank" rel="noopener">🔗 OnlineGDB 線上執行 Merge Sort</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元十：分而治之演算法 (Divide and Conquer)</span>
+        <span class="footer-page">第 10 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 11：隨堂互動快問快答
+         ========================================================= -->
+    <section class="slide" data-index="10">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">10｜隨堂互動檢測（點擊選項即時回饋）</span>
+            <h2 class="slide-title">觀念快問快答（Quick Check）</h2>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-question">
+            Q：在合併排序（Merge Sort）的遞迴函式 <code>mergeSort(arr, l, r)</code> 中，遞迴切割應該在什麼時候停止（Base Case），準備開始往上進行合併（<code>merge</code>）？
+          </div>
+
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>陣列大小為 2 時還沒排好序喔！</strong>兩個元素（例如 <code>[38, 27]</code>）還需要繼續切成 <code>[38]</code> 與 <code>[27]</code>，再透過 <code>merge</code> 比較大小合併成 <code>[27, 38]</code>。">A. 當子陣列剩下 2 個元素（<code>r - l == 1</code>）時</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 當子陣列只剩下 1 個元素（<code>l &gt;= r</code>）時</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>如果切到 0 個元素才停，就沒有資料可以合併了！</strong>我們是在「只剩 1 個元素」時直接回傳，交給上一層的 <code>merge</code> 兩兩合併。">C. 當子陣列完全沒有元素（<code>l &gt; r</code>）時才停止</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong><code>mergeSort</code> 是無條件對半切到最小單位後再由下往上合併</strong>，並不會在切割過程中提前檢查是否已排序。">D. 當子陣列的第一個元素小於最後一個元素時</button>
+          </div>
+
+          <div class="quiz-feedback" id="quizFeedback" data-default-correct="✅ <strong>正解為 B（當子陣列只剩下 1 個元素，即 <code>l &gt;= r</code> 時）！</strong><br>因為「只包含 1 個元素的陣列」天然就已經是排好序的狀態（Base Case），此時不需要再切割，可以直接返回並透過 <code>merge()</code> 函式兩兩合併！"></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元十：分而治之演算法 (Divide and Conquer)</span>
+        <span class="footer-page">第 11 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 12：課堂綜合實作任務
+         ========================================================= -->
+    <section class="slide" data-index="11">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">11｜課堂動手實作（可開啟右上角 ⏱️ 計時器）</span>
+            <h2 class="slide-title">課堂練習 ⌨️：L 形瓷磚追蹤與 Merge Sort 實作</h2>
+          </div>
+        </div>
+
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 16%;">關卡</th>
+              <th style="width: 28%;">實作項目</th>
+              <th>任務規格與完成標準</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="level-pill lvl-basic">練習 1</span></td>
+              <td><strong>貼 L 形瓷磚範例測試</strong></td>
+              <td>
+                開啟 <a href="https://onlinegdb.com/Jetw-UurP" target="_blank" rel="noopener"><strong>OnlineGDB L 形瓷磚範例</strong></a>，觀察中心交接處補磚的遞迴呼叫順序，並嘗試修改盤面大小（如 <code>4&times;4</code> 或 <code>8&times;8</code>）與初始缺口座標驗證輸出結果。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="level-pill lvl-adv">練習 2</span></td>
+              <td><strong>合併排序 Merge Sort 實作</strong></td>
+              <td>
+                參考 <a href="https://onlinegdb.com/vDNBYj7gtn" target="_blank" rel="noopener"><strong>OnlineGDB Merge Sort 範例</strong></a>，完成 <code>mergeSort</code> 與 <code>merge</code> 兩大函式，輸入 <code>38 27 43 3 9 82 10</code> 並正確輸出遞增序列 <code>3 9 10 27 38 43 82</code>。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元十：分而治之演算法 (Divide and Conquer)</span>
+        <span class="footer-page">第 12 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 13：單元重點總結
+         ========================================================= -->
+    <section class="slide" data-index="12">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">12｜單元重點總結</span>
+            <h2 class="slide-title">本節重點整理 (Summary)</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid-4">
+          <div class="goal-card">
+            <span class="goal-num">重點 01</span>
+            <h3>三大核心步驟</h3>
+            <p><strong>Divide（分解）</strong>成小問題 &rarr; <strong>Conquer（解決）</strong>子問題 &rarr; <strong>Combine（合併）</strong>成最終答案。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--accent);">
+            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">重點 02</span>
+            <h3>遞迴與終止條件</h3>
+            <p>分而治之常搭配遞迴實作，務必設計明確的<strong>終止條件</strong>（如 <code>n == 1</code> 或 <code>l &gt;= r</code>）。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:#0d9488;">
+            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">重點 03</span>
+            <h3>Merge Sort O(n log n)</h3>
+            <p>透過對半切割到單一元素再雙指標合併，將大規模排序效率穩定提升至 <strong>O(n log n)</strong>。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--warn);">
+            <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">重點 04</span>
+            <h3>與動態規劃的關聯</h3>
+            <p>分而治之處理<strong>獨立不重疊</strong>子問題；當子問題<strong>大量重複計算</strong>時，就會演進為<strong>動態規劃（DP）</strong>！</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          🚀 <strong>下一階段預告：</strong>當分而治之拆出的子問題出現「重複計算」時，如何透過「表格記憶化」避免重複運算？敬請期待<strong>動態規劃（Dynamic Programming）</strong>！
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>國立新竹科學園區實驗高級中等學校｜進階程式設計</span>
+        <span class="footer-page">第 13 頁 / 共 13 頁</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" aria-label="簡報頁面導覽">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
+  <div class="dots-container" id="dotsContainer"></div>
+  <span class="page-counter" id="pageCounter">1 / 13</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
+</nav>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="放大檢視圖片">
+</div>
+
+<script src="../../assets/slide-engine.js"></script>
+<script>
+  // Slide 9: Merge 合併雙指標互動模擬器
+  const mergeSteps = [
+    {
+      i: 0, j: 0, merged: [],
+      msg: "初始狀態：左指標指向 3，右指標指向 2，準備開始比較。"
+    },
+    {
+      i: 0, j: 1, merged: [2],
+      msg: "比較 3 與 2：因為 2 < 3，將 2 放入結果陣列，右指標往右移動。"
+    },
+    {
+      i: 1, j: 1, merged: [2, 3],
+      msg: "比較 3 與 6：因為 3 < 6，將 3 放入結果陣列，左指標往右移動。"
+    },
+    {
+      i: 1, j: 2, merged: [2, 3, 6],
+      msg: "比較 8 與 6：因為 6 < 8，將 6 放入結果陣列，右陣列已全部放完！"
+    },
+    {
+      i: 2, j: 2, merged: [2, 3, 6, 8],
+      msg: "✅ 收尾完成：將左陣列剩餘的 8 直接補上，得到完整排序 [2, 3, 6, 8]！"
+    }
+  ];
+  let mergeStepIdx = 0;
+
+  function renderMergeSim() {
+    const leftArr = [3, 8];
+    const rightArr = [2, 6];
+    const state = mergeSteps[mergeStepIdx];
+
+    const leftEl = document.getElementById("leftArrStrip");
+    const rightEl = document.getElementById("rightArrStrip");
+    const mergedEl = document.getElementById("mergedArrStrip");
+    const statusEl = document.getElementById("mergeStatusText");
+    if (!leftEl) return;
+
+    leftEl.innerHTML = leftArr.map((v, idx) =>
+      `<span class="arr-cell left-part ${idx < state.i ? 'used' : ''}">${v}</span>`
+    ).join("");
+
+    rightEl.innerHTML = rightArr.map((v, idx) =>
+      `<span class="arr-cell right-part ${idx < state.j ? 'used' : ''}">${v}</span>`
+    ).join("");
+
+    mergedEl.innerHTML = state.merged.length === 0
+      ? `<span style="color:var(--text-muted); font-size:0.85rem;">（尚未放入元素）</span>`
+      : state.merged.map(v => `<span class="arr-cell merged-part">${v}</span>`).join("");
+
+    statusEl.textContent = state.msg;
+  }
+
+  function stepMergeSim() {
+    mergeStepIdx = (mergeStepIdx + 1) % mergeSteps.length;
+    renderMergeSim();
+  }
+
+  function resetMergeSim() {
+    mergeStepIdx = 0;
+    renderMergeSim();
+  }
+
+  document.addEventListener("DOMContentLoaded", renderMergeSim);
+</script>
+</body>
+</html>
