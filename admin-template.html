@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>簡報主標題｜通用互動簡報母版</title>
+<link rel="stylesheet" href="assets/slide-theme.css">
+</head>
+<body class="theme-admin">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge">單位徽章（如：NEHS 實中教務處）</span>
+    <span class="brand-title">簡報主標題｜副標題</span>
+  </div>
+  <div class="controls-top">
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="切換總覽檢視 (O)">
+      <span>📑</span> 總覽模式
+    </button>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
+      <span>⛶</span> 全螢幕
+    </button>
+  </div>
+</header>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<main class="stage">
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- 版型 1：封面頁 -->
+    <section class="slide slide-cover active">
+      <div>
+        <div class="cover-school">主辦單位名稱（例如：國立新竹科學園區實驗高級中等學校 教務處）</div>
+        <h1 class="cover-main-title">簡報主標題</h1>
+        <div class="cover-sub-title">簡報副標題或對象說明</div>
+        <div class="cover-meta">
+          <span>👨‍💻 主講人／承辦組別</span>
+          <span>｜</span>
+          <span>🎓 會議或活動名稱</span>
+        </div>
+        <div>
+          <button class="cover-start-btn" onclick="nextSlide()">開始瀏覽簡報 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 版型 2：網頁截圖／大圖展示頁（支援點擊放大） -->
+    <section class="slide">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">STEP 01｜步驟標籤</span>
+            <h2 class="slide-title">大圖／系統畫面展示標題</h2>
+          </div>
+        </div>
+        <div class="step-banner">
+          <span>🧭</span>
+          <span>操作說明提示文字（例如：1. 點選校網頁 ＼ 校內連結 ＼ 目標系統）</span>
+        </div>
+        <div class="screenshot-frame">
+          <img class="screenshot-img" src="images/slide-2.png" alt="畫面截圖說明"
+               onload="this.parentElement.classList.add('has-image')"
+               onerror="this.parentElement.classList.remove('has-image')">
+          <div class="placeholder-guide">
+            <span class="placeholder-icon">🖼️</span>
+            <div class="placeholder-title">預留截圖區</div>
+            <div>將圖片放入對應路徑後重新整理即可顯示，簡報時點擊圖片可全螢幕放大</div>
+            <div class="placeholder-code">&lt;img src="images/slide-2.png"&gt;</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- 版型 3：互動式流程圖（點擊節點切換下方說明） -->
+    <section class="slide">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">WORKFLOW｜點擊節點查看說明</span>
+            <h2 class="slide-title">互動式多角色流程圖</h2>
+          </div>
+        </div>
+
+        <div class="flow-container" id="flowGroup1">
+          <div class="flow-step role-green active-step" onclick="selectFlow('group1', 0, this)">
+            <div>
+              <span class="role-badge">角色 A</span>
+              <div class="flow-time">時間區間說明</div>
+              <div class="flow-box">階段一任務名稱</div>
+            </div>
+            <div class="flow-quota">重點限制／件數標註</div>
+          </div>
+
+          <div class="flow-arrow">
+            <span>送出審核</span>
+            <span class="arr">➔</span>
+          </div>
+
+          <div class="flow-step role-red" onclick="selectFlow('group1', 1, this)">
+            <div>
+              <span class="role-badge">角色 B</span>
+              <div class="flow-time">時間區間說明</div>
+              <div class="flow-box">階段二審核名稱</div>
+            </div>
+            <div style="font-size:0.78rem; color:#b91c1c; background:#fee2e2; padding:6px; border-radius:8px; font-weight:700;">
+              異常／退回處理說明
+            </div>
+          </div>
+
+          <div class="flow-arrow">
+            <span>審核通過</span>
+            <span class="arr">➔</span>
+          </div>
+
+          <div class="flow-step role-amber" onclick="selectFlow('group1', 2, this)">
+            <div>
+              <span class="role-badge">角色 C</span>
+              <div class="flow-time">最終確認區間</div>
+              <div class="flow-box">階段三歸檔提交</div>
+            </div>
+            <div style="font-size:0.78rem; color:#92400e; background:#fef3c7; padding:6px; border-radius:8px; font-weight:700;">
+              完成官方存檔
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-detail-box" id="detail-group1">
+          💡 <strong>階段一說明：</strong>點擊上方任一流程方塊，此處會動態切換對應的詳細操作指引與注意事項。
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- 版型 4：編號重點卡片 -->
+    <section class="slide">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">IMPORTANT TIPS｜注意事項</span>
+            <h2 class="slide-title">條列重點卡片版型</h2>
+          </div>
+        </div>
+        <div class="tips-list">
+          <div class="tip-card">
+            <div class="tip-num">1</div>
+            <div class="tip-text">
+              <strong>重點標題一：</strong><br>
+              此處填寫第一項核心提醒說明文字，適合條列 3～4 個關鍵行動準則。
+            </div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">2</div>
+            <div class="tip-text">
+              <strong>重點標題二：</strong><br>
+              此處填寫第二項核心提醒說明文字，滑鼠移過卡片時會有微幅右移的互動回饋。
+            </div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">3</div>
+            <div class="tip-text">
+              <strong>重點標題三：</strong><br>
+              此處填寫第三項核心提醒說明文字。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- 版型 5：雙欄資訊與標籤雲 -->
+    <section class="slide">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">SPECS & CATEGORIES｜分類總覽</span>
+            <h2 class="slide-title">雙欄規格與分類標籤版型</h2>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="info-panel">
+            <h3>📁 左欄標題（規格／條件）</h3>
+            <div class="spec-item">
+              <span class="spec-badge">項目 A</span>
+              <strong>規格標題：</strong>說明文字與數據限制。
+            </div>
+            <div class="spec-item">
+              <span class="spec-badge">項目 B</span>
+              <strong>規格標題：</strong>說明文字與替代方案。
+            </div>
+            <div class="spec-item" style="border-left: 4px solid var(--warn);">
+              <span class="spec-badge" style="background:var(--warn-bg); color:var(--warn);">重要提醒</span>
+              <strong>關鍵欄位：</strong>需要特別強調的注意事項。
+            </div>
+          </div>
+
+          <div class="info-panel">
+            <h3>🗂️ 右欄標題（歸屬／類別）</h3>
+            <div class="cat-group">
+              <div class="cat-group-title" style="color:#0369a1;">🏫 類別群組一</div>
+              <div class="tag-cloud">
+                <span class="cat-tag blue">標籤項目 1</span>
+                <span class="cat-tag blue">標籤項目 2</span>
+              </div>
+            </div>
+            <div class="cat-group">
+              <div class="cat-group-title" style="color:#0f766e;">✍️ 類別群組二</div>
+              <div class="tag-cloud">
+                <span class="cat-tag teal">標籤項目 A</span>
+                <span class="cat-tag teal">標籤項目 B</span>
+                <span class="cat-tag teal">標籤項目 C</span>
+                <span class="cat-tag teal">標籤項目 D</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- 版型 6：時程／資料表格 -->
+    <section class="slide">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">SCHEDULE｜期程一覽</span>
+            <h2 class="slide-title">重要作業期程表格版型</h2>
+          </div>
+        </div>
+
+        <table class="timeline-table">
+          <thead>
+            <tr>
+              <th style="width: 25%;">作業階段</th>
+              <th style="width: 25%;">辦理時間</th>
+              <th>應完成事項與注意事項</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 第一階段作業</strong></td>
+              <td>時間區間一</td>
+              <td>說明第一階段應完成之任務內容。</td>
+            </tr>
+            <tr>
+              <td><strong>2. 第二階段作業</strong></td>
+              <td>時間區間二</td>
+              <td>說明第二階段應完成之任務內容。</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>⭐ 3. 最關鍵截止日</td>
+              <td>重要公告區間</td>
+              <td>使用 highlight-row 類別突顯最容易遺漏的關鍵期限！</td>
+            </tr>
+            <tr>
+              <td><strong>4. 最終確認階段</strong></td>
+              <td>時間區間四</td>
+              <td>說明後續確認或查詢作業。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert-strip">
+          ⚠️ 底部醒目警示條：適合放全頁最重要的防呆提醒或逾期後果說明。
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- 版型 7：正反原則對照頁 -->
+    <section class="slide">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">PRINCIPLES｜核心觀念</span>
+            <h2 class="slide-title">正反原則對照與迷思釐清版型</h2>
+          </div>
+        </div>
+
+        <div class="principle-grid">
+          <div class="p-card do-card">
+            <h3>✅ 建議做法（Do's）</h3>
+            <ul class="p-list">
+              <li><strong>1. 正向原則一：</strong>具體建議的做法說明。</li>
+              <li><strong>2. 正向原則二：</strong>具體建議的做法說明。</li>
+              <li><strong>3. 正向原則三：</strong>具體建議的做法說明。</li>
+            </ul>
+          </div>
+
+          <div class="p-card dont-card">
+            <h3>🚫 避免迷思（Don'ts）</h3>
+            <ul class="p-list">
+              <li><strong>1. 常見誤區一：</strong>說明應該避免的錯誤觀念。</li>
+              <li><strong>2. 常見誤區二：</strong>說明應該避免的錯誤觀念。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note-banner">
+          💡 <strong>補充問答區塊：</strong>可用來放置最常被問到的 Q&A 或延伸補充說明。
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- 版型 8：結尾參考資源與連結 -->
+    <section class="slide">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">REFERENCE｜相關資源</span>
+            <h2 class="slide-title">參考資源與相關連結</h2>
+          </div>
+        </div>
+        <div class="ref-box">
+          <div style="font-size:1.1rem; font-weight:700; color:var(--text-main);">
+            資源平台或相關網站名稱
+          </div>
+          <div>
+            <a class="ref-url" href="https://example.com" target="_blank" rel="noopener noreferrer">
+              🔗 點擊前往相關資源網頁
+            </a>
+          </div>
+          <div>
+            <span class="ref-warn">⚠️ 注意事項或補充警示標章</span>
+          </div>
+          <p style="margin-top:16px; font-size:0.92rem; color:var(--text-muted);">
+            頁尾補充引導說明文字。
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="footer-event">活動名稱</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- 底部懸浮導覽列 -->
+<nav class="bottom-nav" aria-label="簡報頁面導覽">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
+  <div class="dots-container" id="dotsContainer"></div>
+  <span class="page-counter" id="pageCounter">1 / 8</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
+</nav>
+
+<!-- 燈箱放大 Modal -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="放大檢視截圖">
+</div>
+
+<script>
+  // 互動流程圖說明資料（可依需求擴充 group2、group3）
+  window.flowDescriptions = {
+    group1: [
+      '💡 <strong>階段一說明：</strong>點擊上方任一流程方塊，此處會動態切換對應的詳細操作指引與注意事項。',
+      '🔍 <strong>階段二說明：</strong>此處填寫角色 B 審核或處理的詳細規則與退件機制。',
+      '🏛️ <strong>階段三說明：</strong>此處填寫最終提交與存檔確認的說明文字。'
+    ]
+  };
+</script>
+<script src="assets/slide-engine.js"></script>
+</body>
+</html>
