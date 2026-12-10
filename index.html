@@ -4,487 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>簡報與教學資源中心｜國立新竹科學園區實驗高級中等學校</title>
-<style>
-  :root {
-    --primary: #1a4b84;
-    --primary-light: #2b6cb0;
-    --primary-bg: #eef4fc;
-    --accent: #0d9488;
-    --accent-light: #ccfbf1;
-    --teach: #7c3aed;
-    --teach-bg: #f3e8ff;
-    --text-main: #1e293b;
-    --text-muted: #64748b;
-    --bg-canvas: #f1f5f9;
-    --card-bg: #ffffff;
-    --border: #e2e8f0;
-    --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
-    --shadow-hover: 0 18px 36px -10px rgba(15, 23, 42, 0.14);
-    --radius: 16px;
-    --transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
-    background: var(--bg-canvas);
-    color: var(--text-main);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* Hero Header */
-  header.hero {
-    background: linear-gradient(135deg, #0f294a 0%, #1a4b84 52%, #0d9488 100%);
-    color: #fff;
-    padding: 48px 24px 66px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  header.hero::before {
-    content: "";
-    position: absolute;
-    width: 380px;
-    height: 380px;
-    background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
-    top: -120px;
-    right: -80px;
-    border-radius: 50%;
-    pointer-events: none;
-  }
-
-  .school-pill {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(8px);
-    padding: 6px 18px;
-    border-radius: 99px;
-    font-size: 0.92rem;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    margin-bottom: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-  }
-
-  .hero-title {
-    font-size: 2.25rem;
-    font-weight: 900;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-  }
-
-  .hero-subtitle {
-    font-size: 1.02rem;
-    color: #bae6fd;
-    max-width: 640px;
-    margin: 0 auto;
-    line-height: 1.6;
-  }
-
-  /* Main Container */
-  main.container {
-    width: 100%;
-    max-width: 1120px;
-    margin: -36px auto 48px;
-    padding: 0 20px;
-    flex: 1;
-    position: relative;
-    z-index: 10;
-  }
-
-  /* Two-Level Navigation Toolbar */
-  .toolbar {
-    background: var(--card-bg);
-    border-radius: var(--radius);
-    padding: 18px 22px;
-    box-shadow: var(--shadow-sm);
-    border: 1px solid var(--border);
-    margin-bottom: 26px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .toolbar-top {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  /* Primary Domain Tabs (全部 / 課堂教學 / 行政與學生宣導 / 公版) */
-  .domain-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .domain-btn {
-    background: #f1f5f9;
-    border: 1px solid transparent;
-    color: var(--text-muted);
-    padding: 8px 16px;
-    border-radius: 10px;
-    font-size: 0.92rem;
-    font-weight: 800;
-    cursor: pointer;
-    transition: var(--transition);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .domain-btn:hover {
-    background: var(--primary-bg);
-    color: var(--primary);
-  }
-
-  .domain-btn.active {
-    background: var(--primary);
-    color: #fff;
-  }
-
-  .domain-btn[data-domain="teaching"].active {
-    background: var(--teach);
-    color: #fff;
-  }
-
-  .search-box {
-    min-width: 260px;
-    flex: 1;
-    max-width: 360px;
-    position: relative;
-  }
-
-  .search-box input {
-    width: 100%;
-    padding: 9px 14px 9px 36px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    font-size: 0.92rem;
-    color: var(--text-main);
-    background: #f8fafc;
-    outline: none;
-    transition: var(--transition);
-  }
-
-  .search-box input:focus {
-    background: #fff;
-    border-color: var(--primary-light);
-    box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.12);
-  }
-
-  .search-icon {
-    position: absolute;
-    left: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 0.95rem;
-    color: var(--text-muted);
-  }
-
-  /* Secondary Sub-tags (課程單元 / 對象篩選) */
-  .sub-tags-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    padding-top: 12px;
-    border-top: 1px dashed var(--border);
-  }
-
-  .sub-label {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--text-muted);
-    margin-right: 4px;
-  }
-
-  .tag-pill {
-    background: #fff;
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    padding: 4px 12px;
-    border-radius: 99px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: var(--transition);
-  }
-
-  .tag-pill:hover {
-    border-color: var(--primary-light);
-    color: var(--primary);
-  }
-
-  .tag-pill.active {
-    background: var(--primary-bg);
-    border-color: var(--primary);
-    color: var(--primary);
-  }
-
-  /* Section Header with Counter */
-  .section-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-    padding: 0 4px;
-  }
-
-  .section-status {
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: var(--text-muted);
-  }
-
-  /* Cards Grid */
-  .slides-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-    gap: 22px;
-  }
-
-  .slide-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: var(--shadow-sm);
-    transition: var(--transition);
-    position: relative;
-  }
-
-  .slide-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-hover);
-    border-color: var(--primary-light);
-  }
-
-  .slide-card.hidden {
-    display: none;
-  }
-
-  .card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-
-  .cat-badge {
-    font-size: 0.78rem;
-    font-weight: 800;
-    padding: 4px 12px;
-    border-radius: 99px;
-    background: var(--primary-bg);
-    color: var(--primary);
-  }
-
-  .cat-badge.teaching {
-    background: var(--teach-bg);
-    color: var(--teach);
-  }
-
-  .cat-badge.teal {
-    background: var(--accent-light);
-    color: #0f766e;
-  }
-
-  .cat-badge.slate {
-    background: #e2e8f0;
-    color: #475569;
-  }
-
-  .card-meta {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    font-weight: 600;
-  }
-
-  .card-title {
-    font-size: 1.22rem;
-    font-weight: 800;
-    color: var(--text-main);
-    margin-bottom: 8px;
-    line-height: 1.4;
-  }
-
-  .card-desc {
-    font-size: 0.92rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-    margin-bottom: 18px;
-  }
-
-  .card-actions {
-    display: flex;
-    gap: 10px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-  }
-
-  .btn-open {
-    flex: 1;
-    text-align: center;
-    background: var(--primary);
-    color: #fff;
-    text-decoration: none;
-    padding: 10px 16px;
-    border-radius: 10px;
-    font-size: 0.92rem;
-    font-weight: 700;
-    transition: var(--transition);
-  }
-
-  .btn-open:hover {
-    background: var(--primary-light);
-  }
-
-  .btn-open.teach-btn {
-    background: var(--teach);
-  }
-
-  .btn-open.teach-btn:hover {
-    background: #6d28d9;
-  }
-
-  .btn-qr {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    color: var(--text-main);
-    padding: 10px 14px;
-    border-radius: 10px;
-    font-size: 0.88rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: var(--transition);
-  }
-
-  .btn-qr:hover {
-    background: var(--accent-light);
-    border-color: var(--accent);
-    color: #0f766e;
-  }
-
-  /* Empty State */
-  .empty-state {
-    display: none;
-    text-align: center;
-    padding: 48px 20px;
-    color: var(--text-muted);
-    background: var(--card-bg);
-    border-radius: var(--radius);
-    border: 1px dashed #cbd5e1;
-  }
-
-  /* QR Modal */
-  .modal-backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.7);
-    backdrop-filter: blur(4px);
-    z-index: 200;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-
-  .modal-backdrop.open {
-    display: flex;
-  }
-
-  .modal-box {
-    background: #fff;
-    border-radius: 18px;
-    padding: 28px 32px;
-    max-width: 380px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
-  }
-
-  .modal-title {
-    font-size: 1.15rem;
-    font-weight: 800;
-    margin-bottom: 6px;
-  }
-
-  .modal-url {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    word-break: break-all;
-    background: #f1f5f9;
-    padding: 8px 10px;
-    border-radius: 8px;
-    margin: 12px 0;
-    font-family: monospace;
-  }
-
-  .qr-img-wrap {
-    margin: 14px auto;
-    padding: 12px;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    display: inline-block;
-  }
-
-  .modal-btns {
-    display: flex;
-    gap: 10px;
-    margin-top: 14px;
-  }
-
-  .modal-btns button {
-    flex: 1;
-    padding: 10px;
-    border-radius: 10px;
-    border: none;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .btn-copy {
-    background: var(--primary);
-    color: #fff;
-  }
-
-  .btn-close-modal {
-    background: #e2e8f0;
-    color: var(--text-main);
-  }
-
-  footer.site-footer {
-    text-align: center;
-    padding: 24px 16px;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    border-top: 1px solid var(--border);
-    background: #fff;
-  }
-</style>
+<link rel="stylesheet" href="assets/portal.css">
 </head>
 <body>
 
 <header class="hero">
   <div class="school-pill">國立新竹科學園區實驗高級中等學校｜廖祐梓組長</div>
   <h1 class="hero-title">數位教學與校務簡報資源中心</h1>
-  <p class="hero-subtitle">整合資訊科技課程教材、實作講義與校內系統操作說明，支援課堂投影及師生手機掃描即時查閱。</p>
+  <p class="hero-subtitle">整合程式設計基礎、進階演算法課程教材與校內系統操作說明，支援課堂投影及師生手機掃描即時查閱。</p>
 </header>
 
 <main class="container">
@@ -504,15 +31,16 @@
       </div>
     </div>
 
-    <!-- 次分類標籤（可依你的授課科目或年級自由增減） -->
+    <!-- 次分類標籤 -->
     <div class="sub-tags-row" id="subTagsRow">
-      <span class="sub-label">主題標籤：</span>
+      <span class="sub-label">課程與主題：</span>
       <button class="tag-pill active" data-tag="all" onclick="setTag('all', this)">全部</button>
-      <button class="tag-pill" data-tag="程式設計" onclick="setTag('程式設計', this)">程式設計</button>
-      <button class="tag-pill" data-tag="AI與資訊科學" onclick="setTag('AI與資訊科學', this)">AI與資訊科學</button>
-      <button class="tag-pill" data-tag="網路與資安" onclick="setTag('網路與資安', this)">網路與資安</button>
+      <button class="tag-pill" data-tag="程式設計基礎" onclick="setTag('程式設計基礎', this)">程式設計基礎</button>
+      <button class="tag-pill" data-tag="進階程式設計" onclick="setTag('進階程式設計', this)">進階程式設計</button>
+      <button class="tag-pill" data-tag="資料結構" onclick="setTag('資料結構', this)">資料結構</button>
+      <button class="tag-pill" data-tag="演算法" onclick="setTag('演算法', this)">演算法</button>
       <button class="tag-pill" data-tag="學習歷程" onclick="setTag('學習歷程', this)">學習歷程</button>
-      <button class="tag-pill" data-tag="系統指引" onclick="setTag('系統指引', this)">系統指引</button>
+      <button class="tag-pill" data-tag="公版母版" onclick="setTag('公版母版', this)">公版母版</button>
     </div>
   </div>
 
@@ -523,83 +51,315 @@
   <!-- 簡報卡片列表 -->
   <section class="slides-grid" id="slidesGrid">
 
-    <!-- 【教學類卡片 1】範例：程式設計單元 -->
-    <article class="slide-card" data-domain="teaching" data-tags="程式設計">
+    <!-- =========================================================
+         【程式設計基礎】teaching/programming-basic/ (6 份)
+         ========================================================= -->
+    <article class="slide-card" data-domain="teaching" data-tags="程式設計基礎">
       <div>
         <div class="card-top">
-          <span class="cat-badge teaching">課堂教學｜程式設計</span>
-          <span class="card-meta">高一資訊科技｜範例</span>
+          <span class="cat-badge teaching">程式設計基礎｜Part 1</span>
+          <span class="card-meta">C++ 基礎語法</span>
         </div>
-        <h2 class="card-title">CH1 演算法思維與 Python 基礎語法</h2>
-        <p class="card-desc">介紹流程圖設計、變數與資料型態、條件判斷與迴圈結構，內含課堂隨堂練習與程式執行邏輯圖解。（請替換為實際教學簡報路徑）</p>
+        <h2 class="card-title">C++ 程式設計基礎（一）：環境建置、變數與輸入輸出</h2>
+        <p class="card-desc">認識 C++ 程式架構、基本資料型態、變數宣告與 <code>cin</code> / <code>cout</code> 標準輸入輸出操作。</p>
       </div>
       <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/python-ch1/index.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('CH1 演算法思維與 Python 基礎語法', 'teaching/python-ch1/index.html')">📱 分享</button>
+        <a class="btn-open teach-btn" href="teaching/programming-basic/cpp-part1-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('C++ 程式設計基礎（一）', 'teaching/programming-basic/cpp-part1-slides.html')">📱 分享</button>
       </div>
     </article>
 
-    <!-- 【教學類卡片 2】範例：AI 與資訊科學 -->
-    <article class="slide-card" data-domain="teaching" data-tags="AI與資訊科學">
+    <article class="slide-card" data-domain="teaching" data-tags="程式設計基礎">
       <div>
         <div class="card-top">
-          <span class="cat-badge teaching">課堂教學｜AI與資訊科學</span>
-          <span class="card-meta">多元選修｜範例</span>
+          <span class="cat-badge teaching">程式設計基礎｜Part 2</span>
+          <span class="card-meta">C++ 流程控制</span>
         </div>
-        <h2 class="card-title">生成式 AI 原理與提示工程（Prompt Engineering）實務</h2>
-        <p class="card-desc">解析大型語言模型運作概念、結構化提問技巧、AI 倫理與學習歷程專題探究應用案例。（請替換為實際教學簡報路徑）</p>
+        <h2 class="card-title">C++ 程式設計基礎（二）：條件判斷與迴圈結構</h2>
+        <p class="card-desc">掌握 <code>if-else</code> 邏輯判斷、巢狀分支以及 <code>for</code> / <code>while</code> 迴圈重複結構與實戰練習。</p>
       </div>
       <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/ai-prompt/index.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('生成式 AI 原理與提示工程實務', 'teaching/ai-prompt/index.html')">📱 分享</button>
+        <a class="btn-open teach-btn" href="teaching/programming-basic/cpp-part2-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('C++ 程式設計基礎（二）', 'teaching/programming-basic/cpp-part2-slides.html')">📱 分享</button>
       </div>
     </article>
 
-    <!-- 【教學類卡片 3】範例：網路與資安 -->
-    <article class="slide-card" data-domain="teaching" data-tags="網路與資安">
+    <article class="slide-card" data-domain="teaching" data-tags="程式設計基礎">
       <div>
         <div class="card-top">
-          <span class="cat-badge teaching">課堂教學｜網路與資安</span>
-          <span class="card-meta">高一資訊科技｜範例</span>
+          <span class="cat-badge teaching">程式設計基礎｜陣列</span>
+          <span class="card-meta">C++ 陣列應用</span>
         </div>
-        <h2 class="card-title">網際網路運作原理與資訊安全防護</h2>
-        <p class="card-desc">從 IP 位址、DNS 解析、HTTPS 加密連線到常見社交工程與帳號安全防護實務演練。（請替換為實際教學簡報路徑）</p>
+        <h2 class="card-title">C++ 陣列（Array）：一維與二維陣列實務</h2>
+        <p class="card-desc">學習連續記憶體空間配置、陣列索引走訪、二維矩陣操作與常見資料統計題型。</p>
       </div>
       <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/network-security/index.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('網際網路運作原理與資訊安全防護', 'teaching/network-security/index.html')">📱 分享</button>
+        <a class="btn-open teach-btn" href="teaching/programming-basic/cpp-array-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('C++ 陣列（Array）', 'teaching/programming-basic/cpp-array-slides.html')">📱 分享</button>
       </div>
     </article>
 
-    <!-- 【行政宣導卡片 1】學習歷程檔案平台學生端使用說明 -->
-    <article class="slide-card" data-domain="admin" data-tags="學習歷程,系統指引">
+    <article class="slide-card" data-domain="teaching" data-tags="程式設計基礎">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">程式設計基礎｜函式</span>
+          <span class="card-meta">C++ 模組化設計</span>
+        </div>
+        <h2 class="card-title">C++ 函式（Function）：參數傳遞與變數作用域</h2>
+        <p class="card-desc">了解函式宣告與呼叫、傳值呼叫（Call by Value）與傳參考呼叫（Call by Reference）差異。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/programming-basic/cpp-function-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('C++ 函式（Function）', 'teaching/programming-basic/cpp-function-slides.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <article class="slide-card" data-domain="teaching" data-tags="程式設計基礎,演算法">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">程式設計基礎｜遞迴</span>
+          <span class="card-meta">C++ 遞迴思維</span>
+        </div>
+        <h2 class="card-title">C++ 遞迴（Recursion）：自我呼叫與終止條件</h2>
+        <p class="card-desc">拆解遞迴關係式與 Base Case 終止條件，透過階乘、費氏數列與河內塔建立問題拆解思維。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/programming-basic/cpp-recursive-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('C++ 遞迴（Recursion）', 'teaching/programming-basic/cpp-recursive-slides.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <article class="slide-card" data-domain="teaching" data-tags="程式設計基礎,資料結構">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">程式設計基礎｜STL</span>
+          <span class="card-meta">C++ 標準模板庫</span>
+        </div>
+        <h2 class="card-title">C++ STL 標準模板庫與 <code>vector</code> 動態陣列</h2>
+        <p class="card-desc">掌握 <code>vector</code> 動態擴充、迭代器操作以及 <code>sort()</code> 等常用 STL 演算法函式。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/programming-basic/cpp-STL-and-vector-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('C++ STL 與 vector 動態陣列', 'teaching/programming-basic/cpp-STL-and-vector-slides.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <!-- =========================================================
+         【進階程式設計】teaching/advanced-programming/ (Unit 1 ~ 10)
+         ========================================================= -->
+    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">進階程式設計｜單元一</span>
+          <span class="card-meta">指標基礎</span>
+        </div>
+        <h2 class="card-title">單元一：指標基礎（Pointer）</h2>
+        <p class="card-desc">理解記憶體位址概念、取址運算子 <code>&amp;</code>、間接取值運算子 <code>*</code> 與指標變數操作。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit1-pointer-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('單元一：指標基礎（Pointer）', 'teaching/advanced-programming/unit1-pointer-slides.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">進階程式設計｜單元二</span>
+          <span class="card-meta">指標與函式</span>
+        </div>
+        <h2 class="card-title">單元二：指標與函式（Pointer &amp; Function）</h2>
+        <p class="card-desc">掌握傳址呼叫（Call by Address）、指標與一維陣列的等價關係以及函式回傳指標技巧。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit2-pointer-and-function-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('單元二：指標與函式', 'teaching/advanced-programming/unit2-pointer-and-function-slides.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">進階程式設計｜單元三</span>
+          <span class="card-meta">動態記憶體</span>
+        </div>
+        <h2 class="card-title">單元三：動態記憶體配置（Dynamic Memory Allocation）</h2>
+        <p class="card-desc">區分 Stack 與 Heap 記憶體配置，熟悉 <code>new</code> / <code>delete</code> 動態配置與避免記憶體洩漏（Memory Leak）。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit3-dynamic-memory-allocate-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('單元三：動態記憶體配置', 'teaching/advanced-programming/unit3-dynamic-memory-allocate-slides.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計,資料結構">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">進階程式設計｜單元四</span>
+          <span class="card-meta">結構體與指標</span>
+        </div>
+        <h2 class="card-title">單元四：結構體與指標（Struct &amp; Pointer）</h2>
+        <p class="card-desc">結合自訂資料結構 <code>struct</code> 與指標，使用箭頭運算子 <code>-&gt;</code> 存取節點成員，為鏈結串列打下基礎。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit4-struct-and-pointer-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('單元四：結構體與指標', 'teaching/advanced-programming/unit4-struct-and-pointer-slides.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計,資料結構">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">進階程式設計｜單元五</span>
+          <span class="card-meta">資料結構</span>
+        </div>
+        <h2 class="card-title">單元五：鏈結串列（Linked List）</h2>
+        <p class="card-desc">實作單向鏈結串列節點建立、走訪、頭尾插入與刪除操作，比較與陣列的效能差異。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit5-linked-list-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('單元五：鏈結串列（Linked List）', 'teaching/advanced-programming/unit5-linked-list-slides.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計,資料結構">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">進階程式設計｜單元六</span>
+          <span class="card-meta">資料結構</span>
+        </div>
+        <h2 class="card-title">單元六：堆疊（Stack）</h2>
+        <p class="card-desc">掌握後進先出（LIFO）特性、<code>push</code> / <code>pop</code> 操作實作，以及括號配對與後序式求值應用。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit6-stack-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('單元六：堆疊（Stack）', 'teaching/advanced-programming/unit6-stack-slides.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計,資料結構">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">進階程式設計｜單元七</span>
+          <span class="card-meta">資料結構</span>
+        </div>
+        <h2 class="card-title">單元七：佇列（Queue）</h2>
+        <p class="card-desc">理解先進先出（FIFO）運作原理、環狀佇列實作與廣度優先搜尋（BFS）排程應用。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit7-queue-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('單元七：佇列（Queue）', 'teaching/advanced-programming/unit7-queue-slides.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計,資料結構">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">進階程式設計｜單元八</span>
+          <span class="card-meta">樹狀資料結構</span>
+        </div>
+        <h2 class="card-title">單元八：二元樹（Binary Tree）</h2>
+        <p class="card-desc">認識樹狀結構專有名詞、二元樹陣列與指標表示法，以及前序、中序、後序三種遞迴走訪。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit8-binary-tree-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('單元八：二元樹（Binary Tree）', 'teaching/advanced-programming/unit8-binary-tree-slides.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計,演算法">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">進階程式設計｜單元九</span>
+          <span class="card-meta">演算法策略</span>
+        </div>
+        <h2 class="card-title">單元九：貪心演算法（Greedy Algorithm）</h2>
+        <p class="card-desc">探討局部最佳解策略、貪心選擇性質，並透過找零錢問題與單一機器工作排程甘特圖驗證適用限制。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit9-greedy-algorithm-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('單元九：貪心演算法（Greedy Algorithm）', 'teaching/advanced-programming/unit9-greedy-algorithm-slides.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計,演算法">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">進階程式設計｜單元十</span>
+          <span class="card-meta">演算法策略</span>
+        </div>
+        <h2 class="card-title">單元十：分而治之演算法（Divide and Conquer）</h2>
+        <p class="card-desc">拆解分解、解決、合併三步驟，透過貼 L 形瓷磚幾何拆解與合併排序（Merge Sort）互動模擬器實作 O(n log n) 排序。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit10-divide-and-conquer-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('單元十：分而治之演算法（Divide and Conquer）', 'teaching/advanced-programming/unit10-divide-and-conquer-slides.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <!-- =========================================================
+         【行政與學生宣導】admin/E-portfolio/
+         ========================================================= -->
+    <article class="slide-card" data-domain="admin" data-tags="學習歷程">
       <div>
         <div class="card-top">
           <span class="cat-badge">行政宣導｜學習歷程</span>
-          <span class="card-meta">共 12 頁｜含互動流程</span>
+          <span class="card-meta">學生端操作指引</span>
         </div>
         <h2 class="card-title">學習歷程檔案平台｜學生端使用說明</h2>
         <p class="card-desc">完整介紹校網與 1Campus 登入路徑、檔案櫃功能、課程學習成果與多元表現流程、上傳規格限制及學年重要期程。</p>
       </div>
       <div class="card-actions">
-        <a class="btn-open" href="admin/e-portfolio/index.html">開啟簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('學習歷程檔案平台｜學生端使用說明', 'admin/e-portfolio/index.html')">📱 分享</button>
+        <a class="btn-open" href="admin/E-portfolio/index.html">開啟簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('學習歷程檔案平台｜學生端使用說明', 'admin/E-portfolio/index.html')">📱 分享</button>
       </div>
     </article>
 
-    <!-- 【公版資源卡片】通用簡報母版 -->
-    <article class="slide-card" data-domain="template" data-tags="系統指引">
+    <!-- =========================================================
+         【公版母版】根目錄 template 系列
+         ========================================================= -->
+    <article class="slide-card" data-domain="template" data-tags="公版母版,進階程式設計,程式設計基礎">
       <div>
         <div class="card-top">
-          <span class="cat-badge slate">公版資源</span>
-          <span class="card-meta">備課與製作專用</span>
+          <span class="cat-badge slate">公版母版｜教學專用</span>
+          <span class="card-meta">teaching-template.html</span>
         </div>
-        <h2 class="card-title">HTML 互動簡報通用母版（Template）</h2>
-        <p class="card-desc">內建封面、大圖截圖放大框、互動式流程圖、重點卡片、時程表與雙欄對照版型，供製作新教學或宣導簡報時複製套用。</p>
+        <h2 class="card-title">課堂教學簡報專用母版（Teaching Template）</h2>
+        <p class="card-desc">內建程式碼視窗與一鍵複製、隨堂快問快答互動檢測、課堂實作計時器及雙欄比較版型，供備課製作新單元時套用。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open" href="teaching-template.html" style="background:#475569;">檢視母版 →</a>
+        <button class="btn-qr" onclick="openShareModal('課堂教學簡報專用母版', 'teaching-template.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <article class="slide-card" data-domain="template" data-tags="公版母版,學習歷程">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge slate">公版母版｜行政專用</span>
+          <span class="card-meta">admin-template.html</span>
+        </div>
+        <h2 class="card-title">行政與校務宣導專用母版（Admin Template）</h2>
+        <p class="card-desc">專為校內系統操作說明、學生宣導與研習簡報設計，內建大圖截圖燈箱放大框、步驟流程圖與重要時程表。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open" href="admin-template.html" style="background:#475569;">檢視母版 →</a>
+        <button class="btn-qr" onclick="openShareModal('行政與校務宣導專用母版', 'admin-template.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <article class="slide-card" data-domain="template" data-tags="公版母版">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge slate">公版母版｜基礎通用</span>
+          <span class="card-meta">template.html</span>
+        </div>
+        <h2 class="card-title">HTML 互動簡報通用基礎母版（Base Template）</h2>
+        <p class="card-desc">串接 <code>assets/slide-theme.css</code> 與 <code>assets/slide-engine.js</code> 的最精簡骨架頁面，支援多主題色一鍵切換。</p>
       </div>
       <div class="card-actions">
         <a class="btn-open" href="template.html" style="background:#475569;">檢視母版 →</a>
-        <button class="btn-qr" onclick="openShareModal('HTML 互動簡報通用母版', 'template.html')">📱 分享</button>
+        <button class="btn-qr" onclick="openShareModal('HTML 互動簡報通用基礎母版', 'template.html')">📱 分享</button>
       </div>
     </article>
 
@@ -630,80 +390,6 @@
   國立新竹科學園區實驗高級中等學校 教務處資訊組 ｜ 數位教學與校務簡報平台
 </footer>
 
-<script>
-  let currentDomain = 'all';
-  let currentTag = 'all';
-
-  function setDomain(domain, btn) {
-    currentDomain = domain;
-    document.querySelectorAll('.domain-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    filterCards();
-  }
-
-  function setTag(tag, btn) {
-    currentTag = tag;
-    document.querySelectorAll('.tag-pill').forEach(t => t.classList.remove('active'));
-    btn.classList.add('active');
-    filterCards();
-  }
-
-  function filterCards() {
-    const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
-    const cards = document.querySelectorAll('.slide-card');
-    let visibleCount = 0;
-
-    cards.forEach(card => {
-      const domain = card.getAttribute('data-domain');
-      const tags = (card.getAttribute('data-tags') || '').split(',');
-      const text = card.innerText.toLowerCase();
-
-      const matchDomain = (currentDomain === 'all') || (domain === currentDomain);
-      const matchTag = (currentTag === 'all') || tags.includes(currentTag);
-      const matchText = !keyword || text.includes(keyword);
-
-      if (matchDomain && matchTag && matchText) {
-        card.classList.remove('hidden');
-        visibleCount++;
-      } else {
-        card.classList.add('hidden');
-      }
-    });
-
-    document.getElementById('sectionStatus').textContent = `共顯示 ${visibleCount} 份簡報資源`;
-    document.getElementById('emptyState').style.display = visibleCount === 0 ? 'block' : 'none';
-  }
-
-  // 動態產生完整網址與 QR Code
-  let currentShareUrl = '';
-
-  function openShareModal(title, relativePath) {
-    const fullUrl = new URL(relativePath, window.location.href).href;
-    currentShareUrl = fullUrl;
-
-    document.getElementById('modalTitle').textContent = title;
-    document.getElementById('modalUrl').textContent = fullUrl;
-    document.getElementById('qrImage').src =
-      'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(fullUrl);
-    document.getElementById('btnCopy').textContent = '複製網址';
-    document.getElementById('shareModal').classList.add('open');
-  }
-
-  function closeShareModal(e) {
-    if (!e || e.target.id === 'shareModal') {
-      document.getElementById('shareModal').classList.remove('open');
-    }
-  }
-
-  function copyShareUrl() {
-    navigator.clipboard.writeText(currentShareUrl).then(() => {
-      const btn = document.getElementById('btnCopy');
-      btn.textContent = '✅ 已複製！';
-      setTimeout(() => { btn.textContent = '複製網址'; }, 2000);
-    });
-  }
-
-  filterCards();
-</script>
+<script src="assets/portal.js"></script>
 </body>
 </html>
