@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>課堂教學簡報通用母版｜國立新竹科學園區實驗高級中等學校</title>
+<style>
+  /* =========================================================
+     【1. 課程主題色切換區】
+     製作新簡報時，只需在 <body> 標籤加上對應的 class 即可一鍵換色：
+     - class="theme-cpp"   : C++ 程式設計基礎（經典深藍）
+     - class="theme-algo"  : 進階程式設計／演算法（資訊科技紫）
+     - class="theme-game"  : 數位遊戲實作專題（互動青綠）
+     - class="theme-darts" : 基礎軟式飛鏢（活力競技橘紅）
+     ========================================================= */
+  :root {
+    --primary: #1a4b84;
+    --primary-light: #2b6cb0;
+    --primary-bg: #eef4fc;
+    --accent: #0d9488;
+    --accent-bg: #ccfbf1;
+    --warn: #d97706;
+    --warn-bg: #fef3c7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --bg-canvas: #f1f5f9;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --cover-grad: linear-gradient(135deg, #0f294a 0%, #1a4b84 55%, #0284c7 100%);
+    --shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+    --radius: 18px;
+    --transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body.theme-algo {
+    --primary: #5b21b6;
+    --primary-light: #7c3aed;
+    --primary-bg: #f3e8ff;
+    --accent: #2563eb;
+    --accent-bg: #dbeafe;
+    --cover-grad: linear-gradient(135deg, #2e1065 0%, #5b21b6 55%, #7c3aed 100%);
+  }
+
+  body.theme-game {
+    --primary: #0f766e;
+    --primary-light: #0d9488;
+    --primary-bg: #ccfbf1;
+    --accent: #0284c7;
+    --accent-bg: #e0f2fe;
+    --cover-grad: linear-gradient(135deg, #042f2e 0%, #0f766e 55%, #059669 100%);
+  }
+
+  body.theme-darts {
+    --primary: #c2410c;
+    --primary-light: #ea580c;
+    --primary-bg: #ffedd5;
+    --accent: #b91c1c;
+    --accent-bg: #fee2e2;
+    --cover-grad: linear-gradient(135deg, #431407 0%, #9a3412 52%, #ea580c 100%);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: var(--bg-canvas);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Top Header Bar */
+  header.topbar {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.82rem;
+    padding: 5px 12px;
+    border-radius: 99px;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+  }
+
+  .brand-title {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--text-main);
+  }
+
+  .controls-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Theme Switcher Pills (母版預覽專用，實際上課亦可快速切換科別色系) */
+  .theme-select {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .btn-icon {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: var(--transition);
+  }
+
+  .btn-icon:hover {
+    background: var(--primary-bg);
+    border-color: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .btn-icon.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Progress Bar */
+  .progress-track {
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 10%;
+    transition: width 0.35s ease, background 0.35s ease;
+  }
+
+  /* Main Presentation Stage */
+  main.stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px 88px;
+  }
+
+  .slides-wrapper {
+    width: 100%;
+    max-width: 1080px;
+    position: relative;
+  }
+
+  .slide {
+    display: none;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 36px 44px;
+    min-height: 590px;
+    animation: slideEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  @keyframes slideEnter {
+    from { opacity: 0; transform: translateY(14px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Overview Mode */
+  body.overview-mode main.stage { align-items: flex-start; }
+  body.overview-mode .slides-wrapper {
+    max-width: 1220px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+    gap: 24px;
+  }
+  body.overview-mode .slide {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 400px;
+    padding: 24px 28px;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  body.overview-mode .slide:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-light);
+  }
+  body.overview-mode .bottom-nav { display: none; }
+
+  /* Slide Header & Footer */
+  .slide-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--primary-bg);
+  }
+
+  .slide-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-bg);
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+
+  .slide-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.4px;
+    margin-top: 8px;
+  }
+
+  .slide-footer {
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* =========================================================
+     版型 1：課程封面 (Slide Cover)
+     ========================================================= */
+  .slide-cover {
+    background: var(--cover-grad);
+    color: #fff;
+    justify-content: center !important;
+    text-align: center;
+    border: none;
+  }
+
+  .cover-pill {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    padding: 7px 20px;
+    border-radius: 99px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .cover-main-title {
+    font-size: 2.9rem;
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .cover-sub-title {
+    font-size: 1.45rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 34px;
+  }
+
+  .cover-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(15, 23, 42, 0.32);
+    padding: 12px 26px;
+    border-radius: 14px;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .cover-start-btn {
+    margin-top: 30px;
+    background: #ffffff;
+    color: var(--primary);
+    border: none;
+    padding: 13px 32px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    border-radius: 99px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transition: var(--transition);
+  }
+
+  .cover-start-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+  }
+
+  /* =========================================================
+     版型 2：學習目標與概念導讀 (Objectives & Key Concepts)
+     ========================================================= */
+  .goal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 8px;
+  }
+
+  .goal-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--primary);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .goal-num {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-bg);
+    padding: 3px 10px;
+    border-radius: 99px;
+    align-self: flex-start;
+  }
+
+  .goal-card h3 {
+    font-size: 1.15rem;
+    color: var(--text-main);
+  }
+
+  .goal-card p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .callout-box {
+    margin-top: 18px;
+    background: var(--primary-bg);
+    border-left: 5px solid var(--primary);
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--text-main);
+  }
+
+  /* =========================================================
+     版型 3：程式碼實作與執行結果雙欄 (Code + Output — C++ / 演算法 / 遊戲專題)
+     ========================================================= */
+  .code-split {
+    display: grid;
+    grid-template-columns: 1.35fr 0.95fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .code-window {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  }
+
+  .code-topbar {
+    background: #1e293b;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #334155;
+  }
+
+  .window-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    font-family: monospace;
+  }
+
+  .dot-r { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; }
+  .dot-y { width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; }
+  .dot-g { width: 10px; height: 10px; border-radius: 50%; background: #10b981; }
+
+  .btn-copy-code {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .btn-copy-code:hover {
+    background: var(--primary-light);
+  }
+
+  pre.code-body {
+    padding: 16px 18px;
+    font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    overflow-x: auto;
+    tab-size: 4;
+  }
+
+  /* 簡易語法著色 class */
+  .kw { color: #c084fc; font-weight: 600; }   /* 關鍵字 int, for, if, return */
+  .inc { color: #38bdf8; }                    /* #include, using */
+  .str { color: #4ade80; }                    /* 字串 */
+  .num { color: #fb923c; }                    /* 數字 */
+  .cmt { color: #64748b; font-style: italic; }/* 註解 */
+
+  .side-explain {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .console-box {
+    background: #1e293b;
+    color: #a7f3d0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-family: monospace;
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .console-label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .note-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  /* =========================================================
+     版型 4：互動式步驟與演算法追蹤 (Interactive Step-by-Step)
+     ========================================================= */
+  .stepper-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .step-tab {
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .step-tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .stepper-panel {
+    display: none;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    animation: fadeOnly 0.25s ease;
+  }
+
+  .stepper-panel.active {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  @keyframes fadeOnly {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .visual-diagram {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .array-cells {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 14px 0;
+  }
+
+  .cell {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    background: #fff;
+  }
+
+  .cell.highlight {
+    background: var(--primary-bg);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .cell.sorted {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: #0f766e;
+  }
+
+  .cell small {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* =========================================================
+     版型 5：大圖示範與實作畫面框 (Diagram / Game / Darts Posture)
+     ========================================================= */
+  .media-layout {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .screenshot-frame {
+    position: relative;
+    width: 100%;
+    min-height: 330px;
+    background: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .screenshot-frame.has-image {
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+
+  .screenshot-frame.has-image .placeholder-guide { display: none; }
+
+  .screenshot-img {
+    display: none;
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    cursor: zoom-in;
+  }
+
+  .screenshot-frame.has-image .screenshot-img { display: block; }
+
+  .placeholder-guide {
+    text-align: center;
+    padding: 24px;
+    color: var(--text-muted);
+  }
+
+  .checklist-panel {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .check-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  /* =========================================================
+     版型 6：雙欄對照 / 遊戲邏輯 / 飛鏢規則與安全規範
+     ========================================================= */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .compare-box {
+    border-radius: 14px;
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+  }
+
+  .compare-box.good {
+    background: #f0fdf4;
+    border-color: #86efac;
+  }
+
+  .compare-box.bad {
+    background: #fff1f2;
+    border-color: #fda4af;
+  }
+
+  .compare-box h3 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .compare-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .compare-list li {
+    background: #fff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  /* =========================================================
+     版型 7：隨堂互動測驗 (Quick Quiz — 支援即時作答與解析)
+     ========================================================= */
+  .quiz-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+  }
+
+  .quiz-question {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .quiz-opt {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text-main);
+  }
+
+  .quiz-opt:hover {
+    border-color: var(--primary-light);
+    background: var(--primary-bg);
+  }
+
+  .quiz-opt.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+  }
+
+  .quiz-opt.wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #7f1d1d;
+  }
+
+  .quiz-feedback {
+    display: none;
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  /* =========================================================
+     版型 8：課堂實作任務與挑戰 (Hands-on Lab / 實作規格)
+     ========================================================= */
+  .lab-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .lab-table th {
+    background: var(--primary);
+    color: #fff;
+    text-align: left;
+    padding: 11px 16px;
+  }
+
+  .lab-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+    line-height: 1.5;
+  }
+
+  .lab-table tr:nth-child(even) td { background: #f8fafc; }
+
+  .level-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .lvl-basic { background: #dcfce7; color: #166534; }
+  .lvl-adv   { background: #fef3c7; color: #92400e; }
+  .lvl-boss  { background: #fee2e2; color: #991b1b; }
+
+  /* =========================================================
+     課堂計時器浮動工具 (Classroom Timer Widget)
+     ========================================================= */
+  .timer-widget {
+    display: none;
+    position: fixed;
+    top: 66px;
+    right: 22px;
+    background: #0f172a;
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.28);
+    z-index: 150;
+    text-align: center;
+    min-width: 210px;
+  }
+
+  .timer-widget.open { display: block; }
+
+  .timer-display {
+    font-family: monospace;
+    font-size: 2.1rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin: 6px 0 10px;
+    color: #38bdf8;
+  }
+
+  .timer-btns {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .timer-btns button {
+    background: rgba(255,255,255,0.14);
+    border: none;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .timer-btns button:hover { background: var(--primary-light); }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.88);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 12px; background: #fff; }
+
+  /* Bottom Navigation */
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px);
+    padding: 8px 16px;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    z-index: 100;
+    color: #fff;
+  }
+
+  .nav-btn {
+    background: rgba(255,255,255,0.14);
+    border: none;
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+  }
+
+  .nav-btn:hover:not(:disabled) { background: var(--primary-light); }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .dots-container { display: flex; gap: 6px; }
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .nav-dot.active { width: 22px; border-radius: 99px; background: #38bdf8; }
+
+  .page-counter {
+    font-size: 0.84rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    min-width: 52px;
+    text-align: center;
+  }
+
+  @media (max-width: 860px) {
+    .slide { padding: 24px 20px; min-height: auto; }
+    .cover-main-title { font-size: 2rem; }
+    .goal-grid, .code-split, .stepper-panel.active, .media-layout, .compare-grid, .quiz-options {
+      grid-template-columns: 1fr;
+    }
+    body.overview-mode .slides-wrapper { grid-template-columns: 1fr; }
+  }
+
+  /* =========================================================
+     【1920x1080 寬螢幕教室投影最佳化】
+     ========================================================= */
+  @media (min-width: 1440px) {
+    html {
+      font-size: 19px; /* 放大全站 rem 基準，讓後排學生也能看清楚 */
+    }
+  }
+
+  header.topbar {
+    padding: 6px 24px;
+  }
+
+  main.stage {
+    padding: 12px 24px 58px;
+    align-items: stretch;
+  }
+
+  .slides-wrapper {
+    width: 96vw;
+    max-width: 1760px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide {
+    flex: 1;
+    width: 100%;
+    min-height: calc(100vh - 112px);
+    padding: 28px 44px;
+  }
+
+  .slide-header {
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+  }
+
+  .slide-title {
+    font-size: 1.85rem;
+  }
+
+  pre.code-body {
+    font-size: 1.02rem;
+    line-height: 1.65;
+    padding: 18px 22px;
+  }
+
+  .console-box {
+    font-size: 0.98rem;
+  }
+
+  .note-card, .goal-card p, .compare-list li, .lab-table, .quiz-opt {
+    font-size: 1rem;
+  }
+
+  .slide-footer {
+    margin-top: 14px;
+    padding-top: 8px;
+  }
+
+  nav.bottom-nav {
+    bottom: 10px;
+    padding: 6px 14px;
+  }
+
+  body.overview-mode .slides-wrapper {
+    max-width: 1760px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  }
+  body.overview-mode .slide {
+    min-height: 380px;
+  }
+
+</style>
+</head>
+<body class="theme-cpp">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge" id="courseBadge">C++ 程式設計基礎</span>
+    <span class="brand-title">課堂教學簡報通用母版（含 8 種常用教學版型）</span>
+  </div>
+  <div class="controls-top">
+    <select class="theme-select" id="themeSelect" onchange="switchTheme(this.value)" title="預覽各課程主題色">
+      <option value="theme-cpp">🔵 主題：C++ 程式設計基礎</option>
+      <option value="theme-algo">🟣 主題：進階演算法與資料結構</option>
+      <option value="theme-game">🟢 主題：數位遊戲實作專題</option>
+      <option value="theme-darts">🟠 主題：基礎軟式飛鏢</option>
+    </select>
+    <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
+      <span>⏱️</span> 計時器
+    </button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
+      <span>📑</span> 總覽
+    </button>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
+      <span>⛶</span> 全螢幕
+    </button>
+  </div>
+</header>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- 課堂實作計時器小工具 -->
+<div class="timer-widget" id="timerWidget">
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習／分組計時器</div>
+  <div class="timer-display" id="timerDisplay">05:00</div>
+  <div class="timer-btns">
+    <button onclick="setTimer(300)">5分</button>
+    <button onclick="setTimer(600)">10分</button>
+    <button onclick="startStopTimer()" id="timerToggleBtn">開始</button>
+    <button onclick="resetTimer()">重設</button>
+  </div>
+</div>
+
+<main class="stage">
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- =========================================================
+         Slide 1：版型 1 — 課程單元封面
+         ========================================================= -->
+    <section class="slide slide-cover active" data-index="0">
+      <div>
+        <div class="cover-pill">國立新竹科學園區實驗高級中等學校｜課程講義</div>
+        <h1 class="cover-main-title">CH03 迴圈結構與陣列基礎</h1>
+        <div class="cover-sub-title">C++ 程式設計基礎｜單元教學簡報</div>
+        <div class="cover-meta">
+          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>｜</span>
+          <span>📅 適用班級：高一資訊科技</span>
+        </div>
+        <div>
+          <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 2：版型 2 — 本節學習目標與核心概念（三欄卡片）
+         ========================================================= -->
+    <section class="slide" data-index="1">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">LAYOUT 01｜學習目標與核心概念</span>
+            <h2 class="slide-title">本節學習目標（適用所有課程開場）</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid">
+          <div class="goal-card">
+            <span class="goal-num">目標 01｜觀念理解</span>
+            <h3>理解核心原理與運作邏輯</h3>
+            <p>例如：理解 <code>for</code> 與 <code>while</code> 迴圈的執行條件（C++）、或理解 01 賽制扣分規則（軟式飛鏢）。</p>
+          </div>
+          <div class="goal-card">
+            <span class="goal-num">目標 02｜技巧實作</span>
+            <h3>掌握標準操作與撰寫步驟</h3>
+            <p>例如：能使用一維陣列儲存多筆資料（C++）、或完成站姿、握鏢與瞄準三階段動作（飛鏢）。</p>
+          </div>
+          <div class="goal-card">
+            <span class="goal-num">目標 03｜專題應用</span>
+            <h3>解決真實問題與除錯優化</h3>
+            <p>例如：設計遊戲角色血量扣減迴圈（遊戲專題）、或分析時間複雜度瓶頸（演算法）。</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          💡 <strong>課前暖身提問（Hook）：</strong>如果班上有 35 位同學，要計算所有人的段考平均並找出最高分，難道要宣告 35 個變數 <code>score1, score2 ... score35</code> 嗎？
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>版型說明：三欄重點卡片，適合單元開場、動作三要素、遊戲三大系統介紹</span>
+        <span>第 2 頁 / 共 9 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 3：版型 3 — 程式碼實作與執行結果雙欄（C++ / 演算法 / 遊戲）
+         ========================================================= -->
+    <section class="slide" data-index="2">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">LAYOUT 02｜程式碼實作（支援一鍵複製）</span>
+            <h2 class="slide-title">範例程式：使用陣列與迴圈計算平均</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">main.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> scores[<span class="num">5</span>] = {<span class="num">85</span>, <span class="num">92</span>, <span class="num">78</span>, <span class="num">96</span>, <span class="num">88</span>};
+    <span class="kw">int</span> sum = <span class="num">0</span>;
+
+    <span class="cmt">// 透過索引值 0 ~ 4 依序走訪陣列</span>
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++) {
+        sum += scores[i];
+    }
+
+    cout &lt;&lt; <span class="str">"總分："</span> &lt;&lt; sum &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"平均："</span> &lt;&lt; (<span class="kw">double</span>)sum / <span class="num">5</span> &lt;&lt; endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="console-box">
+              <span class="console-label">▶ 執行結果 (Console Output)</span>
+              總分：439<br>
+              平均：87.8
+            </div>
+            <div class="note-card">
+              <strong>🔍 程式重點解析：</strong>
+              <ul style="margin-left:18px; margin-top:6px;">
+                <li><strong>索引從 0 開始：</strong>長度為 5 的陣列，合法索引為 <code>0</code> 到 <code>4</code>。</li>
+                <li><strong>強制轉型：</strong><code>(double)sum / 5</code> 避免整數除法無條件捨去小數點。</li>
+                <li><strong>時間複雜度：</strong>走訪 $N$ 筆資料為 $O(N)$。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>版型說明：左程式碼、右執行結果與解析，學生可直接點右上角複製進 IDE 測試</span>
+        <span>第 3 頁 / 共 9 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 4：版型 4 — 互動式演算法／動作分解追蹤（Step-by-Step）
+         ========================================================= -->
+    <section class="slide" data-index="3">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">LAYOUT 03｜互動步驟分解（點擊切換）</span>
+            <h2 class="slide-title">演算法追蹤／技術動作四階段分解</h2>
+          </div>
+        </div>
+
+        <div class="stepper-tabs" id="stepperTabs">
+          <button class="step-tab active" onclick="showStep(0, this)">Step 1：初始狀態</button>
+          <button class="step-tab" onclick="showStep(1, this)">Step 2：第 1 輪比較與交換</button>
+          <button class="step-tab" onclick="showStep(2, this)">Step 3：第 2 輪比較與交換</button>
+          <button class="step-tab" onclick="showStep(3, this)">Step 4：完成排序</button>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="stepper-panel active" data-step="0">
+          <div class="visual-diagram">
+            <div style="font-weight:800; color:var(--text-muted);">未排序陣列（準備從頭兩兩比較）</div>
+            <div class="array-cells">
+              <div class="cell highlight">38<small>[0]</small></div>
+              <div class="cell highlight">15<small>[1]</small></div>
+              <div class="cell">42<small>[2]</small></div>
+              <div class="cell">9<small>[3]</small></div>
+            </div>
+            <div style="font-size:0.85rem; color:var(--primary); font-weight:700;">比較 index [0] 與 [1]：38 &gt; 15，需要交換！</div>
+          </div>
+          <div>
+            <h3 style="margin-bottom:8px;">📌 步驟說明（氣泡排序法範例）</h3>
+            <p style="line-height:1.65; font-size:0.95rem;">
+              每一輪從陣列最左側開始，相鄰兩個元素兩兩比較，若左邊大於右邊則交換位置。<br><br>
+              <em>（若是「軟式飛鏢」課程，此區塊亦可改為：Step 1 站姿與重心 → Step 2 握鏢方式 → Step 3 舉鏢瞄準 → Step 4 出鏢與跟進動作）</em>
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="stepper-panel" data-step="1">
+          <div class="visual-diagram">
+            <div style="font-weight:800; color:var(--text-muted);">第 1 輪結束，最大值 42 浮到最右側</div>
+            <div class="array-cells">
+              <div class="cell">15<small>[0]</small></div>
+              <div class="cell">38<small>[1]</small></div>
+              <div class="cell">9<small>[2]</small></div>
+              <div class="cell sorted">42<small>[3]</small></div>
+            </div>
+            <div style="font-size:0.85rem; color:#0f766e; font-weight:700;">元素 42 已就定位（綠色標示）</div>
+          </div>
+          <div>
+            <h3 style="margin-bottom:8px;">📌 第 1 輪結果</h3>
+            <p style="line-height:1.65; font-size:0.95rem;">
+              經過 3 次相鄰比較後，陣列中最大的數字 <code>42</code> 已經移動到最後一個位置，下一輪只需處理前 3 個元素即可。
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="stepper-panel" data-step="2">
+          <div class="visual-diagram">
+            <div style="font-weight:800; color:var(--text-muted);">第 2 輪結束，次大值 38 就定位</div>
+            <div class="array-cells">
+              <div class="cell">15<small>[0]</small></div>
+              <div class="cell">9<small>[1]</small></div>
+              <div class="cell sorted">38<small>[2]</small></div>
+              <div class="cell sorted">42<small>[3]</small></div>
+            </div>
+            <div style="font-size:0.85rem; color:#0f766e; font-weight:700;">元素 38、42 皆已完成排序</div>
+          </div>
+          <div>
+            <h3 style="margin-bottom:8px;">📌 第 2 輪結果</h3>
+            <p style="line-height:1.65; font-size:0.95rem;">
+              <code>38</code> 與 <code>9</code> 交換後抵達 index [2]，未排序區間縮小為前 2 個元素。
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="stepper-panel" data-step="3">
+          <div class="visual-diagram">
+            <div style="font-weight:800; color:var(--text-muted);">全部元素排序完成！</div>
+            <div class="array-cells">
+              <div class="cell sorted">9<small>[0]</small></div>
+              <div class="cell sorted">15<small>[1]</small></div>
+              <div class="cell sorted">38<small>[2]</small></div>
+              <div class="cell sorted">42<small>[3]</small></div>
+            </div>
+            <div style="font-size:0.85rem; color:#0f766e; font-weight:700;">時間複雜度：平均 / 最差 O(N²)</div>
+          </div>
+          <div>
+            <h3 style="margin-bottom:8px;">📌 完成與效能總結</h3>
+            <p style="line-height:1.65; font-size:0.95rem;">
+              總共經過 $N-1$ 輪比較完成由小到大排序。當資料量 $N$ 很大時，可改用 <code>std::sort()</code>（時間複雜度 $O(N \log N)$）。
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>版型說明：互動分頁步驟拆解，適合演算法追蹤、遊戲狀態機流轉、飛鏢投擲四步驟</span>
+        <span>第 4 頁 / 共 9 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 5：版型 5 — 圖解／實作畫面與動作要領（遊戲專題 / 飛鏢示範）
+         ========================================================= -->
+    <section class="slide" data-index="4">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">LAYOUT 04｜圖示與要領對照</span>
+            <h2 class="slide-title">遊戲引擎介面／軟式飛鏢投擲動作要領</h2>
+          </div>
+        </div>
+
+        <div class="media-layout">
+          <div class="screenshot-frame">
+            <img class="screenshot-img" src="images/demo-1.png" alt="課程示範圖"
+                 onload="this.parentElement.classList.add('has-image')"
+                 onerror="this.parentElement.classList.remove('has-image')">
+            <div class="placeholder-guide">
+              <div style="font-size:2.4rem; margin-bottom:8px;">🖼️</div>
+              <strong>示範圖片預留區（支援點擊放大）</strong>
+              <p style="font-size:0.86rem; margin-top:6px;">
+                可放：Unity/Godot 遊戲畫面截圖、資料結構樹狀圖、<br>或軟式飛鏢握鏢與靶面分區示意圖（<code>images/demo-1.png</code>）
+              </p>
+            </div>
+          </div>
+
+          <div class="checklist-panel">
+            <h3 style="font-size:1.05rem; color:var(--primary);">🎯 實作與操作檢查清單</h3>
+            <div class="check-item">
+              <strong>要點 1（遊戲碰撞 / 飛鏢站姿）：</strong><br>
+              確認 Collider 邊界框大小（遊戲）；前腳腳尖朝向靶心、重心穩定前傾（飛鏢）。
+            </div>
+            <div class="check-item">
+              <strong>要點 2（物理參數 / 手肘固定）：</strong><br>
+              設定 Rigidbody 重力與彈性係數（遊戲）；手肘保持固定高度作為支點，僅前臂擺動（飛鏢）。
+            </div>
+            <div class="check-item">
+              <strong>要點 3（測試除錯 / 跟進動作）：</strong><br>
+              觀察 Frame Rate 與狀態切換（遊戲）；出鏢後手指自然指向目標完成 Follow-through（飛鏢）。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>版型說明：左圖右重點檢查表，適合展示遊戲專題畫面、資料結構圖解或飛鏢動作圖</span>
+        <span>第 5 頁 / 共 9 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 6：版型 6 — 正誤對照與安全／除錯規範（Common Bugs & Safety）
+         ========================================================= -->
+    <section class="slide" data-index="5">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">LAYOUT 05｜常見錯誤與安全規範</span>
+            <h2 class="slide-title">除錯地雷區／場地安全與禮儀規範</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box good">
+            <h3 style="color:#166534;">✅ 正確做法（Best Practices）</h3>
+            <ul class="compare-list">
+              <li><strong>程式／演算法：</strong>陣列存取前先檢查邊界條件 <code>0 &lt;= idx &amp;&amp; idx &lt; n</code>；遞迴函式務必先寫終止條件（Base Case）。</li>
+              <li><strong>遊戲專題：</strong>將玩家移動與物理運算寫在 <code>FixedUpdate()</code>，確保不同電腦幀率下速度一致。</li>
+              <li><strong>軟式飛鏢：</strong>確認投擲線（237 cm / 244 cm）前方與靶面周圍完全淨空後，方可舉鏢投擲。</li>
+            </ul>
+          </div>
+
+          <div class="compare-box bad">
+            <h3 style="color:#991b1b;">🚫 常見錯誤與禁止事項（Don'ts）</h3>
+            <ul class="compare-list">
+              <li><strong>程式／演算法：</strong>陣列索引超出範圍（Out of Bounds）導致程式崩潰，或 <code>while</code> 迴圈忘記更新控制變數造成無窮迴圈。</li>
+              <li><strong>遊戲專題：</strong>在 <code>Update()</code> 中每幀重複呼叫 <code>GetComponent()</code> 造成遊戲嚴重卡頓。</li>
+              <li><strong>軟式飛鏢：</strong><strong>嚴禁</strong>在有人正在拔鏢時投擲、<strong>嚴禁</strong>持鏢指向他人或揮舞嬉戲。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>版型說明：綠紅雙欄對照，適合整理 C++ 常見編譯/執行錯誤、遊戲效能優化或飛鏢安全規範</span>
+        <span>第 6 頁 / 共 9 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 7：版型 7 — 隨堂互動快問快答（Quick Check Quiz）
+         ========================================================= -->
+    <section class="slide" data-index="6">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">LAYOUT 06｜隨堂互動檢測（點擊選項即時回饋）</span>
+            <h2 class="slide-title">觀念快問快答（Quick Check）</h2>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-question">
+            Q：在 C++ 中宣告 <code>int arr[5] = {10, 20, 30, 40, 50};</code>，請問執行 <code>cout &lt;&lt; arr[3];</code> 會輸出哪一個數字？<br>
+            <span style="font-size:0.88rem; font-weight:500; color:var(--text-muted);">（老師可在課堂上請學生舉手投票後，現場點擊選項揭曉答案）</span>
+          </div>
+
+          <div class="quiz-options" id="quizOptions">
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">A. 30（第 3 個元素）</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 40（索引值 3 的元素）</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">C. 50（最後一個元素）</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">D. 編譯錯誤（Compilation Error）</button>
+          </div>
+
+          <div class="quiz-feedback" id="quizFeedback">
+            ✅ <strong>正解為 B（40）！</strong><br>
+            因為 C++ 的陣列索引（Index）是從 <strong>0</strong> 開始計算：<code>arr[0]=10</code>、<code>arr[1]=20</code>、<code>arr[2]=30</code>、<code>arr[3]=40</code>、<code>arr[4]=50</code>。
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>版型說明：課堂隨堂測驗模板，修改按鈕上的 true / false 即可設定正確答案與解析</span>
+        <span>第 7 頁 / 共 9 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 8：版型 8 — 課堂實作任務與分級挑戰（Lab / 練習題）
+         ========================================================= -->
+    <section class="slide" data-index="7">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">LAYOUT 07｜課堂實作與挑戰任務</span>
+            <h2 class="slide-title">今日實作任務（可搭配右上角 ⏱️ 計時器）</h2>
+          </div>
+        </div>
+
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 16%;">難度分級</th>
+              <th style="width: 28%;">任務名稱</th>
+              <th>任務規格與完成標準</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="level-pill lvl-basic">基礎任務</span></td>
+              <td><strong>關卡 1：基本功能實作</strong></td>
+              <td>
+                <strong>C++：</strong>輸入 $N$ 個整數存入陣列並反向輸出。<br>
+                <strong>飛鏢：</strong>連續 3 輪（9 鏢）命中黑心/紅心外圍大單倍區。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="level-pill lvl-adv">進階挑戰</span></td>
+              <td><strong>關卡 2：條件判斷與邏輯</strong></td>
+              <td>
+                <strong>C++ / 演算法：</strong>找出陣列中的最大值與次大值，並輸出其索引位置。<br>
+                <strong>遊戲專題：</strong>實作角色血量歸零時觸發 Game Over 畫面與重新開始按鈕。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="level-pill lvl-boss">魔王加分題</span></td>
+              <td><strong>關卡 3：綜合應用設計</strong></td>
+              <td>
+                <strong>跨領域應用：</strong>撰寫一個「軟式飛鏢 301 賽制計分器」程式，輸入每鏢得分自動扣分，並判斷是否「爆鏢（Bust）」！
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>版型說明：分級任務表，適合差異化教學，讓進度快的學生有挑戰題可做</span>
+        <span>第 8 頁 / 共 9 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 9：版型 9 — 課後總結與延伸資源
+         ========================================================= -->
+    <section class="slide" data-index="8">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">LAYOUT 08｜重點回顧與作業繳交</span>
+            <h2 class="slide-title">今日重點回顧與課後作業</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box">
+            <h3>📝 本節三大重點回顧</h3>
+            <ul class="compare-list">
+              <li><strong>1. 核心語法／規則：</strong>掌握陣列記憶體連續配置特性與迴圈邊界控制。</li>
+              <li><strong>2. 常見陷阱：</strong>留意 Off-by-one（差一錯誤）與資料型態溢位問題。</li>
+              <li><strong>3. 實務連結：</strong>演算法思維可直接應用於遊戲計分與狀態判斷。</li>
+            </ul>
+          </div>
+
+          <div class="compare-box" style="background:var(--primary-bg); border-color:var(--primary-light);">
+            <h3 style="color:var(--primary);">📤 作業繳交與延伸練習</h3>
+            <ul class="compare-list">
+              <li><strong>線上評測系統（ZeroJudge / 校內 OJ）：</strong>完成題目 <code>a001</code> ~ <code>a005</code>，截圖 AC 畫面。</li>
+              <li><strong>繳交期限：</strong>下週上課前上傳至 Google Classroom / 1Campus 作業區。</li>
+              <li><strong>下節預告：</strong>二維陣列與迷宮路徑搜尋演算法。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>國立新竹科學園區實驗高級中等學校｜課程教學簡報通用母版</span>
+        <span>第 9 頁 / 共 9 頁</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" aria-label="簡報頁面導覽">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
+  <div class="dots-container" id="dotsContainer"></div>
+  <span class="page-counter" id="pageCounter">1 / 9</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
+</nav>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="放大檢視圖片">
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const totalSlides = slides.length;
+  let currentIndex = 0;
+
+  const progressFill = document.getElementById('progressFill');
+  const pageCounter = document.getElementById('pageCounter');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const dotsContainer = document.getElementById('dotsContainer');
+
+  // 建立底部導覽圓點
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `前往第 ${i + 1} 頁`);
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  }
+
+  function updateUI() {
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === currentIndex));
+    document.querySelectorAll('.nav-dot').forEach((d, idx) => d.classList.toggle('active', idx === currentIndex));
+    progressFill.style.width = (((currentIndex + 1) / totalSlides) * 100) + '%';
+    pageCounter.textContent = `${currentIndex + 1} / ${totalSlides}`;
+    btnPrev.disabled = currentIndex === 0;
+    btnNext.disabled = currentIndex === totalSlides - 1;
+  }
+
+  function goToSlide(index) {
+    if (index < 0 || index >= totalSlides) return;
+    currentIndex = index;
+    if (document.body.classList.contains('overview-mode')) toggleOverview();
+    updateUI();
+  }
+
+  function nextSlide() { if (currentIndex < totalSlides - 1) { currentIndex++; updateUI(); } }
+  function prevSlide() { if (currentIndex > 0) { currentIndex--; updateUI(); } }
+
+  slides.forEach((slide, idx) => {
+    slide.addEventListener('click', () => {
+      if (document.body.classList.contains('overview-mode')) goToSlide(idx);
+    });
+  });
+
+  function toggleOverview() {
+    document.body.classList.toggle('overview-mode');
+    document.getElementById('btnOverview').classList.toggle('active');
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  }
+
+  // 主題色切換（C++ / 演算法 / 遊戲專題 / 軟式飛鏢）
+  const themeLabels = {
+    'theme-cpp': 'C++ 程式設計基礎',
+    'theme-algo': '進階程式設計｜資料結構與演算法',
+    'theme-game': '數位遊戲實作專題',
+    'theme-darts': '基礎軟式飛鏢'
+  };
+
+  function switchTheme(themeClass) {
+    document.body.classList.remove('theme-cpp', 'theme-algo', 'theme-game', 'theme-darts');
+    document.body.classList.add(themeClass);
+    document.getElementById('courseBadge').textContent = themeLabels[themeClass] || '課程講義';
+  }
+
+  // 一鍵複製程式碼
+  function copyCodeBlock(btn) {
+    const codeText = btn.closest('.code-window').querySelector('pre code').innerText;
+    navigator.clipboard.writeText(codeText).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '✅ 已複製！';
+      setTimeout(() => { btn.textContent = orig; }, 1800);
+    });
+  }
+
+  // 互動步驟分頁切換
+  function showStep(stepIndex, btn) {
+    const container = btn.closest('.slide');
+    container.querySelectorAll('.step-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    container.querySelectorAll('.stepper-panel').forEach((p, idx) => {
+      p.classList.toggle('active', idx === stepIndex);
+    });
+  }
+
+  // 隨堂測驗互動
+  function answerQuiz(btn, isCorrect) {
+    const parent = btn.closest('.quiz-box');
+    parent.querySelectorAll('.quiz-opt').forEach(opt => opt.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+
+    const fb = parent.querySelector('.quiz-feedback');
+    fb.style.display = 'block';
+    fb.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+    fb.style.color = isCorrect ? '#14532d' : '#7f1d1d';
+    if (!isCorrect) {
+      fb.innerHTML = '❌ <strong>再想一下喔！</strong>提醒：C++ 的陣列索引是從 <code>0</code> 開始數的，請重新點選看看。';
+    } else {
+      fb.innerHTML = '✅ <strong>正解為 B（40）！</strong><br>因為 C++ 的陣列索引（Index）是從 <strong>0</strong> 開始計算：<code>arr[0]=10</code>、<code>arr[1]=20</code>、<code>arr[2]=30</code>、<code>arr[3]=40</code>、<code>arr[4]=50</code>。';
+    }
+  }
+
+  // 課堂計時器控制
+  let timerSeconds = 300;
+  let timerInterval = null;
+
+  function toggleTimer() {
+    document.getElementById('timerWidget').classList.toggle('open');
+  }
+
+  function renderTimer() {
+    const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+    const s = String(timerSeconds % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+  }
+
+  function setTimer(sec) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    document.getElementById('timerToggleBtn').textContent = '開始';
+    timerSeconds = sec;
+    renderTimer();
+  }
+
+  function startStopTimer() {
+    const btn = document.getElementById('timerToggleBtn');
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = '繼續';
+    } else {
+      btn.textContent = '暫停';
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          renderTimer();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = '時間到！';
+          document.getElementById('timerDisplay').style.color = '#ef4444';
+        }
+      }, 1000);
+    }
+  }
+
+  function resetTimer() {
+    document.getElementById('timerDisplay').style.color = '#38bdf8';
+    setTimer(300);
+  }
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.screenshot-img').forEach(img => {
+    img.addEventListener('click', (e) => {
+      if (document.body.classList.contains('overview-mode')) return;
+      e.stopPropagation();
+      lightboxImg.src = img.src;
+      lightbox.classList.add('open');
+    });
+  });
+  function closeLightbox() { lightbox.classList.remove('open'); }
+
+  // 鍵盤快捷鍵
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.classList.contains('open')) {
+      if (e.key === 'Escape') closeLightbox();
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      if (!document.body.classList.contains('overview-mode')) { e.preventDefault(); nextSlide(); }
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      if (!document.body.classList.contains('overview-mode')) { e.preventDefault(); prevSlide(); }
+    } else if (e.key.toLowerCase() === 'o') {
+      toggleOverview();
+    } else if (e.key.toLowerCase() === 'f') {
+      toggleFullscreen();
+    } else if (e.key.toLowerCase() === 't') {
+      toggleTimer();
+    }
+  });
+
+  updateUI();
+</script>
+</body>
+</html>
