@@ -18,11 +18,12 @@
   <!-- 雙層分類與搜尋工具列 -->
   <div class="toolbar">
     <div class="toolbar-top">
-      <div class="domain-tabs" id="domainTabs">
+            <div class="domain-tabs" id="domainTabs">
         <button class="domain-btn active" data-domain="all" onclick="setDomain('all', this)">📚 全部資源</button>
-        <button class="domain-btn" data-domain="teaching" onclick="setDomain('teaching', this)">🧑‍🏫 課堂教學簡報</button>
-        <button class="domain-btn" data-domain="admin" onclick="setDomain('admin', this)">🏛️ 行政與學生宣導</button>
-        <button class="domain-btn" data-domain="template" onclick="setDomain('template', this)">🛠️ 公版母版</button>
+        <button class="domain-btn" data-domain="teaching" onclick="setDomain('teaching', this)">🎓 課堂教學簡報</button>
+        <button class="domain-btn" data-domain="admin" onclick="setDomain('admin', this)">📢 行政教學宣導</button>
+        <button class="domain-btn" data-domain="template" onclick="setDomain('template', this)">🧩 模板母版</button>
+      <button class="tag-pill" data-tag="軟式飛鏢" onclick="setTag('軟式飛鏢', this)">軟式飛鏢</button>
       </div>
 
       <div class="search-box">
@@ -315,7 +316,85 @@
       </div>
     </article>
 
+    
     <!-- =========================================================
+         【體育課｜軟式飛鏢】teaching/darts/ (5 units / 10 hours)
+         ========================================================= -->
+    <article class="slide-card" data-domain="teaching" data-tags="軟式飛鏢">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">軟式飛鏢｜Unit 1</span>
+          <span class="card-meta">2 小時｜認識與安全</span>
+        </div>
+        <h2 class="card-title">Unit 1 認識軟式飛鏢與場地安全</h2>
+        <p class="card-desc">飛鏢運動特色與歷史、鏢靶與飛鏢構造、軟硬鏢差異、場地規格（靶心 173 cm / 投擲距離 237–244 cm）、安全規範與禮儀。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/darts/unit1-darts-intro-safety-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('Unit 1 認識軟式飛鏢與場地安全', 'teaching/darts/unit1-darts-intro-safety-slides.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <article class="slide-card" data-domain="teaching" data-tags="軟式飛鏢">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">軟式飛鏢｜Unit 2</span>
+          <span class="card-meta">2 小時｜站姿與握鏢</span>
+        </div>
+        <h2 class="card-title">Unit 2 站姿與握鏢</h2>
+        <p class="card-desc">側身站姿、重心與腳位、手肘/視線對位、三指與四指握法、常見錯誤修正與安全檢查清單。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/darts/unit2-stance-grip-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('Unit 2 站姿與握鏢', 'teaching/darts/unit2-stance-grip-slides.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <article class="slide-card" data-domain="teaching" data-tags="軟式飛鏢">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">軟式飛鏢｜Unit 3</span>
+          <span class="card-meta">2 小時｜出鏢與控鏢</span>
+        </div>
+        <h2 class="card-title">Unit 3 出鏢動作與控鏢</h2>
+        <p class="card-desc">Setup / Pull back / Release / Follow through 四步驟、力度與節奏控制、錄影觀察與自我修正練習。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/darts/unit3-throw-control-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('Unit 3 出鏢動作與控鏢', 'teaching/darts/unit3-throw-control-slides.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <article class="slide-card" data-domain="teaching" data-tags="軟式飛鏢">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">軟式飛鏢｜Unit 4</span>
+          <span class="card-meta">2 小時｜計分與賽制</span>
+        </div>
+        <h2 class="card-title">Unit 4 計分方式與基礎賽制</h2>
+        <p class="card-desc">鏢靶計分與縮寫、Count-Up（8 回合 24 鏢）實作、01（301/501）扣分規則、BUST 爆鏢判定與比賽流程禮儀。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/darts/unit4-scoring-games-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('Unit 4 計分方式與基礎賽制', 'teaching/darts/unit4-scoring-games-slides.html')">📱 分享</button>
+      </div>
+    </article>
+
+    <article class="slide-card" data-domain="teaching" data-tags="軟式飛鏢">
+      <div>
+        <div class="card-top">
+          <span class="cat-badge teaching">軟式飛鏢｜Unit 5</span>
+          <span class="card-meta">2 小時｜練習與驗收</span>
+        </div>
+        <h2 class="card-title">Unit 5 練習方法、心理素質與期末驗收</h2>
+        <p class="card-desc">想像練習與專注策略、紅心/CRICKET/Count-Up 訓練法、期末驗收（紅心挑戰 + Count-Up + 501）與動作品質 Rubric。</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open teach-btn" href="teaching/darts/unit5-practice-mindset-assessment-slides.html">進入課堂簡報 →</a>
+        <button class="btn-qr" onclick="openShareModal('Unit 5 練習方法、心理素質與期末驗收', 'teaching/darts/unit5-practice-mindset-assessment-slides.html')">📱 分享</button>
+      </div>
+    </article>
+<!-- =========================================================
          【公版母版】根目錄 template 系列
          ========================================================= -->
     <article class="slide-card" data-domain="template" data-tags="公版母版,進階程式設計,程式設計基礎">

@@ -1,14 +1,14 @@
 :root {
-  --primary: #1a4b84;
+  --primary: #1E293B;
   --primary-light: #2b6cb0;
   --primary-bg: #eef4fc;
   --accent: #0d9488;
   --accent-light: #ccfbf1;
-  --teach: #7c3aed;
-  --teach-bg: #f3e8ff;
-  --text-main: #1e293b;
+  --teach: #1E293B;
+  --teach-bg: #ffb580;
+  --text-main: #1E293B;
   --text-muted: #64748b;
-  --bg-canvas: #f1f5f9;
+  --bg-canvas: #F8FAFC;
   --card-bg: #ffffff;
   --border: #e2e8f0;
   --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
@@ -34,7 +34,7 @@ body {
 
 /* Hero Header */
 header.hero {
-  background: linear-gradient(135deg, #0f294a 0%, #1a4b84 52%, #0d9488 100%);
+  background: #1E293B;
   color: #fff;
   padding: 48px 24px 66px;
   text-align: center;
@@ -352,7 +352,7 @@ main.container {
 }
 
 .btn-open.teach-btn:hover {
-  background: #6d28d9;
+  background: #1E293B;
 }
 
 .btn-qr {
