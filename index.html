@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
@@ -18,30 +18,29 @@
   <!-- 雙層分類與搜尋工具列 -->
   <div class="toolbar">
     <div class="toolbar-top">
-            <div class="domain-tabs" id="domainTabs">
+      <div class="domain-tabs" id="domainTabs">
         <button class="domain-btn active" data-domain="all" onclick="setDomain('all', this)">📚 全部資源</button>
         <button class="domain-btn" data-domain="teaching" onclick="setDomain('teaching', this)">🎓 課堂教學簡報</button>
         <button class="domain-btn" data-domain="admin" onclick="setDomain('admin', this)">📢 行政教學宣導</button>
         <button class="domain-btn" data-domain="template" onclick="setDomain('template', this)">🧩 模板母版</button>
-      <button class="tag-pill" data-tag="軟式飛鏢" onclick="setTag('軟式飛鏢', this)">軟式飛鏢</button>
       </div>
 
       <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="搜尋課程單元、章節或關鍵字..." oninput="filterCards()">
+        <span class="search-icon">🔎</span>
+        <input type="text" id="searchInput" placeholder="搜尋課程、單元、關鍵字..." oninput="filterCards()">
       </div>
     </div>
 
-    <!-- 次分類標籤 -->
     <div class="sub-tags-row" id="subTagsRow">
-      <span class="sub-label">課程與主題：</span>
+      <span class="sub-label">課程子主題：</span>
       <button class="tag-pill active" data-tag="all" onclick="setTag('all', this)">全部</button>
       <button class="tag-pill" data-tag="程式設計基礎" onclick="setTag('程式設計基礎', this)">程式設計基礎</button>
       <button class="tag-pill" data-tag="進階程式設計" onclick="setTag('進階程式設計', this)">進階程式設計</button>
       <button class="tag-pill" data-tag="資料結構" onclick="setTag('資料結構', this)">資料結構</button>
       <button class="tag-pill" data-tag="演算法" onclick="setTag('演算法', this)">演算法</button>
       <button class="tag-pill" data-tag="學習歷程" onclick="setTag('學習歷程', this)">學習歷程</button>
-      <button class="tag-pill" data-tag="公版母版" onclick="setTag('公版母版', this)">公版母版</button>
+      <button class="tag-pill" data-tag="模板母版" onclick="setTag('模板母版', this)">模板母版</button>
+      <button class="tag-pill" data-tag="軟式飛鏢" onclick="setTag('軟式飛鏢', this)">軟式飛鏢</button>
     </div>
   </div>
 
@@ -49,7 +48,6 @@
     <span class="section-status" id="sectionStatus">顯示全部資源</span>
   </div>
 
-  <!-- 簡報卡片列表 -->
   <section class="slides-grid" id="slidesGrid">
 
     <!-- =========================================================
@@ -453,9 +451,9 @@
 <div class="modal-backdrop" id="shareModal" onclick="closeShareModal(event)">
   <div class="modal-box" onclick="event.stopPropagation()">
     <div class="modal-title" id="modalTitle">簡報分享</div>
-    <div style="font-size:0.85rem; color:var(--text-muted);">上課或說明會可直接投影此 QR Code 供學生掃描</div>
+    <div style="font-size:0.85rem; color:var(--text-muted);">上課或說明時，可直接掃描此 QR Code 供學生開啟。</div>
     <div class="qr-img-wrap">
-      <img id="qrImage" src="" alt="QR Code" width="180" height="180">
+      <img id="qrImage" src="" alt="QR Code">
     </div>
     <div class="modal-url" id="modalUrl"></div>
     <div class="modal-btns">
@@ -464,10 +462,6 @@
     </div>
   </div>
 </div>
-
-<footer class="site-footer">
-  國立新竹科學園區實驗高級中等學校 教務處資訊組 ｜ 數位教學與校務簡報平台
-</footer>
 
 <script src="assets/portal.js"></script>
 </body>
