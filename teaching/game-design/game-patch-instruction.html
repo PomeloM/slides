@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>遊戲設計提案報告 — 簡報大綱與說明</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f8f9fa;
+    --border: #e2e5e9;
+    --text-main: #181a1c;
+    --text-sub: #525860;
+    --accent: #1e293b;
+    --tag-bg: #eef1f5;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.65;
+    padding: 40px 24px 80px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  header {
+    border-bottom: 2px solid var(--text-main);
+    padding-bottom: 24px;
+    margin-bottom: 40px;
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  header p {
+    color: var(--text-sub);
+    font-size: 15px;
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--text-main);
+  }
+  .meta-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 4px;
+  }
+  nav {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 16px 20px;
+    border-radius: 6px;
+    margin-bottom: 40px;
+  }
+  nav span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-sub);
+    display: block;
+    margin-bottom: 8px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+  nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 1px solid transparent;
+  }
+  nav a:hover {
+    border-bottom-color: var(--text-main);
+  }
+  section {
+    margin-bottom: 48px;
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .slide-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    background: var(--bg);
+  }
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .slide-title {
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .slide-time {
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--tag-bg);
+    color: var(--accent);
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  .slide-goal {
+    font-size: 14px;
+    color: var(--text-sub);
+    margin-bottom: 12px;
+  }
+  ul.clean-list {
+    padding-left: 20px;
+    font-size: 15px;
+  }
+  ul.clean-list li {
+    margin-bottom: 6px;
+  }
+  ul.clean-list li strong {
+    font-weight: 600;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .ref-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 20px;
+  }
+  .ref-box h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .ref-box p {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  th, td {
+    text-align: left;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface);
+    font-weight: 600;
+  }
+  footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-sub);
+    display: flex;
+    justify-content: space-between;
+  }
+  @media print {
+    body { padding: 0; max-width: 100%; }
+    nav { display: none; }
+    .slide-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>遊戲設計提案報告（Game Pitch）說明文件</h1>
+  <p>模擬新創團隊對投資人與發行商進行專案簡報，爭取開發資源與資金支持。</p>
+  <div class="meta-bar">
+    <div class="meta-item"><strong>報告日期：</strong>11/30 分組報告</div>
+    <div class="meta-item"><strong>報告時長：</strong>每組 5 分鐘</div>
+    <div class="meta-item"><strong>參與對象：</strong>數位遊戲實作、數位音樂製作專題同學</div>
+  </div>
+</header>
+
+<nav>
+  <span>頁面導覽</span>
+  <ul>
+    <li><a href="#part1">一、5 分鐘簡報建議結構</a></li>
+    <li><a href="#part2">二、遊戲企劃發想檢核表（六大主幹）</a></li>
+    <li><a href="#part3">三、跨領域合作說明（數位音樂組）</a></li>
+    <li><a href="#part4">四、簡報製作與評分標準</a></li>
+  </ul>
+</nav>
+
+<section id="part1">
+  <h2>一、5 分鐘簡報建議結構</h2>
+  <p style="font-size: 15px; color: var(--text-sub); margin-bottom: 20px;">
+    提案簡報的核心目的不是朗讀完整企劃書，而是在短時間內說服聽眾「這個專案值得投資且團隊做得出來」。建議依照以下五個段落編排簡報頁面：
+  </p>
+
+  <div class="slide-card">
+    <div class="slide-header">
+      <div class="slide-title">1. 核心概念與第一印象（The Hook）</div>
+      <div class="slide-time">0:00 – 0:45（約 1–2 頁）</div>
+    </div>
+    <div class="slide-goal">目標：在前 30 秒讓聽眾理解這是一款什麼樣的遊戲，並建立記憶點。</div>
+    <ul class="clean-list">
+      <li><strong>一句話定義：</strong>用一句簡短的話說明遊戲類型與核心體驗（例：「一款結合時間倒流機制的 2D 橫向解謎遊戲」）。</li>
+      <li><strong>基本規格：</strong>遊玩人數、視角與維度等。</li>
+      <li><strong>主視覺概念：</strong>放上一張最具代表性的概念圖或氛圍圖，避免純文字開場。</li>
+    </ul>
+  </div>
+
+  <div class="slide-card">
+    <div class="slide-header">
+      <div class="slide-title">2. 核心玩法與遊戲循環（Core Gameplay & Loop）</div>
+      <div class="slide-time">0:45 – 2:00（約 2–3 頁）</div>
+    </div>
+    <div class="slide-goal">目標：具體說明玩家在遊戲裡實際操作的行為，以及樂趣來源。</div>
+    <ul class="clean-list">
+      <li><strong>核心玩法（Core Gameplay）：</strong>玩家最常重複執行的動作是什麼（如：探索、戰鬥、資源管理、解謎）。</li>
+      <li><strong>核心循環（Core Loop）：</strong>用流程圖呈現「目標 → 行動 → 獎勵 → 成長」的循環邏輯。</li>
+      <li><strong>關鍵機制與規則：</strong>這款遊戲最特別的系統規則或限制條件。</li>
+      <li><strong>視覺化呈現：</strong>使用操作示意圖、介面草圖（UI Mockup）或動態 GIF 說明，避免條列式文字。</li>
+    </ul>
+  </div>
+
+  <div class="slide-card">
+    <div class="slide-header">
+      <div class="slide-title">3. 美術風格、世界觀與聲音需求（Art, Narrative & Audio）</div>
+      <div class="slide-time">2:00 – 3:00（約 2 頁）</div>
+    </div>
+    <div class="slide-goal">目標：展示感官體驗的一致性，並向現場音樂組同學提出合作需求。</div>
+    <ul class="clean-list">
+      <li><strong>美術風格與技法：</strong>說明色調、線條、明暗表現如何服務遊戲氛圍（Moodboard 參考圖）。</li>
+      <li><strong>世界觀與故事大綱：</strong>簡述背景設定、主角目標與劇情推進方式（線性、多分支或碎片化敘事）。</li>
+      <li><strong>聲音與配樂方向：</strong>說明遊戲需要的背景音樂（BGM）風格、關鍵音效需求，可現場播放參考音軌（Reference Track）。</li>
+    </ul>
+  </div>
+
+  <div class="slide-card">
+    <div class="slide-header">
+      <div class="slide-title">4. 目標受眾與市場差異化（Market & USP）</div>
+      <div class="slide-time">3:00 – 4:00（約 1–2 頁）</div>
+    </div>
+    <div class="slide-goal">目標：證明遊戲有明確的客群，且與市面現有作品有所區隔。</div>
+    <ul class="clean-list">
+      <li><strong>目標客群（Target Audience）：</strong>明確指出這款遊戲做給哪一類玩家玩。</li>
+      <li><strong>競品分析（Reference Games）：</strong>列出 2 至 3 款類似的市售遊戲，說明你們與它們的異同。</li>
+      <li><strong>獨特賣點（USP）：</strong>總結最能吸引玩家關注與付費的核心亮點。</li>
+    </ul>
+  </div>
+
+  <div class="slide-card">
+    <div class="slide-header">
+      <div class="slide-title">5. 團隊配置與開發可行性（Team & Scope）</div>
+      <div class="slide-time">4:00 – 5:00（約 1 頁）</div>
+    </div>
+    <div class="slide-goal">目標：展現團隊的執行能力，讓投資人相信專案能如期完成。</div>
+    <ul class="clean-list">
+      <li><strong>團隊分工：</strong>列出成員職責（企劃、程式、美術、專案管理等）。</li>
+      <li><strong>開發進度與時程：</strong>說明目前的原型（Prototype）完成度，以及接下來的里程碑。</li>
+      <li><strong>資源需求：</strong>說明現階段最需要的支援（例如：尋找數位音樂製作夥伴、美術外包或測試資源）。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="part2">
+  <h2>二、遊戲企劃發想檢核表（六大主幹）</h2>
+  <p style="font-size: 15px; color: var(--text-sub); margin-bottom: 20px;">
+    以下六大分類供團隊在前期討論與撰寫企劃時逐項檢核，確保設計邏輯完整，簡報時請挑選重點呈現：
+  </p>
+
+  <div class="grid-2">
+    <div class="ref-box">
+      <h3>1. 遊戲類型</h3>
+      <p><strong>維度：</strong>2D、3D</p>
+      <p><strong>遊玩人數：</strong>單人、雙人、多人合作或對抗</p>
+      <p><strong>視角：</strong>第一人稱、第三人稱、俯視角、橫向卷軸</p>
+      <p><strong>整體氛圍：</strong>恐怖（驚悚、靈異）、休閒（派對、惡搞）、療癒（溫馨、唯美）</p>
+      <p><strong>類型標籤：</strong>角色扮演、益智解謎、競技對抗、經營養成、動作冒險、平台跳躍</p>
+    </div>
+
+    <div class="ref-box">
+      <h3>2. 遊戲玩法</h3>
+      <p><strong>核心玩法（Core）：</strong>單一、不可刪除的核心體驗</p>
+      <p><strong>次要玩法（Sub）：</strong>可擴充、可替換的輔助系統</p>
+      <p><strong>操作媒介：</strong>鍵盤滑鼠、遊戲搖桿、觸控（點擊、滑動）</p>
+      <p><strong>互動方法：</strong>探索、動作、解謎、蒐集、培育、抽卡、回合制、經營、戰鬥、對話選項</p>
+    </div>
+
+    <div class="ref-box">
+      <h3>3. 遊戲機制</h3>
+      <p><strong>構成要素：</strong>遊戲核心規則、系統限制條件、新手教學引導</p>
+      <p><strong>表現方法：</strong>回合制、行動點數、卡牌構築、資源管理、追逐戰、角色養成、陣營對抗</p>
+    </div>
+
+    <div class="ref-box">
+      <h3>4. 遊戲特色（賣點）</h3>
+      <p><strong>美術表現：</strong>獨特畫面風格、流暢動態效果</p>
+      <p><strong>玩法創新：</strong>機制組合新穎、操作回饋感強</p>
+      <p><strong>敘事體驗：</strong>劇情轉折、沉浸式氣氛營造</p>
+      <p><strong>聲音設計：</strong>原聲帶（BGM）、環境音效、角色配音</p>
+    </div>
+
+    <div class="ref-box">
+      <h3>5. 遊戲劇情</h3>
+      <p><strong>組成要素：</strong>世界觀設定、故事大綱、劇情文案、人物設定</p>
+      <p><strong>敘事規劃：</strong>線性劇情、多分支結局、開放世界探索敘事</p>
+    </div>
+
+    <div class="ref-box">
+      <h3>6. 遊戲美術風格</h3>
+      <p><strong>整體氛圍：</strong>與遊戲類型一致的視覺情緒</p>
+      <p><strong>美術技法：</strong>輪廓線條、上色方式（賽璐璐、厚塗、像素等）、色彩飽和度、光影明暗</p>
+      <p><strong>視覺參考：</strong>時代背景、地域環境、建築與服飾考據</p>
+    </div>
+  </div>
+</section>
+
+<section id="part3">
+  <h2>三、跨領域合作說明（數位音樂製作與應用專題）</h2>
+  <div class="slide-card">
+    <p style="font-size: 15px; margin-bottom: 10px;">
+      本次提案將邀請「數位音樂製作與應用」專題同學參與旁聽。這不只是單向報告，也是尋找聲音設計合作夥伴的媒合機會：
+    </p>
+    <ul class="clean-list">
+      <li><strong>明確開出需求規格：</strong>在簡報中列出預計需要的音軌數量（如：主選單音樂、探索音樂、戰鬥音樂）與互動音效（如：按鈕、攻擊、環境音）。</li>
+      <li><strong>提供參考範例（Reference）：</strong>文字形容「熱血」或「詭異」容易產生認知落差，請直接附上 1 至 2 首風格相近的既有遊戲配樂連結或片段。</li>
+      <li><strong>現場交流：</strong>報告後的問答時間，音樂組同學將針對聲音需求進行提問，雙方可於會後進一步洽談專題合作。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="part4">
+  <h2>四、簡報製作與評分標準</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">評估維度</th>
+        <th style="width: 15%;">權重</th>
+        <th>核心檢核標準（模擬投資人視角）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>概念與市場潛力</strong></td>
+        <td>25%</td>
+        <td>能否在 30 秒內講清楚遊戲在玩什麼？目標受眾與市場差異化是否明確？</td>
+      </tr>
+      <tr>
+        <td><strong>玩法與機制設計</strong></td>
+        <td>30%</td>
+        <td>核心循環是否合理？規則與機制是否能支撐起遊戲樂趣，而非單純堆砌系統？</td>
+      </tr>
+      <tr>
+        <td><strong>視覺與聲音整合</strong></td>
+        <td>20%</td>
+        <td>美術風格、世界觀與聲音需求是否一致？簡報是否高度視覺化，避免大量純文字？</td>
+      </tr>
+      <tr>
+        <td><strong>團隊與開發可行性</strong></td>
+        <td>15%</td>
+        <td>開發規模（Scope）是否符合專題時程？團隊分工與進度規劃是否務實？</td>
+      </tr>
+      <tr>
+        <td><strong>簡報表達與控時</strong></td>
+        <td>10%</td>
+        <td>是否精準控制在 5 分鐘內？口條清晰、邏輯流暢，能有效回應提問。</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  <span>遊戲設計專題 — 提案報告指導文件</span>
+</footer>
+
+</body>
+</html>
