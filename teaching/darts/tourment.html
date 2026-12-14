@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>單/雙淘汰賽程表系統</title>
+  <!-- 引入輕量級網址壓縮套件 LZ-String -->
+  <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+  <style>
+    :root { --primary: #2c3e50; --win-bg: #f0f7ff; --lose-bg: #fff9f0; --accent: #27ae60; }
+    body { font-family: "Microsoft JhengHei", sans-serif; background-color: #f0f2f5; margin: 5px; padding: 0; overflow-x: hidden; }
+    .container { width: 100%; max-width: 100vw; background: white; padding: 10px; box-sizing: border-box; }
+    
+    .setup-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid #e0e6ed;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      margin-bottom: 5px;
+      align-items: stretch;
+    }
+    .setup-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .setup-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #546e7a;
+      margin-bottom: 2px;
+    }
+
+    textarea#nameInput {
+      width: 100%;
+      height: 88px;
+      padding: 6px;
+      box-sizing: border-box;
+      border: 1px solid #cfd8dc;
+      border-radius: 6px;
+      font-size: 13px;
+      resize: none;
+      transition: border 0.3s;
+    }
+    textarea#nameInput:focus {
+      border-color: #3498db;
+      outline: none;
+    }
+
+    select#typeSelect {
+      padding: 8px;
+      border: 1px solid #cfd8dc;
+      border-radius: 6px;
+      font-size: 13px;
+      background: #fafafa;
+    }
+
+    .btn-primary {
+      background: #2c3e50;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+    .btn-primary:hover { background: #1a252f; }
+
+    .btn-share {
+      background: #27ae60;
+      color: white;
+      border: none;
+      padding: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+    .btn-share:hover { background: #219150; }
+
+    .btn-report {
+      background: #2980b9;
+      color: white;
+      border: none;
+      padding: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+    .btn-report:hover { background: #21618c; }
+
+    .btn-reset {
+      background: #95a5a6;
+      color: white;
+      border: none;
+      padding: 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: 0.2s;
+    }
+    .btn-reset:hover { background: #7f8c8d; }
+
+    .status-hint {
+      font-size: 11px;
+      color: #7f8c8d;
+      text-align: center;
+    }
+
+    .bracket-section {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 20px 0;
+      overflow-x: auto;
+    }
+    
+    .round { 
+      display: flex; 
+      flex-direction: column; 
+      justify-content: space-around; 
+      flex: 1; 
+      width: 200px; 
+      min-width: 160px; 
+      margin: 0 2px;
+    }
+    .round h4 { font-size: 16px; margin: 2px 0; text-align: center; color: #7f8c8d; }
+
+    .match-no {
+      position: absolute;
+      top: -10px;
+      left: 0;
+      font-size: 12px;
+      color: #95a5a6;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      background: #fdfdfd;
+      padding: 0 4px;
+      line-height: 1;
+      z-index: 5;
+    }
+
+    .match {
+      border: 1px solid #ddd;
+      background: white;
+      overflow: visible !important;
+      height: 50px;
+      padding: 2px 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      font-size: 12px;
+      box-sizing: border-box;
+    }
+
+    .player-row { display: flex; align-items: center; gap: 1px; margin: 1px 0; }
+    
+    .source-label {
+      font-size: 12px;
+      width: 60px;
+      text-align: center;
+      background: #eee;
+      border-radius: 2px;
+      padding: 1px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      transform: scale(0.9);
+    }
+    
+    .player-row input { 
+      flex: 1;
+      min-width: 0;
+      padding: 2px; 
+      border: 1px solid #f0f0f0; 
+      font-size: 12px; 
+    }
+    
+    .win-btn { 
+      width: 22px; 
+      padding: 1px 0; 
+      font-size: 12px; 
+      cursor: pointer; 
+      border: none;
+      background: #f8f9fa;
+      border-radius: 3px;
+    }
+    .win-btn.active { background: var(--accent); color: white; }
+
+    .winner-style { border-left: 3px solid #3498db; }
+    .loser-style { border-left: 3px solid #e67e22; }
+
+    .winner-style .match-no { color: #3498db; }
+    .loser-style .match-no { color: #e67e22; }
+    .final-style .match-no { color: #f1c40f; }
+    
+    h3 {
+      font-size: 20px;
+      color: #2c3e50;
+      padding: 10px 15px;
+      margin: 30px 0 15px 0;
+      border-left: 5px solid #3498db;
+      background: linear-gradient(to right, #f8f9fa, transparent);
+      border-bottom: 1px solid #e9ecef;
+      display: block;
+      letter-spacing: 1px;
+    }
+
+    #losersSection h3 { border-left-color: #e67e22; }
+    #finalsSection h3 { border-left-color: #f1c40f; }
+    .hidden { display: none !important; }
+
+    #championBanner {
+      width: calc(100% - 20px); 
+      max-width: 800px;
+      margin: 10px auto 20px auto;
+      background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+      color: white;
+      text-align: center;
+      padding: 15px 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(243, 156, 18, 0.3);
+      flex-shrink: 0; 
+      box-sizing: border-box;
+      animation: celebrate 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    #championName {
+      font-size: 32px;
+      font-weight: 800;
+      margin-top: 5px;
+      text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+      letter-spacing: 2px;
+    }
+    .winner-trophy {
+      font-size: 24px;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      opacity: 0.9;
+    }
+
+    @keyframes celebrate {
+      0% { transform: translateY(-20px) scale(0.9); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 640px) {
+      .setup-panel { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div id="championBanner" class="hidden">
+    <div class="winner-trophy">🎯 最終冠軍 🎯</div>
+    <div id="championName"></div>
+  </div>
+
+  <div class="setup-panel">
+    <div class="setup-group">
+      <div class="setup-title">📝 參賽名單</div>
+      <textarea id="nameInput" placeholder="請輸入名單，每行一位選手..."></textarea>
+    </div>
+
+    <div class="setup-group">
+      <div class="setup-title">⚙️ 賽制設定</div>
+      <select id="typeSelect">
+        <option value="single">單淘汰制 (Single)</option>
+        <option value="double" selected>雙淘汰制 (Double)</option>
+      </select>
+      <button class="btn-primary" onclick="buildTournament()">🚀 生成賽程圖表</button>
+    </div>
+
+    <div class="setup-group">
+      <div class="setup-title">🔗 分享與戰報公告</div>
+      <button class="btn-share" onclick="copyShareUrl()">🔗 複製賽程互動網址</button>
+      <button class="btn-report" onclick="copyTextReport()">📝 複製文字戰報 (LINE/Discord)</button>
+      <button class="btn-reset" onclick="clearLocalBackup()">🗑️ 清除本機暫存</button>
+      <div id="syncStatus" class="status-hint">已自動開啟本機即時存檔</div>
+    </div>
+  </div>
+
+  <div id="resultArea" class="hidden">
+    <h3 id="mainTitle">勝部</h3>
+    <div id="winnersBracket" class="bracket-section"></div>
+    
+    <div id="losersSection" class="hidden">
+      <h3>敗部</h3>
+      <div id="losersBracket" class="bracket-section"></div>
+    </div>
+
+    <div id="finalsSection" class="hidden">
+      <h3>總決賽</h3>
+      <div id="finalsBracket" class="bracket-section" style="justify-content: center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = "bracket_autosave_v1";
+  let totalPower = 0;
+  let isDouble = false;
+  let isRestoring = false;
+
+  window.addEventListener('DOMContentLoaded', () => {
+    if (window.location.hash.startsWith("#data=")) {
+      const encoded = window.location.hash.substring(6);
+      restoreFromCompressed(encoded);
+    } else {
+      const localSaved = localStorage.getItem(STORAGE_KEY);
+      if (localSaved) {
+        restoreFromCompressed(localSaved);
+      }
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash.startsWith("#data=")) {
+      restoreFromCompressed(window.location.hash.substring(6));
+    }
+  });
+
+  function autoProcessByes(prefix, roundCount) {
+    for (let r = 1; r <= roundCount; r++) {
+      const matches = document.querySelectorAll(`.match[id^="${prefix}-R${r}-M"]`);
+      matches.forEach(matchDiv => {
+        const matchId = matchDiv.id;
+        const p1El = document.getElementById(`${matchId}-P1`);
+        const p2El = document.getElementById(`${matchId}-P2`);
+        if (!p1El || !p2El) return;
+
+        const p1 = p1El.value;
+        const p2 = p2El.value;
+        const hasActive = matchDiv.querySelector('.win-btn.active');
+
+        if (!hasActive) {
+          if (p1 === "---" && p2 === "---") {
+            handleWin(matchId, 1, true);
+          } else if (p1 === "---" && p2 !== "") {
+            handleWin(matchId, 2, true);
+          } else if (p2 === "---" && p1 !== "") {
+            handleWin(matchId, 1, true);
+          }
+        }
+      });
+    }
+  }
+
+  function buildTournament(restoredSlots = null) {
+    let names;
+    isDouble = document.getElementById('typeSelect').value === 'double';
+
+    if (restoredSlots) {
+      names = [...restoredSlots];
+      totalPower = Math.ceil(Math.log2(names.length));
+    } else {
+      names = document.getElementById('nameInput').value.trim().split('\n').filter(n => n.trim());
+      if (names.length < 2) return alert("請輸入至少 2 位參賽者名單");
+
+      totalPower = Math.ceil(Math.log2(names.length));
+      const totalSlots = Math.pow(2, totalPower);
+      while (names.length < totalSlots) names.push("---");
+      names.sort(() => Math.random() - 0.5);
+    }
+
+    document.getElementById('resultArea').classList.remove('hidden');
+    document.getElementById('championBanner').classList.add('hidden');
+    document.getElementById('championName').innerText = "";
+
+    renderBracket('winnersBracket', totalPower, names, 'W', 'winner-style');
+
+    if (isDouble) {
+      document.getElementById('losersSection').classList.remove('hidden');
+      document.getElementById('finalsSection').classList.remove('hidden');
+      renderBracket('losersBracket', (totalPower - 1) * 2, [], 'L', 'loser-style');
+      renderBracket('finalsBracket', 1, [], 'F', 'final-style');
+    } else {
+      document.getElementById('losersSection').classList.add('hidden');
+      document.getElementById('finalsSection').classList.add('hidden');
+    }
+
+    if (!restoredSlots) {
+      setTimeout(() => {
+        autoProcessByes('W', totalPower); 
+        if (isDouble) {
+          autoProcessByes('L', (totalPower - 1) * 2);
+        }
+        autoProcessByes('F', 1);
+        syncStateToStorage();
+      }, 100);
+    }
+  }
+
+  function renderBracket(containerId, roundCount, initialNames, prefix, styleClass) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+
+    for (let r = 1; r <= roundCount; r++) {
+      const roundDiv = document.createElement('div');
+      roundDiv.className = 'round';
+      roundDiv.innerHTML = `<h4>R${r}</h4>`;
+
+      let matchCount;
+      if (prefix === 'W') matchCount = Math.pow(2, totalPower - r);
+      else if (prefix === 'L') matchCount = Math.pow(2, totalPower - 1 - Math.floor((r + 1) / 2));
+      else matchCount = 1;
+
+      const matchBoxHeight = 50;
+      const verticalGap = 10;
+      const baseHeight = 0;
+      let multiplier, offset;
+      
+      if (prefix === 'W') {
+        multiplier = Math.pow(2, r - 1);
+        offset = (multiplier - 1) * (baseHeight / 2);
+      } else if (prefix === 'L') {
+        const step = Math.floor((r - 1) / 2); 
+        multiplier = Math.pow(2, step);
+        offset = (multiplier - 1) * (baseHeight / 2);
+      } else {
+        multiplier = 1;
+        offset = 0;
+      }
+
+      for (let m = 1; m <= matchCount; m++) {
+        const matchId = `${prefix}-R${r}-M${m}`;
+        const div = document.createElement('div');
+        div.className = `match ${styleClass}`;
+        div.id = matchId;
+
+        const marginTop = (m === 1) ? offset : (multiplier - 1) * baseHeight + verticalGap;
+        div.style.marginTop = `${marginTop}px`;
+        div.style.height = `${matchBoxHeight}px`;
+        div.style.position = "relative";
+        div.style.marginBottom = `0px`;
+
+        let s1 = "---", s2 = "---";
+        if (prefix === 'W') {
+          if (r === 1) { s1 = "名單"; s2 = "名單"; }
+          else { s1 = `W${r-1}M${m*2-1}勝`; s2 = `W${r-1}M${m*2}勝`; }
+        } else if (prefix === 'L') {
+          if (r === 1) { 
+            s1 = `W1M${m*2-1}輸`; 
+            s2 = `W1M${m*2}輸`; 
+          } else if (r % 2 === 0) { 
+            const wRound = (r / 2) + 1; 
+            s1 = `W${wRound}M${m}輸`; 
+            s2 = `L${r-1}M${m}勝`; 
+          } else { 
+            s1 = `L${r-1}M${m*2-1}勝`; 
+            s2 = `L${r-1}M${m*2}勝`; 
+          }
+        } else if (prefix === 'F') { 
+          s1 = "勝部冠軍"; 
+          s2 = "敗部冠軍"; 
+        }
+
+        let p1 = (r === 1 && initialNames.length) ? initialNames[(m-1)*2] : "";
+        let p2 = (r === 1 && initialNames.length) ? initialNames[(m-1)*2+1] : "";
+
+        div.innerHTML = `
+          <span class="match-no">${prefix}${r}-M${m}</span>
+          <div class="player-row">
+            <span class="source-label">${s1}</span>
+            <input type="text" value="${p1}" id="${matchId}-P1" maxlength="8" onchange="syncStateToStorage()">
+            <button class="win-btn" data-pos="1" onclick="handleWin('${matchId}', 1)">🎯</button>
+          </div>
+          <div class="player-row">
+            <span class="source-label">${s2}</span>
+            <input type="text" value="${p2}" id="${matchId}-P2" maxlength="8" onchange="syncStateToStorage()">
+            <button class="win-btn" data-pos="2" onclick="handleWin('${matchId}', 2)">🎯</button>        
+          </div>
+        `;
+        roundDiv.appendChild(div);
+      }
+      container.appendChild(roundDiv);
+    }
+  }
+
+  function handleWin(matchId, winnerPos, skipSave = false) {
+    const p1Name = document.getElementById(`${matchId}-P1`).value;
+    const p2Name = document.getElementById(`${matchId}-P2`).value;
+    const winnerName = (winnerPos === 1) ? p1Name : p2Name;
+    const loserName = (winnerPos === 1) ? p2Name : p1Name;
+
+    const parts = matchId.split('-');
+    const type = parts[0], round = parseInt(parts[1].substring(1)), match = parseInt(parts[2].substring(1));
+
+    let nextId = "";
+    if (type === 'W') {
+      if (round < totalPower) {
+        nextId = `W-R${round+1}-M${Math.ceil(match/2)}-P${(match%2===1)?1:2}`;
+      } else if (isDouble) nextId = `F-R1-M1-P1`;
+    } else if (type === 'L') {
+      const maxLoserRound = (totalPower - 1) * 2;
+      if (round < maxLoserRound) {
+        if (round % 2 !== 0) {
+          nextId = `L-R${round+1}-M${match}-P2`;
+        } else {
+          nextId = `L-R${round+1}-M${Math.ceil(match/2)}-P${(match%2===1)?1:2}`;
+        }
+      } else nextId = `F-R1-M1-P2`;
+    }
+
+    if (nextId && document.getElementById(nextId)) {
+      document.getElementById(nextId).value = winnerName;
+    }
+
+    if (isDouble && type === 'W') {
+      let lTargetId = "";
+      if (round === 1) {
+        const lMatch = Math.ceil(match / 2);
+        const lPos = (match % 2 === 1) ? 1 : 2;
+        lTargetId = `L-R1-M${lMatch}-P${lPos}`;
+      } else {
+        const lRound = (round - 1) * 2;
+        lTargetId = `L-R${lRound}-M${match}-P1`;
+      }
+
+      if (lTargetId && document.getElementById(lTargetId)) {
+        document.getElementById(lTargetId).value = loserName; 
+      }
+    }
+
+    let isFinalMatch = false;
+    if (isDouble) {
+      if (matchId === 'F-R1-M1') isFinalMatch = true;
+    } else {
+      if (matchId === `W-R${totalPower}-M1`) isFinalMatch = true;
+    }
+
+    if (isFinalMatch && winnerName && winnerName !== "---") {
+      document.getElementById('championBanner').classList.remove('hidden');
+      document.getElementById('championName').innerText = winnerName;
+      if (!isRestoring) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    const matchDiv = document.getElementById(matchId);
+    if (matchDiv) {
+      const btns = matchDiv.querySelectorAll('.win-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      btns[winnerPos - 1].classList.add('active');
+    }
+
+    if (!skipSave && !isRestoring) {
+      syncStateToStorage();
+    }
+  }
+
+  // ====== 資料瘦身與 LZ-String 壓縮邏輯 ======
+  function generateCompressedState() {
+    const r1Matches = document.querySelectorAll('.match[id^="W-R1-M"]');
+    if (r1Matches.length === 0) return null;
+
+    const r1Slots = [];
+    r1Matches.forEach(m => {
+      const p1El = document.getElementById(`${m.id}-P1`);
+      const p2El = document.getElementById(`${m.id}-P2`);
+      if (p1El && p2El) {
+        r1Slots.push(p1El.value);
+        r1Slots.push(p2El.value);
+      }
+    });
+
+    let winBits = "";
+    document.querySelectorAll('.match').forEach(matchDiv => {
+      const activeBtn = matchDiv.querySelector('.win-btn.active');
+      winBits += activeBtn ? activeBtn.getAttribute('data-pos') : "0";
+    });
+
+    const slimPayload = {
+      t: isDouble ? "d" : "s",
+      raw: document.getElementById('nameInput').value,
+      n: r1Slots,
+      w: winBits
+    };
+
+    const jsonStr = JSON.stringify(slimPayload);
+    return LZString.compressToEncodedURIComponent(jsonStr);
+  }
+
+  function syncStateToStorage() {
+    if (isRestoring) return;
+    const compressed = generateCompressedState();
+    if (!compressed) return;
+
+    localStorage.setItem(STORAGE_KEY, compressed);
+    history.replaceState(null, "", `#data=${compressed}`);
+
+    const statusEl = document.getElementById('syncStatus');
+    const now = new Date().toLocaleTimeString('zh-TW', { hour12: false });
+    statusEl.innerText = `✅ 已自動存檔 (${now})｜網址長度: ${compressed.length} 字元`;
+  }
+
+  function restoreFromCompressed(encodedStr) {
+    try {
+      const jsonStr = LZString.decompressFromEncodedURIComponent(encodedStr);
+      if (!jsonStr) return;
+      const data = JSON.parse(jsonStr);
+
+      isRestoring = true;
+      document.getElementById('typeSelect').value = (data.t === "d") ? "double" : "single";
+      document.getElementById('nameInput').value = data.raw || data.n.filter(x => x !== "---").join('\n');
+
+      buildTournament(data.n);
+
+      const allMatches = document.querySelectorAll('.match');
+      allMatches.forEach((matchDiv, idx) => {
+        const result = data.w[idx];
+        if (result === "1" || result === "2") {
+          handleWin(matchDiv.id, parseInt(result), true);
+        }
+      });
+
+      isRestoring = false;
+      localStorage.setItem(STORAGE_KEY, encodedStr);
+      document.getElementById('syncStatus').innerText = `📂 已還原賽程進度（代碼長度: ${encodedStr.length} 字元）`;
+    } catch (e) {
+      isRestoring = false;
+      console.error("還原失敗:", e);
+    }
+  }
+
+  async function copyShareUrl() {
+    const compressed = generateCompressedState();
+    if (!compressed) return alert("請先點擊「生成賽程圖表」後再分享！");
+
+    syncStateToStorage();
+    const shareUrl = `${window.location.origin}${window.location.pathname}#data=${compressed}`;
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      alert(`✅ 賽程互動網址已複製！（壓縮長度：${compressed.length} 字元）\n\n貼給選手即可開啟與你同步的賽程圖表。`);
+    } catch (err) {
+      prompt("複製失敗，請手動全選複製以下網址：", shareUrl);
+    }
+  }
+
+  // ====== 新增：生成並複製 LINE / Discord 文字戰報 ======
+  function formatSectionMatches(prefix, sectionTitle) {
+    const matches = document.querySelectorAll(`.match[id^="${prefix}-"]`);
+    if (matches.length === 0) return "";
+
+    let lines = [];
+    let currentRound = "";
+
+    matches.forEach(matchDiv => {
+      const id = matchDiv.id; // e.g., W-R1-M1
+      const parts = id.split('-');
+      const rLabel = parts[1]; // R1
+      const mLabel = `${parts[0]}${parts[1].substring(1)}-${parts[2]}`; // W1-M1
+
+      const p1 = document.getElementById(`${id}-P1`).value.trim();
+      const p2 = document.getElementById(`${id}-P2`).value.trim();
+      const activeBtn = matchDiv.querySelector('.win-btn.active');
+      const winPos = activeBtn ? activeBtn.getAttribute('data-pos') : null;
+
+      // 略過雙方皆輪空，或雙方名單都尚未產生的場次
+      if ((p1 === "---" && p2 === "---") || (!p1 && !p2)) return;
+
+      if (rLabel !== currentRound) {
+        currentRound = rLabel;
+        lines.push(`\n▸ ${currentRound}`);
+      }
+
+      const name1 = p1 || "待定";
+      const name2 = p2 || "待定";
+
+      if (winPos === "1") {
+        if (name2 === "---") {
+          lines.push(`• [${mLabel}] ${name1} (輪空晉級)`);
+        } else {
+          lines.push(`• [${mLabel}] 👑 ${name1} (勝) vs ${name2}`);
+        }
+      } else if (winPos === "2") {
+        if (name1 === "---") {
+          lines.push(`• [${mLabel}] ${name2} (輪空晉級)`);
+        } else {
+          lines.push(`• [${mLabel}] 👑 ${name2} (勝) vs ${name1}`);
+        }
+      } else {
+        lines.push(`• [${mLabel}] ⚔️ ${name1} vs ${name2} (待賽)`);
+      }
+    });
+
+    if (lines.length === 0) return "";
+    return `\n【${sectionTitle}】${lines.join('\n')}\n`;
+  }
+
+  async function copyTextReport() {
+    if (document.querySelectorAll('.match').length === 0) {
+      return alert("請先點擊「生成賽程圖表」後再匯出戰報！");
+    }
+
+    const modeText = isDouble ? "雙淘汰制" : "單淘汰制";
+    const champName = document.getElementById('championName').innerText.trim();
+    const now = new Date().toLocaleString('zh-TW', { hour12: false, month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+    let report = `📊 賽事對戰戰報（${modeText}）\n`;
+    report += `更新時間：${now}\n`;
+    report += `━━━━━━━━━━━━━━━━━━`;
+
+    if (champName) {
+      report += `\n🎉 最終總冠軍：${champName} 🎉\n━━━━━━━━━━━━━━━━━━`;
+    }
+
+    report += formatSectionMatches('W', '🏆 勝部賽程');
+    if (isDouble) {
+      report += formatSectionMatches('L', '🔥 敗部賽程');
+      report += formatSectionMatches('F', '👑 總決賽');
+    }
+
+    try {
+      await navigator.clipboard.writeText(report.trim());
+      alert("✅ 文字戰報已複製到剪貼簿！\n可直接貼上至 LINE 群組或 Discord 頻道公告。");
+    } catch (err) {
+      prompt("複製失敗，請手動全選複製以下戰報內容：", report.trim());
+    }
+  }
+
+  function clearLocalBackup() {
+    if (confirm("確定要清除本機暫存並重置網址嗎？")) {
+      localStorage.removeItem(STORAGE_KEY);
+      history.replaceState(null, "", window.location.pathname);
+      location.reload();
+    }
+  }
+</script>
+</body>
+</html>
