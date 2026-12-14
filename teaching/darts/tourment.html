@@ -1531,59 +1531,145 @@
     container.prepend(svg);
   }
 
-  function handleWin(matchId, winnerPos, skipSave = false) {
-    const p1Name = document.getElementById(`${matchId}-P1`).value;
-    const p2Name = document.getElementById(`${matchId}-P2`).value;
-    const winnerName = (winnerPos === 1) ? p1Name : p2Name;
-    const loserName = (winnerPos === 1) ? p2Name : p1Name;
-
+  // 輔助函式：取得某場比賽的「勝方去向」與「敗方去向」對應的輸入框 ID
+  function getDownstreamTargets(matchId) {
     const parts = matchId.split('-');
-    const type = parts[0], round = parseInt(parts[1].substring(1)), match = parseInt(parts[2].substring(1));
+    const type = parts[0];
+    const round = parseInt(parts[1].substring(1));
+    const match = parseInt(parts[2].substring(1));
 
-    let nextId = "";
+    let nextWinId = "";
+    let nextLoseId = "";
+
+    // 1. 計算勝方晉級目標 ID
     if (type === 'W') {
       if (round < totalPower) {
-        nextId = `W-R${round+1}-M${Math.ceil(match/2)}-P${(match%2===1)?1:2}`;
+        nextWinId = `W-R${round + 1}-M${Math.ceil(match / 2)}-P${(match % 2 === 1) ? 1 : 2}`;
       } else if (isDouble) {
-        nextId = `F-R1-M1-P1`;
+        nextWinId = `F-R1-M1-P1`;
       }
     } else if (type === 'L') {
       const maxLoserRound = (totalPower - 1) * 2;
       if (round < maxLoserRound) {
         if (round % 2 !== 0) {
-          nextId = `L-R${round+1}-M${match}-P2`;
+          nextWinId = `L-R${round + 1}-M${match}-P2`;
         } else {
-          nextId = `L-R${round+1}-M${Math.ceil(match/2)}-P${(match%2===1)?1:2}`;
+          nextWinId = `L-R${round + 1}-M${Math.ceil(match / 2)}-P${(match % 2 === 1) ? 1 : 2}`;
         }
       } else {
-        nextId = `F-R1-M1-P2`;
+        nextWinId = `F-R1-M1-P2`;
       }
     }
 
-    if (nextId) {
-      setPlayerInputValue(document.getElementById(nextId), winnerName);
-    }
-
+    // 2. 計算敗方去向目標 ID
     if (type === 'W') {
       if (isDouble) {
-        let lTargetId = "";
         if (round === 1) {
           const lMatch = Math.ceil(match / 2);
           const lPos = (match % 2 === 1) ? 1 : 2;
-          lTargetId = `L-R1-M${lMatch}-P${lPos}`;
+          nextLoseId = `L-R1-M${lMatch}-P${lPos}`;
         } else {
           const lRound = (round - 1) * 2;
-          lTargetId = `L-R${lRound}-M${match}-P1`;
-        }
-        if (lTargetId) {
-          setPlayerInputValue(document.getElementById(lTargetId), loserName);
+          nextLoseId = `L-R${lRound}-M${match}-P1`;
         }
       } else if (totalPower >= 2 && round === totalPower - 1) {
-        const tTargetId = `T-R1-M1-P${match}`;
-        setPlayerInputValue(document.getElementById(tTargetId), loserName);
+        nextLoseId = `T-R1-M1-P${match}`;
       }
     }
 
+    return { nextWinId, nextLoseId };
+  }
+
+  // 新增函式：取消該場比賽的勝方勾選，並遞迴清空後續被連帶填入的晉級/敗部狀態
+  function undoWin(matchId, isRecursive = false) {
+    const matchDiv = document.getElementById(matchId);
+    if (!matchDiv) return;
+
+    const { nextWinId, nextLoseId } = getDownstreamTargets(matchId);
+
+    // 1. 若勝方已晉級到下一場，且下一場已經點了勝負，先遞迴撤銷下一場
+    if (nextWinId) {
+      const nextWinMatchId = nextWinId.replace(/-P[12]$/, '');
+      const nextWinMatchDiv = document.getElementById(nextWinMatchId);
+      if (nextWinMatchDiv && nextWinMatchDiv.querySelector('.win-btn.active')) {
+        undoWin(nextWinMatchId, true);
+      }
+      setPlayerInputValue(document.getElementById(nextWinId), "");
+    }
+
+    // 2. 若敗方已掉入敗部或季軍戰，且該場已經點了勝負，先遞迴撤銷該場
+    if (nextLoseId) {
+      const nextLoseMatchId = nextLoseId.replace(/-P[12]$/, '');
+      const nextLoseMatchDiv = document.getElementById(nextLoseMatchId);
+      if (nextLoseMatchDiv && nextLoseMatchDiv.querySelector('.win-btn.active')) {
+        undoWin(nextLoseMatchId, true);
+      }
+      setPlayerInputValue(document.getElementById(nextLoseId), "");
+    }
+
+    // 3. 若撤銷的是冠軍戰/總決賽，隱藏總冠軍橫幅
+    if ((isDouble && matchId === 'F-R1-M1') || (!isDouble && matchId === `W-R${totalPower}-M1`)) {
+      document.getElementById('championBanner').classList.add('hidden');
+      document.getElementById('championName').innerText = "";
+    }
+
+    // 4. 清除本場按鈕的 active 狀態與勝負文字顏色
+    matchDiv.querySelectorAll('.win-btn').forEach(b => b.classList.remove('active'));
+    const row1 = document.getElementById(`${matchId}-ROW1`);
+    const row2 = document.getElementById(`${matchId}-ROW2`);
+    if (row1 && row2) {
+      row1.classList.remove('is-winner', 'is-loser');
+      row2.classList.remove('is-winner', 'is-loser');
+    }
+
+    // 5. 僅在最外層呼叫時重新繪製連線、更新看板與存檔
+    if (!isRecursive && !isRestoring) {
+      refreshAllBoardUI();
+      drawAllConnectors();
+      syncStateToStorage();
+    }
+  }
+
+  function handleWin(matchId, winnerPos, skipSave = false) {
+    const matchDiv = document.getElementById(matchId);
+    if (!matchDiv) return;
+
+    // 檢查是否點擊了「已經是勝方」的按鈕 -> 觸發取消勾選（反悔還原）
+    const btns = matchDiv.querySelectorAll('.win-btn');
+    if (!skipSave && !isRestoring && btns[winnerPos - 1]?.classList.contains('active')) {
+      undoWin(matchId);
+      return;
+    }
+
+    const p1Name = document.getElementById(`${matchId}-P1`).value;
+    const p2Name = document.getElementById(`${matchId}-P2`).value;
+    const winnerName = (winnerPos === 1) ? p1Name : p2Name;
+    const loserName = (winnerPos === 1) ? p2Name : p1Name;
+
+    const { nextWinId, nextLoseId } = getDownstreamTargets(matchId);
+
+    // 1. 勝方晉級
+    if (nextWinId) {
+      // 若切換了不同邊的勝方，且下一輪之前已誤點勝負，先撤銷下游避免殘留錯誤勝方
+      const nextWinMatchId = nextWinId.replace(/-P[12]$/, '');
+      const nextWinMatchDiv = document.getElementById(nextWinMatchId);
+      if (!skipSave && !isRestoring && nextWinMatchDiv?.querySelector('.win-btn.active')) {
+        undoWin(nextWinMatchId, true);
+      }
+      setPlayerInputValue(document.getElementById(nextWinId), winnerName);
+    }
+
+    // 2. 敗方去向
+    if (nextLoseId) {
+      const nextLoseMatchId = nextLoseId.replace(/-P[12]$/, '');
+      const nextLoseMatchDiv = document.getElementById(nextLoseMatchId);
+      if (!skipSave && !isRestoring && nextLoseMatchDiv?.querySelector('.win-btn.active')) {
+        undoWin(nextLoseMatchId, true);
+      }
+      setPlayerInputValue(document.getElementById(nextLoseId), loserName);
+    }
+
+    // 3. 動態冠軍偵測
     let isFinalMatch = false;
     if (isDouble) {
       if (matchId === 'F-R1-M1') isFinalMatch = true;
@@ -1591,7 +1677,7 @@
       if (matchId === `W-R${totalPower}-M1`) isFinalMatch = true;
     }
 
-    if (isFinalMatch && winnerName && winnerName !== " bye ") {
+    if (isFinalMatch && winnerName && winnerName !== "---") {
       document.getElementById('championBanner').classList.remove('hidden');
       document.getElementById('championName').innerText = winnerName;
       if (!isRestoring) {
@@ -1599,22 +1685,20 @@
       }
     }
 
-    const matchDiv = document.getElementById(matchId);
-    if (matchDiv) {
-      const btns = matchDiv.querySelectorAll('.win-btn');
-      btns.forEach(b => b.classList.remove('active'));
-      btns[winnerPos - 1].classList.add('active');
+    // 4. 更新按鈕與勝負列視覺樣式
+    btns.forEach(b => b.classList.remove('active'));
+    btns[winnerPos - 1].classList.add('active');
 
-      const row1 = document.getElementById(`${matchId}-ROW1`);
-      const row2 = document.getElementById(`${matchId}-ROW2`);
-      if (row1 && row2) {
-        row1.classList.toggle('is-winner', winnerPos === 1);
-        row1.classList.toggle('is-loser', winnerPos === 2);
-        row2.classList.toggle('is-winner', winnerPos === 2);
-        row2.classList.toggle('is-loser', winnerPos === 1);
-      }
+    const row1 = document.getElementById(`${matchId}-ROW1`);
+    const row2 = document.getElementById(`${matchId}-ROW2`);
+    if (row1 && row2) {
+      row1.classList.toggle('is-winner', winnerPos === 1);
+      row1.classList.toggle('is-loser', winnerPos === 2);
+      row2.classList.toggle('is-winner', winnerPos === 2);
+      row2.classList.toggle('is-loser', winnerPos === 1);
     }
 
+    // 5. 比賽分出勝負後，自動釋放該場佔用的比賽靶位
     if (matchBoardMap[matchId]) {
       delete matchBoardMap[matchId];
     }
