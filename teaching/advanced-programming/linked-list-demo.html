@@ -150,7 +150,7 @@
       left: 0;
       top: 0;
       bottom: 0;
-      width: 240px;
+      width: 245px;
       background: rgba(30, 41, 59, 0.45);
       border-right: 2px dashed var(--border-color);
       pointer-events: none;
@@ -168,13 +168,18 @@
 
     .ptr-card {
       position: absolute;
-      left: 20px;
-      width: 195px;
+      left: 18px;
+      width: 205px;
       background: var(--bg-panel);
       border: 2px solid var(--accent-purple);
       border-radius: 8px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.4);
       z-index: 15;
+    }
+
+    .ptr-card.dangling-ptr {
+      border-color: var(--accent-red);
+      box-shadow: 0 0 12px rgba(248, 113, 113, 0.45);
     }
 
     .ptr-card:hover { box-shadow: 0 0 15px rgba(192, 132, 252, 0.6); }
@@ -191,12 +196,16 @@
       border-bottom: 1px solid rgba(192, 132, 252, 0.3);
       border-radius: 6px 6px 0 0;
     }
+    .ptr-card.dangling-ptr .ptr-header {
+      background: rgba(248, 113, 113, 0.2);
+      border-bottom-color: rgba(248, 113, 113, 0.35);
+    }
 
     .ptr-name-label {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      max-width: 115px;
+      max-width: 120px;
     }
 
     .ptr-addr { font-size: 0.72rem; color: var(--text-muted); font-weight: normal; }
@@ -209,12 +218,13 @@
       justify-content: space-between;
       align-items: center;
       font-family: var(--font-mono);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
+    /* Heap Node Cards */
     .node-card {
       position: absolute;
-      width: 180px;
+      width: 185px;
       background: var(--bg-panel);
       border: 2px solid var(--accent-blue);
       border-radius: 8px;
@@ -230,7 +240,28 @@
 
     .node-card.leaked {
       border: 2px dashed var(--accent-red);
-      opacity: 0.8;
+      opacity: 0.82;
+    }
+
+    /* Freed Memory Ghost Box for Dangling Pointers */
+    .freed-ghost {
+      position: absolute;
+      width: 175px;
+      padding: 10px;
+      background: rgba(248, 113, 113, 0.08);
+      border: 2px dashed var(--accent-red);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-red);
+      text-align: center;
+      z-index: 8;
+      pointer-events: none;
+    }
+    .freed-ghost strong {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 3px;
     }
 
     .node-header {
@@ -265,12 +296,12 @@
       justify-content: space-between;
       align-items: center;
       font-family: var(--font-mono);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       border-bottom: 1px solid var(--border-color);
     }
     .node-row:last-child { border-bottom: none; }
 
-    .field-label { color: var(--text-muted); font-size: 0.78rem; }
+    .field-label { color: var(--text-muted); font-size: 0.76rem; }
     .data-val {
       font-weight: bold;
       color: var(--accent-green);
@@ -307,6 +338,7 @@
     .port:hover { background: var(--accent-amber); }
 
     .val-addr { color: var(--accent-amber); font-weight: 600; }
+    .val-dangling { color: var(--accent-red); font-weight: 700; }
     .val-null { color: var(--text-muted); font-style: italic; }
 
     aside {
@@ -404,7 +436,7 @@
 
   <header>
     <div class="brand">
-      <span>C++ Linked List 記憶體沙盒</span>
+      <span>🔗 C++ Linked List 記憶體沙盒</span>
       <span id="engine-status" class="engine-badge">● 載入中...</span>
     </div>
 
@@ -428,7 +460,7 @@
     <div id="canvas-container">
       <div id="stack-zone-bg"></div>
       <div class="zone-label" style="left: 16px;">Stack 區 (區域指標變數)</div>
-      <div class="zone-label" style="left: 260px;">Heap 區 (動態配置節點 - 可拖曳)</div>
+      <div class="zone-label" style="left: 265px;">Heap 區 (動態配置節點 - 可拖曳)</div>
 
       <svg id="arrow-layer">
         <defs>
@@ -477,8 +509,7 @@
           <strong>操作提示：</strong><br>
           • <strong>移動節點</strong>：按住節點上方藍色位址列拖曳。<br>
           • <strong>修改指標</strong>：從橘色圓點拉線連到目標節點；拉到空白處放開即設為 <code>nullptr</code>。<br>
-          • <strong>修改數值</strong>：雙擊綠色 <code>data</code> 數字。<br>
-          • <strong>釋放記憶體</strong>：點擊節點右上角 <code>delete</code>。
+          • <strong>懸空指標</strong>：<code>delete</code> 節點後原指標仍保留舊位址，須手動拉線至空白處歸零。
         </div>
       </div>
     </aside>
@@ -492,8 +523,13 @@
         badge.classList.add('ready');
       }
 
+      // Data model:
+      // pointers: { id, name, ownAddr, targetId, danglingAddr, y }
+      // nodes:    { id, addr, data, nextId, nextDanglingAddr, x, y }
+      // freedRegions: { id, addr, x, y } -> temporary visual ghosts while any pointer still points to them
       var pointers = [];
       var nodes = [];
+      var freedRegions = [];
       var usedAddrs = {};
       var suggestedNames = ['curr', 'prev', 'temp', 'newNode', 'tail', 'fast', 'slow'];
       var cppKeywords = {
@@ -574,9 +610,11 @@
           name: 'head',
           ownAddr: generateHexAddr('0x0'),
           targetId: null,
+          danglingAddr: null,
           y: 60
         }];
         nodes = [];
+        freedRegions = [];
         clearLog();
         logCpp('// 已清空所有記憶體');
         logCpp('Node* head = nullptr;');
@@ -587,18 +625,20 @@
       function loadPresetList() {
         usedAddrs = {};
         var headAddr = generateHexAddr('0x0');
-        var n1 = { id: 'node_1', addr: generateHexAddr('0x1'), data: 10, nextId: 'node_2', x: 280, y: 80 };
-        var n2 = { id: 'node_2', addr: generateHexAddr('0x1'), data: 20, nextId: 'node_3', x: 510, y: 190 };
-        var n3 = { id: 'node_3', addr: generateHexAddr('0x1'), data: 30, nextId: null,     x: 740, y: 80 };
+        var n1 = { id: 'node_1', addr: generateHexAddr('0x1'), data: 10, nextId: 'node_2', nextDanglingAddr: null, x: 285, y: 80 };
+        var n2 = { id: 'node_2', addr: generateHexAddr('0x1'), data: 20, nextId: 'node_3', nextDanglingAddr: null, x: 520, y: 190 };
+        var n3 = { id: 'node_3', addr: generateHexAddr('0x1'), data: 30, nextId: null,     nextDanglingAddr: null, x: 755, y: 80 };
 
         pointers = [{
           id: 'ptr_head',
           name: 'head',
           ownAddr: headAddr,
           targetId: 'node_1',
+          danglingAddr: null,
           y: 60
         }];
         nodes = [n1, n2, n3];
+        freedRegions = [];
 
         clearLog();
         logCpp('// 載入預設 3 節點單向連結串列');
@@ -620,7 +660,8 @@
           addr: addr,
           data: val,
           nextId: null,
-          x: 280 + offset,
+          nextDanglingAddr: null,
+          x: 285 + offset,
           y: 260 + offset
         };
 
@@ -632,34 +673,60 @@
       }
 
       function deleteNode(nodeId) {
-        var targetNode = null;
-        for (var i = 0; i !== nodes.length; i++) {
-          if (nodes[i].id === nodeId) {
-            targetNode = nodes[i];
-            break;
-          }
-        }
+        var targetNode = findNodeById(nodeId);
         if (!targetNode) return;
 
-        var pointingPtr = null;
-        for (var j = 0; j !== pointers.length; j++) {
-          if (pointers[j].targetId === nodeId) {
-            pointingPtr = pointers[j];
-            break;
-          }
-        }
+        // Check if any pointer or node.next currently points to this node
+        var affectedPtrs = pointers.filter(function(p) { return p.targetId === nodeId; });
+        var affectedNodes = nodes.filter(function(n) { return n.nextId === nodeId; });
 
-        if (pointingPtr) {
-          logCpp('delete ' + pointingPtr.name + '; // 釋放位址 ' + targetNode.addr + ' (' + pointingPtr.name + ' 重設為 nullptr)', true);
+        var hasRefs = (affectedPtrs.length !== 0 || affectedNodes.length !== 0);
+
+        if (affectedPtrs.length !== 0) {
+          var names = affectedPtrs.map(function(p) { return p.name; }).join(', ');
+          logCpp('delete ' + affectedPtrs[0].name + '; // 位址 ' + targetNode.addr + ' 已釋放！注意: ' + names + ' 成為懸空指標 (Dangling Pointer)', true);
         } else {
-          logCpp('delete (' + targetNode.addr + '); // 釋放記憶體');
+          logCpp('delete (' + targetNode.addr + '); // 釋放記憶體' + (hasRefs ? ' (警告: 仍有 next 指標指向此已釋放位址!)' : ''), hasRefs);
         }
 
+        // Keep a ghost freed-memory marker if anything still points to this address
+        if (hasRefs) {
+          freedRegions.push({
+            id: 'freed_' + targetNode.addr,
+            addr: targetNode.addr,
+            x: targetNode.x,
+            y: targetNode.y
+          });
+        }
+
+        // Convert active references to dangling references (retain the hex address!)
+        affectedPtrs.forEach(function(p) {
+          p.targetId = null;
+          p.danglingAddr = targetNode.addr;
+        });
+
+        affectedNodes.forEach(function(n) {
+          n.nextId = null;
+          n.nextDanglingAddr = targetNode.addr;
+        });
+
+        // Remove the live node from Heap
         nodes = nodes.filter(function(n) { return n.id !== nodeId; });
-        pointers.forEach(function(p) { if (p.targetId === nodeId) p.targetId = null; });
-        nodes.forEach(function(n) { if (n.nextId === nodeId) n.nextId = null; });
 
         render();
+      }
+
+      function cleanupUnusedFreedRegions() {
+        var stillReferenced = {};
+        pointers.forEach(function(p) {
+          if (p.danglingAddr) stillReferenced[p.danglingAddr] = true;
+        });
+        nodes.forEach(function(n) {
+          if (n.nextDanglingAddr) stillReferenced[n.nextDanglingAddr] = true;
+        });
+        freedRegions = freedRegions.filter(function(fr) {
+          return !!stillReferenced[fr.addr];
+        });
       }
 
       function addAuxPointer() {
@@ -670,7 +737,6 @@
           return;
         }
 
-        // Validate C++ identifier rule
         if (!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(rawName)) {
           alert('變數名稱「' + rawName + '」不符合 C++ 命名規則！\n（只能由英文字母、數字、底線組成，且不可由數字開頭）');
           ptrNameInput.focus();
@@ -683,7 +749,6 @@
           return;
         }
 
-        // Check duplicate name
         for (var i = 0; i !== pointers.length; i++) {
           if (pointers[i].name === rawName) {
             alert('指標變數「' + rawName + '」已經存在於 Stack 區，請使用其他名稱！');
@@ -703,6 +768,7 @@
           name: rawName,
           ownAddr: generateHexAddr('0x0'),
           targetId: null,
+          danglingAddr: null,
           y: yPos
         });
 
@@ -728,13 +794,7 @@
       }
 
       function editNodeData(nodeId) {
-        var node = null;
-        for (var i = 0; i !== nodes.length; i++) {
-          if (nodes[i].id === nodeId) {
-            node = nodes[i];
-            break;
-          }
-        }
+        var node = findNodeById(nodeId);
         if (!node) return;
         var newValStr = prompt('修改節點 (' + node.addr + ') 的 data 數值：', node.data);
         if (newValStr !== null && newValStr.trim() !== '' && !isNaN(newValStr)) {
@@ -772,8 +832,10 @@
       function analyzeMemory() {
         var reachable = {};
         var cycleEdges = {};
+        var danglingCount = 0;
 
         pointers.forEach(function(ptr) {
+          if (ptr.danglingAddr) danglingCount++;
           var currId = ptr.targetId;
           var visitedInPath = {};
           while (currId) {
@@ -789,27 +851,61 @@
           }
         });
 
+        nodes.forEach(function(n) {
+          if (n.nextDanglingAddr) danglingCount++;
+        });
+
         var leakedNodes = nodes.filter(function(n) { return !reachable[n.id]; });
-        return { leakedNodes: leakedNodes, cycleEdges: cycleEdges };
+        return { leakedNodes: leakedNodes, cycleEdges: cycleEdges, danglingCount: danglingCount };
       }
 
       function render() {
+        cleanupUnusedFreedRegions();
+
         var analysis = analyzeMemory();
         var leakedNodes = analysis.leakedNodes;
         var cycleEdges = analysis.cycleEdges;
+        var danglingCount = analysis.danglingCount;
         var leakedMap = {};
         leakedNodes.forEach(function(n) { leakedMap[n.id] = true; });
 
         entitiesLayer.innerHTML = '';
 
+        // 0. Render Freed Memory Ghosts (for Dangling Pointers)
+        freedRegions.forEach(function(fr) {
+          var ghost = document.createElement('div');
+          ghost.className = 'freed-ghost';
+          ghost.id = fr.id;
+          ghost.style.left = fr.x + 'px';
+          ghost.style.top = fr.y + 'px';
+
+          var title = document.createElement('strong');
+          title.textContent = '位址: ' + fr.addr;
+          var desc = document.createElement('span');
+          desc.textContent = '[已 delete 釋放的記憶體]';
+
+          ghost.appendChild(title);
+          ghost.appendChild(desc);
+          entitiesLayer.appendChild(ghost);
+        });
+
         // 1. Render Stack Pointers
         pointers.forEach(function(ptr) {
           var targetNode = findNodeById(ptr.targetId);
-          var displayVal = targetNode ? targetNode.addr : 'nullptr';
-          var valClass = targetNode ? 'val-addr' : 'val-null';
+          var isDangling = !!ptr.danglingAddr;
+          var displayVal = 'nullptr';
+          var valClass = 'val-null';
+
+          if (targetNode) {
+            displayVal = targetNode.addr;
+            valClass = 'val-addr';
+          } else if (isDangling) {
+            displayVal = ptr.danglingAddr + ' (懸空!)';
+            valClass = 'val-dangling';
+          }
 
           var card = document.createElement('div');
-          card.className = 'ptr-card';
+          card.className = isDangling ? 'ptr-card dangling-ptr' : 'ptr-card';
           card.id = ptr.id;
           card.style.top = ptr.y + 'px';
 
@@ -850,7 +946,7 @@
           var port = document.createElement('div');
           port.className = 'port';
           port.id = 'port_' + ptr.id;
-          port.title = '按住拖曳以改變 ' + ptr.name + ' 的指向';
+          port.title = '按住拖曳以改變 ' + ptr.name + ' 的指向（拉到空白處設為 nullptr）';
           port.addEventListener('mousedown', function(e) { startWiring(e, 'pointer', ptr.id); });
           body.appendChild(port);
 
@@ -862,8 +958,18 @@
         // 2. Render Heap Nodes
         nodes.forEach(function(node) {
           var nextNode = findNodeById(node.nextId);
-          var nextDisplay = nextNode ? nextNode.addr : 'nullptr';
-          var nextClass = nextNode ? 'val-addr' : 'val-null';
+          var isNextDangling = !!node.nextDanglingAddr;
+          var nextDisplay = 'nullptr';
+          var nextClass = 'val-null';
+
+          if (nextNode) {
+            nextDisplay = nextNode.addr;
+            nextClass = 'val-addr';
+          } else if (isNextDangling) {
+            nextDisplay = node.nextDanglingAddr + ' (懸空!)';
+            nextClass = 'val-dangling';
+          }
+
           var isLeaked = !!leakedMap[node.id];
 
           var card = document.createElement('div');
@@ -916,7 +1022,7 @@
           var rightWrap = document.createElement('div');
           rightWrap.style.display = 'flex';
           rightWrap.style.alignItems = 'center';
-          rightWrap.style.gap = '8px';
+          rightWrap.style.gap = '6px';
 
           var valNext = document.createElement('span');
           valNext.className = nextClass;
@@ -948,14 +1054,14 @@
         });
 
         drawArrows(cycleEdges);
-        updateStatusBar(leakedNodes, cycleEdges);
+        updateStatusBar(leakedNodes, cycleEdges, danglingCount);
       }
 
       function drawArrows(cycleEdges) {
         arrowsGroup.innerHTML = '';
         var canvasRect = canvas.getBoundingClientRect();
 
-        function createCurve(x1, y1, x2, y2, isCycle) {
+        function createCurve(x1, y1, x2, y2, isDanger, isDashed) {
           var dx = Math.abs(x2 - x1);
           var cx1 = x1 + Math.max(60, dx * 0.45);
           var cy1 = y1;
@@ -972,18 +1078,30 @@
 
           var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
           path.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' C ' + cx1 + ' ' + cy1 + ', ' + cx2 + ' ' + cy2 + ', ' + x2 + ' ' + y2);
-          path.setAttribute('stroke', isCycle ? '#f87171' : '#fbbf24');
+          path.setAttribute('stroke', isDanger ? '#f87171' : '#fbbf24');
           path.setAttribute('stroke-width', '2.5');
+          if (isDashed) {
+            path.setAttribute('stroke-dasharray', '6,4');
+          }
           path.setAttribute('fill', 'none');
-          path.setAttribute('marker-end', isCycle ? 'url(#arrowhead-cycle)' : 'url(#arrowhead-normal)');
+          path.setAttribute('marker-end', isDanger ? 'url(#arrowhead-cycle)' : 'url(#arrowhead-normal)');
           arrowsGroup.appendChild(path);
         }
 
+        // 1. Arrows from Stack Pointers
         pointers.forEach(function(ptr) {
-          if (!ptr.targetId) return;
           var portEl = document.getElementById('port_' + ptr.id);
-          var targetEl = document.getElementById(ptr.targetId);
-          if (!portEl || !targetEl) return;
+          if (!portEl) return;
+
+          var targetEl = null;
+          var isDangling = false;
+          if (ptr.targetId) {
+            targetEl = document.getElementById(ptr.targetId);
+          } else if (ptr.danglingAddr) {
+            targetEl = document.getElementById('freed_' + ptr.danglingAddr);
+            isDangling = true;
+          }
+          if (!targetEl) return;
 
           var pRect = portEl.getBoundingClientRect();
           var tRect = targetEl.getBoundingClientRect();
@@ -993,14 +1111,23 @@
           var x2 = tRect.left - canvasRect.left - 3;
           var y2 = tRect.top + 16 - canvasRect.top;
 
-          createCurve(x1, y1, x2, y2, false);
+          createCurve(x1, y1, x2, y2, isDangling, isDangling);
         });
 
+        // 2. Arrows from Heap Nodes' next
         nodes.forEach(function(node) {
-          if (!node.nextId) return;
           var portEl = document.getElementById('port_' + node.id);
-          var targetEl = document.getElementById(node.nextId);
-          if (!portEl || !targetEl) return;
+          if (!portEl) return;
+
+          var targetEl = null;
+          var isDangling = false;
+          if (node.nextId) {
+            targetEl = document.getElementById(node.nextId);
+          } else if (node.nextDanglingAddr) {
+            targetEl = document.getElementById('freed_' + node.nextDanglingAddr);
+            isDangling = true;
+          }
+          if (!targetEl) return;
 
           var pRect = portEl.getBoundingClientRect();
           var tRect = targetEl.getBoundingClientRect();
@@ -1021,11 +1148,12 @@
             return;
           }
 
-          createCurve(x1, y1, x2, y2, !!cycleEdges[node.id]);
+          var isDanger = isDangling || !!cycleEdges[node.id];
+          createCurve(x1, y1, x2, y2, isDanger, isDangling);
         });
       }
 
-      function updateStatusBar(leakedNodes, cycleEdges) {
+      function updateStatusBar(leakedNodes, cycleEdges, danglingCount) {
         var statusEl = document.getElementById('memory-status');
         var previewEl = document.getElementById('traversal-preview');
 
@@ -1039,27 +1167,42 @@
 
         var chain = ['head'];
         var currId = headPtr ? headPtr.targetId : null;
+        var currDangling = headPtr ? headPtr.danglingAddr : null;
         var visited = {};
         var hasCycle = false;
 
-        while (currId) {
-          var n = findNodeById(currId);
-          if (!n) break;
-          if (visited[currId]) {
-            chain.push('[' + n.data + ' (迴圈!)]');
-            hasCycle = true;
-            break;
+        if (currDangling) {
+          chain.push('[' + currDangling + ' (懸空指標! 存取會 Crash)]');
+        } else {
+          while (currId) {
+            var n = findNodeById(currId);
+            if (!n) break;
+            if (visited[currId]) {
+              chain.push('[' + n.data + ' (迴圈!)]');
+              hasCycle = true;
+              break;
+            }
+            visited[currId] = true;
+            chain.push('[' + n.data + ']');
+            if (n.nextDanglingAddr) {
+              chain.push('[' + n.nextDanglingAddr + ' (懸空!)]');
+              currId = null;
+              break;
+            }
+            currId = n.nextId;
           }
-          visited[currId] = true;
-          chain.push('[' + n.data + ']');
-          currId = n.nextId;
+          if (!hasCycle && chain[chain.length - 1].indexOf('懸空') === -1) {
+            chain.push('nullptr');
+          }
         }
-        if (!hasCycle) chain.push('nullptr');
         previewEl.textContent = chain.join(' -> ');
 
         var hasCycleEdge = Object.keys(cycleEdges).length !== 0;
 
-        if (leakedNodes.length !== 0) {
+        if (danglingCount !== 0) {
+          statusEl.className = 'status-err';
+          statusEl.textContent = '⚠ 危險：偵測到 ' + danglingCount + ' 個懸空指標 (Dangling Pointer)';
+        } else if (leakedNodes.length !== 0) {
           statusEl.className = 'status-err';
           statusEl.textContent = '⚠ 偵測到 ' + leakedNodes.length + ' 個遺失節點 (Memory Leak)';
         } else if (hasCycleEdge || hasCycle) {
@@ -1096,8 +1239,8 @@
 
       window.addEventListener('mousemove', function(e) {
         if (draggingNode) {
-          var minX = 250;
-          var maxX = Math.max(260, canvas.clientWidth - 190);
+          var minX = 255;
+          var maxX = Math.max(265, canvas.clientWidth - 195);
           var minY = 45;
           var maxY = Math.max(60, canvas.clientHeight - 120);
 
@@ -1151,9 +1294,34 @@
 
         function describeTarget(tNode) {
           if (!tNode) return 'nullptr';
+
+          // 1. 優先檢查是否有指標直接指向目標節點 (例如: curr, head)
           for (var i = 0; i !== pointers.length; i++) {
-            if (pointers[i].targetId === tNode.id) return pointers[i].name;
+            if (pointers[i].targetId === tNode.id) {
+              return pointers[i].name;
+            }
           }
+
+          // 2. 檢查目標節點是否為某個指標的「下一個節點」 (例如: curr->next)
+          for (var j = 0; j !== pointers.length; j++) {
+            var pNode = findNodeById(pointers[j].targetId);
+            if (pNode && pNode.nextId === tNode.id) {
+              return pointers[j].name + '->next';
+            }
+          }
+
+          // 3. 檢查目標節點是否為某個指標的「下下個節點」 (例如: prev->next->next)
+          for (var k = 0; k !== pointers.length; k++) {
+            var pNode1 = findNodeById(pointers[k].targetId);
+            if (pNode1 && pNode1.nextId) {
+              var pNode2 = findNodeById(pNode1.nextId);
+              if (pNode2 && pNode2.nextId === tNode.id) {
+                return pointers[k].name + '->next->next';
+              }
+            }
+          }
+
+          // 4. 若無法透過任何現有指標抵達，才顯示原始記憶體位址
           return '(' + tNode.addr + ')';
         }
 
@@ -1162,13 +1330,17 @@
           for (var i = 0; i !== pointers.length; i++) {
             if (pointers[i].id === source.id) { ptr = pointers[i]; break; }
           }
-          if (!ptr || ptr.targetId === targetId) return;
+          if (!ptr) return;
+          if (ptr.targetId === targetId && !ptr.danglingAddr) return;
+
           var targetDesc = describeTarget(targetNode);
           ptr.targetId = targetId;
+          ptr.danglingAddr = null;
           logCpp(ptr.name + ' = ' + targetDesc + ';');
         } else if (source.type === 'node') {
           var srcNode = findNodeById(source.id);
-          if (!srcNode || srcNode.nextId === targetId) return;
+          if (!srcNode) return;
+          if (srcNode.nextId === targetId && !srcNode.nextDanglingAddr) return;
 
           var srcPtr = null;
           for (var j = 0; j !== pointers.length; j++) {
@@ -1178,6 +1350,7 @@
           var rhs = describeTarget(targetNode);
 
           srcNode.nextId = targetId;
+          srcNode.nextDanglingAddr = null;
           logCpp(lhs + ' = ' + rhs + ';');
         }
       }
@@ -1188,7 +1361,6 @@
       document.getElementById('btn-reset').addEventListener('click', resetAll);
       document.getElementById('btn-clear-log').addEventListener('click', clearLog);
 
-      // Support pressing Enter in input fields
       document.getElementById('node-val-input').addEventListener('keydown', function(e) {
         if (e.key === 'Enter') createNode();
       });
