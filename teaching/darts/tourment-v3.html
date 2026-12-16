@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>飛鏢賽事對戰與靶位控場系統 | Tournament & Board Dispatch</title>
+  <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Iansui&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* 60% 主基調：冷霧灰背景與純白卡片 */
+      --bg-canvas: #f4f5f7;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-hairline: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      /* 30% 輔助結構色：深岩板藍 (Slate) */
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+
+      /* 10% 強調焦點色：翡翠綠 (空閒/勝利) 與 琥珀金 (進行中/冠亞季) */
+      --accent-win: #059669;
+      --accent-win-hover: #047857;
+      --accent-win-tint: #ecfdf5;
+      --accent-amber: #d97706;
+      --accent-amber-tint: #fffbeb;
+      --accent-blue: #2563eb;
+      --accent-blue-tint: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Iansui', '芫荽', -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--slate-800);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 頂部品牌與狀態列 */
+    .topbar {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      background-color: var(--slate-800);
+      color: #ffffff;
+      /* border-radius: 6px; */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--slate-900);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--slate-500);
+      border-left: 1px solid var(--border-strong);
+      padding-left: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--slate-600);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      padding: 5px 12px;
+      /* border-radius: 999px; */
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      /* border-radius: 50%; */
+      background-color: var(--accent-win);
+    }
+
+    /* 主容器 */
+    .container {
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 20px 24px 48px 24px;
+    }
+
+    /* 總冠軍榮耀橫幅 */
+    #championBanner {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto 24px auto;
+      background-color: var(--slate-900);
+      border: 1px solid var(--slate-800);
+      border-top: 4px solid var(--accent-amber);
+      color: #ffffff;
+      text-align: center;
+      padding: 20px 24px;
+      /* border-radius: 8px; */
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
+      animation: fadeSlideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .champion-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: #fbbf24;
+      margin-bottom: 6px;
+    }
+
+    #championName {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #ffffff;
+    }
+
+    @keyframes fadeSlideIn {
+      0% { transform: translateY(-12px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    /* 賽程設定面板 */
+    .setup-panel {
+      display: grid;
+      grid-template-columns: 1.5fr 1.1fr 1fr;
+      gap: 16px;
+      background-color: var(--bg-surface);
+      padding: 18px;
+      /* border-radius: 10px; */
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+      margin-bottom: 20px;
+    }
+
+    .setup-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .setup-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-600);
+      letter-spacing: 0.5px;
+    }
+
+    .setup-title svg {
+      color: var(--slate-500);
+    }
+
+    textarea#nameInput {
+      width: 100%;
+      height: 98px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      /* border-radius: 6px; */
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--slate-800);
+      background-color: var(--bg-subtle);
+      resize: none;
+      transition: all 0.2s;
+    }
+
+    textarea#nameInput:focus,
+    input#boardsInput:focus,
+    input#quickAddBoardInput:focus {
+      border-color: var(--slate-800);
+      background-color: var(--bg-surface);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(30, 41, 59, 0.08);
+    }
+
+    select {
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      /* border-radius: 6px; */
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--slate-800);
+      background-color: var(--bg-subtle);
+      cursor: pointer;
+    }
+
+    select:focus {
+      border-color: var(--slate-800);
+      outline: none;
+    }
+
+    .rr-options-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .rr-options-row select {
+      flex: 1;
+      font-size: 12.5px;
+      padding: 7px 8px;
+    }
+
+    /* 按鈕系統 */
+    button {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      /* border-radius: 6px; */
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--slate-800);
+      color: #ffffff;
+      border: 1px solid var(--slate-800);
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: auto;
+    }
+    .btn-primary:hover {
+      background-color: var(--slate-900);
+    }
+
+    .btn-advance {
+      background-color: var(--accent-win);
+      color: #ffffff;
+      border: 1px solid var(--accent-win);
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+    }
+    .btn-advance:hover {
+      background-color: var(--accent-win-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--slate-800);
+      border: 1px solid var(--border-strong);
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--slate-600);
+    }
+
+    .btn-ghost-danger {
+      background-color: transparent;
+      color: var(--slate-500);
+      border: 1px solid transparent;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .btn-ghost-danger:hover {
+      color: #dc2626;
+      background-color: #fef2f2;
+    }
+
+    /* ====== 獨立靶位管理與即時調度看板 ====== */
+    .board-dashboard {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      /* border-radius: 10px; */
+      padding: 16px 18px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .dashboard-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .board-summary-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .badge-idle {
+      background-color: var(--accent-win-tint);
+      color: var(--accent-win);
+      border: 1px solid #a7f3d0;
+      padding: 3px 10px;
+      /* border-radius: 999px; */
+      font-weight: 600;
+    }
+
+    .badge-busy {
+      background-color: var(--accent-amber-tint);
+      color: var(--accent-amber);
+      border: 1px solid #fde68a;
+      padding: 3px 10px;
+      /* border-radius: 999px; */
+      font-weight: 600;
+    }
+
+    .board-config-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      padding: 8px 12px;
+      /* border-radius: 8px; */
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .board-config-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-600);
+      white-space: nowrap;
+    }
+
+    input#boardsInput {
+      flex: 1;
+      min-width: 240px;
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      /* border-radius: 5px; */
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--slate-800);
+      background-color: var(--bg-surface);
+      transition: all 0.2s;
+    }
+
+    .quick-add-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    input#quickAddBoardInput {
+      width: 130px;
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      /* border-radius: 5px; */
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--slate-800);
+      background-color: var(--bg-surface);
+    }
+
+    .btn-add-board {
+      background-color: var(--slate-800);
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      /* border-radius: 5px; */
+      white-space: nowrap;
+    }
+    .btn-add-board:hover {
+      background-color: var(--slate-900);
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .board-card {
+      border: 1px solid var(--border-hairline);
+      /* border-radius: 8px; */
+      padding: 10px 12px;
+      background-color: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .board-card.is-busy {
+      background-color: var(--bg-surface);
+      border-color: #fcd34d;
+      border-left: 3px solid var(--accent-amber);
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.08);
+    }
+
+    .board-card.is-idle {
+      border-left: 3px solid var(--accent-win);
+    }
+
+    .board-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .board-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .board-top-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .board-state-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      /* border-radius: 4px; */
+    }
+
+    .is-idle .board-state-tag {
+      background-color: var(--accent-win-tint);
+      color: var(--accent-win);
+    }
+
+    .is-busy .board-state-tag {
+      background-color: var(--accent-amber-tint);
+      color: var(--accent-amber);
+    }
+
+    .btn-remove-board {
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      color: var(--slate-400);
+      font-size: 14px;
+      line-height: 1;
+      /* border-radius: 4px; */
+    }
+    .btn-remove-board:hover {
+      background-color: #fee2e2;
+      color: #dc2626;
+    }
+
+    .board-match-info {
+      font-size: 12px;
+      color: var(--slate-600);
+      line-height: 1.4;
+      min-height: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .board-match-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      color: var(--slate-800);
+      margin-right: 4px;
+    }
+
+    .board-card-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .btn-announce {
+      flex: 1;
+      background-color: var(--slate-800);
+      color: #ffffff;
+      border: none;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      /* border-radius: 4px; */
+    }
+    .btn-announce:hover {
+      background-color: var(--slate-900);
+    }
+
+    .btn-clear-board {
+      background-color: var(--bg-subtle);
+      color: var(--slate-600);
+      border: 1px solid var(--border-strong);
+      padding: 5px 8px;
+      font-size: 11.5px;
+      /* border-radius: 4px; */
+    }
+    .btn-clear-board:hover {
+      background-color: #fee2e2;
+      color: #dc2626;
+      border-color: #fca5a5;
+    }
+
+    /* 賽區標題列 */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 28px 0 12px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-hairline);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin: 0;
+    }
+
+    .section-indicator {
+      width: 4px;
+      height: 16px;
+      /* border-radius: 2px; */
+      background-color: var(--slate-800);
+    }
+
+    #roundRobinSection .section-indicator {
+      background-color: var(--accent-blue);
+    }
+
+    #losersSection .section-indicator,
+    #thirdPlaceSection .section-indicator {
+      background-color: var(--accent-amber);
+    }
+
+    #finalsSection .section-indicator {
+      background-color: var(--accent-win);
+    }
+
+    .scroll-hint {
+      font-size: 12px;
+      color: var(--slate-400);
+    }
+
+    /* ====== 多組循環賽卡片與戰績表樣式 ====== */
+    .rr-groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+      gap: 18px;
+    }
+
+    .rr-group-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--accent-blue);
+      /* border-radius: 10px; */
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rr-group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .rr-group-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .rr-group-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-blue);
+      background-color: var(--accent-blue-tint);
+      padding: 2px 9px;
+      /* border-radius: 999px; */
+    }
+
+    /* 循環賽戰績積分表 */
+    .rr-standings-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .rr-standings-table th {
+      background-color: var(--bg-subtle);
+      color: var(--slate-600);
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .rr-standings-table th.col-name,
+    .rr-standings-table td.col-name {
+      text-align: left;
+      padding-left: 8px;
+    }
+
+    .rr-standings-table td {
+      text-align: center;
+      padding: 7px 4px;
+      border-bottom: 1px solid var(--border-hairline);
+      color: var(--slate-800);
+    }
+
+    .rr-standings-table tr.is-qualified {
+      background-color: var(--accent-win-tint);
+    }
+
+    .rr-standings-table tr.is-qualified td.col-rank {
+      color: var(--accent-win);
+      font-weight: 800;
+    }
+
+    .rr-standings-table tr.is-qualified td.col-name {
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .qualify-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      background-color: var(--accent-win);
+      color: #ffffff;
+      padding: 1px 5px;
+      /* border-radius: 3px; */
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* 循環賽對戰場次清單 */
+    .rr-matches-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    .rr-match {
+      height: 66px !important;
+      margin-top: 8px !important;
+      border-left: 3px solid var(--accent-blue);
+    }
+
+    .rr-match .match-no {
+      color: var(--accent-blue);
+    }
+
+    .leg-input {
+      width: 34px !important;
+      flex: 0 0 34px !important;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700 !important;
+      background-color: var(--bg-subtle) !important;
+      border: 1px solid var(--border-strong) !important;
+      padding: 1px 2px !important;
+      /* border-radius: 4px; */
+    }
+
+    .leg-input:focus {
+      border-color: var(--accent-blue) !important;
+      background-color: #ffffff !important;
+    }
+
+    /* 淘汰賽網格與輪次欄位 */
+    .bracket-wrapper {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      /* border-radius: 10px; */
+      padding: 16px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    .bracket-section {
+      position: relative;
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 40px;
+      padding: 12px 8px 20px 8px;
+      min-width: 100%;
+    }
+
+    .connector-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .connector-path {
+      fill: none;
+      stroke: var(--border-strong);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke 0.25s ease, stroke-width 0.25s ease;
+    }
+
+    .connector-path.is-active {
+      stroke: var(--accent-win);
+      stroke-width: 2.2;
+    }
+
+    .round {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 252px;
+      width: 252px;
+      margin: 0;
+    }
+
+    .round h4 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin: 0 0 20px 0;
+      text-align: center;
+      color: var(--slate-600);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      padding: 6px 0;
+      /* border-radius: 5px; */
+    }
+
+    /* 單場比賽卡片（通用於循環賽與淘汰賽） */
+    .match {
+      position: relative;
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      background-color: var(--bg-surface);
+      overflow: visible !important;
+      height: 64px;
+      padding: 7px 6px 5px 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .match:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .match.on-board {
+      border-color: var(--accent-amber);
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.15);
+    }
+
+    .match-no {
+      position: absolute;
+      top: -10px;
+      left: 8px;
+      font-size: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      color: var(--slate-500);
+      background-color: var(--bg-surface);
+      padding: 0 5px;
+      line-height: 1.2;
+      z-index: 5;
+      /* border-radius: 3px; */
+    }
+
+    .board-select {
+      position: absolute;
+      top: -11px;
+      right: 6px;
+      font-size: 10.5px;
+      font-family: inherit;
+      font-weight: 600;
+      color: var(--slate-600);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      /* border-radius: 4px; */
+      padding: 1px 4px;
+      height: 19px;
+      max-width: 115px;
+      cursor: pointer;
+      z-index: 6;
+      outline: none;
+    }
+
+    .board-select.has-board {
+      background-color: var(--accent-amber-tint);
+      color: var(--accent-amber);
+      border-color: #f59e0b;
+    }
+
+    .winner-style { border-left: 3px solid var(--slate-800); }
+    .loser-style { border-left: 3px solid var(--accent-amber); }
+    .final-style { border-left: 3px solid var(--accent-win); }
+
+    .winner-style .match-no { color: var(--slate-800); }
+    .loser-style .match-no { color: var(--accent-amber); }
+    .final-style .match-no { color: var(--accent-win); }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 23px;
+    }
+
+    .source-label {
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      width: 64px;
+      flex-shrink: 0;
+      text-align: center;
+      background-color: var(--bg-subtle);
+      color: var(--slate-500);
+      border: 1px solid var(--border-hairline);
+      /* border-radius: 4px; */
+      padding: 2px 2px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .player-row input.player-name-input {
+      flex: 1;
+      min-width: 0;
+      height: 22px;
+      padding: 1px 6px;
+      border: 1px solid transparent;
+      /* border-radius: 4px; */
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--slate-800);
+      background-color: transparent;
+      transition: all 0.15s;
+    }
+
+    .player-row input.player-name-input:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-hairline);
+    }
+
+    .player-row input.player-name-input:focus {
+      border-color: var(--slate-800);
+      background-color: var(--bg-surface);
+      outline: none;
+    }
+
+    .player-row.is-winner input.player-name-input {
+      font-weight: 700;
+      color: var(--accent-win);
+      background-color: var(--accent-win-tint);
+    }
+
+    .player-row.is-loser input.player-name-input {
+      color: var(--slate-400);
+    }
+
+    .win-btn {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--slate-400);
+      /* border-radius: 4px; */
+    }
+
+    .win-btn:hover {
+      border-color: var(--accent-win);
+      color: var(--accent-win);
+      background-color: var(--accent-win-tint);
+    }
+
+    .win-btn.active {
+      background-color: var(--accent-win);
+      border-color: var(--accent-win);
+      color: #ffffff;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .setup-panel { grid-template-columns: 1fr; }
+      .rr-groups-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 12px 16px; }
+      .container { padding: 14px 16px 36px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部系統導覽列 -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+        </svg>
+      </div>
+      <span class="brand-title">DARTS TOURNAMENT DISPATCH</span>
+      <span class="brand-sub">飛鏢循環預賽 / 淘汰決賽與靶位控場系統</span>
+    </div>
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      <span id="syncStatus">本機即時存檔已就緒</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 總冠軍展示橫幅 -->
+    <div id="championBanner" class="hidden">
+      <div class="champion-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+        </svg>
+        TOURNAMENT CHAMPION
+      </div>
+      <div id="championName"></div>
+    </div>
+
+    <!-- 賽程生成設定面板 -->
+    <section class="setup-panel">
+      <div class="setup-group">
+        <div class="setup-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          參賽名單（每行一位，系統自動智慧分配 4 人 / 3 人小組）
+        </div>
+        <textarea id="nameInput" placeholder="請輸入參賽名單，每行一位選手，範例：&#10;高三5 22 謝Jason&#10;高二6 41 蔡大帥"></textarea>
+      </div> 
+
+      <div class="setup-group">
+        <div class="setup-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          賽制與晉級規則
+        </div>
+        <select id="typeSelect" onchange="toggleRoundRobinOptions()">
+          <option value="rr_single" selected>多組循環預賽 ＋ 單淘汰決賽</option>
+          <option value="rr_double">多組循環預賽 ＋ 雙淘汰決賽</option>
+          <option value="rr_only">純多組循環賽（僅計積分排名）</option>
+          <option value="single">直接單淘汰制（含季軍戰）</option>
+          <option value="double">直接雙淘汰制 (Double Elimination)</option>
+        </select>
+
+        <div class="rr-options-row" id="rrOptionsRow">
+          <select id="qualifyCountSelect" onchange="recalcAllRoundRobinStandings(); syncStateToStorage();">
+            <option value="2" selected>各組取前 2 名晉級</option>
+            <option value="3">各組取前 3 名晉級</option>
+          </select>
+        </div>
+
+        <button class="btn-primary" onclick="buildTournament()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          生成對戰賽程
+        </button>
+      </div>
+
+      <div class="setup-group">
+        <div class="setup-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          同步分享與戰報輸出
+        </div>
+        <button class="btn-secondary" onclick="copyShareUrl()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          複製賽程互動網址
+        </button>
+        <button class="btn-secondary" onclick="copyTextReport()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          複製純文字戰報（含循環積分與名次）
+        </button>
+        <button class="btn-ghost-danger" onclick="clearLocalBackup()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+          清除本機暫存並重置
+        </button>
+      </div>
+    </section>
+
+    <!-- 獨立靶位管理與即時調度看板 -->
+    <section class="board-dashboard" id="boardDashboard">
+      <div class="dashboard-header">
+        <div class="dashboard-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          比賽靶位即時調度與廣播看板（比賽期間可隨時增減機台，不重置賽程）
+        </div>
+        <div class="board-summary-badges">
+          <span class="badge-idle" id="idleCountBadge">空閒靶位：7</span>
+          <span class="badge-busy" id="busyCountBadge">比賽中：0</span>
+        </div>
+      </div>
+
+      <div class="board-config-bar">
+        <span class="board-config-label">可用靶位清單：</span>
+        <input type="text" id="boardsInput" value="藍牙靶 A, 藍牙靶 B, 藍牙靶 C, 藍牙靶 D, 藍牙靶 E, 藍牙靶 F, 後方機台" oninput="handleBoardsConfigChange()" placeholder="以逗號分隔機台名稱，修改後即時套用">
+        <div class="quick-add-group">
+          <input type="text" id="quickAddBoardInput" placeholder="輸入新靶位名稱..." onkeydown="if(event.key==='Enter') quickAddBoard()">
+          <button class="btn-add-board" onclick="quickAddBoard()">+ 新增靶位</button>
+        </div>
+      </div>
+
+      <div class="board-grid" id="boardGrid"></div>
+    </section>
+
+    <!-- 多組循環預賽區塊 -->
+    <div id="roundRobinSection" class="hidden">
+      <div class="section-header">
+        <h3 class="section-title" id="rrMainTitle">
+          <span class="section-indicator"></span>
+          小組循環預賽 (Group Stage)
+        </h3>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span class="scroll-hint">提示：可輸入勝敗局數或直接勾選勝方（再點一次可取消）</span>
+          <button class="btn-advance" id="advanceToKnockoutBtn" onclick="advanceFromRoundRobinToKnockout()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+            匯入晉級名單並生成淘汰賽決賽
+          </button>
+        </div>
+      </div>
+      <div id="rrGroupsGrid" class="rr-groups-grid"></div>
+    </div>
+
+    <!-- 淘汰賽圖表顯示區 -->
+    <div id="resultArea" class="hidden">
+      <div class="section-header">
+        <h3 class="section-title" id="mainTitle">
+          <span class="section-indicator"></span>
+          勝部賽程 (Winners Bracket)
+        </h3>
+        <span class="scroll-hint">提示：派賽後點擊勝利勾選框將自動釋放靶位；若誤按可再點一次取消</span>
+      </div>
+      <div class="bracket-wrapper">
+        <div id="winnersBracket" class="bracket-section"></div>
+      </div>
+
+      <!-- 單淘汰專用：季軍戰區塊 -->
+      <div id="thirdPlaceSection" class="hidden">
+        <div class="section-header">
+          <h3 class="section-title">
+            <span class="section-indicator"></span>
+            季軍戰 (3rd Place Match)
+          </h3>
+          <span class="scroll-hint">準決賽落敗雙方加賽，勝方為第 3 名、敗方為第 4 名</span>
+        </div>
+        <div class="bracket-wrapper">
+          <div id="thirdPlaceBracket" class="bracket-section" style="justify-content: center;"></div>
+        </div>
+      </div>
+      
+      <!-- 雙淘汰專用：敗部區塊 -->
+      <div id="losersSection" class="hidden">
+        <div class="section-header">
+          <h3 class="section-title">
+            <span class="section-indicator"></span>
+            敗部賽程 (Losers Bracket)
+          </h3>
+          <span class="scroll-hint">提示：多輪次時可左右橫向捲動檢視</span>
+        </div>
+        <div class="bracket-wrapper">
+          <div id="losersBracket" class="bracket-section"></div>
+        </div>
+      </div>
+
+      <!-- 雙淘汰專用：總決賽區塊 -->
+      <div id="finalsSection" class="hidden">
+        <div class="section-header">
+          <h3 class="section-title">
+            <span class="section-indicator"></span>
+            總決賽 (Grand Finals)
+          </h3>
+        </div>
+        <div class="bracket-wrapper">
+          <div id="finalsBracket" class="bracket-section" style="justify-content: center;"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  let TOURNAMENT_ID = urlParams.get('id');
+  if (!TOURNAMENT_ID) {
+    TOURNAMENT_ID = Math.random().toString(36).substring(2, 6).toUpperCase();
+    const newUrl = `${window.location.pathname}?id=${TOURNAMENT_ID}${window.location.hash}`;
+    history.replaceState(null, "", newUrl);
+  }
+  const STORAGE_KEY = `bracket_autosave_${TOURNAMENT_ID}`;
+
+  const CHECK_ICON_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+  let totalPower = 0;
+  let isDouble = false;
+  let isRestoring = false;
+  let matchBoardMap = {};
+  // 儲存循環賽分組資料結構：[{ name: "A 組", players: [...], matches: [{ id, p1Idx, p2Idx }] }]
+  let rrGroupsData = [];
+
+  window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('syncStatus').innerText = `賽事 [${TOURNAMENT_ID}] 已就緒`;
+    toggleRoundRobinOptions();
+    renderBoardDashboard();
+    if (window.location.hash.startsWith("#data=")) {
+      const encoded = window.location.hash.substring(6);
+      restoreFromCompressed(encoded);
+    } else {
+      const localSaved = localStorage.getItem(STORAGE_KEY);
+      if (localSaved) {
+        restoreFromCompressed(localSaved);
+      }
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash.startsWith("#data=")) {
+      restoreFromCompressed(window.location.hash.substring(6));
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    drawAllConnectors();
+  });
+
+  function toggleRoundRobinOptions() {
+    const mode = document.getElementById('typeSelect').value;
+    const rrOpts = document.getElementById('rrOptionsRow');
+    const qSelect = document.getElementById('qualifyCountSelect');
+    if (mode.startsWith('rr_')) {
+      rrOpts.classList.remove('hidden');
+      qSelect.disabled = (mode === 'rr_only');
+    } else {
+      rrOpts.classList.add('hidden');
+    }
+  }
+
+  // ====== 獨立彈性靶位清單與熱更新引擎 ======
+  function getAvailableBoardsList() {
+    const raw = document.getElementById('boardsInput').value;
+    return raw
+      .split(/[,，、\n]/)
+      .map(b => b.trim())
+      .filter(b => b.length > 0);
+  }
+
+  function quickAddBoard() {
+    const inputEl = document.getElementById('quickAddBoardInput');
+    const newBoard = inputEl.value.replace(/[,，、]/g, '').trim();
+    if (!newBoard) return;
+
+    const currentBoards = getAvailableBoardsList();
+    if (currentBoards.includes(newBoard)) {
+      alert(`「${newBoard}」已經在可用靶位清單中了。`);
+      return;
+    }
+
+    currentBoards.push(newBoard);
+    document.getElementById('boardsInput').value = currentBoards.join(', ');
+    inputEl.value = '';
+    handleBoardsConfigChange();
+  }
+
+  function removeBoardByName(boardName) {
+    const currentBoards = getAvailableBoardsList().filter(b => b !== boardName);
+    document.getElementById('boardsInput').value = currentBoards.join(', ');
+    handleBoardsConfigChange();
+  }
+
+  function handleBoardsConfigChange() {
+    const validBoards = new Set(getAvailableBoardsList());
+    for (const mId in matchBoardMap) {
+      if (!validBoards.has(matchBoardMap[mId])) {
+        delete matchBoardMap[mId];
+      }
+    }
+    refreshAllBoardUI();
+    syncStateToStorage();
+  }
+
+  function assignMatchToBoard(matchId, boardName) {
+    if (!boardName) {
+      delete matchBoardMap[matchId];
+    } else {
+      for (const mId in matchBoardMap) {
+        if (matchBoardMap[mId] === boardName && mId !== matchId) {
+          delete matchBoardMap[mId];
+        }
+      }
+      matchBoardMap[matchId] = boardName;
+    }
+    refreshAllBoardUI();
+    syncStateToStorage();
+  }
+
+  function releaseBoardByName(boardName) {
+    for (const mId in matchBoardMap) {
+      if (matchBoardMap[mId] === boardName) {
+        delete matchBoardMap[mId];
+      }
+    }
+    refreshAllBoardUI();
+    syncStateToStorage();
+  }
+
+  function formatMatchDisplayCode(matchId) {
+    if (matchId.startsWith('RR-')) {
+      return matchId.replace('RR-', '');
+    }
+    return matchId.replace('-R', '');
+  }
+
+  function refreshAllBoardUI() {
+    const boards = getAvailableBoardsList();
+    const boardToMatch = {};
+    for (const mId in matchBoardMap) {
+      const bName = matchBoardMap[mId];
+      if (bName && document.getElementById(mId)) {
+        boardToMatch[bName] = mId;
+      }
+    }
+
+    document.querySelectorAll('.match').forEach(matchDiv => {
+      const mId = matchDiv.id;
+      const selectEl = matchDiv.querySelector('.board-select');
+      const assignedBoard = matchBoardMap[mId] || "";
+
+      matchDiv.classList.toggle('on-board', Boolean(assignedBoard));
+
+      if (selectEl) {
+        let optionsHtml = `<option value="">未指派靶位</option>`;
+        boards.forEach(b => {
+          const occupiedBy = boardToMatch[b];
+          const isCurrent = (b === assignedBoard);
+          if (!occupiedBy || isCurrent) {
+            optionsHtml += `<option value="${b}" ${isCurrent ? 'selected' : ''}>${b}</option>`;
+          } else {
+            const shortCode = formatMatchDisplayCode(occupiedBy);
+            optionsHtml += `<option value="${b}" disabled>${b} (${shortCode}使用中)</option>`;
+          }
+        });
+        selectEl.innerHTML = optionsHtml;
+        selectEl.classList.toggle('has-board', Boolean(assignedBoard));
+      }
+    });
+
+    renderBoardDashboard();
+  }
+
+  function renderBoardDashboard() {
+    const boards = getAvailableBoardsList();
+    const gridEl = document.getElementById('boardGrid');
+    if (!gridEl) return;
+
+    const boardToMatch = {};
+    for (const mId in matchBoardMap) {
+      const bName = matchBoardMap[mId];
+      if (bName && document.getElementById(mId)) {
+        boardToMatch[bName] = mId;
+      }
+    }
+
+    let busyCount = 0;
+    let html = '';
+
+    boards.forEach(boardName => {
+      const activeMatchId = boardToMatch[boardName];
+      if (activeMatchId) {
+        busyCount++;
+        const p1 = document.getElementById(`${activeMatchId}-P1`)?.value.trim() || "待定";
+        const p2 = document.getElementById(`${activeMatchId}-P2`)?.value.trim() || "待定";
+        const shortMatchCode = formatMatchDisplayCode(activeMatchId);
+
+        html += `
+          <div class="board-card is-busy">
+            <div class="board-card-top">
+              <span class="board-name">${boardName}</span>
+              <span class="board-state-tag">比賽進行中</span>
+            </div>
+            <div class="board-match-info">
+              <div><span class="board-match-code">[${shortMatchCode}]</span></div>
+              <div>${p1} <span style="color:#94a3b8;">vs</span> ${p2}</div>
+            </div>
+            <div class="board-card-actions">
+              <button class="btn-announce" onclick="copyBoardAnnouncement('${boardName}', '${activeMatchId}')">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+                複製廣播呼叫
+              </button>
+              <button class="btn-clear-board" title="結束佔用並設為空閒" onclick="releaseBoardByName('${boardName}')">釋放</button>
+            </div>
+          </div>
+        `;
+      } else {
+        html += `
+          <div class="board-card is-idle">
+            <div class="board-card-top">
+              <span class="board-name">${boardName}</span>
+              <div class="board-top-right">
+                <span class="board-state-tag">空閒中</span>
+                <button class="btn-remove-board" title="暫時停用或移除此靶位" onclick="removeBoardByName('${boardName}')">×</button>
+              </div>
+            </div>
+            <div class="board-match-info">
+              <span style="color:#94a3b8;">目前無進行中賽事，可從下方賽程表指派場次</span>
+            </div>
+          </div>
+        `;
+      }
+    });
+
+    gridEl.innerHTML = html;
+    document.getElementById('idleCountBadge').innerText = `空閒靶位：${boards.length - busyCount}`;
+    document.getElementById('busyCountBadge').innerText = `比賽中：${busyCount}`;
+  }
+
+  async function copyBoardAnnouncement(boardName, matchId) {
+    const p1 = document.getElementById(`${matchId}-P1`)?.value.trim() || "待定選手";
+    const p2 = document.getElementById(`${matchId}-P2`)?.value.trim() || "待定選手";
+    const shortMatchCode = formatMatchDisplayCode(matchId);
+
+    const msg = `【賽事廣播通知】\n請場次 [${shortMatchCode}] 的「${p1}」與「${p2}」，立即前往【${boardName}】進行比賽！`;
+
+    try {
+      await navigator.clipboard.writeText(msg);
+      alert(`已複製廣播內容：\n\n${msg}`);
+    } catch (err) {
+      prompt("複製失敗，請手動複製以下廣播文字：", msg);
+    }
+  }
+
+  // ====== 智慧 4 人 / 3 人分組演算法 ======
+  function partitionPlayersIntoGroups(players) {
+    const n = players.length;
+    if (n <= 4) return [players];
+
+    // 優先以 4 人一組，餘數不足 4 人時拆出 3 人組
+    // n % 4 === 0 -> 全部 4 人組
+    // n % 4 === 3 -> (k-1) 個 4 人組 + 1 個 3 人組
+    // n % 4 === 2 -> (k-2) 個 4 人組 + 2 個 3 人組 (例如 6->3+3, 10->4+3+3)
+    // n % 4 === 1 -> (k-3) 個 4 人組 + 3 個 3 人組 (例如 9->3+3+3, 13->4+3+3+3)
+    let numGroupsOf3 = (4 - (n % 4)) % 4;
+    // 特例保護：若 5 人無法純用 4 與 3 組合，分成 3 + 2
+    if (n === 5) {
+      return [players.slice(0, 3), players.slice(3, 5)];
+    }
+
+    const totalPlayersIn3s = numGroupsOf3 * 3;
+    const numGroupsOf4 = (n - totalPlayersIn3s) / 4;
+
+    const groups = [];
+    let cursor = 0;
+    for (let i = 0; i < numGroupsOf4; i++) {
+      groups.push(players.slice(cursor, cursor + 4));
+      cursor += 4;
+    }
+    for (let i = 0; i < numGroupsOf3; i++) {
+      groups.push(players.slice(cursor, cursor + 3));
+      cursor += 3;
+    }
+    return groups;
+  }
+
+  // 產生標準循環對戰對陣表（避免同一位選手連打三場）
+  function generateRoundRobinPairings(groupSize) {
+    if (groupSize === 2) return [[0, 1]];
+    if (groupSize === 3) return [[0, 1], [1, 2], [0, 2]];
+    if (groupSize === 4) return [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2]];
+    const pairs = [];
+    for (let i = 0; i < groupSize; i++) {
+      for (let j = i + 1; j < groupSize; j++) {
+        pairs.push([i, j]);
+      }
+    }
+    return pairs;
+  }
+
+  function buildRoundRobinStage(players, restoredGroups = null) {
+    const rrSection = document.getElementById('roundRobinSection');
+    const gridEl = document.getElementById('rrGroupsGrid');
+    const advanceBtn = document.getElementById('advanceToKnockoutBtn');
+    const mode = document.getElementById('typeSelect').value;
+
+    rrSection.classList.remove('hidden');
+    advanceBtn.classList.toggle('hidden', mode === 'rr_only');
+    gridEl.innerHTML = '';
+
+    const groupChunks = restoredGroups || partitionPlayersIntoGroups(players);
+    rrGroupsData = [];
+
+    const totalPlayers = groupChunks.reduce((acc, g) => acc + g.length, 0);
+    document.getElementById('rrMainTitle').innerHTML = `
+      <span class="section-indicator"></span>
+      小組循環預賽（共 ${totalPlayers} 人 · 分 ${groupChunks.length} 組）
+    `;
+
+    groupChunks.forEach((gPlayers, gIdx) => {
+      const groupLetter = String.fromCharCode(65 + gIdx); // A, B, C...
+      const groupName = `${groupLetter} 組`;
+      const pairings = generateRoundRobinPairings(gPlayers.length);
+
+      const groupObj = {
+        idx: gIdx,
+        letter: groupLetter,
+        name: groupName,
+        players: [...gPlayers],
+        matches: []
+      };
+
+      const card = document.createElement('div');
+      card.className = 'rr-group-card';
+      card.id = `RR-GROUP-${gIdx}`;
+
+      let matchesHtml = '';
+      pairings.forEach((pair, mIdx) => {
+        const matchId = `RR-G${groupLetter}-M${mIdx + 1}`;
+        const p1 = gPlayers[pair[0]];
+        const p2 = gPlayers[pair[1]];
+        groupObj.matches.push({ id: matchId, p1Idx: pair[0], p2Idx: pair[1] });
+
+        matchesHtml += `
+          <div class="match rr-match" id="${matchId}" data-group="${gIdx}" data-p1idx="${pair[0]}" data-p2idx="${pair[1]}">
+            <span class="match-no">${groupLetter}-M${mIdx + 1}</span>
+            <select class="board-select" title="指派比賽靶位" onchange="assignMatchToBoard('${matchId}', this.value)">
+              <option value="">未指派靶位</option>
+            </select>
+            <div class="player-row" id="${matchId}-ROW1">
+              <input type="text" class="player-name-input" value="${p1}" title="${p1}" id="${matchId}-P1" readonly>
+              <input type="number" class="leg-input" id="${matchId}-L1" min="0" max="99" placeholder="局" title="輸入勝局數" onchange="handleLegScoreChange('${matchId}')">
+              <button class="win-btn" data-pos="1" title="標記為勝方（再點一次可取消）" onclick="handleWin('${matchId}', 1)">${CHECK_ICON_SVG}</button>
+            </div>
+            <div class="player-row" id="${matchId}-ROW2">
+              <input type="text" class="player-name-input" value="${p2}" title="${p2}" id="${matchId}-P2" readonly>
+              <input type="number" class="leg-input" id="${matchId}-L2" min="0" max="99" placeholder="局" title="輸入勝局數" onchange="handleLegScoreChange('${matchId}')">
+              <button class="win-btn" data-pos="2" title="標記為勝方（再點一次可取消）" onclick="handleWin('${matchId}', 2)">${CHECK_ICON_SVG}</button>
+            </div>
+          </div>
+        `;
+      });
+
+      card.innerHTML = `
+        <div class="rr-group-header">
+          <span class="rr-group-title">${groupName} 循環戰績表</span>
+          <span class="rr-group-badge">${gPlayers.length} 人組 · 共 ${pairings.length} 場</span>
+        </div>
+        <table class="rr-standings-table">
+          <thead>
+            <tr>
+              <th style="width:48px;">排名</th>
+              <th class="col-name">選手姓名</th>
+              <th style="width:46px;">勝場</th>
+              <th style="width:46px;">敗場</th>
+              <th style="width:46px;">勝局</th>
+              <th style="width:46px;">敗局</th>
+              <th style="width:52px;">局差</th>
+            </tr>
+          </thead>
+          <tbody id="RR-TBODY-${gIdx}"></tbody>
+        </table>
+        <div class="rr-matches-list">
+          ${matchesHtml}
+        </div>
+      `;
+
+      gridEl.appendChild(card);
+      rrGroupsData.push(groupObj);
+    });
+
+    recalcAllRoundRobinStandings();
+  }
+
+  // 當輸入勝敗局數時，自動更新戰績表；若兩邊皆有輸入且分出高下，自動勾選勝方
+  function handleLegScoreChange(matchId) {
+    const l1Val = document.getElementById(`${matchId}-L1`).value;
+    const l2Val = document.getElementById(`${matchId}-L2`).value;
+    const matchDiv = document.getElementById(matchId);
+
+    if (l1Val !== "" && l2Val !== "") {
+      const n1 = parseInt(l1Val, 10);
+      const n2 = parseInt(l2Val, 10);
+      if (!isNaN(n1) && !isNaN(n2) && n1 !== n2) {
+        const targetPos = n1 > n2 ? 1 : 2;
+        const btns = matchDiv.querySelectorAll('.win-btn');
+        if (!btns[targetPos - 1].classList.contains('active')) {
+          handleWin(matchId, targetPos);
+          return;
+        }
+      }
+    }
+
+    recalcAllRoundRobinStandings();
+    if (!isRestoring) syncStateToStorage();
+  }
+
+  // 計算單一循環小組的完整戰績與排名（含得失局與同分對戰勝負關係）
+  function computeGroupStandings(groupObj) {
+    const stats = groupObj.players.map((name, idx) => ({
+      playerIdx: idx,
+      name,
+      wins: 0,
+      losses: 0,
+      legsWon: 0,
+      legsLost: 0,
+      legDiff: 0
+    }));
+
+    // 記錄兩兩對戰的勝者：h2h[`${winnerIdx}-${loserIdx}`] = true
+    const h2h = {};
+
+    groupObj.matches.forEach(m => {
+      const matchDiv = document.getElementById(m.id);
+      if (!matchDiv) return;
+
+      const activeBtn = matchDiv.querySelector('.win-btn.active');
+      const winPos = activeBtn ? activeBtn.getAttribute('data-pos') : null;
+
+      const rawL1 = document.getElementById(`${m.id}-L1`)?.value;
+      const rawL2 = document.getElementById(`${m.id}-L2`)?.value;
+      const l1 = rawL1 !== "" ? parseInt(rawL1, 10) || 0 : 0;
+      const l2 = rawL2 !== "" ? parseInt(rawL2, 10) || 0 : 0;
+
+      stats[m.p1Idx].legsWon += l1;
+      stats[m.p1Idx].legsLost += l2;
+      stats[m.p2Idx].legsWon += l2;
+      stats[m.p2Idx].legsLost += l1;
+
+      if (winPos === "1") {
+        stats[m.p1Idx].wins += 1;
+        stats[m.p2Idx].losses += 1;
+        h2h[`${m.p1Idx}-${m.p2Idx}`] = true;
+      } else if (winPos === "2") {
+        stats[m.p2Idx].wins += 1;
+        stats[m.p1Idx].losses += 1;
+        h2h[`${m.p2Idx}-${m.p1Idx}`] = true;
+      }
+    });
+
+    stats.forEach(s => {
+      s.legDiff = s.legsWon - s.legsLost;
+    });
+
+    // 排序規則：1.勝場多 -> 2.得失局差高 -> 3.勝局數多 -> 4.對戰勝負關係
+    stats.sort((a, b) => {
+      if (b.wins !== a.wins) return b.wins - a.wins;
+      if (b.legDiff !== a.legDiff) return b.legDiff - a.legDiff;
+      if (b.legsWon !== a.legsWon) return b.legsWon - a.legsWon;
+      if (h2h[`${a.playerIdx}-${b.playerIdx}`]) return -1;
+      if (h2h[`${b.playerIdx}-${a.playerIdx}`]) return 1;
+      return a.playerIdx - b.playerIdx;
+    });
+
+    return stats;
+  }
+
+  function recalcAllRoundRobinStandings() {
+    if (!rrGroupsData || rrGroupsData.length === 0) return;
+
+    const mode = document.getElementById('typeSelect').value;
+    const showQualify = (mode === 'rr_single' || mode === 'rr_double');
+    const qualifyTopN = parseInt(document.getElementById('qualifyCountSelect').value, 10) || 2;
+
+    rrGroupsData.forEach(groupObj => {
+      const tbody = document.getElementById(`RR-TBODY-${groupObj.idx}`);
+      if (!tbody) return;
+
+      const ranked = computeGroupStandings(groupObj);
+      let rowsHtml = '';
+
+      ranked.forEach((s, rIdx) => {
+        const rankNum = rIdx + 1;
+        const isQual = showQualify && rankNum <= qualifyTopN;
+        const diffStr = s.legDiff > 0 ? `+${s.legDiff}` : `${s.legDiff}`;
+        const qualBadge = isQual ? `<span class="qualify-tag">晉級</span>` : '';
+
+        rowsHtml += `
+          <tr class="${isQual ? 'is-qualified' : ''}">
+            <td class="col-rank">${rankNum}</td>
+            <td class="col-name">${s.name}${qualBadge}</td>
+            <td><strong>${s.wins}</strong></td>
+            <td>${s.losses}</td>
+            <td>${s.legsWon}</td>
+            <td>${s.legsLost}</td>
+            <td>${diffStr}</td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = rowsHtml;
+    });
+  }
+
+  // 從多組循環預賽匯入各組前 2 或前 3 名，並交錯排入淘汰賽籤表
+  function advanceFromRoundRobinToKnockout() {
+    if (!rrGroupsData || rrGroupsData.length === 0) return;
+
+    const mode = document.getElementById('typeSelect').value;
+    if (mode !== 'rr_single' && mode !== 'rr_double') return;
+
+    const qualifyTopN = parseInt(document.getElementById('qualifyCountSelect').value, 10) || 2;
+    const targetIsDouble = (mode === 'rr_double');
+
+    // 依名次層級交錯收集晉級者（所有組第 1 名先排，再排第 2 名、第 3 名），避免同組首輪立刻互打
+    const qualifiedPlayers = [];
+    for (let rank = 0; rank < qualifyTopN; rank++) {
+      rrGroupsData.forEach(groupObj => {
+        const ranked = computeGroupStandings(groupObj);
+        if (ranked[rank]) {
+          qualifiedPlayers.push(`${ranked[rank].name} (${groupObj.letter}${rank + 1})`);
+        }
+      });
+    }
+
+    if (qualifiedPlayers.length < 2) {
+      return alert("晉級人數不足 2 人，無法建立淘汰賽。");
+    }
+
+    if (document.querySelectorAll('#winnersBracket .match').length > 0) {
+      if (!confirm("重新匯入將會覆蓋目前的淘汰賽決賽籤表，確定要匯入最新循環賽晉級名單嗎？")) {
+        return;
+      }
+    }
+
+    // 保留循環賽的靶位佔用，僅清除舊淘汰賽的靶位佔用
+    for (const mId in matchBoardMap) {
+      if (!mId.startsWith('RR-')) {
+        delete matchBoardMap[mId];
+      }
+    }
+
+    renderKnockoutStage(qualifiedPlayers, targetIsDouble, null, false);
+    refreshAllBoardUI();
+    syncStateToStorage();
+
+    document.getElementById('resultArea').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function setPlayerInputValue(el, val) {
+    if (!el) return;
+    el.value = val;
+    el.title = val;
+  }
+
+  function autoProcessByes(prefix, roundCount) {
+    for (let r = 1; r <= roundCount; r++) {
+      const matches = document.querySelectorAll(`.match[id^="${prefix}-R${r}-M"]`);
+      matches.forEach(matchDiv => {
+        const matchId = matchDiv.id;
+        const p1El = document.getElementById(`${matchId}-P1`);
+        const p2El = document.getElementById(`${matchId}-P2`);
+        if (!p1El || !p2El) return;
+
+        const p1 = p1El.value;
+        const p2 = p2El.value;
+        const hasActive = matchDiv.querySelector('.win-btn.active');
+
+        if (!hasActive) {
+          if (p1 === "---" && p2 === "---") {
+            handleWin(matchId, 1, true);
+          } else if (p1 === "---" && p2 !== "") {
+            handleWin(matchId, 2, true);
+          } else if (p2 === "---" && p1 !== "") {
+            handleWin(matchId, 1, true);
+          }
+        }
+      });
+    }
+  }
+
+  // 建立首輪均勻輪空對陣陣列
+  function buildSeededFirstRoundSlots(players, shouldShuffle = true) {
+    const list = [...players];
+    if (shouldShuffle) {
+      list.sort(() => Math.random() - 0.5);
+    }
+
+    const power = Math.ceil(Math.log2(list.length));
+    const totalSlots = Math.pow(2, power);
+    const firstRoundMatches = totalSlots / 2;
+    const byeCount = totalSlots - list.length;
+
+    const byeMatchIndices = new Set();
+    if (byeCount > 0) {
+      const step = firstRoundMatches / byeCount;
+      for (let i = 0; i < byeCount; i++) {
+        byeMatchIndices.add(Math.floor(i * step));
+      }
+    }
+
+    const slots = [];
+    let playerIdx = 0;
+    for (let m = 0; m < firstRoundMatches; m++) {
+      if (byeMatchIndices.has(m)) {
+        slots.push(list[playerIdx++]);
+        slots.push("---");
+      } else {
+        slots.push(list[playerIdx++]);
+        slots.push(list[playerIdx++]);
+      }
+    }
+    return slots;
+  }
+
+  function renderKnockoutStage(playersOrSlots, doubleElimMode, restoredSlots = null, shouldShuffle = true) {
+    isDouble = doubleElimMode;
+    const names = restoredSlots ? [...restoredSlots] : buildSeededFirstRoundSlots(playersOrSlots, shouldShuffle);
+    totalPower = Math.ceil(Math.log2(names.length));
+
+    const validPlayerCount = names.filter(n => n !== "---").length;
+    document.getElementById('mainTitle').innerHTML = `
+      <span class="section-indicator"></span>
+      淘汰決賽 · 勝部賽程（共 ${validPlayerCount} 人 · ${totalPower} 輪）
+    `;
+
+    document.getElementById('resultArea').classList.remove('hidden');
+    document.getElementById('championBanner').classList.add('hidden');
+    document.getElementById('championName').innerText = "";
+
+    document.getElementById('winnersBracket').innerHTML = '';
+    document.getElementById('losersBracket').innerHTML = '';
+    document.getElementById('finalsBracket').innerHTML = '';
+    document.getElementById('thirdPlaceBracket').innerHTML = '';
+
+    renderBracket('winnersBracket', totalPower, names, 'W', 'winner-style');
+
+    if (isDouble) {
+      document.getElementById('thirdPlaceSection').classList.add('hidden');
+      document.getElementById('losersSection').classList.remove('hidden');
+      document.getElementById('finalsSection').classList.remove('hidden');
+      renderBracket('losersBracket', (totalPower - 1) * 2, [], 'L', 'loser-style');
+      renderBracket('finalsBracket', 1, [], 'F', 'final-style');
+    } else {
+      document.getElementById('losersSection').classList.add('hidden');
+      document.getElementById('finalsSection').classList.add('hidden');
+
+      if (totalPower >= 2) {
+        document.getElementById('thirdPlaceSection').classList.remove('hidden');
+        renderBracket('thirdPlaceBracket', 1, [], 'T', 'loser-style');
+      } else {
+        document.getElementById('thirdPlaceSection').classList.add('hidden');
+      }
+    }
+
+    requestAnimationFrame(() => drawAllConnectors());
+
+    if (!restoredSlots) {
+      setTimeout(() => {
+        autoProcessByes('W', totalPower); 
+        if (isDouble) {
+          autoProcessByes('L', (totalPower - 1) * 2);
+          autoProcessByes('F', 1);
+        } else if (totalPower >= 2) {
+          autoProcessByes('T', 1);
+        }
+        refreshAllBoardUI();
+        drawAllConnectors();
+        syncStateToStorage();
+      }, 80);
+    }
+  }
+
+  function buildTournament(restoredData = null) {
+    const mode = document.getElementById('typeSelect').value;
+
+    if (restoredData) {
+      // 還原存檔模式
+      if (mode.startsWith('rr_')) {
+        buildRoundRobinStage([], restoredData.rrG);
+        if (restoredData.n && restoredData.n.length > 0) {
+          renderKnockoutStage([], mode === 'rr_double', restoredData.n, false);
+        } else {
+          document.getElementById('resultArea').classList.add('hidden');
+        }
+      } else {
+        document.getElementById('roundRobinSection').classList.add('hidden');
+        rrGroupsData = [];
+        renderKnockoutStage([], mode === 'double', restoredData.n, false);
+      }
+      return;
+    }
+
+    // 全新生成模式
+    const rawPlayers = document.getElementById('nameInput').value
+      .split('\n')
+      .map(n => n.replace(/^[\s\u3000]+|[\s\u3000]+$/g, ''))
+      .filter(n => n.length > 0 && n !== "---");
+
+    if (rawPlayers.length < 2) return alert("請輸入至少 2 位有效參賽者名單");
+
+    matchBoardMap = {};
+    document.getElementById('championBanner').classList.add('hidden');
+    document.getElementById('championName').innerText = "";
+
+    if (mode.startsWith('rr_')) {
+      // 隨機洗牌後分成 4 人 / 3 人小組
+      const shuffled = [...rawPlayers].sort(() => Math.random() - 0.5);
+      buildRoundRobinStage(shuffled, null);
+      // 尚未匯入決賽前先隱藏淘汰賽區塊
+      document.getElementById('resultArea').classList.add('hidden');
+      document.getElementById('winnersBracket').innerHTML = '';
+      document.getElementById('losersBracket').innerHTML = '';
+      document.getElementById('finalsBracket').innerHTML = '';
+      document.getElementById('thirdPlaceBracket').innerHTML = '';
+      refreshAllBoardUI();
+      syncStateToStorage();
+    } else {
+      document.getElementById('roundRobinSection').classList.add('hidden');
+      rrGroupsData = [];
+      renderKnockoutStage(rawPlayers, mode === 'double', null, true);
+    }
+  }
+
+  function renderBracket(containerId, roundCount, initialNames, prefix, styleClass) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+
+    const matchBoxHeight = 64;
+    const baseGap = 18;
+    const unitHeight = matchBoxHeight + baseGap;
+
+    for (let r = 1; r <= roundCount; r++) {
+      const roundDiv = document.createElement('div');
+      roundDiv.className = 'round';
+      
+      if (prefix === 'T') {
+        roundDiv.innerHTML = `<h4>季軍戰 · 3RD PLACE</h4>`;
+      } else if (prefix === 'F') {
+        roundDiv.innerHTML = `<h4>總決賽 · GRAND FINAL</h4>`;
+      } else if (prefix === 'W' && r === roundCount) {
+        roundDiv.innerHTML = isDouble 
+          ? `<h4>第 ${r} 輪 · 勝部決賽</h4>` 
+          : `<h4>第 ${r} 輪 · 冠軍決賽</h4>`;
+      } else if (prefix === 'W' && r === roundCount - 1 && roundCount >= 2) {
+        roundDiv.innerHTML = `<h4>第 ${r} 輪 · 準決賽 (四強)</h4>`;
+      } else {
+        roundDiv.innerHTML = `<h4>第 ${r} 輪 · ROUND ${r}</h4>`;
+      }
+
+      let matchCount;
+      if (prefix === 'W') matchCount = Math.pow(2, totalPower - r);
+      else if (prefix === 'L') matchCount = Math.pow(2, totalPower - 1 - Math.floor((r + 1) / 2));
+      else matchCount = 1;
+
+      let multiplier = 1;
+      if (prefix === 'W') {
+        multiplier = Math.pow(2, r - 1);
+      } else if (prefix === 'L') {
+        const step = Math.floor((r - 1) / 2);
+        multiplier = Math.pow(2, step);
+      }
+
+      const firstMarginTop = ((multiplier - 1) * unitHeight) / 2;
+      const betweenMarginTop = (multiplier * unitHeight) - matchBoxHeight;
+
+      for (let m = 1; m <= matchCount; m++) {
+        const matchId = `${prefix}-R${r}-M${m}`;
+        const div = document.createElement('div');
+        div.className = `match ${styleClass}`;
+        div.id = matchId;
+
+        const marginTop = (m === 1) ? firstMarginTop : betweenMarginTop;
+        div.style.marginTop = `${marginTop}px`;
+        div.style.height = `${matchBoxHeight}px`;
+        div.style.marginBottom = `0px`;
+
+        let s1 = "---", s2 = "---";
+        if (prefix === 'W') {
+          if (r === 1) { s1 = "籤表名單"; s2 = "籤表名單"; }
+          else { s1 = `W${r-1}M${m*2-1}勝`; s2 = `W${r-1}M${m*2}勝`; }
+        } else if (prefix === 'L') {
+          if (r === 1) { 
+            s1 = `W1M${m*2-1}輸`; 
+            s2 = `W1M${m*2}輸`; 
+          } else if (r % 2 === 0) { 
+            const wRound = (r / 2) + 1; 
+            s1 = `W${wRound}M${m}輸`; 
+            s2 = `L${r-1}M${m}勝`; 
+          } else { 
+            s1 = `L${r-1}M${m*2-1}勝`; 
+            s2 = `L${r-1}M${m*2}勝`; 
+          }
+        } else if (prefix === 'F') { 
+          s1 = "勝部冠軍"; 
+          s2 = "敗部冠軍"; 
+        } else if (prefix === 'T') {
+          const semiRound = totalPower - 1;
+          s1 = `W${semiRound}M1輸`;
+          s2 = `W${semiRound}M2輸`;
+        }
+
+        let p1 = (r === 1 && initialNames.length) ? initialNames[(m-1)*2] : "";
+        let p2 = (r === 1 && initialNames.length) ? initialNames[(m-1)*2+1] : "";
+
+        div.innerHTML = `
+          <span class="match-no">${prefix}${r}-M${m}</span>
+          <select class="board-select" title="指派比賽靶位" onchange="assignMatchToBoard('${matchId}', this.value)">
+            <option value="">未指派靶位</option>
+          </select>
+          <div class="player-row" id="${matchId}-ROW1">
+            <span class="source-label" title="${s1}">${s1}</span>
+            <input type="text" class="player-name-input" value="${p1}" title="${p1}" id="${matchId}-P1" maxlength="24" onchange="this.title=this.value; refreshAllBoardUI(); syncStateToStorage()">
+            <button class="win-btn" data-pos="1" title="標記為勝方（再點一次可取消）" onclick="handleWin('${matchId}', 1)">${CHECK_ICON_SVG}</button>
+          </div>
+          <div class="player-row" id="${matchId}-ROW2">
+            <span class="source-label" title="${s2}">${s2}</span>
+            <input type="text" class="player-name-input" value="${p2}" title="${p2}" id="${matchId}-P2" maxlength="24" onchange="this.title=this.value; refreshAllBoardUI(); syncStateToStorage()">
+            <button class="win-btn" data-pos="2" title="標記為勝方（再點一次可取消）" onclick="handleWin('${matchId}', 2)">${CHECK_ICON_SVG}</button>        
+          </div>
+        `;
+        roundDiv.appendChild(div);
+      }
+      container.appendChild(roundDiv);
+    }
+  }
+
+  function drawAllConnectors() {
+    drawBracketConnectors('winnersBracket', 'W', totalPower);
+    if (isDouble) {
+      drawBracketConnectors('losersBracket', 'L', (totalPower - 1) * 2);
+    }
+  }
+
+  function drawBracketConnectors(containerId, prefix, roundCount) {
+    const container = document.getElementById(containerId);
+    if (!container || roundCount < 2) return;
+
+    const oldSvg = container.querySelector('.connector-layer');
+    if (oldSvg) oldSvg.remove();
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.classList.add("connector-layer");
+    svg.setAttribute("width", container.scrollWidth);
+    svg.setAttribute("height", container.scrollHeight);
+
+    const containerRect = container.getBoundingClientRect();
+
+    const createPath = (d, isActive) => {
+      const path = document.createElementNS(svgNS, "path");
+      path.setAttribute("d", d);
+      path.classList.add("connector-path");
+      if (isActive) path.classList.add("is-active");
+      svg.appendChild(path);
+    };
+
+    for (let r = 1; r < roundCount; r++) {
+      const currentMatches = container.querySelectorAll(`.match[id^="${prefix}-R${r}-M"]`);
+      currentMatches.forEach((srcMatch, idx) => {
+        const m = idx + 1;
+        const matchId = srcMatch.id;
+        let targetId = "";
+        let targetRowId = "";
+
+        if (prefix === 'W') {
+          const nextM = Math.ceil(m / 2);
+          const pos = (m % 2 === 1) ? 1 : 2;
+          targetId = `W-R${r + 1}-M${nextM}`;
+          targetRowId = `${targetId}-ROW${pos}`;
+        } else if (prefix === 'L') {
+          if (r % 2 !== 0) {
+            targetId = `L-R${r + 1}-M${m}`;
+            targetRowId = `${targetId}-ROW2`;
+          } else {
+            const nextM = Math.ceil(m / 2);
+            const pos = (m % 2 === 1) ? 1 : 2;
+            targetId = `L-R${r + 1}-M${nextM}`;
+            targetRowId = `${targetId}-ROW${pos}`;
+          }
+        }
+
+        const dstMatch = document.getElementById(targetId);
+        const dstRow = document.getElementById(targetRowId);
+        const row1 = document.getElementById(`${matchId}-ROW1`);
+        const row2 = document.getElementById(`${matchId}-ROW2`);
+        if (!dstMatch || !dstRow || !row1 || !row2) return;
+
+        const activeBtn = srcMatch.querySelector('.win-btn.active');
+        const winPos = activeBtn ? activeBtn.getAttribute('data-pos') : null;
+
+        const srcRect = srcMatch.getBoundingClientRect();
+        const r1Rect = row1.getBoundingClientRect();
+        const r2Rect = row2.getBoundingClientRect();
+        const dstMatchRect = dstMatch.getBoundingClientRect();
+        const dstRowRect = dstRow.getBoundingClientRect();
+
+        const startX = srcRect.right - containerRect.left;
+        const y1 = (r1Rect.top + r1Rect.height / 2) - containerRect.top;
+        const y2 = (r2Rect.top + r2Rect.height / 2) - containerRect.top;
+        const midY = (y1 + y2) / 2;
+
+        const endX = dstMatchRect.left - containerRect.left;
+        const endY = (dstRowRect.top + dstRowRect.height / 2) - containerRect.top;
+
+        const forkX = startX + 12;
+        const turnX = forkX + (endX - forkX) / 2;
+
+        createPath(`M ${startX} ${y1} L ${forkX} ${y1} L ${forkX} ${midY}`, winPos === "1");
+        createPath(`M ${startX} ${y2} L ${forkX} ${y2} L ${forkX} ${midY}`, winPos === "2");
+        createPath(`M ${forkX} ${midY} L ${turnX} ${midY} L ${turnX} ${endY} L ${endX} ${endY}`, winPos !== null);
+      });
+    }
+
+    container.prepend(svg);
+  }
+
+  // 輔助函式：取得淘汰賽場次的下游目標 ID
+  function getDownstreamTargets(matchId) {
+    if (matchId.startsWith('RR-')) return { nextWinId: "", nextLoseId: "" };
+
+    const parts = matchId.split('-');
+    const type = parts[0];
+    const round = parseInt(parts[1].substring(1));
+    const match = parseInt(parts[2].substring(1));
+
+    let nextWinId = "";
+    let nextLoseId = "";
+
+    if (type === 'W') {
+      if (round < totalPower) {
+        nextWinId = `W-R${round + 1}-M${Math.ceil(match / 2)}-P${(match % 2 === 1) ? 1 : 2}`;
+      } else if (isDouble) {
+        nextWinId = `F-R1-M1-P1`;
+      }
+    } else if (type === 'L') {
+      const maxLoserRound = (totalPower - 1) * 2;
+      if (round < maxLoserRound) {
+        if (round % 2 !== 0) {
+          nextWinId = `L-R${round + 1}-M${match}-P2`;
+        } else {
+          nextWinId = `L-R${round + 1}-M${Math.ceil(match / 2)}-P${(match % 2 === 1) ? 1 : 2}`;
+        }
+      } else {
+        nextWinId = `F-R1-M1-P2`;
+      }
+    }
+
+    if (type === 'W') {
+      if (isDouble) {
+        if (round === 1) {
+          const lMatch = Math.ceil(match / 2);
+          const lPos = (match % 2 === 1) ? 1 : 2;
+          nextLoseId = `L-R1-M${lMatch}-P${lPos}`;
+        } else {
+          const lRound = (round - 1) * 2;
+          nextLoseId = `L-R${lRound}-M${match}-P1`;
+        }
+      } else if (totalPower >= 2 && round === totalPower - 1) {
+        nextLoseId = `T-R1-M1-P${match}`;
+      }
+    }
+
+    return { nextWinId, nextLoseId };
+  }
+
+  // 取消勝方勾選（支援循環賽與淘汰賽遞迴撤銷）
+  function undoWin(matchId, isRecursive = false) {
+    const matchDiv = document.getElementById(matchId);
+    if (!matchDiv) return;
+
+    if (!matchId.startsWith('RR-')) {
+      const { nextWinId, nextLoseId } = getDownstreamTargets(matchId);
+
+      if (nextWinId) {
+        const nextWinMatchId = nextWinId.replace(/-P[12]$/, '');
+        const nextWinMatchDiv = document.getElementById(nextWinMatchId);
+        if (nextWinMatchDiv && nextWinMatchDiv.querySelector('.win-btn.active')) {
+          undoWin(nextWinMatchId, true);
+        }
+        setPlayerInputValue(document.getElementById(nextWinId), "");
+      }
+
+      if (nextLoseId) {
+        const nextLoseMatchId = nextLoseId.replace(/-P[12]$/, '');
+        const nextLoseMatchDiv = document.getElementById(nextLoseMatchId);
+        if (nextLoseMatchDiv && nextLoseMatchDiv.querySelector('.win-btn.active')) {
+          undoWin(nextLoseMatchId, true);
+        }
+        setPlayerInputValue(document.getElementById(nextLoseId), "");
+      }
+
+      if ((isDouble && matchId === 'F-R1-M1') || (!isDouble && matchId === `W-R${totalPower}-M1`)) {
+        document.getElementById('championBanner').classList.add('hidden');
+        document.getElementById('championName').innerText = "";
+      }
+    }
+
+    matchDiv.querySelectorAll('.win-btn').forEach(b => b.classList.remove('active'));
+    const row1 = document.getElementById(`${matchId}-ROW1`);
+    const row2 = document.getElementById(`${matchId}-ROW2`);
+    if (row1 && row2) {
+      row1.classList.remove('is-winner', 'is-loser');
+      row2.classList.remove('is-winner', 'is-loser');
+    }
+
+    if (!isRecursive && !isRestoring) {
+      if (matchId.startsWith('RR-')) {
+        recalcAllRoundRobinStandings();
+      }
+      refreshAllBoardUI();
+      drawAllConnectors();
+      syncStateToStorage();
+    }
+  }
+
+  function handleWin(matchId, winnerPos, skipSave = false) {
+    const matchDiv = document.getElementById(matchId);
+    if (!matchDiv) return;
+
+    const btns = matchDiv.querySelectorAll('.win-btn');
+    if (!skipSave && !isRestoring && btns[winnerPos - 1]?.classList.contains('active')) {
+      undoWin(matchId);
+      return;
+    }
+
+    const p1Name = document.getElementById(`${matchId}-P1`).value;
+    const p2Name = document.getElementById(`${matchId}-P2`).value;
+    const winnerName = (winnerPos === 1) ? p1Name : p2Name;
+    const loserName = (winnerPos === 1) ? p2Name : p1Name;
+
+    // 若為淘汰賽場次，執行勝方晉級與敗方掉落
+    if (!matchId.startsWith('RR-')) {
+      const { nextWinId, nextLoseId } = getDownstreamTargets(matchId);
+
+      if (nextWinId) {
+        const nextWinMatchId = nextWinId.replace(/-P[12]$/, '');
+        const nextWinMatchDiv = document.getElementById(nextWinMatchId);
+        if (!skipSave && !isRestoring && nextWinMatchDiv?.querySelector('.win-btn.active')) {
+          undoWin(nextWinMatchId, true);
+        }
+        setPlayerInputValue(document.getElementById(nextWinId), winnerName);
+      }
+
+      if (nextLoseId) {
+        const nextLoseMatchId = nextLoseId.replace(/-P[12]$/, '');
+        const nextLoseMatchDiv = document.getElementById(nextLoseMatchId);
+        if (!skipSave && !isRestoring && nextLoseMatchDiv?.querySelector('.win-btn.active')) {
+          undoWin(nextLoseMatchId, true);
+        }
+        setPlayerInputValue(document.getElementById(nextLoseId), loserName);
+      }
+
+      let isFinalMatch = false;
+      if (isDouble) {
+        if (matchId === 'F-R1-M1') isFinalMatch = true;
+      } else {
+        if (matchId === `W-R${totalPower}-M1`) isFinalMatch = true;
+      }
+
+      if (isFinalMatch && winnerName && winnerName !== "---") {
+        document.getElementById('championBanner').classList.remove('hidden');
+        document.getElementById('championName').innerText = winnerName;
+        if (!isRestoring) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }
+
+    // 更新按鈕與勝負列視覺樣式
+    btns.forEach(b => b.classList.remove('active'));
+    btns[winnerPos - 1].classList.add('active');
+
+    const row1 = document.getElementById(`${matchId}-ROW1`);
+    const row2 = document.getElementById(`${matchId}-ROW2`);
+    if (row1 && row2) {
+      row1.classList.toggle('is-winner', winnerPos === 1);
+      row1.classList.toggle('is-loser', winnerPos === 2);
+      row2.classList.toggle('is-winner', winnerPos === 2);
+      row2.classList.toggle('is-loser', winnerPos === 1);
+    }
+
+    // 分出勝負後自動釋放該場佔用的靶位
+    if (matchBoardMap[matchId]) {
+      delete matchBoardMap[matchId];
+    }
+
+    if (!skipSave && !isRestoring) {
+      if (matchId.startsWith('RR-')) {
+        recalcAllRoundRobinStandings();
+      }
+      refreshAllBoardUI();
+      drawAllConnectors();
+      syncStateToStorage();
+    }
+  }
+
+  function generateCompressedState() {
+    const mode = document.getElementById('typeSelect').value;
+    const hasRR = rrGroupsData.length > 0;
+    const r1Matches = document.querySelectorAll('#winnersBracket .match[id^="W-R1-M"]');
+    if (!hasRR && r1Matches.length === 0) return null;
+
+    // 1. 收集淘汰賽首輪籤位
+    const r1Slots = [];
+    r1Matches.forEach(m => {
+      const p1El = document.getElementById(`${m.id}-P1`);
+      const p2El = document.getElementById(`${m.id}-P2`);
+      if (p1El && p2El) {
+        r1Slots.push(p1El.value);
+        r1Slots.push(p2El.value);
+      }
+    });
+
+    // 2. 收集淘汰賽所有場次勝負位元
+    let koWinBits = "";
+    document.querySelectorAll('#resultArea .match').forEach(matchDiv => {
+      const activeBtn = matchDiv.querySelector('.win-btn.active');
+      koWinBits += activeBtn ? activeBtn.getAttribute('data-pos') : "0";
+    });
+
+    // 3. 收集循環賽分組、勝負與局數
+    let rrGroupsPlayers = [];
+    let rrMatchesState = []; // 格式: ["1:2:0", ...] -> winPos:l1:l2
+    if (hasRR) {
+      rrGroupsPlayers = rrGroupsData.map(g => g.players);
+      rrGroupsData.forEach(g => {
+        g.matches.forEach(m => {
+          const mDiv = document.getElementById(m.id);
+          const activeBtn = mDiv?.querySelector('.win-btn.active');
+          const wPos = activeBtn ? activeBtn.getAttribute('data-pos') : "0";
+          const l1 = document.getElementById(`${m.id}-L1`)?.value || "";
+          const l2 = document.getElementById(`${m.id}-L2`)?.value || "";
+          rrMatchesState.push(`${wPos}:${l1}:${l2}`);
+        });
+      });
+    }
+
+    const slimPayload = {
+      m: mode,
+      q: document.getElementById('qualifyCountSelect').value,
+      raw: document.getElementById('nameInput').value,
+      bList: document.getElementById('boardsInput').value,
+      bMap: matchBoardMap,
+      rrG: rrGroupsPlayers,
+      rrM: rrMatchesState,
+      n: r1Slots,
+      w: koWinBits
+    };
+
+    const jsonStr = JSON.stringify(slimPayload);
+    return LZString.compressToEncodedURIComponent(jsonStr);
+  }
+
+  function syncStateToStorage() {
+    if (isRestoring) return;
+    const compressed = generateCompressedState();
+    if (!compressed) return;
+
+    localStorage.setItem(STORAGE_KEY, compressed);
+    history.replaceState(null, "", `${window.location.pathname}?id=${TOURNAMENT_ID}#data=${compressed}`);
+
+    const statusEl = document.getElementById('syncStatus');
+    const now = new Date().toLocaleTimeString('zh-TW', { hour12: false });
+    statusEl.innerText = `賽事 [${TOURNAMENT_ID}] 已自動存檔 (${now}) · 分享碼 ${compressed.length} 字元`;
+  }
+
+  function restoreFromCompressed(encodedStr) {
+    try {
+      const jsonStr = LZString.decompressFromEncodedURIComponent(encodedStr);
+      if (!jsonStr) return;
+      const data = JSON.parse(jsonStr);
+
+      isRestoring = true;
+      // 相容舊版存檔格式 (data.t) 與新版格式 (data.m)
+      const mode = data.m || (data.t === "d" ? "double" : "single");
+      document.getElementById('typeSelect').value = mode;
+      toggleRoundRobinOptions();
+
+      if (data.q) {
+        document.getElementById('qualifyCountSelect').value = data.q;
+      }
+      document.getElementById('nameInput').value = data.raw || (data.n ? data.n.filter(x => x !== "---").join('\n') : "");
+      if (data.bList) {
+        document.getElementById('boardsInput').value = data.bList;
+      }
+
+      buildTournament(data);
+
+      // 還原循環賽局數與勝負
+      if (data.rrM && rrGroupsData.length > 0) {
+        let idx = 0;
+        rrGroupsData.forEach(g => {
+          g.matches.forEach(m => {
+            const stateStr = data.rrM[idx++];
+            if (stateStr) {
+              const [wPos, l1, l2] = stateStr.split(':');
+              if (l1 !== undefined && l1 !== "") document.getElementById(`${m.id}-L1`).value = l1;
+              if (l2 !== undefined && l2 !== "") document.getElementById(`${m.id}-L2`).value = l2;
+              if (wPos === "1" || wPos === "2") {
+                handleWin(m.id, parseInt(wPos, 10), true);
+              }
+            }
+          });
+        });
+        recalcAllRoundRobinStandings();
+      }
+
+      // 還原淘汰賽所有場次勝負
+      if (data.w) {
+        const koMatches = document.querySelectorAll('#resultArea .match');
+        koMatches.forEach((matchDiv, idx) => {
+          const result = data.w[idx];
+          if (result === "1" || result === "2") {
+            handleWin(matchDiv.id, parseInt(result, 10), true);
+          }
+        });
+      }
+
+      matchBoardMap = data.bMap || {};
+
+      isRestoring = false;
+      refreshAllBoardUI();
+      drawAllConnectors();
+      localStorage.setItem(STORAGE_KEY, encodedStr);
+      document.getElementById('syncStatus').innerText = `賽事 [${TOURNAMENT_ID}] 已還原進度 · 分享碼 ${encodedStr.length} 字元`;
+    } catch (e) {
+      isRestoring = false;
+      console.error("還原失敗:", e);
+    }
+  }
+
+  async function copyShareUrl() {
+    const compressed = generateCompressedState();
+    if (!compressed) return alert("請先點擊「生成對戰賽程」後再分享。");
+
+    syncStateToStorage();
+    const shareUrl = `${window.location.origin}${window.location.pathname}?id=${TOURNAMENT_ID}#data=${compressed}`;
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      alert(`賽程互動網址已複製到剪貼簿（賽事編號：${TOURNAMENT_ID}）。\n\n將網址貼給選手即可同步檢視循環賽積分、淘汰賽籤表與靶位分配。`);
+    } catch (err) {
+      prompt("複製失敗，請手動全選複製以下網址：", shareUrl);
+    }
+  }
+
+  function getMatchResult(matchId) {
+    const matchDiv = document.getElementById(matchId);
+    if (!matchDiv) return null;
+    const p1 = document.getElementById(`${matchId}-P1`)?.value.trim() || "";
+    const p2 = document.getElementById(`${matchId}-P2`)?.value.trim() || "";
+    const activeBtn = matchDiv.querySelector('.win-btn.active');
+    const winPos = activeBtn ? activeBtn.getAttribute('data-pos') : null;
+
+    if (!winPos) return null;
+    const winner = (winPos === "1") ? p1 : p2;
+    const loser = (winPos === "1") ? p2 : p1;
+    return { winner, loser };
+  }
+
+  function generateRoundRobinReportText() {
+    if (!rrGroupsData || rrGroupsData.length === 0) return "";
+
+    const mode = document.getElementById('typeSelect').value;
+    const showQualify = (mode === 'rr_single' || mode === 'rr_double');
+    const qualifyTopN = parseInt(document.getElementById('qualifyCountSelect').value, 10) || 2;
+
+    let lines = [`\n【小組循環預賽戰績】`];
+
+    rrGroupsData.forEach(g => {
+      lines.push(`\n▸ ${g.name}`);
+      const ranked = computeGroupStandings(g);
+      ranked.forEach((s, idx) => {
+        const rankNum = idx + 1;
+        const diffStr = s.legDiff > 0 ? `+${s.legDiff}` : `${s.legDiff}`;
+        const qualMark = (showQualify && rankNum <= qualifyTopN) ? " [晉級]" : "";
+        lines.push(`  ${rankNum}. ${s.name}｜${s.wins}勝${s.losses}敗 (${s.legsWon}:${s.legsLost}, 差${diffStr})${qualMark}`);
+      });
+
+      g.matches.forEach(m => {
+        const p1 = document.getElementById(`${m.id}-P1`).value;
+        const p2 = document.getElementById(`${m.id}-P2`).value;
+        const l1 = document.getElementById(`${m.id}-L1`).value;
+        const l2 = document.getElementById(`${m.id}-L2`).value;
+        const scoreTag = (l1 !== "" || l2 !== "") ? ` (${l1 || 0}:${l2 || 0})` : "";
+        const res = getMatchResult(m.id);
+        const boardTag = matchBoardMap[m.id] ? `【${matchBoardMap[m.id]} 進行中】` : "";
+
+        if (res) {
+          lines.push(`  • ${g.letter}-M${m.id.split('-M')[1]}｜${res.winner} [勝] vs ${res.loser}${scoreTag}`);
+        } else {
+          lines.push(`  • ${g.letter}-M${m.id.split('-M')[1]}｜${p1} vs ${p2}${scoreTag} ${boardTag || "(待賽)"}`);
+        }
+      });
+    });
+
+    lines.push(`────────────────────`);
+    return lines.join('\n');
+  }
+
+  function generateStandingsText() {
+    if (document.querySelectorAll('#winnersBracket .match').length === 0) return "";
+
+    let standings = [];
+    let currentRank = 1;
+
+    const addRank = (rankNum, players, isTied = false) => {
+      const valid = players.filter(p => p && p !== "---");
+      if (valid.length === 0) return;
+      const prefix = isTied && valid.length > 1 ? `並列第 ${rankNum} 名` : `第 ${rankNum} 名`;
+      standings.push(`• ${prefix}：${valid.join('、')}`);
+    };
+
+    if (isDouble) {
+      const finalRes = getMatchResult('F-R1-M1');
+      if (finalRes) {
+        addRank(1, [finalRes.winner]);
+        addRank(2, [finalRes.loser]);
+      }
+      currentRank = 3;
+
+      const maxLoserRound = (totalPower - 1) * 2;
+      for (let r = maxLoserRound; r >= 1; r--) {
+        const matches = document.querySelectorAll(`.match[id^="L-R${r}-M"]`);
+        let roundLosers = [];
+        matches.forEach(m => {
+          const res = getMatchResult(m.id);
+          if (res && res.loser && res.loser !== "---") {
+            roundLosers.push(res.loser);
+          }
+        });
+
+        if (roundLosers.length > 0) {
+          addRank(currentRank, roundLosers, roundLosers.length > 1);
+          currentRank += roundLosers.length;
+        } else {
+          currentRank += matches.length;
+        }
+      }
+    } else {
+      for (let r = totalPower; r >= 1; r--) {
+        const matches = document.querySelectorAll(`.match[id^="W-R${r}-M"]`);
+        if (r === totalPower) {
+          const finalRes = getMatchResult(`W-R${r}-M1`);
+          if (finalRes) {
+            addRank(1, [finalRes.winner]);
+            addRank(2, [finalRes.loser]);
+          }
+          currentRank = 3;
+        } else if (r === totalPower - 1) {
+          const thirdRes = getMatchResult('T-R1-M1');
+          if (thirdRes) {
+            addRank(3, [thirdRes.winner]);
+            addRank(4, [thirdRes.loser]);
+          }
+          currentRank = 5;
+        } else {
+          let roundLosers = [];
+          matches.forEach(m => {
+            const res = getMatchResult(m.id);
+            if (res && res.loser && res.loser !== "---") {
+              roundLosers.push(res.loser);
+            }
+          });
+          if (roundLosers.length > 0) {
+            addRank(currentRank, roundLosers, roundLosers.length > 1);
+          }
+          currentRank += matches.length;
+        }
+      }
+    }
+
+    if (standings.length === 0) return "";
+    return `\n【淘汰決賽名次排行】\n${standings.join('\n')}\n────────────────────`;
+  }
+
+  function formatSectionMatches(prefix, sectionTitle) {
+    const matches = document.querySelectorAll(`#resultArea .match[id^="${prefix}-"]`);
+    if (matches.length === 0) return "";
+
+    let lines = [];
+    let currentRound = "";
+
+    matches.forEach(matchDiv => {
+      const id = matchDiv.id;
+      const parts = id.split('-');
+      const rLabel = parts[1];
+      const mLabel = `${parts[0]}${parts[1].substring(1)}-${parts[2]}`;
+
+      const p1 = document.getElementById(`${id}-P1`).value.trim();
+      const p2 = document.getElementById(`${id}-P2`).value.trim();
+      const activeBtn = matchDiv.querySelector('.win-btn.active');
+      const winPos = activeBtn ? activeBtn.getAttribute('data-pos') : null;
+      const assignedBoard = matchBoardMap[id] ? `【${matchBoardMap[id]} 進行中】` : "";
+
+      if ((p1 === "---" && p2 === "---") || (!p1 && !p2)) return;
+
+      if (rLabel !== currentRound && prefix !== 'T' && prefix !== 'F') {
+        currentRound = rLabel;
+        lines.push(`\n[ ${currentRound} ]`);
+      }
+
+      const name1 = p1 || "待定";
+      const name2 = p2 || "待定";
+
+      if (winPos === "1") {
+        if (name2 === "---") {
+          lines.push(`• ${mLabel}｜${name1} (輪空晉級)`);
+        } else {
+          lines.push(`• ${mLabel}｜${name1} [勝] vs ${name2}`);
+        }
+      } else if (winPos === "2") {
+        if (name1 === "---") {
+          lines.push(`• ${mLabel}｜${name2} (輪空晉級)`);
+        } else {
+          lines.push(`• ${mLabel}｜${name2} [勝] vs ${name1}`);
+        }
+      } else {
+        const statusTag = assignedBoard || "(待賽)";
+        lines.push(`• ${mLabel}｜${name1} vs ${name2} ${statusTag}`);
+      }
+    });
+
+    if (lines.length === 0) return "";
+    return `\n【${sectionTitle}】\n${lines.join('\n').trim()}\n`;
+  }
+
+  async function copyTextReport() {
+    if (document.querySelectorAll('.match').length === 0) {
+      return alert("請先點擊「生成對戰賽程」後再匯出戰報。");
+    }
+
+    const modeSelect = document.getElementById('typeSelect');
+    const modeText = modeSelect.options[modeSelect.selectedIndex].text;
+    const now = new Date().toLocaleString('zh-TW', { hour12: false, month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+    let report = `賽事對戰戰報（${modeText}）\n`;
+    report += `更新時間：${now}\n`;
+    report += `────────────────────`;
+
+    report += generateRoundRobinReportText();
+    report += generateStandingsText();
+
+    if (document.querySelectorAll('#winnersBracket .match').length > 0) {
+      report += formatSectionMatches('W', '淘汰決賽 · 勝部賽程');
+      if (isDouble) {
+        report += formatSectionMatches('L', '淘汰決賽 · 敗部賽程');
+        report += formatSectionMatches('F', '總決賽');
+      } else if (totalPower >= 2) {
+        report += formatSectionMatches('T', '季軍戰');
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(report.trim());
+      alert("純文字戰報（含循環賽積分排名與淘汰賽戰況）已複製到剪貼簿！");
+    } catch (err) {
+      prompt("複製失敗，請手動全選複製以下戰報內容：", report.trim());
+    }
+  }
+
+  function clearLocalBackup() {
+    if (confirm(`確定要清除目前賽事 [${TOURNAMENT_ID}] 的本機暫存並重置嗎？`)) {
+      localStorage.removeItem(STORAGE_KEY);
+      history.replaceState(null, "", `${window.location.pathname}?id=${TOURNAMENT_ID}`);
+      location.reload();
+    }
+  }
+</script>
+</body>
+</html>
