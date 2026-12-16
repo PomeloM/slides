@@ -2,6 +2,7 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>C++ Linked List 雙向互動式記憶體模擬器</title>
   <style>
     :root {
@@ -35,26 +36,26 @@
     header {
       background-color: var(--bg-panel);
       border-bottom: 1px solid var(--border-color);
-      padding: 10px 20px;
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       z-index: 20;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--accent-blue);
     }
 
     .engine-badge {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       padding: 2px 8px;
       border-radius: 12px;
       background: rgba(248, 113, 113, 0.2);
@@ -78,20 +79,21 @@
       border: 1px solid rgba(71, 85, 105, 0.6);
     }
 
-    input[type="number"], input[type="text"] {
+    input[type="number"], input[type="text"], select {
       background: var(--bg-dark);
       border: 1px solid var(--border-color);
       color: var(--text-main);
-      padding: 6px 10px;
+      padding: 5px 9px;
       border-radius: 6px;
       font-family: var(--font-mono);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       user-select: text;
     }
 
-    input[type="number"] { width: 70px; }
-    input[type="text"] { width: 100px; }
-    input:focus {
+    input[type="number"] { width: 66px; }
+    input[type="text"] { width: 92px; }
+    select { cursor: pointer; font-family: inherit; }
+    input:focus, select:focus {
       outline: none;
       border-color: var(--accent-blue);
     }
@@ -100,23 +102,77 @@
       background-color: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border-color);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 500;
-      transition: background-color 0.15s;
+      transition: background-color 0.15s, opacity 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    button:hover { background-color: #475569; }
+    button:hover:not(:disabled) { background-color: #475569; }
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
     .btn-primary { background-color: #0284c7; border-color: #0369a1; }
-    .btn-primary:hover { background-color: #0369a1; }
+    .btn-primary:hover:not(:disabled) { background-color: #0369a1; }
     .btn-purple { background-color: #7e22ce; border-color: #6b21a8; }
-    .btn-purple:hover { background-color: #6b21a8; }
+    .btn-purple:hover:not(:disabled) { background-color: #6b21a8; }
     .btn-green { background-color: #15803d; border-color: #166534; }
-    .btn-green:hover { background-color: #166534; }
+    .btn-green:hover:not(:disabled) { background-color: #166534; }
+    .btn-amber { background-color: #b45309; border-color: #92400e; }
+    .btn-amber:hover:not(:disabled) { background-color: #92400e; }
     .btn-danger { background-color: #b91c1c; border-color: #991b1b; }
-    .btn-danger:hover { background-color: #991b1b; }
+    .btn-danger:hover:not(:disabled) { background-color: #991b1b; }
+
+    /* Custom Modal Dialog (replaces alert/prompt) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--accent-blue);
+      border-radius: 10px;
+      padding: 18px 20px;
+      width: 340px;
+      max-width: 90vw;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+    .modal-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--accent-blue);
+      margin-bottom: 10px;
+    }
+    .modal-msg {
+      font-size: 0.88rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .modal-input {
+      width: 100% !important;
+      margin-bottom: 14px;
+      padding: 7px 10px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
 
     .workspace {
       display: flex;
@@ -177,6 +233,7 @@
       border-radius: 8px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.4);
       z-index: 15;
+      transition: top 0.25s ease;
     }
 
     .ptr-card.dangling-ptr {
@@ -232,7 +289,7 @@
       border-radius: 8px;
       box-shadow: 0 6px 16px rgba(0,0,0,0.45);
       z-index: 12;
-      transition: left 0.2s ease, top 0.2s ease;
+      transition: left 0.25s ease, top 0.25s ease;
     }
     .node-card.dragging {
       transition: none;
@@ -246,7 +303,7 @@
 
     .node-card.leaked {
       border: 2px dashed var(--accent-red);
-      opacity: 0.82;
+      opacity: 0.85;
     }
 
     .freed-ghost {
@@ -262,6 +319,7 @@
       text-align: center;
       z-index: 8;
       pointer-events: none;
+      transition: left 0.25s ease, top 0.25s ease;
     }
     .freed-ghost strong {
       display: block;
@@ -348,7 +406,7 @@
 
     /* Right Sidebar: C++ Interactive Console */
     aside {
-      width: 370px;
+      width: 365px;
       background-color: var(--bg-panel);
       border-left: 1px solid var(--border-color);
       display: flex;
@@ -356,7 +414,7 @@
       z-index: 20;
     }
 
-    .panel-section { padding: 12px 14px; border-bottom: 1px solid var(--border-color); }
+    .panel-section { padding: 11px 14px; border-bottom: 1px solid var(--border-color); }
     .panel-title {
       font-size: 0.82rem;
       font-weight: 700;
@@ -431,7 +489,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      padding: 12px 14px;
+      padding: 11px 14px;
       overflow: hidden;
     }
 
@@ -458,6 +516,7 @@
     }
     .log-entry.cmd { border-left-color: var(--accent-green); }
     .log-entry.warn { border-left-color: var(--accent-red); color: #fca5a5; }
+    .log-entry.sys { border-left-color: var(--accent-amber); color: #fde68a; }
     .log-time { color: var(--text-muted); font-size: 0.7rem; margin-right: 5px; }
     .log-tag {
       font-size: 0.68rem;
@@ -475,6 +534,10 @@
       background: rgba(248, 113, 113, 0.2);
       color: var(--accent-red);
     }
+    .log-entry.sys .log-tag {
+      background: rgba(251, 191, 36, 0.2);
+      color: var(--accent-amber);
+    }
 
     .guide-box {
       font-size: 0.76rem;
@@ -490,24 +553,51 @@
 </head>
 <body>
 
+  <!-- Custom Non-Blocking Dialog Modal -->
+  <div id="custom-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div id="modal-title" class="modal-title">提示</div>
+      <div id="modal-msg" class="modal-msg"></div>
+      <input type="text" id="modal-input" class="modal-input" style="display:none;" />
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel" style="display:none;">取消</button>
+        <button type="button" id="modal-ok" class="btn-primary">確定</button>
+      </div>
+    </div>
+  </div>
+
   <header>
     <div class="brand">
-      <span>🔗 C++ Linked List 雙向互動沙盒</span>
+      <span>🔗 C++ Linked List 沙盒</span>
       <span id="engine-status" class="engine-badge">● 載入中...</span>
     </div>
 
+    <!-- Node Creation -->
     <div class="toolbar-group">
       <input type="number" id="node-val-input" value="10" title="輸入節點 data 整數值" placeholder="數值">
-      <button type="button" id="btn-new-node" class="btn-primary">+ new Node(data)</button>
+      <button type="button" id="btn-new-node" class="btn-primary">+ new Node</button>
     </div>
 
+    <!-- Pointer Creation -->
     <div class="toolbar-group">
       <input type="text" id="ptr-name-input" value="curr" title="輸入 C++ 指標變數名稱" placeholder="指標名稱">
       <button type="button" id="btn-add-ptr" class="btn-purple">+ Node* 指標</button>
     </div>
 
-    <div class="toolbar-group" style="background:none; border:none; padding:0;">
-      <button type="button" id="btn-load-preset">載入範例 (3節點)</button>
+    <!-- Undo / Redo & Auto-Arrange -->
+    <div class="toolbar-group">
+      <button type="button" id="btn-undo" title="復原上一步 (Ctrl+Z)" disabled>↩ Undo</button>
+      <button type="button" id="btn-redo" title="重做下一步 (Ctrl+Y)" disabled>↪ Redo</button>
+      <button type="button" id="btn-arrange" class="btn-amber" title="自動整理 Stack 與 Heap 節點排版">✨ 整理畫面</button>
+    </div>
+
+    <!-- Presets (3 or 7 nodes) & Reset -->
+    <div class="toolbar-group">
+      <select id="preset-select" title="選擇預設節點數量">
+        <option value="3">範例：3 個節點</option>
+        <option value="7">範例：7 個節點</option>
+      </select>
+      <button type="button" id="btn-load-preset">載入範例</button>
       <button type="button" id="btn-reset" class="btn-danger">清空重置</button>
     </div>
   </header>
@@ -546,7 +636,6 @@
 };</pre>
       </div>
 
-      <!-- NEW: C++ Command Input Section -->
       <div class="panel-section" style="background: rgba(20, 83, 45, 0.15);">
         <div class="panel-title" style="color: var(--accent-green);">
           <span>⌨ 輸入 C++ 指標指令（反向操作畫布）</span>
@@ -580,9 +669,10 @@
 
       <div class="panel-section" style="border-bottom:none;">
         <div class="guide-box">
-          <strong>雙向操作說明：</strong><br>
-          • <strong>視覺 → 程式碼</strong>：拖曳橘色圓點改變指標，下方自動翻譯 C++。<br>
-          • <strong>程式碼 → 視覺</strong>：在上方綠框輸入如 <code>prev->next = curr->next;</code> 按 Enter，畫布箭頭即時更新！
+          <strong>快捷鍵與小技巧：</strong><br>
+          • <strong>復原 / 重做</strong>：支援 <code>Ctrl+Z</code> 與 <code>Ctrl+Y</code>。<br>
+          • <strong>整理畫面</strong>：點擊「✨ 整理畫面」沿指標鏈自動整齊排列。<br>
+          • <strong>雙向同步</strong>：拖曳橘色圓點或直接輸入 C++ 指令皆可操作！
         </div>
       </div>
     </aside>
@@ -596,10 +686,18 @@
         badge.classList.add('ready');
       }
 
+      // Core Application State
       var pointers = [];
       var nodes = [];
       var freedRegions = [];
       var usedAddrs = {};
+      var logHistory = []; // Array of { code, sourceType, timeStr }
+
+      // Undo / Redo History Stacks
+      var undoStack = [];
+      var redoStack = [];
+      var MAX_HISTORY = 50;
+
       var suggestedNames = ['curr', 'prev', 'temp', 'newNode', 'tail', 'fast', 'slow'];
       var cppKeywords = {
         'int': 1, 'float': 1, 'double': 1, 'char': 1, 'void': 1, 'bool': 1,
@@ -608,6 +706,7 @@
       };
 
       var draggingNode = null;
+      var dragStartPos = { x: 0, y: 0 };
       var dragOffset = { x: 0, y: 0 };
       var wiringSource = null;
 
@@ -618,11 +717,225 @@
       var cppLog = document.getElementById('cpp-log');
       var ptrNameInput = document.getElementById('ptr-name-input');
       var cppCmdInput = document.getElementById('cpp-cmd-input');
+      var btnUndo = document.getElementById('btn-undo');
+      var btnRedo = document.getElementById('btn-redo');
 
+      // ==========================================
+      // CUSTOM NON-BLOCKING MODAL (No alert/prompt)
+      // ==========================================
+      var modalBackdrop = document.getElementById('custom-modal');
+      var modalTitle = document.getElementById('modal-title');
+      var modalMsg = document.getElementById('modal-msg');
+      var modalInput = document.getElementById('modal-input');
+      var modalCancel = document.getElementById('modal-cancel');
+      var modalOk = document.getElementById('modal-ok');
+      var activeModalCallback = null;
+
+      function showNoticeModal(title, message, onClose) {
+        modalTitle.textContent = title;
+        modalMsg.textContent = message;
+        modalInput.style.display = 'none';
+        modalCancel.style.display = 'none';
+        modalBackdrop.classList.add('active');
+        activeModalCallback = function() {
+          modalBackdrop.classList.remove('active');
+          if (onClose) onClose();
+        };
+        modalOk.focus();
+      }
+
+      function showPromptModal(title, message, defaultValue, onConfirm) {
+        modalTitle.textContent = title;
+        modalMsg.textContent = message;
+        modalInput.style.display = 'block';
+        modalInput.value = defaultValue !== undefined ? String(defaultValue) : '';
+        modalCancel.style.display = 'inline-flex';
+        modalBackdrop.classList.add('active');
+        activeModalCallback = function(confirmed) {
+          modalBackdrop.classList.remove('active');
+          if (confirmed && onConfirm) {
+            onConfirm(modalInput.value);
+          }
+        };
+        setTimeout(function() {
+          modalInput.focus();
+          modalInput.select();
+        }, 20);
+      }
+
+      modalOk.addEventListener('click', function() {
+        if (activeModalCallback) activeModalCallback(true);
+      });
+      modalCancel.addEventListener('click', function() {
+        if (activeModalCallback) activeModalCallback(false);
+      });
+      modalInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && activeModalCallback) {
+          activeModalCallback(true);
+        } else if (e.key === 'Escape' && activeModalCallback) {
+          activeModalCallback(false);
+        }
+      });
+
+      // ==========================================
+      // UNDO / REDO STATE SNAPSHOT MANAGEMENT
+      // ==========================================
+      function cloneState() {
+        return {
+          pointers: JSON.parse(JSON.stringify(pointers)),
+          nodes: JSON.parse(JSON.stringify(nodes)),
+          freedRegions: JSON.parse(JSON.stringify(freedRegions)),
+          usedAddrs: JSON.parse(JSON.stringify(usedAddrs)),
+          logHistory: JSON.parse(JSON.stringify(logHistory))
+        };
+      }
+
+      function restoreState(snapshot) {
+        pointers = JSON.parse(JSON.stringify(snapshot.pointers));
+        nodes = JSON.parse(JSON.stringify(snapshot.nodes));
+        freedRegions = JSON.parse(JSON.stringify(snapshot.freedRegions));
+        usedAddrs = JSON.parse(JSON.stringify(snapshot.usedAddrs));
+        logHistory = JSON.parse(JSON.stringify(snapshot.logHistory));
+        rebuildLogDOM();
+        updateSuggestedPtrName();
+        updateHistoryButtons();
+        render(true); // skip arrow delay
+      }
+
+      function pushUndoSnapshot() {
+        undoStack.push(cloneState());
+        if (undoStack.length > MAX_HISTORY) {
+          undoStack.shift();
+        }
+        redoStack = [];
+        updateHistoryButtons();
+      }
+
+      function clearHistory() {
+        undoStack = [];
+        redoStack = [];
+        updateHistoryButtons();
+      }
+
+      function updateHistoryButtons() {
+        btnUndo.disabled = undoStack.length === 0;
+        btnRedo.disabled = redoStack.length === 0;
+        btnUndo.title = undoStack.length > 0
+          ? '復原上一步 (Ctrl+Z / Cmd+Z) - 剩餘 ' + undoStack.length + ' 步'
+          : '復原上一步 (Ctrl+Z) - 目前無可復原的操作';
+        btnRedo.title = redoStack.length > 0
+          ? '重做下一步 (Ctrl+Y / Ctrl+Shift+Z) - 剩餘 ' + redoStack.length + ' 步'
+          : '重做下一步 (Ctrl+Y) - 目前無可重做的操作';
+      }
+
+      function performUndo() {
+        if (undoStack.length === 0) return;
+        redoStack.push(cloneState());
+        var prevSnapshot = undoStack.pop();
+        restoreState(prevSnapshot);
+        logCpp('// ↩ 已復原上一步操作 (Undo)', 'sys');
+      }
+
+      function performRedo() {
+        if (redoStack.length === 0) return;
+        undoStack.push(cloneState());
+        var nextSnapshot = redoStack.pop();
+        restoreState(nextSnapshot);
+        logCpp('// ↪ 已重做下一步操作 (Redo)', 'sys');
+      }
+
+      // ==========================================
+      // AUTO-ARRANGE / TIDY CANVAS LAYOUT (整理畫面)
+      // ==========================================
+      function computeTidyPositions(nodeList, ptrList, freedList) {
+        var availWidth = Math.max(520, canvas.clientWidth - 265);
+        var cardW = 185;
+        var gapX = 52;
+        var gapY = 148;
+        var startX = 285;
+        var startY = 75;
+
+        // Calculate how many nodes fit cleanly per row
+        var cols = Math.max(2, Math.floor((availWidth - 20 + gapX) / (cardW + gapX)));
+
+        // Order nodes by following pointer chains starting from head, then other pointers, then remaining nodes
+        var orderedNodes = [];
+        var visited = {};
+
+        function traverseFrom(startNodeId) {
+          var currId = startNodeId;
+          while (currId && !visited[currId]) {
+            var n = null;
+            for (var i = 0; i < nodeList.length; i++) {
+              if (nodeList[i].id === currId) { n = nodeList[i]; break; }
+            }
+            if (!n) break;
+            visited[currId] = true;
+            orderedNodes.push(n);
+            currId = n.nextId;
+          }
+        }
+
+        // 1. Traverse from head first
+        for (var p = 0; p < ptrList.length; p++) {
+          if (ptrList[p].name === 'head' && ptrList[p].targetId) {
+            traverseFrom(ptrList[p].targetId);
+          }
+        }
+        // 2. Traverse from other stack pointers
+        for (var p2 = 0; p2 < ptrList.length; p2++) {
+          if (ptrList[p2].targetId) {
+            traverseFrom(ptrList[p2].targetId);
+          }
+        }
+        // 3. Remaining unvisited / leaked nodes
+        for (var k = 0; k < nodeList.length; k++) {
+          if (!visited[nodeList[k].id]) {
+            traverseFrom(nodeList[k].id);
+          }
+        }
+
+        // Arrange Stack pointers vertically
+        for (var idx = 0; idx < ptrList.length; idx++) {
+          ptrList[idx].y = 60 + idx * 95;
+        }
+
+        // Arrange Heap nodes in a clean snake/grid layout
+        for (var i = 0; i < orderedNodes.length; i++) {
+          var row = Math.floor(i / cols);
+          var col = i % cols;
+          orderedNodes[i].x = startX + col * (cardW + gapX);
+          orderedNodes[i].y = startY + row * gapY;
+        }
+
+        // Arrange Freed Memory ghosts below active nodes
+        var totalRows = Math.ceil(orderedNodes.length / cols);
+        var ghostStartY = startY + Math.max(1, totalRows) * gapY + 10;
+        for (var f = 0; f < freedList.length; f++) {
+          var fCol = f % cols;
+          var fRow = Math.floor(f / cols);
+          freedList[f].x = startX + fCol * (cardW + gapX);
+          freedList[f].y = ghostStartY + fRow * 95;
+        }
+      }
+
+      function autoArrangeCanvas() {
+        if (nodes.length === 0 && pointers.length <= 1 && freedRegions.length === 0) {
+          return;
+        }
+        pushUndoSnapshot();
+        computeTidyPositions(nodes, pointers, freedRegions);
+        logCpp('// ✨ 已自動整理 Stack 指標與 Heap 節點排版', 'sys');
+        render(true);
+      }
+
+      // ==========================================
+      // LOGGING & HELPERS
+      // ==========================================
       function updateSuggestedPtrName() {
         var usedNames = {};
         pointers.forEach(function(p) { usedNames[p.name] = true; });
-        for (var i = 0; i !== suggestedNames.length; i++) {
+        for (var i = 0; i < suggestedNames.length; i++) {
           if (!usedNames[suggestedNames[i]]) {
             ptrNameInput.value = suggestedNames[i];
             return;
@@ -637,46 +950,42 @@
         do {
           var rand = Math.floor(Math.random() * 4095);
           var hex = rand.toString(16).toUpperCase();
-          while (hex.length !== 3) {
+          while (hex.length < 3) {
             hex = '0' + hex;
           }
           addr = prefix + hex;
           guard++;
-        } while (usedAddrs[addr] && guard !== 500);
+        } while (usedAddrs[addr] && guard < 500);
         usedAddrs[addr] = true;
         return addr;
       }
 
-      // sourceType: 'ui' (拖曳翻譯) | 'cmd' (輸入執行) | 'err' (錯誤警告)
-      function logCpp(code, sourceType) {
+      function appendLogEntryDOM(item) {
         var entry = document.createElement('div');
         var cls = 'log-entry';
         var tagText = '拖曳';
-        if (sourceType === 'cmd') {
+        if (item.sourceType === 'cmd') {
           cls += ' cmd';
           tagText = '指令';
-        } else if (sourceType === 'err') {
+        } else if (item.sourceType === 'err') {
           cls += ' warn';
           tagText = '警告';
+        } else if (item.sourceType === 'sys') {
+          cls += ' sys';
+          tagText = '系統';
         }
         entry.className = cls;
 
-        var now = new Date();
-        var mins = String(now.getMinutes());
-        var secs = String(now.getSeconds());
-        if (mins.length === 1) mins = '0' + mins;
-        if (secs.length === 1) secs = '0' + secs;
-
         var timeSpan = document.createElement('span');
         timeSpan.className = 'log-time';
-        timeSpan.textContent = '[' + mins + ':' + secs + ']';
+        timeSpan.textContent = item.timeStr;
 
         var tagSpan = document.createElement('span');
         tagSpan.className = 'log-tag';
         tagSpan.textContent = tagText;
 
         var codeEl = document.createElement('code');
-        codeEl.textContent = code;
+        codeEl.textContent = item.code;
 
         entry.appendChild(timeSpan);
         entry.appendChild(tagSpan);
@@ -685,11 +994,37 @@
         cppLog.scrollTop = cppLog.scrollHeight;
       }
 
+      function rebuildLogDOM() {
+        cppLog.innerHTML = '';
+        for (var i = 0; i < logHistory.length; i++) {
+          appendLogEntryDOM(logHistory[i]);
+        }
+      }
+
+      function logCpp(code, sourceType) {
+        var now = new Date();
+        var mins = String(now.getMinutes());
+        var secs = String(now.getSeconds());
+        if (mins.length === 1) mins = '0' + mins;
+        if (secs.length === 1) secs = '0' + secs;
+        var timeStr = '[' + mins + ':' + secs + ']';
+
+        var item = { code: code, sourceType: sourceType || 'ui', timeStr: timeStr };
+        logHistory.push(item);
+        if (logHistory.length > 100) logHistory.shift();
+        appendLogEntryDOM(item);
+      }
+
       function clearLog() {
+        logHistory = [];
         cppLog.innerHTML = '';
       }
 
+      // ==========================================
+      // PRESET & RESET FUNCTIONS (3 or 7 Nodes)
+      // ==========================================
       function resetAll() {
+        clearHistory();
         usedAddrs = {};
         pointers = [{
           id: 'ptr_head',
@@ -704,37 +1039,68 @@
         clearLog();
         logCpp('Node* head = nullptr;', 'ui');
         updateSuggestedPtrName();
-        render();
+        render(true);
       }
 
-      function loadPresetList() {
+      function loadPresetList(count) {
+        var nodeCount = parseInt(count, 10) || 3;
+        clearHistory();
         usedAddrs = {};
+
         var headAddr = generateHexAddr('0x0');
-        var n1 = { id: 'node_1', addr: generateHexAddr('0x1'), data: 10, nextId: 'node_2', nextDanglingAddr: null, x: 285, y: 80 };
-        var n2 = { id: 'node_2', addr: generateHexAddr('0x1'), data: 20, nextId: 'node_3', nextDanglingAddr: null, x: 520, y: 190 };
-        var n3 = { id: 'node_3', addr: generateHexAddr('0x1'), data: 30, nextId: null,     nextDanglingAddr: null, x: 755, y: 80 };
+        var newNodes = [];
+        for (var i = 0; i < nodeCount; i++) {
+          var id = 'node_' + (i + 1);
+          var nextId = (i < nodeCount - 1) ? ('node_' + (i + 2)) : null;
+          newNodes.push({
+            id: id,
+            addr: generateHexAddr('0x1'),
+            data: (i + 1) * 10,
+            nextId: nextId,
+            nextDanglingAddr: null,
+            x: 285,
+            y: 80
+          });
+        }
 
         pointers = [{
           id: 'ptr_head',
           name: 'head',
           ownAddr: headAddr,
-          targetId: 'node_1',
+          targetId: newNodes.length > 0 ? newNodes[0].id : null,
           danglingAddr: null,
           y: 60
         }];
-        nodes = [n1, n2, n3];
+        nodes = newNodes;
         freedRegions = [];
 
+        // Auto-arrange neatly so 3 or 7 nodes fit cleanly in viewport
+        computeTidyPositions(nodes, pointers, freedRegions);
+
+        // Give the 3-node preset a classic slight stagger if desired, or keep clean aligned
+        if (nodeCount === 3 && nodes.length === 3) {
+          nodes[1].y += 55;
+        }
+
         clearLog();
-        logCpp('head -> [' + n1.addr + ' | 10] -> [' + n2.addr + ' | 20] -> [' + n3.addr + ' | 30] -> nullptr', 'ui');
+        var previewChain = nodes.map(function(n) {
+          return '[' + n.addr + ' | ' + n.data + ']';
+        }).join(' -> ');
+        logCpp('// 已載入 ' + nodeCount + ' 個節點範例串列', 'sys');
+        logCpp('head -> ' + previewChain + ' -> nullptr', 'ui');
+
+        document.getElementById('node-val-input').value = (nodeCount + 1) * 10;
         updateSuggestedPtrName();
-        render();
+        render(true);
       }
 
+      // ==========================================
+      // NODE & POINTER OPERATIONS
+      // ==========================================
       function spawnHeapNode(val) {
         var addr = generateHexAddr('0x1');
-        var id = 'node_' + Date.now() + '_' + Math.floor(Math.random() * 100);
-        var offset = (nodes.length % 5) * 35;
+        var id = 'node_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+        var offset = (nodes.length % 5) * 32;
         var newNode = {
           id: id,
           addr: addr,
@@ -742,7 +1108,7 @@
           nextId: null,
           nextDanglingAddr: null,
           x: 285 + offset,
-          y: 260 + offset
+          y: 250 + offset
         };
         nodes.push(newNode);
         return newNode;
@@ -752,22 +1118,28 @@
         var input = document.getElementById('node-val-input');
         var val = parseInt(input.value, 10);
         if (isNaN(val)) val = 0;
+
+        pushUndoSnapshot();
         var newNode = spawnHeapNode(val);
         input.value = val + 10;
         logCpp('new Node(' + val + '); // 配置於 ' + newNode.addr, 'ui');
-        render();
+        render(true);
       }
 
       function deleteNode(nodeId, fromCmd) {
         var targetNode = findNodeById(nodeId);
         if (!targetNode) return;
 
+        if (!fromCmd) {
+          pushUndoSnapshot();
+        }
+
         var affectedPtrs = pointers.filter(function(p) { return p.targetId === nodeId; });
         var affectedNodes = nodes.filter(function(n) { return n.nextId === nodeId; });
-        var hasRefs = (affectedPtrs.length !== 0 || affectedNodes.length !== 0);
+        var hasRefs = (affectedPtrs.length > 0 || affectedNodes.length > 0);
 
         if (!fromCmd) {
-          if (affectedPtrs.length !== 0) {
+          if (affectedPtrs.length > 0) {
             var names = affectedPtrs.map(function(p) { return p.name; }).join(', ');
             logCpp('delete ' + affectedPtrs[0].name + '; // 位址 ' + targetNode.addr + ' 已釋放 (' + names + ' 成為懸空指標)', 'err');
           } else {
@@ -795,7 +1167,7 @@
         });
 
         nodes = nodes.filter(function(n) { return n.id !== nodeId; });
-        render();
+        render(true);
       }
 
       function cleanupUnusedFreedRegions() {
@@ -819,7 +1191,7 @@
         if (cppKeywords[rawName]) {
           return '「' + rawName + '」是 C++ 保留字或型別名稱！';
         }
-        for (var i = 0; i !== pointers.length; i++) {
+        for (var i = 0; i < pointers.length; i++) {
           if (pointers[i].name === rawName) {
             return '指標變數「' + rawName + '」已經存在！';
           }
@@ -829,11 +1201,11 @@
 
       function createStackPointer(rawName, targetId) {
         var yPos = 60 + pointers.length * 95;
-        if (yPos > canvas.clientHeight - 80) {
+        if (yPos > canvas.clientHeight - 75) {
           return null;
         }
         var ptrObj = {
-          id: 'ptr_' + Date.now() + '_' + Math.floor(Math.random() * 100),
+          id: 'ptr_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
           name: rawName,
           ownAddr: generateHexAddr('0x0'),
           targetId: targetId || null,
@@ -849,52 +1221,55 @@
         var rawName = ptrNameInput.value.trim();
         var err = validateIdentifier(rawName);
         if (err) {
-          alert(err);
-          ptrNameInput.focus();
+          showNoticeModal('變數名稱錯誤', err, function() { ptrNameInput.focus(); });
           return;
         }
-        var ptrObj = createStackPointer(rawName, null);
-        if (!ptrObj) {
-          alert('Stack 區指標數量已達畫面上限，請先移除不需要的輔助指標。');
+        if (60 + pointers.length * 95 > canvas.clientHeight - 75) {
+          showNoticeModal('Stack 空間已滿', 'Stack 區指標數量已達畫面上限，請先移除不需要的輔助指標。');
           return;
         }
+        pushUndoSnapshot();
+        createStackPointer(rawName, null);
         logCpp('Node* ' + rawName + ' = nullptr;', 'ui');
-        render();
+        render(true);
       }
 
       function removeAuxPointer(ptrId) {
         var ptr = null;
-        for (var i = 0; i !== pointers.length; i++) {
+        for (var i = 0; i < pointers.length; i++) {
           if (pointers[i].id === ptrId) {
             ptr = pointers[i];
             break;
           }
         }
         if (!ptr || ptr.name === 'head') return;
+        pushUndoSnapshot();
         pointers = pointers.filter(function(p) { return p.id !== ptrId; });
         pointers.forEach(function(p, idx) { p.y = 60 + idx * 95; });
         logCpp('// 區域指標 ' + ptr.name + ' 離開作用域', 'ui');
         updateSuggestedPtrName();
-        render();
+        render(true);
       }
 
       function editNodeData(nodeId) {
         var node = findNodeById(nodeId);
         if (!node) return;
-        var newValStr = prompt('修改節點 (' + node.addr + ') 的 data 數值：', node.data);
-        if (newValStr !== null && newValStr.trim() !== '' && !isNaN(newValStr)) {
-          node.data = parseInt(newValStr, 10);
-          var ptr = null;
-          for (var j = 0; j !== pointers.length; j++) {
-            if (pointers[j].targetId === nodeId) {
-              ptr = pointers[j];
-              break;
+        showPromptModal('修改節點數值', '請輸入節點 (' + node.addr + ') 的新 data 整數值：', node.data, function(newValStr) {
+          if (newValStr !== null && newValStr.trim() !== '' && !isNaN(newValStr)) {
+            pushUndoSnapshot();
+            node.data = parseInt(newValStr, 10);
+            var ptr = null;
+            for (var j = 0; j < pointers.length; j++) {
+              if (pointers[j].targetId === nodeId) {
+                ptr = pointers[j];
+                break;
+              }
             }
+            var refName = ptr ? (ptr.name + '->data') : ('(*(' + node.addr + ')).data');
+            logCpp(refName + ' = ' + node.data + ';', 'ui');
+            render(true);
           }
-          var refName = ptr ? (ptr.name + '->data') : ('(*(' + node.addr + ')).data');
-          logCpp(refName + ' = ' + node.data + ';', 'ui');
-          render();
-        }
+        });
       }
 
       function highlightTarget(targetId, active) {
@@ -908,14 +1283,14 @@
 
       function findNodeById(id) {
         if (!id) return null;
-        for (var i = 0; i !== nodes.length; i++) {
+        for (var i = 0; i < nodes.length; i++) {
           if (nodes[i].id === id) return nodes[i];
         }
         return null;
       }
 
       function findPointerByName(name) {
-        for (var i = 0; i !== pointers.length; i++) {
+        for (var i = 0; i < pointers.length; i++) {
           if (pointers[i].name === name) return pointers[i];
         }
         return null;
@@ -924,22 +1299,23 @@
       // ==========================================
       // C++ INTERPRETER (Code -> Visual Canvas)
       // ==========================================
-      function evaluateRhsExpression(expr) {
+      function evaluateRhsExpression(expr, createSideEffects) {
         expr = expr.trim();
         if (expr === 'nullptr' || expr === 'NULL' || expr === '0') {
           return { ok: true, node: null };
         }
 
-        // Check for "new Node(val)" or "new Node{val, nullptr}" or "new Node"
         var newMatch = expr.match(/^new\s+Node\s*(?:\(\s*(-?\d+)?\s*\)|\{\s*(-?\d+)?(?:\s*,\s*(?:nullptr|NULL|0))?\s*\})?$/);
         if (newMatch) {
           var valStr = newMatch[1] !== undefined ? newMatch[1] : newMatch[2];
           var val = valStr !== undefined ? parseInt(valStr, 10) : 0;
+          if (!createSideEffects) {
+            return { ok: true, isNewNode: true, val: val };
+          }
           var created = spawnHeapNode(val);
           return { ok: true, node: created };
         }
 
-        // Chain expression: e.g. head, curr->next, prev->next->next
         var parts = expr.split('->').map(function(s) { return s.trim(); });
         if (parts.length === 0 || !parts[0]) {
           return { ok: false, error: '無法解析右側運算式：' + expr };
@@ -959,7 +1335,7 @@
         }
 
         var currNode = findNodeById(basePtr.targetId);
-        for (var i = 1; i !== parts.length; i++) {
+        for (var i = 1; i < parts.length; i++) {
           if (!currNode) {
             return { ok: false, error: 'Runtime Error (SegFault)：試圖對 nullptr 執行 ->' + parts[i] + '！' };
           }
@@ -979,7 +1355,6 @@
         var stmt = rawInput.trim();
         if (!stmt) return;
 
-        // Strip trailing semicolon if present
         if (stmt.charAt(stmt.length - 1) === ';') {
           stmt = stmt.slice(0, -1).trim();
         }
@@ -989,7 +1364,7 @@
         var delMatch = stmt.match(/^delete\s+(.+)$/);
         if (delMatch) {
           var targetExpr = delMatch[1].trim();
-          var res = evaluateRhsExpression(targetExpr);
+          var res = evaluateRhsExpression(targetExpr, false);
           if (!res.ok) {
             logCpp(res.error, 'err');
             return;
@@ -998,12 +1373,13 @@
             logCpp(stmt + '; // 對 nullptr 執行 delete (無作用)', 'cmd');
             return;
           }
+          pushUndoSnapshot();
           logCpp(stmt + '; // 釋放位址 ' + res.node.addr, 'cmd');
           deleteNode(res.node.id, true);
           return;
         }
 
-        // Case 2: Variable Declaration: Node* ptrName = <rhs>; or Node *ptrName = <rhs>;
+        // Case 2: Variable Declaration: Node* ptrName = <rhs>;
         var declMatch = stmt.match(/^Node\s*\*\s*([a-zA-Z_][a-zA-Z0-9_]*)(?:\s*=\s*(.+))?$/);
         if (declMatch) {
           var newVarName = declMatch[1];
@@ -1013,25 +1389,29 @@
             logCpp('編譯錯誤：' + nameErr, 'err');
             return;
           }
-
-          var targetNode = null;
-          if (rhsExpr !== undefined) {
-            var rhsRes = evaluateRhsExpression(rhsExpr);
-            if (!rhsRes.ok) {
-              logCpp(rhsRes.error, 'err');
-              return;
-            }
-            targetNode = rhsRes.node;
-          }
-
-          var createdPtr = createStackPointer(newVarName, targetNode ? targetNode.id : null);
-          if (!createdPtr) {
+          if (60 + pointers.length * 95 > canvas.clientHeight - 75) {
             logCpp('錯誤：Stack 區空間已滿，無法宣告新指標', 'err');
             return;
           }
 
+          if (rhsExpr !== undefined) {
+            var dryRes = evaluateRhsExpression(rhsExpr, false);
+            if (!dryRes.ok) {
+              logCpp(dryRes.error, 'err');
+              return;
+            }
+          }
+
+          pushUndoSnapshot();
+          var targetNode = null;
+          if (rhsExpr !== undefined) {
+            var actualRes = evaluateRhsExpression(rhsExpr, true);
+            targetNode = actualRes.node;
+          }
+
+          createStackPointer(newVarName, targetNode ? targetNode.id : null);
           logCpp(stmt + ';', 'cmd');
-          render();
+          render(true);
           return;
         }
 
@@ -1059,15 +1439,17 @@
 
         // 3A. Direct pointer assignment: e.g. curr = head->next;
         if (lhsParts.length === 1) {
-          var rhsRes = evaluateRhsExpression(rhs);
-          if (!rhsRes.ok) {
-            logCpp(rhsRes.error, 'err');
+          var dryRhs = evaluateRhsExpression(rhs, false);
+          if (!dryRhs.ok) {
+            logCpp(dryRhs.error, 'err');
             return;
           }
-          basePtr.targetId = rhsRes.node ? rhsRes.node.id : null;
+          pushUndoSnapshot();
+          var realRhs = evaluateRhsExpression(rhs, true);
+          basePtr.targetId = realRhs.node ? realRhs.node.id : null;
           basePtr.danglingAddr = null;
           logCpp(stmt + ';', 'cmd');
-          render();
+          render(true);
           return;
         }
 
@@ -1078,7 +1460,7 @@
         }
 
         var ownerNode = findNodeById(basePtr.targetId);
-        for (var i = 1; i !== lhsParts.length - 1; i++) {
+        for (var i = 1; i < lhsParts.length - 1; i++) {
           if (!ownerNode) {
             logCpp('Runtime Error (SegFault)：路徑中遇到 nullptr！', 'err');
             return;
@@ -1105,20 +1487,23 @@
             logCpp('型別錯誤：data 欄位必須賦予整數 (int)，收到「' + rhs + '」', 'err');
             return;
           }
+          pushUndoSnapshot();
           ownerNode.data = parseInt(rhs, 10);
           logCpp(stmt + ';', 'cmd');
-          render();
+          render(true);
           return;
         } else if (finalMember === 'next') {
-          var rhsNextRes = evaluateRhsExpression(rhs);
-          if (!rhsNextRes.ok) {
-            logCpp(rhsNextRes.error, 'err');
+          var dryNext = evaluateRhsExpression(rhs, false);
+          if (!dryNext.ok) {
+            logCpp(dryNext.error, 'err');
             return;
           }
-          ownerNode.nextId = rhsNextRes.node ? rhsNextRes.node.id : null;
+          pushUndoSnapshot();
+          var realNext = evaluateRhsExpression(rhs, true);
+          ownerNode.nextId = realNext.node ? realNext.node.id : null;
           ownerNode.nextDanglingAddr = null;
           logCpp(stmt + ';', 'cmd');
-          render();
+          render(true);
           return;
         } else {
           logCpp('編譯錯誤：struct Node 沒有名為「' + finalMember + '」的成員', 'err');
@@ -1159,7 +1544,7 @@
         return { leakedNodes: leakedNodes, cycleEdges: cycleEdges, danglingCount: danglingCount };
       }
 
-      function render() {
+      function render(syncArrowsAfterTransition) {
         cleanupUnusedFreedRegions();
 
         var analysis = analyzeMemory();
@@ -1354,6 +1739,12 @@
         });
 
         drawArrows(cycleEdges);
+        if (syncArrowsAfterTransition) {
+          setTimeout(function() {
+            var latestAnalysis = analyzeMemory();
+            drawArrows(latestAnalysis.cycleEdges);
+          }, 260);
+        }
         updateStatusBar(leakedNodes, cycleEdges, danglingCount);
       }
 
@@ -1363,17 +1754,19 @@
 
         function createCurve(x1, y1, x2, y2, isDanger, isDashed) {
           var dx = Math.abs(x2 - x1);
-          var cx1 = x1 + Math.max(60, dx * 0.45);
+          var cx1 = x1 + Math.max(55, dx * 0.42);
           var cy1 = y1;
-          var cx2 = x2 - Math.max(60, dx * 0.45);
+          var cx2 = x2 - Math.max(55, dx * 0.42);
           var cy2 = y2;
 
+          // Backward or row-wrapping curve routing
           if (x2 - x1 - 20 < 0) {
-            var loopOffset = (y2 - y1 >= 0) ? 90 : -90;
-            cx1 = x1 + 70;
+            var verticalDiff = y2 - y1;
+            var loopOffset = (verticalDiff >= 0) ? Math.min(95, Math.max(55, verticalDiff * 0.45)) : -85;
+            cx1 = x1 + 65;
             cy1 = y1 + loopOffset;
-            cx2 = x2 - 70;
-            cy2 = y2 + loopOffset;
+            cx2 = x2 - 65;
+            cy2 = y2 - (verticalDiff >= 40 ? 45 : -loopOffset);
           }
 
           var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -1488,12 +1881,12 @@
         }
         previewEl.textContent = chain.join(' -> ');
 
-        var hasCycleEdge = Object.keys(cycleEdges).length !== 0;
+        var hasCycleEdge = Object.keys(cycleEdges).length > 0;
 
-        if (danglingCount !== 0) {
+        if (danglingCount > 0) {
           statusEl.className = 'status-err';
           statusEl.textContent = '⚠ 危險：偵測到 ' + danglingCount + ' 個懸空指標 (Dangling Pointer)';
-        } else if (leakedNodes.length !== 0) {
+        } else if (leakedNodes.length > 0) {
           statusEl.className = 'status-err';
           statusEl.textContent = '⚠ 偵測到 ' + leakedNodes.length + ' 個遺失節點 (Memory Leak)';
         } else if (hasCycleEdge || hasCycle) {
@@ -1505,13 +1898,20 @@
         }
       }
 
+      // ==========================================
+      // DRAGGING & WIRING INTERACTIONS
+      // ==========================================
+      var preDragSnapshot = null;
+
       function startDraggingNode(e, nodeId) {
         e.stopPropagation();
         var node = findNodeById(nodeId);
         if (!node) return;
         draggingNode = node;
+        dragStartPos = { x: node.x, y: node.y };
         dragOffset.x = e.clientX - node.x;
         dragOffset.y = e.clientY - node.y;
+        preDragSnapshot = cloneState();
         var el = document.getElementById(nodeId);
         if (el) el.classList.add('dragging');
       }
@@ -1561,6 +1961,15 @@
         if (draggingNode) {
           var el = document.getElementById(draggingNode.id);
           if (el) el.classList.remove('dragging');
+          // Only record undo history if node actually moved > 3px
+          var movedDist = Math.hypot(draggingNode.x - dragStartPos.x, draggingNode.y - dragStartPos.y);
+          if (movedDist > 3 && preDragSnapshot) {
+            undoStack.push(preDragSnapshot);
+            if (undoStack.length > MAX_HISTORY) undoStack.shift();
+            redoStack = [];
+            updateHistoryButtons();
+          }
+          preDragSnapshot = null;
           draggingNode = null;
         }
 
@@ -1569,7 +1978,7 @@
 
           var targetNode = null;
           var nodeCards = document.querySelectorAll('.node-card');
-          for (var i = 0; i !== nodeCards.length; i++) {
+          for (var i = 0; i < nodeCards.length; i++) {
             var card = nodeCards[i];
             var rect = card.getBoundingClientRect();
             if (e.clientX >= rect.left && e.clientX <= rect.right &&
@@ -1580,7 +1989,7 @@
 
           applyWireConnection(wiringSource, targetNode);
           wiringSource = null;
-          render();
+          render(false);
         }
       });
 
@@ -1590,23 +1999,20 @@
         function describeTarget(tNode) {
           if (!tNode) return 'nullptr';
 
-          // 1. 直接指向目標節點的指標 (例如: curr, head)
-          for (var i = 0; i !== pointers.length; i++) {
+          for (var i = 0; i < pointers.length; i++) {
             if (pointers[i].targetId === tNode.id) {
               return pointers[i].name;
             }
           }
 
-          // 2. 某個指標的「下一個節點」 (例如: curr->next)
-          for (var j = 0; j !== pointers.length; j++) {
+          for (var j = 0; j < pointers.length; j++) {
             var pNode = findNodeById(pointers[j].targetId);
             if (pNode && pNode.nextId === tNode.id) {
               return pointers[j].name + '->next';
             }
           }
 
-          // 3. 某個指標的「下下個節點」 (例如: prev->next->next)
-          for (var k = 0; k !== pointers.length; k++) {
+          for (var k = 0; k < pointers.length; k++) {
             var pNode1 = findNodeById(pointers[k].targetId);
             if (pNode1 && pNode1.nextId) {
               var pNode2 = findNodeById(pNode1.nextId);
@@ -1621,12 +2027,13 @@
 
         if (source.type === 'pointer') {
           var ptr = null;
-          for (var i = 0; i !== pointers.length; i++) {
+          for (var i = 0; i < pointers.length; i++) {
             if (pointers[i].id === source.id) { ptr = pointers[i]; break; }
           }
           if (!ptr) return;
           if (ptr.targetId === targetId && !ptr.danglingAddr) return;
 
+          pushUndoSnapshot();
           var targetDesc = describeTarget(targetNode);
           ptr.targetId = targetId;
           ptr.danglingAddr = null;
@@ -1636,8 +2043,9 @@
           if (!srcNode) return;
           if (srcNode.nextId === targetId && !srcNode.nextDanglingAddr) return;
 
+          pushUndoSnapshot();
           var srcPtr = null;
-          for (var j = 0; j !== pointers.length; j++) {
+          for (var j = 0; j < pointers.length; j++) {
             if (pointers[j].targetId === srcNode.id) { srcPtr = pointers[j]; break; }
           }
           var lhs = srcPtr ? (srcPtr.name + '->next') : ('(*(' + srcNode.addr + ')).next');
@@ -1649,29 +2057,63 @@
         }
       }
 
-      // Bind Toolbar & Command Events
+      // ==========================================
+      // EVENT LISTENERS & KEYBOARD SHORTCUTS
+      // ==========================================
       document.getElementById('btn-new-node').addEventListener('click', createNode);
       document.getElementById('btn-add-ptr').addEventListener('click', addAuxPointer);
-      document.getElementById('btn-load-preset').addEventListener('click', loadPresetList);
+      btnUndo.addEventListener('click', performUndo);
+      btnRedo.addEventListener('click', performRedo);
+      document.getElementById('btn-arrange').addEventListener('click', autoArrangeCanvas);
+
+      var presetSelect = document.getElementById('preset-select');
+      document.getElementById('btn-load-preset').addEventListener('click', function() {
+        loadPresetList(presetSelect.value);
+      });
+      presetSelect.addEventListener('change', function() {
+        loadPresetList(presetSelect.value);
+      });
+
       document.getElementById('btn-reset').addEventListener('click', resetAll);
       document.getElementById('btn-clear-log').addEventListener('click', clearLog);
+      // Global Keyboard Shortcuts for Undo (Ctrl+Z / Cmd+Z) & Redo (Ctrl+Y / Ctrl+Shift+Z)
+      // Uses both e.code and e.key so shortcuts work reliably even when Chinese IME is active
+      document.addEventListener('keydown', function(e) {
+        if (modalBackdrop.classList.contains('active')) return;
 
-      document.getElementById('btn-exec-cmd').addEventListener('click', function() {
-        executeCppCommand(cppCmdInput.value);
-        cppCmdInput.value = '';
-        cppCmdInput.focus();
-      });
+        var isMod = (e.ctrlKey || e.metaKey) && !e.altKey;
+        if (!isMod) return;
 
-      cppCmdInput.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter') {
-          executeCppCommand(cppCmdInput.value);
-          cppCmdInput.value = '';
+        var keyLower = (e.key || '').toLowerCase();
+        var isZ = (e.code === 'KeyZ' || keyLower === 'z');
+        var isY = (e.code === 'KeyY' || keyLower === 'y');
+        if (!isZ && !isY) return;
+
+        // If user is typing inside a non-empty input box, let native text undo/redo work;
+        // if the input box is empty (or focus is elsewhere), trigger canvas Undo/Redo
+        var activeEl = document.activeElement;
+        if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) {
+          if (activeEl.value && activeEl.value.trim().length > 0) {
+            return;
+          }
         }
-      });
 
-      // Quick command hint chips
+        e.preventDefault();
+        e.stopPropagation();
+
+        if (isZ) {
+          if (e.shiftKey) {
+            performRedo();
+          } else {
+            performUndo();
+          }
+        } else if (isY) {
+          performRedo();
+        }
+      }, true);
+
       var hintChips = document.querySelectorAll('.hint-chip');
-      for (var h = 0; h !== hintChips.length; h++) {
+      for (var h = 0; h < hintChips.length; h++) {
         hintChips[h].addEventListener('click', function() {
           cppCmdInput.value = this.getAttribute('data-cmd');
           cppCmdInput.focus();
@@ -1690,7 +2132,8 @@
         drawArrows(analysis.cycleEdges);
       });
 
-      loadPresetList();
+      // Initialize with 3-node preset
+      loadPresetList(3);
     });
   </script>
 </body>
