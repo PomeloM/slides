@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>單元七：佇列 (Queue)｜國立新竹科學園區實驗高級中等學校</title>
+<link rel="stylesheet" href="../../assets/slide-theme.css">
+<style>
+  /* 單元七專屬視覺化補充樣式（FIFO 佇列排隊通道與環狀緩衝區示意） */
+  .queue-playground {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .queue-pipe-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+    margin: 12px 0;
+  }
+  .queue-tag {
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-family: monospace;
+    white-space: nowrap;
+  }
+  .tag-front {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1.5px solid #ef4444;
+  }
+  .tag-rear {
+    background: #ccfbf1;
+    color: #115e59;
+    border: 1.5px solid #0d9488;
+  }
+  .queue-track {
+    min-width: 240px;
+    min-height: 62px;
+    border-top: 4px solid var(--primary);
+    border-bottom: 4px solid var(--primary);
+    background: var(--primary-bg);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 6px 10px;
+    gap: 8px;
+    overflow-x: auto;
+  }
+  .queue-node {
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: #fff;
+    border: 2px solid var(--primary);
+    font-weight: 800;
+    font-family: monospace;
+    font-size: 0.98rem;
+    color: var(--text-main);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    white-space: nowrap;
+  }
+  .queue-node.is-front {
+    background: #fef3c7;
+    border-color: #d97706;
+    color: #92400e;
+  }
+  .queue-node.is-rear {
+    background: #ccfbf1;
+    border-color: #0d9488;
+    color: #115e59;
+  }
+  .cq-ring {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .cq-slot {
+    width: 68px;
+    padding: 8px 4px;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    background: #fff;
+    text-align: center;
+    font-family: monospace;
+  }
+  .cq-slot .idx {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .cq-slot .val {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-top: 2px;
+  }
+</style>
+</head>
+<body class="theme-algo">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge" id="courseBadge">進階程式設計｜資料結構與演算法</span>
+    <span class="brand-title">單元七：佇列 (Queue)</span>
+  </div>
+  <div class="controls-top">
+    <!-- <select class="theme-select" id="themeSelect" onchange="switchTheme(this.value)" title="切換課程主題色">
+      <option value="theme-algo" selected>🟣 主題：進階程式設計（科技紫）</option>
+      <option value="theme-cpp">🔵 主題：C++ 程式設計基礎</option>
+      <option value="theme-game">🟢 主題：數位遊戲實作專題</option>
+      <option value="theme-darts">🟠 主題：基礎軟式飛鏢</option>
+    </select> -->
+    <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
+      <span>⏱️</span> 計時器
+    </button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
+      <span>📑</span> 總覽
+    </button>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
+      <span>⛶</span> 全螢幕
+    </button>
+  </div>
+</header>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- 課堂實作計時器小工具 -->
+<div class="timer-widget" id="timerWidget">
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習／分組計時器</div>
+  <div class="timer-display" id="timerDisplay">05:00</div>
+  <div class="timer-btns">
+    <button onclick="setTimer(300)">5分</button>
+    <button onclick="setTimer(600)">10分</button>
+    <button onclick="startStopTimer()" id="timerToggleBtn">開始</button>
+    <button onclick="resetTimer()">重設</button>
+  </div>
+</div>
+
+<main class="stage">
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- =========================================================
+         Slide 1：單元七封面
+         ========================================================= -->
+    <section class="slide slide-cover active" data-index="0">
+      <div>
+        <div class="cover-pill">國立新竹科學園區實驗高級中等學校｜進階程式設計</div>
+        <h1 class="cover-main-title">單元七：佇列 (Queue)</h1>
+        <div class="cover-sub-title">先進先出 (FIFO) 運作原理、陣列與環狀佇列、連結串列實作與排隊系統模擬</div>
+        <div class="cover-meta">
+          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>｜</span>
+          <span>🟣 進階程式設計／資料結構與演算法</span>
+        </div>
+        <div>
+          <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 2：單元目標
+         ========================================================= -->
+    <section class="slide" data-index="1">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">01｜單元目標 (Unit Objectives)</span>
+            <h2 class="slide-title">單元七四大核心學習目標</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid-4">
+          <div class="goal-card">
+            <span class="goal-num">目標 01</span>
+            <h3>了解佇列概念與應用</h3>
+            <p>了解佇列（Queue）的抽象資料型態概念與現實生活中的排隊應用場景。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--accent);">
+            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">目標 02</span>
+            <h3>理解 FIFO 運作原理</h3>
+            <p>理解<strong>「先進先出」（First In, First Out）</strong>的存取規則與 <code>enqueue</code> / <code>dequeue</code> 操作。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:#0d9488;">
+            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">目標 03</span>
+            <h3>多種底層實作方式</h3>
+            <p>學會使用<strong>一般陣列</strong>、<strong>環狀佇列（<code>% MAX</code>）</strong>與<strong>連結串列</strong>實作佇列。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--warn);">
+            <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">目標 04</span>
+            <h3>模擬實際排隊問題</h3>
+            <p>能夠運用佇列設計並模擬實際問題（例如顧客服務與任務排隊系統）。</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          🧭 <strong>核心對比：</strong>堆疊（Stack）是「同一端進出（LIFO）」；佇列（Queue）則是「<strong>尾端進（Rear）、前端出（Front）</strong>」的公平排隊結構！
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元七：佇列 (Queue)</span>
+        <span class="footer-page">第 2 頁 / 共 12 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 3：佇列的概念（含圖解與互動式 FIFO 排隊模擬器）
+         ========================================================= -->
+    <section class="slide" data-index="2">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">02｜核心定義與互動模擬</span>
+            <h2 class="slide-title">佇列的概念：先進先出 (FIFO) 與 Enqueue / Dequeue</h2>
+          </div>
+        </div>
+
+        <div class="media-layout">
+          <div class="screenshot-frame">
+            <img class="screenshot-img" src="https://hackmd.io/_uploads/HkQ-dkb7-l.png" alt="佇列 FIFO 示意圖"
+                 onload="this.parentElement.classList.add('has-image')"
+                 onerror="this.parentElement.classList.remove('has-image')">
+            <div class="placeholder-guide">
+              <div style="font-size:2rem; margin-bottom:4px;">🚶‍♂️🚶‍♀️</div>
+              <strong>佇列運作示意圖（點擊圖片可放大）</strong>
+              <p style="font-size:0.86rem; margin-top:4px;">
+                就像超商結帳排隊：先排進隊伍的人（Front）先結帳離開；新來的人必須排在隊伍最後面（Rear）！
+              </p>
+            </div>
+          </div>
+
+          <div class="queue-playground">
+            <div style="font-weight:800; color:var(--primary); font-size:1rem;">
+              🧪 互動式 Queue 排隊模擬器（FIFO）
+            </div>
+            <div class="queue-pipe-wrap">
+              <span class="queue-tag tag-front">&larr; Dequeue (Front)</span>
+              <div class="queue-track" id="queueTrack">
+                <div class="queue-node is-front">10</div>
+                <div class="queue-node is-rear">20</div>
+              </div>
+              <span class="queue-tag tag-rear">&larr; Enqueue (Rear)</span>
+            </div>
+            <div id="queueLog" style="font-size:0.84rem; font-weight:700; color:var(--text-muted); margin-bottom:8px;">
+              隊首 Front = <strong>10</strong> ｜ 隊尾 Rear = <strong>20</strong>（共 2 筆）
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button class="btn-action" onclick="simEnqueue()">➕ Enqueue (尾端加入)</button>
+              <button class="btn-icon" onclick="simDequeue()">➖ Dequeue (前端取出)</button>
+              <button class="btn-icon" onclick="simQueueReset()">↺ 重設</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-box" style="margin-top:12px; padding:11px 16px;">
+          📌 <strong>三大核心規則：</strong>① <strong>先進先出（FIFO, First In First Out）</strong>；② <strong>插入（Enqueue）</strong>發生在<strong>尾端（Rear）</strong>；③ <strong>移除（Dequeue）</strong>發生在<strong>前端（Front）</strong>。
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元七：佇列 (Queue)</span>
+        <span class="footer-page">第 3 頁 / 共 12 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 4：常見應用場景
+         ========================================================= -->
+    <section class="slide" data-index="3">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">03｜實務與演算法應用</span>
+            <h2 class="slide-title">佇列的四大常見應用場景</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid-4">
+          <div class="goal-card">
+            <span class="goal-num">應用 01｜服務模擬</span>
+            <h3>排隊系統</h3>
+            <p>例如<strong>印表機列印任務佇列</strong>、醫院掛號叫號、客服中心來電排隊系統，依先後順序公平處理。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--accent);">
+            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">應用 02｜圖論演算法</span>
+            <h3>廣度優先搜尋 (BFS)</h3>
+            <p>在迷宮最短路徑、社交網路好友層級或樹狀結構的層序走訪（Level-order）中，用來記錄待探索的相鄰節點。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:#0d9488;">
+            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">應用 03｜系統核心</span>
+            <h3>作業系統的工作排程</h3>
+            <p>CPU 處理多工行程時，將就緒的程序放入 Ready Queue（如先來先服務 FCFS 或輪詢排程 Round-Robin）。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--warn);">
+            <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">應用 04｜資料串流</span>
+            <h3>緩衝區 (Buffer) 管理</h3>
+            <p>網路封包傳輸、鍵盤輸入緩衝、影音串流預載等，用來平滑生產者與消費者之間的速度差異。</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          💡 <strong>演算法直覺：</strong>看到題目要求「<strong>依序處理、先到先服務、最短步數／層級擴散（BFS）</strong>」時，第一個想到的工具就是 <strong>Queue</strong>！
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元七：佇列 (Queue)</span>
+        <span class="footer-page">第 4 頁 / 共 12 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 5：陣列實作佇列（程式碼）
+         ========================================================= -->
+    <section class="slide" data-index="4">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">04｜底層實作方式一：線性陣列</span>
+            <h2 class="slide-title">陣列實作佇列（<code>front</code> 與 <code>rear</code> 雙索引）</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">array_queue.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body" style="font-size:0.83rem; line-height:1.42;"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="inc">#define MAX 100</span>
+
+<span class="kw">struct</span> Queue {
+    <span class="kw">int</span> data[MAX];
+    <span class="kw">int</span> front, rear;
+};
+
+<span class="kw">void</span> init(Queue &amp;q) { q.front = <span class="num">0</span>; q.rear = -<span class="num">1</span>; }
+<span class="kw">bool</span> isEmpty(Queue q) { <span class="kw">return</span> q.front &gt; q.rear; }
+<span class="kw">bool</span> isFull(Queue q) { <span class="kw">return</span> q.rear == MAX - <span class="num">1</span>; }
+
+<span class="kw">void</span> enqueue(Queue &amp;q, <span class="kw">int</span> value) {
+    <span class="kw">if</span> (isFull(q)) { cout &lt;&lt; <span class="str">"佇列已滿!"</span> &lt;&lt; endl; <span class="kw">return</span>; }
+    q.data[++q.rear] = value;
+}
+
+<span class="kw">int</span> dequeue(Queue &amp;q) {
+    <span class="kw">if</span> (isEmpty(q)) { cout &lt;&lt; <span class="str">"佇列是空的!"</span> &lt;&lt; endl; <span class="kw">return</span> -<span class="num">1</span>; }
+    <span class="kw">return</span> q.data[q.front++];
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="console-box" style="font-size:0.88rem;">
+              <span class="console-label">▶ main() 依序 enqueue(10), enqueue(20), enqueue(30) 後 dequeue 兩次</span>
+              取出: 10<br>
+              取出: 20
+            </div>
+            <div class="note-card" style="font-size:0.87rem;">
+              <strong>⚠️ 線性陣列的「假性溢位 (False Overflow)」問題：</strong>
+              <ul style="margin-left:18px; margin-top:6px;">
+                <li>每次 <code>dequeue</code> 時 <code>front++</code> 往右移動，導致陣列左側空出來的格子<strong>再也無法被重複使用</strong>。</li>
+                <li>一旦 <code>rear == MAX - 1</code>，即使前面已經空出許多位置，<code>isFull(q)</code> 仍會回傳 <code>true</code>！</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元七：佇列 (Queue)</span>
+        <span class="footer-page">第 5 頁 / 共 12 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 6：環狀佇列（Circular Queue）概念與圖解
+         ========================================================= -->
+    <section class="slide" data-index="5">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">05｜空間最佳化：環狀結構</span>
+            <h2 class="slide-title">環狀佇列（Circular Queue）：消除陣列空間浪費</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box">
+            <h3 style="color:var(--primary); margin-bottom:10px;">🔄 為什麼需要環狀佇列？</h3>
+            <ul class="compare-list">
+              <li><strong>解決空間浪費：</strong>把陣列的頭尾想像成「首尾相接的圓環」，當索引走到 <code>MAX - 1</code> 時，下一步自動繞回索引 <code>0</code>。</li>
+              <li><strong>核心數學運算（取餘數 <code>% MAX</code>）：</strong>
+                <br>• 尾端前進：<code>rear = (rear + 1) % MAX</code>
+                <br>• 前端前進：<code>front = (front + 1) % MAX</code>
+              </li>
+              <li><strong>判滿條件：</strong>當 <code>(rear + 1) % MAX == front</code>（即 <code>rear</code> 的下一格剛好撞上 <code>front</code>）時代表佇列已滿。</li>
+            </ul>
+          </div>
+
+          <div class="visual-diagram" style="display:flex; flex-direction:column; justify-content:center;">
+            <div style="font-weight:800; color:var(--primary); margin-bottom:6px;">
+              🧭 <code>MAX = 5</code> 環狀索引循環示意（<code>0 &rarr; 1 &rarr; 2 &rarr; 3 &rarr; 4 &rarr; 0</code>）
+            </div>
+            <div class="cq-ring">
+              <div class="cq-slot"><div class="idx">index 0</div><div class="val">1</div></div>
+              <div class="cq-slot"><div class="idx">index 1</div><div class="val">2</div></div>
+              <div class="cq-slot"><div class="idx">index 2</div><div class="val">3</div></div>
+              <div class="cq-slot"><div class="idx">index 3</div><div class="val">4</div></div>
+              <div class="cq-slot"><div class="idx">index 4</div><div class="val">5</div></div>
+            </div>
+            <div style="font-size:0.86rem; color:var(--text-muted); margin-top:14px; line-height:1.55;">
+              📌 當索引 <code>4</code> 再往後一格時：<code>(4 + 1) % 5 = 0</code>，完美繞回開頭重複利用已釋放的空間！
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元七：佇列 (Queue)</span>
+        <span class="footer-page">第 6 頁 / 共 12 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 7：環狀佇列完整程式碼實作
+         ========================================================= -->
+    <section class="slide" data-index="6">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">06｜環狀佇列程式碼實作</span>
+            <h2 class="slide-title">環狀佇列（<code>CircularQueue</code>）C++ 完整實作</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">circular_queue.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body" style="font-size:0.79rem; line-height:1.38;"><code><span class="inc">#define MAX 5</span>
+<span class="kw">struct</span> CircularQueue { <span class="kw">int</span> data[MAX]; <span class="kw">int</span> front, rear; };
+
+<span class="kw">void</span> init(CircularQueue &amp;q) { q.front = -<span class="num">1</span>; q.rear = -<span class="num">1</span>; }
+<span class="kw">bool</span> isEmpty(CircularQueue q) { <span class="kw">return</span> q.rear == -<span class="num">1</span>; }
+<span class="kw">bool</span> isFull(CircularQueue q) { <span class="kw">return</span> (q.rear + <span class="num">1</span>) % MAX == q.front; }
+
+<span class="kw">void</span> enqueue(CircularQueue &amp;q, <span class="kw">int</span> value) {
+    <span class="kw">if</span> (isFull(q)) { cout &lt;&lt; <span class="str">"佇列已滿!"</span> &lt;&lt; endl; <span class="kw">return</span>; }
+    <span class="kw">if</span> (q.rear == -<span class="num">1</span>) q.front++;
+    q.rear = (q.rear + <span class="num">1</span>) % MAX;
+    q.data[q.rear] = value;
+}
+
+<span class="kw">int</span> dequeue(CircularQueue &amp;q) {
+    <span class="kw">if</span> (isEmpty(q)) { cout &lt;&lt; <span class="str">"佇列是空的!"</span> &lt;&lt; endl; <span class="kw">return</span> -<span class="num">1</span>; }
+    <span class="kw">int</span> value = q.data[q.front];
+    <span class="kw">if</span> (q.front == q.rear) { q.front = -<span class="num">1</span>; q.rear = -<span class="num">1</span>; }
+    <span class="kw">else</span> q.front = (q.front + <span class="num">1</span>) % MAX;
+    <span class="kw">return</span> value;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="console-box" style="font-size:0.86rem;">
+              <span class="console-label">▶ 依序 enqueue 1, 2, 3, 4, 5 後呼叫 print(q)</span>
+              1 2 3 4 5
+            </div>
+            <div class="note-card" style="font-size:0.85rem;">
+              <strong>🔍 環狀佇列兩個邊界特例：</strong>
+              <ul style="margin-left:18px; margin-top:6px;">
+                <li><strong>空佇列放入第一筆資料：</strong>原本 <code>front</code> 與 <code>rear</code> 皆為 <code>-1</code>，因此 <code>if (q.rear == -1) q.front++;</code> 讓 <code>front</code> 與 <code>rear</code> 同時歸位到索引 <code>0</code>。</li>
+                <li><strong>取出最後一筆資料：</strong>當 <code>q.front == q.rear</code> 代表隊伍只剩一人，取出後必須把 <code>front</code> 與 <code>rear</code> 重設為 <code>-1</code>（恢復空佇列狀態）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元七：佇列 (Queue)</span>
+        <span class="footer-page">第 7 頁 / 共 12 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 8：連結串列實作佇列（程式碼）
+         ========================================================= -->
+    <section class="slide" data-index="7">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">07｜底層實作方式三：動態連結串列</span>
+            <h2 class="slide-title">連結串列實作佇列（<code>front</code> 與 <code>rear</code> 雙指標）</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">linked_queue.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body" style="font-size:0.81rem; line-height:1.4;"><code><span class="kw">struct</span> Node { <span class="kw">int</span> data; Node* next; };
+<span class="kw">struct</span> Queue { Node* front; Node* rear; };
+
+<span class="kw">void</span> init(Queue &amp;q) { q.front = q.rear = <span class="kw">nullptr</span>; }
+<span class="kw">bool</span> isEmpty(Queue q) { <span class="kw">return</span> q.front == <span class="kw">nullptr</span>; }
+
+<span class="kw">void</span> enqueue(Queue &amp;q, <span class="kw">int</span> value) {
+    Node* newNode = <span class="kw">new</span> Node{value, <span class="kw">nullptr</span>};
+    <span class="kw">if</span> (isEmpty(q)) {
+        q.front = q.rear = newNode;
+    } <span class="kw">else</span> {
+        q.rear-&gt;next = newNode;
+        q.rear = newNode;
+    }
+}
+
+<span class="kw">int</span> dequeue(Queue &amp;q) {
+    <span class="kw">if</span> (isEmpty(q)) { cout &lt;&lt; <span class="str">"佇列是空的!"</span> &lt;&lt; endl; <span class="kw">return</span> -<span class="num">1</span>; }
+    Node* temp = q.front;
+    <span class="kw">int</span> value = temp-&gt;data;
+    q.front = q.front-&gt;next;
+    <span class="kw">if</span> (q.front == <span class="kw">nullptr</span>) q.rear = <span class="kw">nullptr</span>;
+    <span class="kw">delete</span> temp;
+    <span class="kw">return</span> value;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="console-box" style="font-size:0.88rem;">
+              <span class="console-label">▶ main() 依序 enqueue(5), enqueue(10), enqueue(15) 後 dequeue 兩次</span>
+              取出: 5<br>
+              取出: 10
+            </div>
+            <div class="note-card" style="font-size:0.86rem;">
+              <strong>🔍 連結串列雙指標設計關鍵：</strong>
+              <ul style="margin-left:18px; margin-top:6px;">
+                <li><strong>為何需要 <code>rear</code> 指標？</strong>若只有 <code>front</code>，每次尾端插入都必須從頭遍歷 O(n)；多維護一個 <code>rear</code> 指標，就能在 <strong>O(1)</strong> 直接接上新節點！</li>
+                <li><strong>刪光節點時的同步歸零：</strong>當最後一個節點被 <code>dequeue</code> 後，<code>q.front</code> 變成 <code>nullptr</code>，務必同時將 <code>q.rear = nullptr</code>，避免 <code>rear</code> 成為懸空指標（Dangling Pointer）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元七：佇列 (Queue)</span>
+        <span class="footer-page">第 8 頁 / 共 12 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 9：佇列應用範例 — 模擬排隊（C++ STL <queue>）
+         ========================================================= -->
+    <section class="slide" data-index="8">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">08｜應用實戰與 C++ STL <code>&lt;queue&gt;</code></span>
+            <h2 class="slide-title">佇列應用範例：使用 <code>queue&lt;string&gt;</code> 模擬排隊</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">customer_queue.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="inc">#include &lt;queue&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main() {
+    queue&lt;string&gt; line;
+
+    line.push(<span class="str">"Alice"</span>);
+    line.push(<span class="str">"Bob"</span>);
+    line.push(<span class="str">"Charlie"</span>);
+
+    cout &lt;&lt; <span class="str">"第一位顧客: "</span> &lt;&lt; line.front() &lt;&lt; endl;
+    line.pop();
+
+    cout &lt;&lt; <span class="str">"下一位顧客: "</span> &lt;&lt; line.front() &lt;&lt; endl;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="console-box">
+              <span class="console-label">▶ 執行輸出結果 (Console Output)</span>
+              第一位顧客: Alice<br>
+              下一位顧客: Bob
+            </div>
+            <div class="note-card">
+              <strong>🔍 STL <code>&lt;queue&gt;</code> 常用成員函式一覽：</strong>
+              <ul style="margin-left:18px; margin-top:8px;">
+                <li><code>line.push(x)</code>：將元素 <code>x</code> 加入佇列尾端（相當於 <code>enqueue</code>）。</li>
+                <li><code>line.pop()</code>：移除佇列前端元素（相當於 <code>dequeue</code>，回傳 <code>void</code>）。</li>
+                <li><code>line.front()</code> / <code>line.back()</code>：分別讀取隊首與隊尾元素。</li>
+                <li><code>line.empty()</code> / <code>line.size()</code>：檢查是否為空與查詢元素個數。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元七：佇列 (Queue)</span>
+        <span class="footer-page">第 9 頁 / 共 12 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 10：隨堂互動快問快答
+         ========================================================= -->
+    <section class="slide" data-index="9">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">09｜隨堂互動檢測（點擊選項即時回饋）</span>
+            <h2 class="slide-title">觀念快問快答（Quick Check）</h2>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-question">
+            Q：在容量為 <code>MAX = 5</code> 的環狀佇列（Circular Queue）中，目前 <code>front = 3</code>、<code>rear = 4</code>。若此時再執行一次 <code>enqueue(99)</code>，請問新資料 <code>99</code> 會被放入陣列的哪一個索引位置？
+          </div>
+
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answerQuiz(this, true)">A. 索引 0</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再算一次喔！</strong>索引 2 是空的沒錯，但 <code>rear</code> 是從目前位置 <code>4</code> 往後循環一格，而不是跳到 <code>2</code>。">B. 索引 2</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再算一次喔！</strong>陣列長度 <code>MAX = 5</code>，合法索引只有 <code>0 ~ 4</code>，直接放索引 5 會陣列越界！">C. 索引 5</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再算一次喔！</strong>目前佇列中只有索引 3 與 4 兩筆資料，還有空位，不會發生佇列已滿！">D. 佇列已滿，無法放入</button>
+          </div>
+
+          <div class="quiz-feedback" id="quizFeedback" data-default-correct="✅ <strong>正解為 A（索引 0）！</strong><br>根據環狀佇列的尾端更新公式：<code>rear = (rear + 1) % MAX</code>：<br>代入 <code>rear = 4</code>、<code>MAX = 5</code>，計算 <code>(4 + 1) % 5 = 5 % 5 = 0</code>，因此 <code>rear</code> 會自動繞回開頭的<strong>索引 0</strong>！"></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元七：佇列 (Queue)</span>
+        <span class="footer-page">第 10 頁 / 共 12 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 11：課堂綜合實作任務
+         ========================================================= -->
+    <section class="slide" data-index="10">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">10｜課堂動手實作（可開啟右上角 ⏱️ 計時器）</span>
+            <h2 class="slide-title">課堂練習 ⌨️：醫院／銀行叫號排隊系統模擬</h2>
+          </div>
+        </div>
+
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 16%;">關卡</th>
+              <th style="width: 28%;">實作項目</th>
+              <th>任務規格與完成標準</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="level-pill lvl-basic">任務 1</span></td>
+              <td><strong>顧客取號排隊系統</strong></td>
+              <td>
+                使用 <code>queue&lt;string&gt;</code> 實作簡易櫃檯叫號系統，支援指令輸入：<br>
+                • 輸入 <code>1 姓名</code>：顧客抽取號碼牌加入隊伍尾端（<code>push</code>），並顯示目前前方還有幾人在等待（<code>size() - 1</code>）。<br>
+                • 輸入 <code>2</code>：櫃檯叫號服務下一位顧客（印出 <code>front()</code> 並執行 <code>pop()</code>；若無人排隊則提示「目前無人等待」）。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="level-pill lvl-adv">任務 2</span></td>
+              <td><strong>環狀佇列追蹤驗證</strong></td>
+              <td>
+                使用本單元 <code>MAX = 5</code> 的 <code>CircularQueue</code> 程式碼，依序放入 <code>10, 20, 30, 40, 50</code>，接著取出兩筆資料後再放入 <code>60, 70</code>，印出陣列內部索引 <code>0 ~ 4</code> 的實際內容驗證空間重複利用。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元七：佇列 (Queue)</span>
+        <span class="footer-page">第 11 頁 / 共 12 頁</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 12：今日小結
+         ========================================================= -->
+    <section class="slide" data-index="11">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">11｜單元重點總結</span>
+            <h2 class="slide-title">今日小結 (Summary)</h2>
+          </div>
+        </div>
+
+        <div class="goal-grid-4">
+          <div class="goal-card">
+            <span class="goal-num">重點 01</span>
+            <h3>先進先出（FIFO）</h3>
+            <p>佇列是一種<strong>先進先出（FIFO）</strong>的線性資料結構，從尾端（<code>rear</code>）加入、前端（<code>front</code>）取出。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--accent);">
+            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">重點 02</span>
+            <h3>陣列或連結串列實作</h3>
+            <p>可用陣列或連結串列（維護 <code>front</code> 與 <code>rear</code> 雙指標）實作，也可使用 STL <code>&lt;queue&gt;</code>。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:#0d9488;">
+            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">重點 03</span>
+            <h3>環狀佇列省空間</h3>
+            <p><strong>環狀佇列</strong>利用取餘數運算 <code>% MAX</code> 讓索引首尾循環，徹底解決一般陣列空間浪費問題。</p>
+          </div>
+
+          <div class="goal-card" style="border-top-color:var(--warn);">
+            <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">重點 04</span>
+            <h3>排程與模擬應用廣</h3>
+            <p>佇列在<strong>排隊系統模擬、工作排程、緩衝區管理</strong>與<strong>廣度優先搜尋（BFS）</strong>中應用極為廣泛。</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          🚀 <strong>線性資料結構里程碑：</strong>恭喜完成「陣列 &rarr; 連結串列 &rarr; 堆疊（LIFO） &rarr; 佇列（FIFO）」完整線性結構訓練！接下來將邁向非線性資料結構（樹狀結構 Tree）！
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>國立新竹科學園區實驗高級中等學校｜進階程式設計</span>
+        <span class="footer-page">第 12 頁 / 共 12 頁</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" aria-label="簡報頁面導覽">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
+  <div class="dots-container" id="dotsContainer"></div>
+  <span class="page-counter" id="pageCounter">1 / 12</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
+</nav>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="放大檢視圖片">
+</div>
+
+<script src="../../assets/slide-engine.js"></script>
+<script>
+  // Slide 3: 互動式 Queue Enqueue / Dequeue 模擬器
+  let simQueueData = [10, 20];
+  let nextEnqueueVal = 30;
+
+  function renderSimQueue() {
+    const track = document.getElementById('queueTrack');
+    const log = document.getElementById('queueLog');
+    if (!track || !log) return;
+
+    if (simQueueData.length === 0) {
+      track.innerHTML = '<span style="color:var(--text-muted); font-size:0.85rem; font-weight:700; margin:auto;">[ 空佇列 Empty ]</span>';
+      log.innerHTML = '目前佇列為空（<code>isEmpty() == true</code>）';
+      return;
+    }
+
+    track.innerHTML = simQueueData.map((val, idx) => {
+      let cls = 'queue-node';
+      if (idx === 0) cls += ' is-front';
+      else if (idx === simQueueData.length - 1) cls += ' is-rear';
+      return `<div class="${cls}">${val}</div>`;
+    }).join('');
+
+    const frontVal = simQueueData[0];
+    const rearVal = simQueueData[simQueueData.length - 1];
+    log.innerHTML = `隊首 Front = <strong>${frontVal}</strong> ｜ 隊尾 Rear = <strong>${rearVal}</strong>（共 ${simQueueData.length} 筆）`;
+  }
+
+  function simEnqueue() {
+    if (simQueueData.length >= 5) {
+      document.getElementById('queueLog').innerHTML = '⚠️ 模擬通道已滿（上限 5 筆），請先按 <strong>Dequeue</strong> 取出隊首！';
+      return;
+    }
+    simQueueData.push(nextEnqueueVal);
+    nextEnqueueVal += 10;
+    renderSimQueue();
+  }
+
+  function simDequeue() {
+    if (simQueueData.length === 0) {
+      document.getElementById('queueLog').innerHTML = '⚠️ 佇列已經是空的，無法再執行 Dequeue！';
+      return;
+    }
+    const dequeued = simQueueData.shift();
+    renderSimQueue();
+    document.getElementById('queueLog').innerHTML += ` ｜ 剛才取出：<strong>${dequeued}</strong>`;
+  }
+
+  function simQueueReset() {
+    simQueueData = [10, 20];
+    nextEnqueueVal = 30;
+    renderSimQueue();
+  }
+</script>
+</body>
+</html>

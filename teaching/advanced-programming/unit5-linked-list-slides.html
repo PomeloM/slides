@@ -38,13 +38,13 @@
     transition: all 0.25s ease;
   }
   .ll-node.highlight-node {
-    border-color: #0d9488;
+    border-color: var(--text-main, #111827);
     box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25);
     transform: translateY(-2px);
   }
   .ll-node.new-node {
-    border-color: #d97706;
-    background: #fef3c7;
+    border-color: var(--text-main, #111827);
+    background: var(--bg-subtle, #f3f4f6);
   }
   .ll-data {
     padding: 8px 14px;
@@ -55,8 +55,8 @@
     border-right: 2px solid var(--primary);
   }
   .ll-node.highlight-node .ll-data {
-    background: #ccfbf1;
-    border-right-color: #0d9488;
+    background: var(--bg-subtle, #f3f4f6);
+    border-right-color: var(--text-main, #111827);
     color: #115e59;
   }
   .ll-next {
@@ -76,9 +76,9 @@
   .ll-null {
     padding: 6px 10px;
     border-radius: 8px;
-    background: #fee2e2;
+    background: var(--bg-subtle, #f3f4f6);
     border: 1.5px dashed #ef4444;
-    color: #b91c1c;
+    color: var(--text-main, #111827);
     font-family: monospace;
     font-weight: 800;
     font-size: 0.85rem;
@@ -93,20 +93,15 @@
     <span class="brand-title">單元五：連結串列 (Linked List)</span>
   </div>
   <div class="controls-top">
-    <!-- <select class="theme-select" id="themeSelect" onchange="switchTheme(this.value)" title="切換課程主題色">
-      <option value="theme-algo" selected>🟣 主題：進階程式設計（科技紫）</option>
-      <option value="theme-cpp">🔵 主題：C++ 程式設計基礎</option>
-      <option value="theme-game">🟢 主題：數位遊戲實作專題</option>
-      <option value="theme-darts">🟠 主題：基礎軟式飛鏢</option>
-    </select> -->
+    
     <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
-      <span>⏱️</span> 計時器
+      計時器
     </button>
     <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
-      <span>📑</span> 總覽
+      總覽
     </button>
     <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
-      <span>⛶</span> 全螢幕
+      全螢幕
     </button>
   </div>
 </header>
@@ -117,7 +112,7 @@
 
 <!-- 課堂實作計時器小工具 -->
 <div class="timer-widget" id="timerWidget">
-  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習／分組計時器</div>
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">課堂練習／分組計時器</div>
   <div class="timer-display" id="timerDisplay">05:00</div>
   <div class="timer-btns">
     <button onclick="setTimer(300)">5分</button>
@@ -139,9 +134,9 @@
         <h1 class="cover-main-title">單元五：連結串列 (Linked List)</h1>
         <div class="cover-sub-title">動態節點結構、指標串接、串列插入、走訪遍歷與節點刪除</div>
         <div class="cover-meta">
-          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>授課教師：廖祐梓</span>
           <span>｜</span>
-          <span>🟣 進階程式設計／資料結構與演算法</span>
+          <span>進階程式設計／資料結構與演算法</span>
         </div>
         <div>
           <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
@@ -168,19 +163,19 @@
             <p>理解連結串列（Linked List）的組成結構、運作原理與實際應用場景。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--accent);">
-            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">目標 02</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--accent-bg); color:var(--text-main, #111827);">目標 02</span>
             <h3>建立單向串列節點</h3>
             <p>學會使用 <code>struct</code> 與自我參考指標（<code>Node* next</code>）建立單向連結串列節點。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:#0d9488;">
-            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">目標 03</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--bg-subtle, #f3f4f6); color:#115e59;">目標 03</span>
             <h3>串列三大核心操作</h3>
             <p>能夠透過指標操作實現串列的<strong>插入（Insert）</strong>、<strong>刪除（Delete）</strong>與<strong>遍歷（Traverse）</strong>。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--warn);">
+          <div class="goal-card">
             <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">目標 04</span>
             <h3>比較串列與陣列</h3>
             <p>了解連結串列與陣列在記憶體配置、存取速度與增刪效率上的差異與優缺點。</p>
@@ -188,7 +183,7 @@
         </div>
 
         <div class="callout-box">
-          🧭 <strong>核心整合：</strong>連結串列是「<strong>動態記憶體（<code>new</code> / <code>delete</code>）</strong>」與「<strong>結構指標（<code>struct</code> &amp; <code>-&gt;</code>）</strong>」的集大成應用！
+ <strong>核心整合：</strong>連結串列是「<strong>動態記憶體（<code>new</code> / <code>delete</code>）</strong>」與「<strong>結構指標（<code>struct</code> &amp; <code>-&gt;</code>）</strong>」的集大成應用！
         </div>
       </div>
       <div class="slide-footer">
@@ -242,7 +237,7 @@
         </table>
 
         <div class="callout-box">
-          💡 <strong>設計取捨（Trade-off）：</strong>沒有完美的資料結構！需要「快速依編號查詢」時選<strong>陣列</strong>；需要「頻繁在中間插入與刪除、且數量不固定」時選<strong>連結串列</strong>。
+ <strong>設計取捨（Trade-off）：</strong>沒有完美的資料結構！需要「快速依編號查詢」時選<strong>陣列</strong>；需要「頻繁在中間插入與刪除、且數量不固定」時選<strong>連結串列</strong>。
         </div>
       </div>
       <div class="slide-footer">
@@ -269,8 +264,8 @@
                  onload="this.parentElement.classList.add('has-image')"
                  onerror="this.parentElement.classList.remove('has-image')">
             <div class="placeholder-guide">
-              <div style="font-size:2rem; margin-bottom:6px;">🔗</div>
-              <strong>單向連結串列結構示意（點擊圖片可放大）</strong>
+              <div style="font-size:2rem; margin-bottom:6px;"></div>
+ <strong>單向連結串列結構示意（點擊圖片可放大）</strong>
               <div class="ll-diagram">
                 <span class="ll-head-badge">head</span>
                 <span class="ll-arrow">&rarr;</span>
@@ -295,18 +290,18 @@
           </div>
 
           <div class="checklist-panel">
-            <h3 style="font-size:1.05rem; color:var(--primary);">📌 連結串列五大核心概念</h3>
+            <h3 style="font-size:1.05rem; color:var(--primary);">連結串列五大核心概念</h3>
             <div class="check-item">
-              <strong>1. 節點組成（Node）：</strong>包含兩部分——<strong>資料（Data）</strong>與<strong>指向下一個節點的指標（<code>next</code>）</strong>。
+ <strong>1. 節點組成（Node）：</strong>包含兩部分——<strong>資料（Data）</strong>與<strong>指向下一個節點的指標（<code>next</code>）</strong>。
             </div>
             <div class="check-item">
-              <strong>2. 串列起點（Head）：</strong>第一個節點的指標稱為 <strong><code>head</code></strong>，是整條串列的唯一入口（絕對不能遺失！）。
+ <strong>2. 串列起點（Head）：</strong>第一個節點的指標稱為 <strong><code>head</code></strong>，是整條串列的唯一入口（絕對不能遺失！）。
             </div>
             <div class="check-item">
-              <strong>3. 串列終點（Tail）：</strong>最後一個節點的 <code>next</code> 指標必須設為 <strong><code>nullptr</code></strong>，代表串列結束。
+ <strong>3. 串列終點（Tail）：</strong>最後一個節點的 <code>next</code> 指標必須設為 <strong><code>nullptr</code></strong>，代表串列結束。
             </div>
             <div class="check-item">
-              <strong>4. 優點與缺點：</strong>優點是<strong>動態大小、插入刪除效率高</strong>；缺點是<strong>存取特定位置元素需要從頭遍歷串列</strong>。
+ <strong>4. 優點與缺點：</strong>優點是<strong>動態大小、插入刪除效率高</strong>；缺點是<strong>存取特定位置元素需要從頭遍歷串列</strong>。
             </div>
           </div>
         </div>
@@ -336,7 +331,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">single_node.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -360,11 +355,11 @@
 
           <div class="side-explain">
             <div class="console-box">
-              <span class="console-label">▶ 執行輸出結果 (Console Output)</span>
+              <span class="console-label">執行輸出結果 (Console Output)</span>
               head 的值: 10
             </div>
             <div class="note-card">
-              <strong>🔍 自我參考結構（Self-Referential Struct）：</strong>
+ <strong>自我參考結構（Self-Referential Struct）：</strong>
               <ul style="margin-left:18px; margin-top:8px;">
                 <li>在 <code>struct Node</code> 內部宣告 <code>Node* next;</code> 是合法的，因為指標的大小固定（4 或 8 Bytes），編譯器在定義階段就能確定記憶體大小。</li>
                 <li>新建節點時務必養成習慣將 <code>next</code> 初始化為 <code>nullptr</code>，避免成為野指標。</li>
@@ -400,7 +395,7 @@
                   <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                   <span style="margin-left:6px;">1. 在串列尾部插入 (Insert at Tail)</span>
                 </div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
 <pre class="code-body" style="padding:14px 18px; font-size:0.92rem;"><code>Node* second = <span class="kw">new</span> Node;
 second-&gt;data = <span class="num">20</span>;
@@ -415,7 +410,7 @@ head-&gt;next = second;</code></pre>
               <div class="ll-node new-node"><span class="ll-data">20</span><span class="ll-next">nullptr</span></div>
             </div>
             <div style="font-size:0.86rem; color:var(--text-muted); margin-top:8px; line-height:1.5;">
-              📌 <strong>步驟：</strong>建立新節點 <code>second</code>，將其 <code>next</code> 設為 <code>nullptr</code>，再讓原本尾端節點（<code>head</code>）的 <code>next</code> 指向 <code>second</code>。
+ <strong>步驟：</strong>建立新節點 <code>second</code>，將其 <code>next</code> 設為 <code>nullptr</code>，再讓原本尾端節點（<code>head</code>）的 <code>next</code> 指向 <code>second</code>。
             </div>
           </div>
 
@@ -427,7 +422,7 @@ head-&gt;next = second;</code></pre>
                   <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                   <span style="margin-left:6px;">2. 在串列開頭插入 (Insert at Head)</span>
                 </div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
 <pre class="code-body" style="padding:14px 18px; font-size:0.92rem;"><code>Node* newHead = <span class="kw">new</span> Node;
 newHead-&gt;data = <span class="num">5</span>;
@@ -443,8 +438,8 @@ head = newHead;       <span class="cmt">// ② 再更新 head</span></code></pre
               <span class="ll-arrow">&rarr;</span>
               <div class="ll-node"><span class="ll-data">20</span><span class="ll-next">nullptr</span></div>
             </div>
-            <div style="font-size:0.86rem; color:#b91c1c; margin-top:8px; line-height:1.5; font-weight:600;">
-              ⚠️ <strong>順序不可顛倒！</strong>必須先讓 <code>newHead-&gt;next = head;</code> 接住原本的串列，才能把 <code>head</code> 改指向 <code>newHead</code>！
+            <div style="font-size:0.86rem; color:var(--text-main, #111827); margin-top:8px; line-height:1.5; font-weight:600;">
+ <strong>順序不可顛倒！</strong>必須先讓 <code>newHead-&gt;next = head;</code> 接住原本的串列，才能把 <code>head</code> 改指向 <code>newHead</code>！
             </div>
           </div>
         </div>
@@ -474,7 +469,7 @@ head = newHead;       <span class="cmt">// ② 再更新 head</span></code></pre
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">traverse.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body" style="padding:14px 18px; font-size:0.94rem;"><code>Node* temp = head; <span class="cmt">// 用 temp 代替 head 走訪</span>
 <span class="kw">while</span> (temp != <span class="kw">nullptr</span>) {
@@ -485,7 +480,7 @@ cout &lt;&lt; endl;</code></pre>
           </div>
 
           <div class="visual-diagram" style="display:flex; flex-direction:column; justify-content:space-between;">
-            <div style="font-weight:800; color:var(--primary);">🧭 互動追蹤：<code>temp = temp-&gt;next</code></div>
+            <div style="font-weight:800; color:var(--primary);">互動追蹤：<code>temp = temp-&gt;next</code></div>
             <div class="ll-diagram" style="margin-top:6px; padding:12px 8px;">
               <span class="ll-head-badge">head</span>
               <span class="ll-arrow">&rarr;</span>
@@ -508,7 +503,7 @@ cout &lt;&lt; endl;</code></pre>
         </div>
 
         <div class="callout-box" style="margin-top:0; padding:11px 16px;">
-          ⚠️ <strong>關鍵觀念：</strong>遍歷時必須宣告輔助指標 <code>Node* temp = head;</code> 來移動，<strong>千萬不要直接移動 <code>head = head-&gt;next</code></strong>，否則走訪完後整條串列的起點就會遺失！
+ <strong>關鍵觀念：</strong>遍歷時必須宣告輔助指標 <code>Node* temp = head;</code> 來移動，<strong>千萬不要直接移動 <code>head = head-&gt;next</code></strong>，否則走訪完後整條串列的起點就會遺失！
         </div>
       </div>
       <div class="slide-footer">
@@ -532,14 +527,14 @@ cout &lt;&lt; endl;</code></pre>
         <div class="compare-grid">
           <!-- 左側：刪除開頭 -->
           <div class="compare-box">
-            <h3 style="color:var(--primary); margin-bottom:10px;">🗑️ 情境 1：刪除開頭節點</h3>
+            <h3 style="color:var(--primary); margin-bottom:10px;">情境 1：刪除開頭節點</h3>
             <div class="code-window" style="margin-bottom:12px;">
               <div class="code-topbar">
                 <div class="window-dots">
                   <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                   <span style="margin-left:6px;">delete_head.cpp</span>
                 </div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
 <pre class="code-body" style="padding:14px 18px; font-size:0.93rem;"><code>Node* temp = head;  <span class="cmt">// 1. 暫存要刪除的舊頭節點</span>
 head = head-&gt;next;  <span class="cmt">// 2. head 往後移到第二個節點</span>
@@ -552,14 +547,14 @@ head = head-&gt;next;  <span class="cmt">// 2. head 往後移到第二個節點<
 
           <!-- 右側：刪除中間節點 -->
           <div class="compare-box">
-            <h3 style="color:#0d9488; margin-bottom:10px;">✂️ 情境 2：刪除中間節點（跨接指標）</h3>
+            <h3 style="color:var(--text-main, #111827); margin-bottom:10px;">情境 2：刪除中間節點（跨接指標）</h3>
             <div class="code-window" style="margin-bottom:12px;">
               <div class="code-topbar">
                 <div class="window-dots">
                   <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                   <span style="margin-left:6px;">delete_middle.cpp</span>
                 </div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
 <pre class="code-body" style="padding:14px 18px; font-size:0.93rem;"><code>Node* prev = head;       <span class="cmt">// 前一個節點</span>
 Node* curr = head-&gt;next; <span class="cmt">// 目標刪除節點</span>
@@ -613,7 +608,7 @@ prev-&gt;next = curr-&gt;next; <span class="cmt">// 1. 前節點直接連到後�
             </div>
           </div>
           <div>
-            <h3 style="margin-bottom:8px;">📌 步驟 1：雙指標定位</h3>
+            <h3 style="margin-bottom:8px;">步驟 1：雙指標定位</h3>
             <p style="line-height:1.65; font-size:0.95rem;">
               單向連結串列只能往後走，無法回頭找前一個節點，因此必須同時維護 <code>prev</code>（目標前一個節點 <code>5</code>）與 <code>curr</code>（欲刪除的目標節點 <code>10</code>）。
             </p>
@@ -623,19 +618,19 @@ prev-&gt;next = curr-&gt;next; <span class="cmt">// 1. 前節點直接連到後�
         <!-- Step 2 -->
         <div class="stepper-panel">
           <div class="visual-diagram">
-            <div style="font-weight:800; color:#0d9488;">修改指標指向，繞過 curr 節點</div>
+            <div style="font-weight:800; color:var(--text-main, #111827);">修改指標指向，繞過 curr 節點</div>
             <div class="ll-diagram">
               <span class="ll-head-badge">head / prev</span>
               <span class="ll-arrow">&rarr;</span>
               <div class="ll-node highlight-node"><span class="ll-data">5</span><span class="ll-next">next</span></div>
-              <span class="ll-arrow" style="color:#0d9488;">&xrarr; 繞過 10 &xrarr;</span>
+              <span class="ll-arrow" style="color:var(--text-main, #111827);">&xrarr; 繞過 10 &xrarr;</span>
               <div class="ll-node highlight-node"><span class="ll-data">20</span><span class="ll-next">nullptr</span></div>
               <span class="ll-arrow">&rarr;</span>
               <span class="ll-null">nullptr</span>
             </div>
           </div>
           <div>
-            <h3 style="margin-bottom:8px;">📌 步驟 2：重新串接指標</h3>
+            <h3 style="margin-bottom:8px;">步驟 2：重新串接指標</h3>
             <p style="line-height:1.65; font-size:0.95rem;">
               執行 <code>prev-&gt;next = curr-&gt;next;</code>，讓節點 <code>5</code> 直接指向節點 <code>20</code>。此時串列結構已經完整相連，時間複雜度僅需 <strong>O(1)</strong>！
             </p>
@@ -657,7 +652,7 @@ prev-&gt;next = curr-&gt;next; <span class="cmt">// 1. 前節點直接連到後�
             </div>
           </div>
           <div>
-            <h3 style="margin-bottom:8px;">📌 步驟 3：歸還 Heap 記憶體</h3>
+            <h3 style="margin-bottom:8px;">步驟 3：歸還 Heap 記憶體</h3>
             <p style="line-height:1.65; font-size:0.95rem;">
               執行 <code>delete curr;</code> 將節點 <code>10</code> 所佔用的 Heap 空間歸還作業系統，避免產生 Memory Leak。
             </p>
@@ -688,13 +683,13 @@ prev-&gt;next = curr-&gt;next; <span class="cmt">// 1. 前節點直接連到後�
           </div>
 
           <div class="quiz-options">
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>這兩行語法都符合 C++ 指標型態規則，編譯器不會報錯，但執行時的指標連結會出大問題。">A. 編譯器直接報錯，無法編譯通過</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>這兩行語法都符合 C++ 指標型態規則，編譯器不會報錯，但執行時的指標連結會出大問題。">A. 編譯器直接報錯，無法編譯通過</button>
             <button class="quiz-opt" onclick="answerQuiz(this, true)">B. newHead-&gt;next 會指向自己形成無窮迴圈，且原本整條串列遺失造成 Memory Leak</button>
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>當 <code>head</code> 被覆蓋成 <code>newHead</code> 後，原本串列的第一個節點位址就再也沒有任何指標記得了。">C. 結果完全相同，指標賦值順序不影響連結串列</button>
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>新節點不會跑到尾端，而是會讓 <code>newHead-&gt;next</code> 指向已經變成 <code>newHead</code> 的 <code>head</code>。">D. 新節點會自動被插入到串列的最後端</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>當 <code>head</code> 被覆蓋成 <code>newHead</code> 後，原本串列的第一個節點位址就再也沒有任何指標記得了。">C. 結果完全相同，指標賦值順序不影響連結串列</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>新節點不會跑到尾端，而是會讓 <code>newHead-&gt;next</code> 指向已經變成 <code>newHead</code> 的 <code>head</code>。">D. 新節點會自動被插入到串列的最後端</button>
           </div>
 
-          <div class="quiz-feedback" id="quizFeedback" data-default-correct="✅ <strong>正解為 B！</strong><br>先執行 <code>head = newHead;</code> 會覆蓋掉原本串列的起點位址，導致整條舊串列遺失（Memory Leak）；接著執行 <code>newHead-&gt;next = head;</code> 更會讓新節點指向自己，未來遍歷時就會陷入無窮迴圈！"></div>
+          <div class="quiz-feedback" id="quizFeedback" data-default-correct=" <strong>正解為 B！</strong><br>先執行 <code>head = newHead;</code> 會覆蓋掉原本串列的起點位址，導致整條舊串列遺失（Memory Leak）；接著執行 <code>newHead-&gt;next = head;</code> 更會讓新節點指向自己，未來遍歷時就會陷入無窮迴圈！"></div>
         </div>
       </div>
       <div class="slide-footer">
@@ -710,8 +705,8 @@ prev-&gt;next = curr-&gt;next; <span class="cmt">// 1. 前節點直接連到後�
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">10｜課堂動手實作（可開啟右上角 ⏱️ 計時器）</span>
-            <h2 class="slide-title">課堂練習 ⌨️：單向連結串列完整操作實作</h2>
+            <span class="slide-tag">10｜課堂動手實作（可開啟右上角 計時器）</span>
+            <h2 class="slide-title">課堂練習 ⌨：單向連結串列完整操作實作</h2>
           </div>
         </div>
 
@@ -773,27 +768,27 @@ prev-&gt;next = curr-&gt;next; <span class="cmt">// 1. 前節點直接連到後�
             <p>連結串列由<strong>節點（<code>data</code> + <code>next</code>）</strong>與指標構成，以 <code>head</code> 作為起點、<code>nullptr</code> 作為結尾。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--accent);">
-            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">重點 02</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--accent-bg); color:var(--text-main, #111827);">重點 02</span>
             <h3>動態增減有彈性</h3>
             <p>可隨時透過 <code>new Node</code> 動態增減節點，不需事先定義固定大小，中間增刪僅需 <strong>O(1)</strong>。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--warn);">
+          <div class="goal-card">
             <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">重點 03</span>
             <h3>謹慎指標與釋放</h3>
             <p>操作串列時須注意指標串接順序（先連後斷），刪除節點後務必執行 <code>delete</code> 釋放記憶體。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:#0d9488;">
-            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">重點 04</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--bg-subtle, #f3f4f6); color:#115e59;">重點 04</span>
             <h3>遍歷是基本操作</h3>
             <p><strong>遍歷串列（<code>while (temp != nullptr)</code>）</strong>是搜尋、統計、尾端插入與整條串列釋放最基本的核心操作。</p>
           </div>
         </div>
 
         <div class="callout-box">
-          🚀 <strong>單元總回顧：</strong>恭喜完成「指標 &rarr; 函式與字串 &rarr; 動態記憶體 &rarr; 結構與指標 &rarr; 連結串列」五大核心單元，正式具備實作進階資料結構（Stack、Queue、Tree）的能力！
+ <strong>單元總回顧：</strong>恭喜完成「指標 &rarr; 函式與字串 &rarr; 動態記憶體 &rarr; 結構與指標 &rarr; 連結串列」五大核心單元，正式具備實作進階資料結構（Stack、Queue、Tree）的能力！
         </div>
       </div>
       <div class="slide-footer">
@@ -807,10 +802,10 @@ prev-&gt;next = curr-&gt;next; <span class="cmt">// 1. 前節點直接連到後�
 
 <!-- Bottom Navigation -->
 <nav class="bottom-nav" aria-label="簡報頁面導覽">
-  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)"></button>
   <div class="dots-container" id="dotsContainer"></div>
   <span class="page-counter" id="pageCounter">1 / 12</span>
-  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)"></button>
 </nav>
 
 <!-- Lightbox -->

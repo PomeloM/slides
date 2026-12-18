@@ -15,13 +15,13 @@
   </div>
   <div class="controls-top">
     <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
-      <span>⏱️</span> 計時器
+      計時器
     </button>
     <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
-      <span>📑</span> 總覽
+      總覽
     </button>
     <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
-      <span>⛶</span> 全螢幕
+      全螢幕
     </button>
   </div>
 </header>
@@ -32,7 +32,7 @@
 
 <!-- 課堂實作計時器小工具 -->
 <div class="timer-widget" id="timerWidget">
-  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習／分組計時器</div>
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">課堂練習／分組計時器</div>
   <div class="timer-display" id="timerDisplay">05:00</div>
   <div class="timer-btns">
     <button onclick="setTimer(300)">5分</button>
@@ -54,9 +54,9 @@
         <h1 class="cover-main-title">單元一：C++ 指標基礎 (Pointer)</h1>
         <div class="cover-sub-title">變數位址與記憶體模型、取址與解參考運算、指標與陣列操作</div>
         <div class="cover-meta">
-          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>授課教師：廖祐梓</span>
           <span>｜</span>
-          <span>🟣 進階程式設計／資料結構與演算法</span>
+          <span>進階程式設計／資料結構與演算法</span>
         </div>
         <div>
           <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
@@ -83,27 +83,27 @@
             <p>了解什麼是<span class="mark-hl">指標（Pointer）</span>，以及它如何扮演存取記憶體的關鍵角色。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--accent);">
-            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">目標 02</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--accent-bg); color:var(--text-main, #111827);">目標 02</span>
             <h3>區分位址與內容</h3>
             <p>理解<span class="mark-hl">變數位址</span>與<span class="mark-hl">變數內容</span>的根本差別，建立清晰的記憶體空間模型。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--warn);">
+          <div class="goal-card">
             <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">目標 03</span>
             <h3>宣告與操作指標</h3>
             <p>學會正確宣告指標變數，並熟練運用取位址運算子 <code>&amp;</code> 與間接運算子 <code>*</code>。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:#0d9488;">
-            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">目標 04</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--bg-subtle, #f3f4f6); color:#115e59;">目標 04</span>
             <h3>指標與陣列關係</h3>
             <p>掌握陣列名稱與記憶體首元素位址的等價特性，簡單操作指標與陣列的關係。</p>
           </div>
         </div>
 
         <div class="callout-box">
-          🧭 <strong>課程定位：</strong>指標是進入「進階程式設計」與「動態資料結構」的核心鑰匙，看懂記憶體位址就能徹底掌握 C++ 的底層運作！
+ <strong>課程定位：</strong>指標是進入「進階程式設計」與「動態資料結構」的核心鑰匙，看懂記憶體位址就能徹底掌握 C++ 的底層運作！
         </div>
       </div>
       <div class="slide-footer">
@@ -131,19 +131,19 @@
             <p>能够直接讀寫特定記憶體位址中的資料，精準掌控硬體與系統資源。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--accent);">
-            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">優勢 2</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--accent-bg); color:var(--text-main, #111827);">優勢 2</span>
             <h3>修改外部變數的值</h3>
             <p>讓函式可以<span class="mark-hl">改變</span>外部變數的值（<strong>Call by Reference</strong> / 傳址呼叫），突破傳值複製限制。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:#0d9488;">
-            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">優勢 3</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--bg-subtle, #f3f4f6); color:#115e59;">優勢 3</span>
             <h3>建立動態資料結構</h3>
             <p>串接非連續記憶體節點，建構 <strong>Linked List（鏈結串列）</strong>、<strong>Tree（樹）</strong>、Graph 等進階結構。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--warn);">
+          <div class="goal-card">
             <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">優勢 4</span>
             <h3>高效能資料處理</h3>
             <p>傳遞大型陣列或物件時只需傳遞記憶體位址（4 或 8 Bytes），避免龐大資料複製的效能損耗。</p>
@@ -151,7 +151,7 @@
         </div>
 
         <div class="callout-box">
-          💡 <strong>關鍵洞察：</strong>一般變數讓我們「用名字找資料」，而指標讓我們「用門牌號碼（記憶體位址）直接抵達資料所在地」！
+ <strong>關鍵洞察：</strong>一般變數讓我們「用名字找資料」，而指標讓我們「用門牌號碼（記憶體位址）直接抵達資料所在地」！
         </div>
       </div>
       <div class="slide-footer">
@@ -179,21 +179,21 @@
             <p><strong>儲存資料</strong>的容器，例如 <code>int a = 10;</code> 會在記憶體中配置一塊空間並存入數值 <code>10</code>。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--accent);">
-            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">概念 2｜Address</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--accent-bg); color:var(--text-main, #111827);">概念 2｜Address</span>
             <h3>位址 (Memory Address)</h3>
             <p><strong>資料在記憶體的位置</strong>（如同房屋的門牌號碼），通常以十六進位表示，例如 <code>0x7fff5fb</code>。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:#0d9488;">
-            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">概念 3｜Pointer</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--bg-subtle, #f3f4f6); color:#115e59;">概念 3｜Pointer</span>
             <h3>指標 (Pointer)</h3>
             <p><strong>存放位址的變數</strong>！它本身也是一個變數，只是裡面裝的不是一般數值，而是另一個變數的記憶體位址。</p>
           </div>
         </div>
 
         <div class="callout-box" style="font-size:1.05rem;">
-          ℹ️ <strong>核心觀念總結：</strong>指標不是儲存<span class="mark-hl">資料本身</span>，而是儲存<span class="mark-hl">資料的位置</span>。
+ <strong>核心觀念總結：</strong>指標不是儲存<span class="mark-hl">資料本身</span>，而是儲存<span class="mark-hl">資料的位置</span>。
         </div>
       </div>
       <div class="slide-footer">
@@ -221,7 +221,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">pointer_basic.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -242,14 +242,14 @@
 
           <div class="side-explain">
             <div class="console-box">
-              <span class="console-label">▶ 執行輸出範例 (Console Output)</span>
+              <span class="console-label">執行輸出範例 (Console Output)</span>
               a 的值: 10<br>
               a 的位址: 0x7fff5fb<br>
               p 儲存的位址: 0x7fff5fb<br>
               p 指向的值: 10
             </div>
             <div class="note-card">
-              <strong>🔍 語法三步驟解析：</strong>
+ <strong>語法三步驟解析：</strong>
               <ol style="margin-left:20px; margin-top:8px;">
                 <li><code>int* p;</code> → 宣告一個指向 <code>int</code> 的指標變數 <code>p</code>。</li>
                 <li><code>p = &amp;a;</code> → <code>&amp;a</code> 取得變數 <code>a</code> 的記憶體位址並存入 <code>p</code>。</li>
@@ -363,7 +363,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">pointer_array.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body" style="padding:13px 18px; font-size:0.94rem;"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -381,7 +381,7 @@
 
           <!-- 互動式陣列指標偏移視覺化 -->
           <div class="visual-diagram" style="display:flex; flex-direction:column; justify-content:space-between;">
-            <div style="font-weight:800; color:var(--primary);">🧭 點擊切換指標偏移量 <code>*(p + offset)</code></div>
+            <div style="font-weight:800; color:var(--primary);">點擊切換指標偏移量 <code>*(p + offset)</code></div>
             <div class="array-cells" id="ptrArrayCells">
               <div class="cell highlight" id="arrCell0">
                 <small>0x1000</small>
@@ -411,7 +411,7 @@
         </div>
 
         <div class="callout-box" style="margin-top:0; padding:11px 16px;">
-          ℹ️ <strong>重要規則：</strong>陣列與指標可以互換操作（<code>arr[i]</code> 等價於 <code>*(p + i)</code>），但<strong>型態必須相容</strong>（例如 <code>int[]</code> 需搭配 <code>int*</code>，每次 <code>+1</code> 會自動移動 <code>sizeof(int) = 4 bytes</code>）。
+ <strong>重要規則：</strong>陣列與指標可以互換操作（<code>arr[i]</code> 等價於 <code>*(p + i)</code>），但<strong>型態必須相容</strong>（例如 <code>int[]</code> 需搭配 <code>int*</code>，每次 <code>+1</code> 會自動移動 <code>sizeof(int) = 4 bytes</code>）。
         </div>
       </div>
       <div class="slide-footer">
@@ -427,8 +427,8 @@
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">07｜課堂動手實作 1（可開啟右上角 ⏱️ 計時器）</span>
-            <h2 class="slide-title">課堂練習 1 ⌨️：基礎指標與字元陣列走訪</h2>
+            <span class="slide-tag">07｜課堂動手實作 1（可開啟右上角 計時器）</span>
+            <h2 class="slide-title">課堂練習 1 ⌨：基礎指標與字元陣列走訪</h2>
           </div>
         </div>
 
@@ -459,7 +459,7 @@
         </table>
 
         <div class="callout-box">
-          💡 <strong>實作小提醒：</strong>在 C++ 中對 <code>char*</code> 直接使用 <code>cout &lt;&lt; ptr</code> 會印出整個字串直到 <code>'\0'</code>，若要逐字輸出請使用解參考 <code>*ptr</code> 或 <code>*(ptr + i)</code>！
+ <strong>實作小提醒：</strong>在 C++ 中對 <code>char*</code> 直接使用 <code>cout &lt;&lt; ptr</code> 會印出整個字串直到 <code>'\0'</code>，若要逐字輸出請使用解參考 <code>*ptr</code> 或 <code>*(ptr + i)</code>！
         </div>
       </div>
       <div class="slide-footer">
@@ -488,8 +488,8 @@
                 <span style="margin-left:6px;">practice_1_sol.cpp</span>
               </div>
               <div style="display:flex; gap:6px;">
-                <button class="btn-copy-code" onclick="toggleSol1()" id="btnSol1">👁️ 顯示參考解答</button>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+                <button class="btn-copy-code" onclick="toggleSol1()" id="btnSol1">顯示參考解答</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
               </div>
             </div>
 <pre class="code-body" id="sol1Block" style="font-size:0.9rem; line-height:1.52;"><code><span class="inc">#include &lt;iostream&gt;</span>
@@ -503,7 +503,7 @@
 
           <div class="side-explain">
             <div class="note-card">
-              <h3 style="color:var(--primary); margin-bottom:8px;">🔍 設計重點提示</h3>
+              <h3 style="color:var(--primary); margin-bottom:8px;">設計重點提示</h3>
               <ul style="margin-left:18px;">
                 <li><strong>型態一致原則：</strong><code>double</code> 變數必須搭配 <code>double*</code> 指標；<code>char</code> 陣列必須搭配 <code>char*</code> 指標。</li>
                 <li><strong>字串終止符號：</strong>C 風格字元陣列結尾會自動補上 <code>'\0'</code>（ASCII 0），因此 <code>while (*p != '\0')</code> 即可走訪完整個字串。</li>
@@ -559,13 +559,13 @@
         <div class="slide-header">
           <div>
             <span class="slide-tag">10｜課堂動手實作 2（進階應用與思辨）</span>
-            <h2 class="slide-title">課堂練習 2 ⌨️：指標運算統計與設計思辨</h2>
+            <h2 class="slide-title">課堂練習 2 ⌨：指標運算統計與設計思辨</h2>
           </div>
         </div>
 
         <div class="compare-grid">
           <div class="compare-box">
-            <h3 style="color:var(--primary);">💻 實作任務：指標計算總和與平均</h3>
+            <h3 style="color:var(--primary);">實作任務：指標計算總和與平均</h3>
             <ul class="compare-list">
               <li><strong>1. 輸入資料：</strong>宣告長度為 <code>5</code> 的整數陣列 <code>int arr[5]</code>，由使用者輸入 5 個整數。</li>
               <li><strong>2. 指標操作：</strong>宣告 <code>int* p = arr;</code>，全程透過指標偏移 <code>*(p + i)</code> 累加總和 <code>sum</code>。</li>
@@ -574,7 +574,7 @@
           </div>
 
           <div class="compare-box" style="background:var(--primary-bg); border-color:var(--primary-light);">
-            <h3 style="color:var(--primary);">🤔 深度思考題（分組討論）</h3>
+            <h3 style="color:var(--primary);">深度思考題（分組討論）</h3>
             <ul class="compare-list">
               <li><strong>問題：</strong>為什麼要用指標？不能只用一般變數和陣列嗎？</li>
               <li><strong>提示方向 1（生命週期與動態配置）：</strong>一般陣列在編譯期就必須決定固定大小，若執行期間才知道資料筆數怎麼辦？</li>
@@ -608,19 +608,19 @@
             <p>指標是<strong>儲存變數位址的變數</strong>，記錄的是記憶體門牌號碼而非資料本身。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--accent);">
-            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">重點 2</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--accent-bg); color:var(--text-main, #111827);">重點 2</span>
             <h3>取位址運算子 <code>&amp;</code></h3>
             <p>放在變數前方（如 <code>&amp;a</code>），用來取得該變數在記憶體中的實際位址。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:#0d9488;">
-            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">重點 3</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--bg-subtle, #f3f4f6); color:#115e59;">重點 3</span>
             <h3>間接運算子 <code>*</code></h3>
             <p>宣告時代表指標型態（<code>int* p</code>）；執行時代表解參考（<code>*p</code>），透過位址存取內容。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--warn);">
+          <div class="goal-card">
             <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">重點 4</span>
             <h3>陣列與位址關係</h3>
             <p><strong>陣列名稱本質上是該陣列首元素的位址</strong>（<code>arr == &amp;arr[0]</code>），可搭配指標算術走訪。</p>
@@ -628,7 +628,7 @@
         </div>
 
         <div class="callout-box">
-          🚀 <strong>下節預告：</strong>掌握指標基礎後，下一單元將進一步探討<strong>指標與函式（Call by Address）</strong>以及<strong>動態記憶體配置（<code>new</code> / <code>delete</code>）</strong>！
+ <strong>下節預告：</strong>掌握指標基礎後，下一單元將進一步探討<strong>指標與函式（Call by Address）</strong>以及<strong>動態記憶體配置（<code>new</code> / <code>delete</code>）</strong>！
         </div>
       </div>
       <div class="slide-footer">
@@ -642,10 +642,10 @@
 
 <!-- Bottom Navigation -->
 <nav class="bottom-nav" aria-label="簡報頁面導覽">
-  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)"></button>
   <div class="dots-container" id="dotsContainer"></div>
   <span class="page-counter" id="pageCounter">1 / 12</span>
-  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)"></button>
 </nav>
 
 <script src="../../assets/slide-engine.js"></script>
@@ -673,7 +673,7 @@
     const block = document.getElementById('sol1Block');
     const btn = document.getElementById('btnSol1');
     if (sol1Shown) {
-      btn.textContent = '🙈 隱藏解答';
+      btn.textContent = ' 隱藏解答';
       block.innerHTML = `<code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
 
@@ -694,7 +694,7 @@
     <span class="kw">return</span> <span class="num">0</span>;
 }</code>`;
     } else {
-      btn.textContent = '👁️ 顯示參考解答';
+      btn.textContent = ' 顯示參考解答';
       block.innerHTML = `<code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
 
@@ -706,21 +706,7 @@
   }
 
   // 隨堂測驗互動
-  function answerQuiz(btn, isCorrect) {
-    const parent = btn.closest('.quiz-box');
-    parent.querySelectorAll('.quiz-opt').forEach(opt => opt.classList.remove('correct', 'wrong'));
-    btn.classList.add(isCorrect ? 'correct' : 'wrong');
-
-    const fb = parent.querySelector('.quiz-feedback');
-    fb.style.display = 'block';
-    fb.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
-    fb.style.color = isCorrect ? '#14532d' : '#7f1d1d';
-    if (!isCorrect) {
-      fb.innerHTML = '❌ <strong>再想一下喔！</strong><code>*p</code> 代表「間接存取（解參考）p 所指向的變數內容」，因此修改 <code>*p</code> 會直接改變變數 <code>a</code> 的值，而不會改動 <code>p</code> 裡面儲存的位址。';
-    } else {
-      fb.innerHTML = '✅ <strong>正解為 B！</strong><br>因為 <code>p</code> 指向 <code>a</code> 的記憶體位址，透過解參考運算子 <code>*p = 25;</code> 會直接修改該位址上的資料內容，使 <code>a</code> 變成 <code>25</code>！';
-    }
-  }
+  
 </script>
 </body>
 </html>

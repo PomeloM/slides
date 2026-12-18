@@ -48,8 +48,8 @@
     transition: all 0.2s ease;
   }
   .stack-item.is-top {
-    background: #ccfbf1;
-    border-color: #0d9488;
+    background: var(--bg-subtle, #f3f4f6);
+    border-color: var(--text-main, #111827);
     color: #115e59;
   }
   .stack-empty-hint {
@@ -68,20 +68,15 @@
     <span class="brand-title">單元六：堆疊 (Stack)</span>
   </div>
   <div class="controls-top">
-    <!-- <select class="theme-select" id="themeSelect" onchange="switchTheme(this.value)" title="切換課程主題色">
-      <option value="theme-algo" selected>🟣 主題：進階程式設計（科技紫）</option>
-      <option value="theme-cpp">🔵 主題：C++ 程式設計基礎</option>
-      <option value="theme-game">🟢 主題：數位遊戲實作專題</option>
-      <option value="theme-darts">🟠 主題：基礎軟式飛鏢</option>
-    </select> -->
+    
     <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
-      <span>⏱️</span> 計時器
+      計時器
     </button>
     <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
-      <span>📑</span> 總覽
+      總覽
     </button>
     <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
-      <span>⛶</span> 全螢幕
+      全螢幕
     </button>
   </div>
 </header>
@@ -92,7 +87,7 @@
 
 <!-- 課堂實作計時器小工具 -->
 <div class="timer-widget" id="timerWidget">
-  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習／分組計時器</div>
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">課堂練習／分組計時器</div>
   <div class="timer-display" id="timerDisplay">05:00</div>
   <div class="timer-btns">
     <button onclick="setTimer(300)">5分</button>
@@ -114,9 +109,9 @@
         <h1 class="cover-main-title">單元六：堆疊 (Stack)</h1>
         <div class="cover-sub-title">後進先出 (LIFO) 運作原理、陣列與連結串列實作、括號匹配與進制轉換</div>
         <div class="cover-meta">
-          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>授課教師：廖祐梓</span>
           <span>｜</span>
-          <span>🟣 進階程式設計／資料結構與演算法</span>
+          <span>進階程式設計／資料結構與演算法</span>
         </div>
         <div>
           <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
@@ -143,19 +138,19 @@
             <p>了解堆疊（Stack）的抽象資料型態概念與程式設計中的常見應用場景。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--accent);">
-            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">目標 02</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--accent-bg); color:var(--text-main, #111827);">目標 02</span>
             <h3>理解 LIFO 運作原理</h3>
             <p>理解<strong>「後進先出」（Last In, First Out）</strong>的存取限制與 <code>Push</code> / <code>Pop</code> 行為。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:#0d9488;">
-            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">目標 03</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--bg-subtle, #f3f4f6); color:#115e59;">目標 03</span>
             <h3>兩種底層實作方式</h3>
             <p>學會分別使用<strong>靜態陣列</strong>或<strong>動態連結串列</strong>從零實作堆疊結構。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--warn);">
+          <div class="goal-card">
             <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">目標 04</span>
             <h3>設計堆疊應用程式</h3>
             <p>能夠運用堆疊解決實際演算法問題，例如<strong>括號匹配檢查</strong>與<strong>進制轉換</strong>。</p>
@@ -163,7 +158,7 @@
         </div>
 
         <div class="callout-box">
-          🧭 <strong>核心概念：</strong>堆疊是一種「<strong>受限制的線性資料結構</strong>」——所有新增與移除動作都只允許在同一端（<strong>頂端 Top</strong>）進行！
+ <strong>核心概念：</strong>堆疊是一種「<strong>受限制的線性資料結構</strong>」——所有新增與移除動作都只允許在同一端（<strong>頂端 Top</strong>）進行！
         </div>
       </div>
       <div class="slide-footer">
@@ -190,8 +185,8 @@
                  onload="this.parentElement.classList.add('has-image')"
                  onerror="this.parentElement.classList.remove('has-image')">
             <div class="placeholder-guide">
-              <div style="font-size:2rem; margin-bottom:4px;">📚</div>
-              <strong>堆疊運作示意圖（點擊圖片可放大）</strong>
+              <div style="font-size:2rem; margin-bottom:4px;"></div>
+ <strong>堆疊運作示意圖（點擊圖片可放大）</strong>
               <p style="font-size:0.86rem; margin-top:4px;">
                 如同疊盤子或羽毛球筒：最後放進去的盤子，一定最先被拿出來！
               </p>
@@ -200,7 +195,7 @@
 
           <div class="stack-playground">
             <div style="font-weight:800; color:var(--primary); font-size:1rem;">
-              🧪 互動式 Stack 模擬器（LIFO）
+               互動式 Stack 模擬器（LIFO）
             </div>
             <div class="stack-well" id="stackWell">
               <div class="stack-item">10</div>
@@ -210,15 +205,15 @@
               目前頂端 (Top) 元素為 <strong>20</strong>（共 2 筆）
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-              <button class="btn-action" onclick="simPush()">⬇ Push (放入新資料)</button>
-              <button class="btn-icon" onclick="simPop()">⬆ Pop (取出頂端)</button>
+              <button class="btn-action" onclick="simPush()">Push (放入新資料)</button>
+              <button class="btn-icon" onclick="simPop()">Pop (取出頂端)</button>
               <button class="btn-icon" onclick="simReset()">↺ 重設</button>
             </div>
           </div>
         </div>
 
         <div class="callout-box" style="margin-top:12px; padding:11px 16px;">
-          📌 <strong>三大核心規則：</strong>① <strong>後進先出（LIFO, Last In First Out）</strong>；② <strong>Push</strong>：將資料放入堆疊頂端（Top）；③ <strong>Pop</strong>：將頂端資料取出。
+ <strong>三大核心規則：</strong>① <strong>後進先出（LIFO, Last In First Out）</strong>；② <strong>Push</strong>：將資料放入堆疊頂端（Top）；③ <strong>Pop</strong>：將頂端資料取出。
         </div>
       </div>
       <div class="slide-footer">
@@ -246,14 +241,14 @@
             <p>程式呼叫副程式時，將返回位址與區域變數壓入呼叫堆疊；執行結束後依序彈出回到上一層。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--accent);">
-            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">應用 02｜語法解析</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--accent-bg); color:var(--text-main, #111827);">應用 02｜語法解析</span>
             <h3>括號匹配檢查</h3>
             <p>編譯器與編輯器檢查程式碼中的 <code>()</code>、<code>[]</code>、<code>{}</code> 是否成對且巢狀順序正確。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:#0d9488;">
-            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">應用 03｜資料反轉</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--bg-subtle, #f3f4f6); color:#115e59;">應用 03｜資料反轉</span>
             <h3>字串反轉與上一步 (Undo)</h3>
             <p>依序將字元推入堆疊再全部彈出即可反轉順序；文書編輯器的「復原（Ctrl+Z）」也是相同原理。</p>
           </div>
@@ -261,13 +256,13 @@
 
         <div class="compare-grid">
           <div class="compare-box">
-            <h3 style="color:var(--primary); font-size:1rem;">🔄 應用 04：遞迴函式運作原理</h3>
+            <h3 style="color:var(--primary); font-size:1rem;">應用 04：遞迴函式運作原理</h3>
             <p style="font-size:0.92rem; line-height:1.55; margin-top:6px;">
               每次遞迴呼叫都會在記憶體產生新的堆疊框架（Stack Frame），直到抵達終止條件（Base Case）才逐層回傳；任何遞迴都能改用 <code>Stack</code> 寫成迭代迴圈。
             </p>
           </div>
           <div class="compare-box">
-            <h3 style="color:#0d9488; font-size:1rem;">🧮 應用 05：表達式運算（中序、後序）</h3>
+            <h3 style="color:var(--text-main, #111827); font-size:1rem;">應用 05：表達式運算（中序、後序）</h3>
             <p style="font-size:0.92rem; line-height:1.55; margin-top:6px;">
               計算機處理四則運算優先權（先乘除後加減）時，會利用堆疊將<strong>中序（Infix）</strong>轉為<strong>後序（Postfix）</strong>並求值。
             </p>
@@ -299,7 +294,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">array_stack.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body" style="font-size:0.84rem; line-height:1.45;"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -327,13 +322,13 @@
 
           <div class="side-explain">
             <div class="console-box" style="font-size:0.88rem;">
-              <span class="console-label">▶ main() 依序 push(10), push(20), push(30) 後 pop 三次</span>
+              <span class="console-label">main() 依序 push(10), push(20), push(30) 後 pop 三次</span>
               彈出: 30<br>
               彈出: 20<br>
               彈出: 10
             </div>
             <div class="note-card" style="font-size:0.88rem;">
-              <strong>🔍 陣列實作關鍵細節：</strong>
+ <strong>陣列實作關鍵細節：</strong>
               <ul style="margin-left:18px; margin-top:6px;">
                 <li><strong>初始狀態：</strong><code>s.top = -1</code> 代表堆疊為空（尚無任何元素）。</li>
                 <li><strong>先加後存 <code>++s.top</code>：</strong>Push 時先把 <code>top</code> 往上加 1，再寫入資料。</li>
@@ -369,7 +364,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">linked_stack.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body" style="font-size:0.84rem; line-height:1.45;"><code><span class="kw">struct</span> Node { <span class="kw">int</span> data; Node* next; };
 <span class="kw">struct</span> Stack { Node* top; };
@@ -396,12 +391,12 @@
 
           <div class="side-explain">
             <div class="console-box" style="font-size:0.88rem;">
-              <span class="console-label">▶ main() 依序 push(100), push(200), push(300) 後 pop 兩次</span>
+              <span class="console-label">main() 依序 push(100), push(200), push(300) 後 pop 兩次</span>
               彈出: 300<br>
               彈出: 200
             </div>
             <div class="note-card" style="font-size:0.88rem;">
-              <strong>🔍 連結串列實作設計巧思：</strong>
+ <strong>連結串列實作設計巧思：</strong>
               <ul style="margin-left:18px; margin-top:6px;">
                 <li><strong>把串列開頭當作 <code>top</code>：</strong>單元五學過的「開頭插入」與「刪除開頭」時間複雜度皆為 <strong>O(1)</strong>，剛好完美對應 <code>push</code> 與 <code>pop</code>！</li>
                 <li><strong>無固定大小限制：</strong>不需要 <code>isFull()</code>，只要系統 Heap 還有記憶體就能持續 <code>new Node</code>。</li>
@@ -462,7 +457,7 @@
         </table>
 
         <div class="callout-box">
-          💡 <strong>STL 補充工具：</strong>在 C++ 標準函式庫中，只要引入 <code>#include &lt;stack&gt;</code>，就能直接使用現成的 <code>stack&lt;T&gt;</code> 容器（提供 <code>push()</code>、<code>pop()</code>、<code>top()</code>、<code>empty()</code>、<code>size()</code>）！
+ <strong>STL 補充工具：</strong>在 C++ 標準函式庫中，只要引入 <code>#include &lt;stack&gt;</code>，就能直接使用現成的 <code>stack&lt;T&gt;</code> 容器（提供 <code>push()</code>、<code>pop()</code>、<code>top()</code>、<code>empty()</code>、<code>size()</code>）！
         </div>
       </div>
       <div class="slide-footer">
@@ -490,7 +485,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">reverse_string.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="inc">#include &lt;stack&gt;</span>
@@ -516,12 +511,12 @@
 
           <div class="side-explain">
             <div class="console-box">
-              <span class="console-label">▶ 執行範例 (Console Output)</span>
+              <span class="console-label">執行範例 (Console Output)</span>
               請輸入字串: Hello C++<br>
               反轉後: ++C olleH
             </div>
             <div class="note-card">
-              <strong>⚠️ STL <code>stack</code> 重要語法細節：</strong>
+ <strong>STL <code>stack</code> 重要語法細節：</strong>
               <ul style="margin-left:18px; margin-top:8px;">
                 <li><strong>讀取與移除是分開的！</strong>C++ STL 的 <code>s.pop()</code> 回傳型態是 <code>void</code>（只負責移除頂端元素，不會回傳值）。</li>
                 <li>因此必須先用 <code>s.top()</code> 取得頂端字元並印出，再呼叫 <code>s.pop()</code> 將其移除！</li>
@@ -555,13 +550,13 @@
           </div>
 
           <div class="quiz-options">
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再推演一次喔！</strong><code>10</code> 在最底部，上面還有後來放進去的 <code>30</code> 喔。">A. 10</button>
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再推演一次喔！</strong><code>20</code> 在第一次執行 <code>pop()</code> 時就已經被取出了。">B. 20</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再推演一次喔！</strong><code>10</code> 在最底部，上面還有後來放進去的 <code>30</code> 喔。">A. 10</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再推演一次喔！</strong><code>20</code> 在第一次執行 <code>pop()</code> 時就已經被取出了。">B. 20</button>
             <button class="quiz-opt" onclick="answerQuiz(this, true)">C. 30</button>
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再推演一次喔！</strong><code>40</code> 在最後一次執行 <code>pop()</code> 時被彈出來了，所以新的頂端是它下面那一個。">D. 40</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再推演一次喔！</strong><code>40</code> 在最後一次執行 <code>pop()</code> 時被彈出來了，所以新的頂端是它下面那一個。">D. 40</button>
           </div>
 
-          <div class="quiz-feedback" id="quizFeedback" data-default-correct="✅ <strong>正解為 C（30）！</strong><br>逐步追蹤堆疊變化（由底到頂）：<br>1. <code>push(10)</code> &rarr; [10]<br>2. <code>push(20)</code> &rarr; [10, 20]<br>3. <code>pop()</code> 取出 20 &rarr; [10]<br>4. <code>push(30), push(40)</code> &rarr; [10, 30, 40]<br>5. <code>pop()</code> 取出 40 &rarr; [10, 30]，故頂端為 <strong>30</strong>！"></div>
+          <div class="quiz-feedback" id="quizFeedback" data-default-correct=" <strong>正解為 C（30）！</strong><br>逐步追蹤堆疊變化（由底到頂）：<br>1. <code>push(10)</code> &rarr; [10]<br>2. <code>push(20)</code> &rarr; [10, 20]<br>3. <code>pop()</code> 取出 20 &rarr; [10]<br>4. <code>push(30), push(40)</code> &rarr; [10, 30, 40]<br>5. <code>pop()</code> 取出 40 &rarr; [10, 30]，故頂端為 <strong>30</strong>！"></div>
         </div>
       </div>
       <div class="slide-footer">
@@ -577,8 +572,8 @@
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">09｜課堂動手實作（可開啟右上角 ⏱️ 計時器）</span>
-            <h2 class="slide-title">課堂練習 ⌨️：括號匹配檢查與十進位轉二進位</h2>
+            <span class="slide-tag">09｜課堂動手實作（可開啟右上角 計時器）</span>
+            <h2 class="slide-title">課堂練習 ⌨：括號匹配檢查與十進位轉二進位</h2>
           </div>
         </div>
 
@@ -638,21 +633,21 @@
             <p>堆疊是一種<strong>後進先出（LIFO）</strong>的線性資料結構，僅能透過 <code>Push</code> 與 <code>Pop</code> 在頂端（Top）進行操作。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--accent);">
-            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">重點 02｜底層實作</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--accent-bg); color:var(--text-main, #111827);">重點 02｜底層實作</span>
             <h3>陣列或連結串列實作</h3>
             <p>可用<strong>陣列</strong>（搭配 <code>top</code> 索引）或<strong>連結串列</strong>（串列開頭增刪）實作，也可直接使用 STL <code>&lt;stack&gt;</code>。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:#0d9488;">
-            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">重點 03｜經典應用</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--bg-subtle, #f3f4f6); color:#115e59;">重點 03｜經典應用</span>
             <h3>解決反轉與配對問題</h3>
             <p>廣泛應用於<strong>函式遞迴呼叫、括號匹配檢查、字串反轉、進制轉換</strong>與運算式求值等問題。</p>
           </div>
         </div>
 
         <div class="callout-box">
-          🚀 <strong>下節預告：</strong>堆疊是「後進先出（LIFO）」；如果我們需要「<strong>先進先出（FIFO，First In First Out）</strong>」的排隊機制，該怎麼設計？下一單元將進入<strong>佇列（Queue）</strong>！
+ <strong>下節預告：</strong>堆疊是「後進先出（LIFO）」；如果我們需要「<strong>先進先出（FIFO，First In First Out）</strong>」的排隊機制，該怎麼設計？下一單元將進入<strong>佇列（Queue）</strong>！
         </div>
       </div>
       <div class="slide-footer">
@@ -666,10 +661,10 @@
 
 <!-- Bottom Navigation -->
 <nav class="bottom-nav" aria-label="簡報頁面導覽">
-  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)"></button>
   <div class="dots-container" id="dotsContainer"></div>
   <span class="page-counter" id="pageCounter">1 / 11</span>
-  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)"></button>
 </nav>
 
 <!-- Lightbox -->
@@ -705,7 +700,7 @@
 
   function simPush() {
     if (simStackData.length >= 4) {
-      document.getElementById('stackLog').innerHTML = '⚠️ 模擬容器已滿（上限 4 筆），請先按 <strong>Pop</strong> 取出！';
+      document.getElementById('stackLog').innerHTML = ' 模擬容器已滿（上限 4 筆），請先按 <strong>Pop</strong> 取出！';
       return;
     }
     simStackData.push(nextPushVal);
@@ -715,7 +710,7 @@
 
   function simPop() {
     if (simStackData.length === 0) {
-      document.getElementById('stackLog').innerHTML = '⚠️ 堆疊已經是空的，無法再執行 Pop！';
+      document.getElementById('stackLog').innerHTML = ' 堆疊已經是空的，無法再執行 Pop！';
       return;
     }
     const popped = simStackData.pop();

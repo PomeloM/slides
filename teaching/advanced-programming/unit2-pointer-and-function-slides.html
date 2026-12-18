@@ -8,17 +8,17 @@
 <style>
   /* 單元二專屬樣式補充 */
   .mark-red {
-    background: #fee2e2;
-    color: #b91c1c;
+    background: var(--bg-subtle, #f3f4f6);
+    color: var(--text-main, #111827);
     padding: 1px 7px;
     border-radius: 5px;
     font-weight: 800;
   }
 
   .cell.null-term {
-    background: #fee2e2;
+    background: var(--bg-subtle, #f3f4f6);
     border-color: #ef4444;
-    color: #b91c1c;
+    color: var(--text-main, #111827);
   }
 </style>
 </head>
@@ -30,20 +30,15 @@
     <span class="brand-title">單元二：指標與函式、字串</span>
   </div>
   <div class="controls-top">
-    <!-- <select class="theme-select" id="themeSelect" onchange="switchTheme(this.value)" title="切換課程主題色">
-      <option value="theme-algo" selected>🟣 主題：進階程式設計（科技紫）</option>
-      <option value="theme-cpp">🔵 主題：C++ 程式設計基礎</option>
-      <option value="theme-game">🟢 主題：數位遊戲實作專題</option>
-      <option value="theme-darts">🟠 主題：基礎軟式飛鏢</option>
-    </select> -->
+    
     <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
-      <span>⏱️</span> 計時器
+      計時器
     </button>
     <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
-      <span>📑</span> 總覽
+      總覽
     </button>
     <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
-      <span>⛶</span> 全螢幕
+      全螢幕
     </button>
   </div>
 </header>
@@ -54,7 +49,7 @@
 
 <!-- 課堂實作計時器小工具 -->
 <div class="timer-widget" id="timerWidget">
-  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習／分組計時器</div>
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">課堂練習／分組計時器</div>
   <div class="timer-display" id="timerDisplay">05:00</div>
   <div class="timer-btns">
     <button onclick="setTimer(300)">5分</button>
@@ -76,9 +71,9 @@
         <h1 class="cover-main-title">單元二：指標與函式、字串</h1>
         <div class="cover-sub-title">Pass by Value vs. Pass by Address、C 風格字串走訪與內容修改</div>
         <div class="cover-meta">
-          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>授課教師：廖祐梓</span>
           <span>｜</span>
-          <span>🟣 進階程式設計／資料結構與演算法</span>
+          <span>進階程式設計／資料結構與演算法</span>
         </div>
         <div>
           <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
@@ -105,19 +100,19 @@
             <p>理解指標作為函式參數的應用方式，突破一般函式只能單向傳入數值的限制。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--accent);">
-            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">目標 02</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--accent-bg); color:var(--text-main, #111827);">目標 02</span>
             <h3>熟悉兩種呼叫模式</h3>
             <p>熟悉 <span class="mark-red">pass by value</span> 與 <span class="mark-red">pass by address</span> 的核心差異與適用時機。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:#0d9488;">
-            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">目標 03</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--bg-subtle, #f3f4f6); color:#115e59;">目標 03</span>
             <h3>掌握字串與指標</h3>
             <p>掌握 C++ 中字元陣列（<code>char[]</code>）與字元指標（<code>char*</code>）的操作方式。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--warn);">
+          <div class="goal-card">
             <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">目標 04</span>
             <h3>走訪與修改字串</h3>
             <p>能夠透過指標遞增（<code>p++</code>）走訪整個字串，並利用解參考（<code>*p</code>）修改字元內容。</p>
@@ -125,7 +120,7 @@
         </div>
 
         <div class="callout-box">
-          🧭 <strong>承先啟後：</strong>在單元一中我們學會了如何取得變數位址與解參考；本單元將把指標帶入<strong>函式參數傳遞</strong>與<strong>字元陣列字串處理</strong>！
+ <strong>承先啟後：</strong>在單元一中我們學會了如何取得變數位址與解參考；本單元將把指標帶入<strong>函式參數傳遞</strong>與<strong>字元陣列字串處理</strong>！
         </div>
       </div>
       <div class="slide-footer">
@@ -153,21 +148,21 @@
             <p>讓函式內部的變更直接影響到呼叫端的變數，解決一般「傳值」無法改動主程式變數的限制。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--accent);">
-            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">優勢 02｜高效低耗</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--accent-bg); color:var(--text-main, #111827);">優勢 02｜高效低耗</span>
             <h3>節省記憶體與時間</h3>
             <p>只需傳遞記憶體位址（4 或 8 Bytes），避免在呼叫函式時複製整份大型資料結構，大幅提升效能。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:#0d9488;">
-            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">優勢 03｜多值回傳</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--bg-subtle, #f3f4f6); color:#115e59;">優勢 03｜多值回傳</span>
             <h3>彈性靈活的參數介面</h3>
             <p>方便傳遞整條陣列進行處理，或突破 <code>return</code> 只能回傳單一數值的限制，實現<strong>多個回傳值</strong>的效果。</p>
           </div>
         </div>
 
         <div class="callout-box">
-          💡 <strong>思考比喻：</strong>「Pass by Value」像是把文件<strong>影印一份</strong>交給別人，對方在影本上塗改不會影響正本；「Pass by Address」則是直接告訴對方<strong>保險箱位置</strong>，對方可以直接修改裡面的正本！
+ <strong>思考比喻：</strong>「Pass by Value」像是把文件<strong>影印一份</strong>交給別人，對方在影本上塗改不會影響正本；「Pass by Address」則是直接告訴對方<strong>保險箱位置</strong>，對方可以直接修改裡面的正本！
         </div>
       </div>
       <div class="slide-footer">
@@ -195,7 +190,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">pass_by_demo.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -218,12 +213,12 @@
 
           <div class="side-explain">
             <div class="console-box">
-              <span class="console-label">▶ 執行輸出結果 (Console Output)</span>
+              <span class="console-label">執行輸出結果 (Console Output)</span>
               Pass by Value 結果: 10<br>
               Pass by Address 結果: 20
             </div>
             <div class="note-card">
-              <strong>🔍 關鍵差異解析：</strong>
+ <strong>關鍵差異解析：</strong>
               <ul style="margin-left:18px; margin-top:8px;">
                 <li><code>byValue(a)</code>：將 <code>a</code> 的值 <code>10</code> 複製給區域變數 <code>x</code>，修改 <code>x</code> 不影響原本的 <code>a</code>。</li>
                 <li><code>byAddress(&amp;a)</code>：將 <code>a</code> 的位址 <code>&amp;a</code> 傳入指標參數 <code>int* x</code>，透過 <code>*x = 20</code> 直接改寫 <code>a</code> 的記憶體內容！</li>
@@ -283,7 +278,7 @@
         </table>
 
         <div class="callout-box">
-          ⚠️ <strong>語法注意：</strong>使用 Pass by Address 時，函式定義要加上 <code>*</code>（宣告指標參數），呼叫端傳入一般變數時要記得加上 <code>&amp;</code>（取得位址）！
+ <strong>語法注意：</strong>使用 Pass by Address 時，函式定義要加上 <code>*</code>（宣告指標參數），呼叫端傳入一般變數時要記得加上 <code>&amp;</code>（取得位址）！
         </div>
       </div>
       <div class="slide-footer">
@@ -311,7 +306,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">pointer_string.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -330,11 +325,11 @@
 
           <div class="side-explain">
             <div class="console-box">
-              <span class="console-label">▶ 執行輸出結果 (Console Output)</span>
+              <span class="console-label">執行輸出結果 (Console Output)</span>
               H e l l o 
             </div>
             <div class="note-card">
-              <strong>ℹ️ 重點提示：</strong>
+ <strong>重點提示：</strong>
               <ul style="margin-left:18px; margin-top:8px;">
                 <li><code>char*</code> 可以用來指向字串的開頭（<code>str</code> 即 <code>&amp;str[0]</code>）。</li>
                 <li>透過遞增指標（<code>p++</code>），每次向後移動 <code>1 byte</code>，即可遍歷整個字串。</li>
@@ -364,7 +359,7 @@
 
         <div class="compare-grid" style="align-items:center;">
           <div class="compare-box">
-            <h3 style="color:var(--primary);">📌 四大核心走訪原則</h3>
+            <h3 style="color:var(--primary);">四大核心走訪原則</h3>
             <ul class="compare-list">
               <li><strong>1. 指向字串首位址：</strong><code>char* p = str;</code> 讓指標指向字串的第一個字元位址（<code>'H'</code>）。</li>
               <li><strong>2. 連續記憶體與 Null 結尾：</strong>字串在記憶體中連續擺放，結尾必定包含一個 Null 字元（<code>'\0'</code>）。</li>
@@ -375,7 +370,7 @@
 
           <div class="visual-diagram">
             <div style="font-weight:800; color:var(--primary); margin-bottom:6px;">
-              🧭 互動追蹤：<code>char str[] = "Hello";</code>
+               互動追蹤：<code>char str[] = "Hello";</code>
             </div>
             <div class="array-cells" id="strCellsContainer">
               <div class="cell highlight" id="sc0"><small>0x2000</small><span>'H'</span><small>str[0]</small></div>
@@ -420,7 +415,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">modify_string.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -437,11 +432,11 @@
 
           <div class="side-explain">
             <div class="console-box">
-              <span class="console-label">▶ 執行輸出結果 (Console Output)</span>
+              <span class="console-label">執行輸出結果 (Console Output)</span>
               apple
             </div>
             <div class="note-card">
-              <strong>🔍 原理說明：</strong>
+ <strong>原理說明：</strong>
               <ul style="margin-left:18px; margin-top:8px;">
                 <li>由於指標 <code>p</code> 直接指向記憶體中的字元位址（<code>&amp;str[0]</code>），透過解參考運算子（<code>*p = 'a'</code>）可直接修改該位置的字元。</li>
                 <li>修改後會<strong>直接反映在原始字串陣列 <code>str</code> 中</strong>，因此輸出 <code>str</code> 時會變成 <code>"apple"</code>。</li>
@@ -496,8 +491,8 @@
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">09｜課堂動手實作 A（可開啟右上角 ⏱️ 計時器）</span>
-            <h2 class="slide-title">課堂練習 ⌨️（基礎函式與字串轉換）</h2>
+            <span class="slide-tag">09｜課堂動手實作 A（可開啟右上角 計時器）</span>
+            <h2 class="slide-title">課堂練習 ⌨（基礎函式與字串轉換）</h2>
           </div>
         </div>
 
@@ -528,7 +523,7 @@
         </table>
 
         <div class="callout-box">
-          💡 <strong>實作提醒：</strong>呼叫 <code>swap(&amp;x, &amp;y)</code> 時要傳入位址 <code>&amp;</code>；而呼叫 <code>toUpper(s)</code> 時，因為陣列名稱 <code>s</code> 本身就是首位址，直接傳入 <code>s</code> 即可！
+ <strong>實作提醒：</strong>呼叫 <code>swap(&amp;x, &amp;y)</code> 時要傳入位址 <code>&amp;</code>；而呼叫 <code>toUpper(s)</code> 時，因為陣列名稱 <code>s</code> 本身就是首位址，直接傳入 <code>s</code> 即可！
         </div>
       </div>
       <div class="slide-footer">
@@ -545,13 +540,13 @@
         <div class="slide-header">
           <div>
             <span class="slide-tag">10｜課堂動手實作 B（進階應用與思辨）</span>
-            <h2 class="slide-title">課堂練習 ⌨️（母音轉大寫與多值回傳思考）</h2>
+            <h2 class="slide-title">課堂練習 ⌨（母音轉大寫與多值回傳思考）</h2>
           </div>
         </div>
 
         <div class="compare-grid">
           <div class="compare-box">
-            <h3 style="color:var(--primary);">💻 練習 3：將字串中的母音轉換為大寫</h3>
+            <h3 style="color:var(--primary);">練習 3：將字串中的母音轉換為大寫</h3>
             <ul class="compare-list">
               <li><strong>任務描述：</strong>輸入一個字串，使用指標走訪每個字元，僅將其中的小寫母音（<code>'a'</code>, <code>'e'</code>, <code>'i'</code>, <code>'o'</code>, <code>'u'</code>）轉換為大寫並輸出。</li>
               <li><strong>範例輸入：</strong><code>programming</code></li>
@@ -560,7 +555,7 @@
           </div>
 
           <div class="compare-box" style="background:var(--primary-bg); border-color:var(--primary-light);">
-            <h3 style="color:var(--primary);">🤔 練習 4（思考題）：多型態多值回傳</h3>
+            <h3 style="color:var(--primary);">練習 4（思考題）：多型態多值回傳</h3>
             <ul class="compare-list">
               <li><strong>問題：</strong>如果函式需要同時回傳<strong>多個不同型態的資料</strong>（例如：同時計算陣列的整數總和 <code>int sum</code> 與浮點數平均 <code>double avg</code>），指標可以怎麼應用？</li>
               <li><strong>設計提示：</strong>可以在函式參數列中同時傳入多個不同型態的指標（例如 <code>void calc(int arr[], int n, int* sum, double* avg)</code>），在函式內部透過解參考直接寫入結果！</li>
@@ -593,21 +588,21 @@
             <p>複製變數數值傳入函式，函式內的修改<span class="mark-hl">不會</span>影響原本呼叫端的變數。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--accent);">
-            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">重點 02｜傳址呼叫</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--accent-bg); color:var(--text-main, #111827);">重點 02｜傳址呼叫</span>
             <h3>Pass by Address</h3>
             <p>傳遞變數位址給指標參數，透過解參考 <code>*</code> 修改內容，<span class="mark-hl">會</span>同步改變原變數。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:#0d9488;">
-            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">重點 03｜指標算術走訪</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--bg-subtle, #f3f4f6); color:#115e59;">重點 03｜指標算術走訪</span>
             <h3>字串與陣列遍歷核心</h3>
             <p><strong>指標加上遞增位址（<code>p++</code>）</strong>，搭配判斷結尾字元 <code>'\0'</code>，是走訪與原地修改字串／陣列的核心方式。</p>
           </div>
         </div>
 
         <div class="callout-box">
-          🚀 <strong>下節預告：</strong>學會指標與函式、字串操作後，下一單元將進入<strong>動態記憶體配置（<code>new</code> / <code>delete</code>）</strong>與<strong>結構體指標（<code>struct</code> 與 <code>-&gt;</code> 運算子）</strong>！
+ <strong>下節預告：</strong>學會指標與函式、字串操作後，下一單元將進入<strong>動態記憶體配置（<code>new</code> / <code>delete</code>）</strong>與<strong>結構體指標（<code>struct</code> 與 <code>-&gt;</code> 運算子）</strong>！
         </div>
       </div>
       <div class="slide-footer">
@@ -621,10 +616,10 @@
 
 <!-- Bottom Navigation -->
 <nav class="bottom-nav" aria-label="簡報頁面導覽">
-  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)"></button>
   <div class="dots-container" id="dotsContainer"></div>
   <span class="page-counter" id="pageCounter">1 / 12</span>
-  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)"></button>
 </nav>
 
 <script src="../../assets/slide-engine.js"></script>
@@ -659,21 +654,7 @@
   }
 
   // 隨堂測驗互動
-  function answerQuiz(btn, isCorrect) {
-    const parent = btn.closest('.quiz-box');
-    parent.querySelectorAll('.quiz-opt').forEach(opt => opt.classList.remove('correct', 'wrong'));
-    btn.classList.add(isCorrect ? 'correct' : 'wrong');
-
-    const fb = parent.querySelector('.quiz-feedback');
-    fb.style.display = 'block';
-    fb.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
-    fb.style.color = isCorrect ? '#14532d' : '#7f1d1d';
-    if (!isCorrect) {
-      fb.innerHTML = '❌ <strong>再想一下喔！</strong>如果沒有執行 <code>p++</code>，指標 <code>p</code> 的位址永遠不會往後移動，每次檢查 <code>*p != \'\\0\'</code> 都會一直看到第一個字元。';
-    } else {
-      fb.innerHTML = '✅ <strong>正解為 C！</strong><br>因為指標 <code>p</code> 沒有遞增移動到下一個記憶體位址，條件 <code>*p != \'\\0\'</code> 會永遠成立並重複印出第一個字元，形成無窮迴圈！';
-    }
-  }
+  
 </script>
 </body>
 </html>

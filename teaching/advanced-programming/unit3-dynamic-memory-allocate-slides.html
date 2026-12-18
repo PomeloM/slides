@@ -61,15 +61,15 @@
   }
 
   .mem-box.active-heap {
-    border: 2px solid #0d9488;
-    background: #ccfbf1;
+    border: 2px solid var(--text-main, #111827);
+    background: var(--bg-subtle, #f3f4f6);
     color: #115e59;
   }
 
   .mem-box.freed-heap {
-    border: 2px dashed #dc2626;
-    background: #fee2e2;
-    color: #991b1b;
+    border: 2px dashed var(--text-main, #111827);
+    background: var(--bg-subtle, #f3f4f6);
+    color: var(--text-main, #111827);
   }
 
   @media (max-width: 860px) {
@@ -87,20 +87,15 @@
     <span class="brand-title">單元三：動態記憶體配置 (Dynamic Memory Allocation)</span>
   </div>
   <div class="controls-top">
-    <!-- <select class="theme-select" id="themeSelect" onchange="switchTheme(this.value)" title="切換課程主題色">
-      <option value="theme-algo" selected>🟣 主題：進階程式設計（科技紫）</option>
-      <option value="theme-cpp">🔵 主題：C++ 程式設計基礎</option>
-      <option value="theme-game">🟢 主題：數位遊戲實作專題</option>
-      <option value="theme-darts">🟠 主題：基礎軟式飛鏢</option>
-    </select> -->
+    
     <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
-      <span>⏱️</span> 計時器
+      計時器
     </button>
     <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
-      <span>📑</span> 總覽
+      總覽
     </button>
     <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
-      <span>⛶</span> 全螢幕
+      全螢幕
     </button>
   </div>
 </header>
@@ -111,7 +106,7 @@
 
 <!-- 課堂實作計時器小工具 -->
 <div class="timer-widget" id="timerWidget">
-  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習／分組計時器</div>
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">課堂練習／分組計時器</div>
   <div class="timer-display" id="timerDisplay">05:00</div>
   <div class="timer-btns">
     <button onclick="setTimer(300)">5分</button>
@@ -133,9 +128,9 @@
         <h1 class="cover-main-title">單元三：動態記憶體配置</h1>
         <div class="cover-sub-title">Stack 與 Heap 記憶體機制、<code>new</code> / <code>delete</code> 操作、動態陣列與記憶體管理</div>
         <div class="cover-meta">
-          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>授課教師：廖祐梓</span>
           <span>｜</span>
-          <span>🟣 進階程式設計／資料結構與演算法</span>
+          <span>進階程式設計／資料結構與演算法</span>
         </div>
         <div>
           <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
@@ -162,19 +157,19 @@
             <p>了解靜態記憶體配置與動態記憶體配置的觀念差異與運作時機。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--accent);">
-            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">目標 02</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--accent-bg); color:var(--text-main, #111827);">目標 02</span>
             <h3><code>new</code> 與 <code>delete</code> 流程</h3>
             <p>理解使用 <code>new</code> 申請記憶體與 <code>delete</code> 釋放記憶體的完整操作流程。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:#0d9488;">
-            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">目標 03</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--bg-subtle, #f3f4f6); color:#115e59;">目標 03</span>
             <h3>動態陣列建立與釋放</h3>
             <p>掌握依據執行時期需求建立動態陣列（<code>new[]</code>）與成對釋放（<code>delete[]</code>）的概念。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--warn);">
+          <div class="goal-card">
             <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">目標 04</span>
             <h3>記憶體管理與防錯</h3>
             <p>理解記憶體洩漏（<strong>Memory Leak</strong>）、懸空指標等風險，養成良好的釋放與歸零習慣。</p>
@@ -182,7 +177,7 @@
         </div>
 
         <div class="callout-box">
-          🧭 <strong>核心突破：</strong>過去宣告陣列 <code>int arr[100];</code> 必須寫死大小；學會動態記憶體配置後，程式就能在<strong>執行時期（Run-time）</strong>依實際資料量精準配置空間！
+ <strong>核心突破：</strong>過去宣告陣列 <code>int arr[100];</code> 必須寫死大小；學會動態記憶體配置後，程式就能在<strong>執行時期（Run-time）</strong>依實際資料量精準配置空間！
         </div>
       </div>
       <div class="slide-footer">
@@ -210,7 +205,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">靜態記憶體配置 (Static / Stack)</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
             </div>
 <pre class="code-body" style="padding:14px 18px;"><code><span class="kw">int</span> x = <span class="num">10</span>; <span class="cmt">// 編譯時決定大小，離開作用域自動釋放</span></code></pre>
           </div>
@@ -221,7 +216,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">動態記憶體配置 (Dynamic / Heap)</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
             </div>
 <pre class="code-body" style="padding:14px 18px;"><code><span class="kw">int</span>* p = <span class="kw">new int</span>; <span class="cmt">// 配置一個 int</span>
 *p = <span class="num">10</span>;
@@ -281,7 +276,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">dynamic_var.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -301,11 +296,11 @@
 
           <div class="side-explain">
             <div class="console-box">
-              <span class="console-label">▶ 執行輸出結果 (Console Output)</span>
+              <span class="console-label">執行輸出結果 (Console Output)</span>
               數值: 10
             </div>
             <div class="note-card">
-              <strong>🔍 生命週期四步驟解析：</strong>
+ <strong>生命週期四步驟解析：</strong>
               <ol style="margin-left:20px; margin-top:8px;">
                 <li><code>new int</code>：向作業系統在 <strong>Heap（堆積區）</strong>申請一塊 <code>int</code> 空間，並回傳其位址給指標 <code>p</code>。</li>
                 <li><code>*p = 10;</code>：透過解參考運算子將數值寫入該動態空間。</li>
@@ -352,7 +347,7 @@
               </div>
             </div>
             <div class="mem-zone">
-              <span class="mem-zone-title" style="background:#ccfbf1; color:#115e59;">Heap（堆積區）</span>
+              <span class="mem-zone-title" style="background:var(--bg-subtle, #f3f4f6); color:#115e59;">Heap（堆積區）</span>
               <div class="mem-box active-heap">
                 <div>位址 <code>0x5000</code>（int 空間）</div>
                 <div>內容：未初始化（垃圾值）</div>
@@ -360,9 +355,9 @@
             </div>
           </div>
           <div>
-            <h3 style="margin-bottom:8px;">📌 步驟 1：申請空間並連結位址</h3>
+            <h3 style="margin-bottom:8px;">步驟 1：申請空間並連結位址</h3>
             <p style="line-height:1.65; font-size:0.96rem;">
-              <code>new int</code> 在 Heap 區配置一塊 4 Bytes 的記憶體（假設位址為 <code>0x5000</code>），並把這個位址存入位於 Stack 區的指標變數 <code>p</code> 中。
+ <code>new int</code> 在 Heap 區配置一塊 4 Bytes 的記憶體（假設位址為 <code>0x5000</code>），並把這個位址存入位於 Stack 區的指標變數 <code>p</code> 中。
             </p>
           </div>
         </div>
@@ -378,7 +373,7 @@
               </div>
             </div>
             <div class="mem-zone">
-              <span class="mem-zone-title" style="background:#ccfbf1; color:#115e59;">Heap（堆積區）</span>
+              <span class="mem-zone-title" style="background:var(--bg-subtle, #f3f4f6); color:#115e59;">Heap（堆積區）</span>
               <div class="mem-box active-heap">
                 <div>位址 <code>0x5000</code>（int 空間）</div>
                 <div style="font-size:1.25rem;">內容：10</div>
@@ -386,7 +381,7 @@
             </div>
           </div>
           <div>
-            <h3 style="margin-bottom:8px;">📌 步驟 2：透過解參考寫入資料</h3>
+            <h3 style="margin-bottom:8px;">步驟 2：透過解參考寫入資料</h3>
             <p style="line-height:1.65; font-size:0.96rem;">
               執行 <code>*p = 10;</code> 順著指標 <code>p</code> 記錄的位址 <code>0x5000</code>，將數值 <code>10</code> 寫入 Heap 區的記憶體空間中。
             </p>
@@ -400,11 +395,11 @@
               <span class="mem-zone-title" style="background:var(--primary-bg); color:var(--primary);">Stack（堆疊區）</span>
               <div class="mem-box active-stack">
                 <div>指標變數 <code>p</code></div>
-                <div style="font-family:monospace; color:#dc2626;">仍存著 0x5000（危險！）</div>
+                <div style="font-family:monospace; color:var(--text-main, #111827);">仍存著 0x5000（危險！）</div>
               </div>
             </div>
             <div class="mem-zone">
-              <span class="mem-zone-title" style="background:#fee2e2; color:#991b1b;">Heap（堆積區）</span>
+              <span class="mem-zone-title" style="background:var(--bg-subtle, #f3f4f6); color:var(--text-main, #111827);">Heap（堆積區）</span>
               <div class="mem-box freed-heap">
                 <div>位址 <code>0x5000</code></div>
                 <div>已歸還作業系統（無效區域）</div>
@@ -412,9 +407,9 @@
             </div>
           </div>
           <div>
-            <h3 style="margin-bottom:8px;">📌 步驟 3：歸還記憶體（注意懸空狀態）</h3>
+            <h3 style="margin-bottom:8px;">步驟 3：歸還記憶體（注意懸空狀態）</h3>
             <p style="line-height:1.65; font-size:0.96rem;">
-              <code>delete p;</code> 釋放的是 Heap 中 <code>0x5000</code> 的使用權，<strong>但指標 <code>p</code> 本身仍殘留著舊位址 <code>0x5000</code></strong>，此時它就是危險的<strong>懸空指標（Dangling Pointer）</strong>！
+ <code>delete p;</code> 釋放的是 Heap 中 <code>0x5000</code> 的使用權，<strong>但指標 <code>p</code> 本身仍殘留著舊位址 <code>0x5000</code></strong>，此時它就是危險的<strong>懸空指標（Dangling Pointer）</strong>！
             </p>
           </div>
         </div>
@@ -426,7 +421,7 @@
               <span class="mem-zone-title" style="background:var(--primary-bg); color:var(--primary);">Stack（堆疊區）</span>
               <div class="mem-box active-stack">
                 <div>指標變數 <code>p</code></div>
-                <div style="font-family:monospace; color:#16a34a;">內容：nullptr (安全歸零)</div>
+                <div style="font-family:monospace; color:var(--text-main, #111827);">內容：nullptr (安全歸零)</div>
               </div>
             </div>
             <div class="mem-zone">
@@ -438,7 +433,7 @@
             </div>
           </div>
           <div>
-            <h3 style="margin-bottom:8px;">📌 步驟 4：將指標設為 <code>nullptr</code></h3>
+            <h3 style="margin-bottom:8px;">步驟 4：將指標設為 <code>nullptr</code></h3>
             <p style="line-height:1.65; font-size:0.96rem;">
               執行 <code>p = nullptr;</code> 清除舊位址。之後可用 <code>if (p != nullptr)</code> 判斷指標是否有效，且對 <code>nullptr</code> 執行 <code>delete</code> 也不會造成重複釋放崩潰！
             </p>
@@ -470,7 +465,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">dynamic_array.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -494,12 +489,12 @@
 
           <div class="side-explain">
             <div class="console-box">
-              <span class="console-label">▶ 執行範例（假設輸入 4）</span>
+              <span class="console-label">執行範例（假設輸入 4）</span>
               輸入陣列大小: 4<br>
               10 20 30 40
             </div>
             <div class="note-card">
-              <strong>🔍 動態陣列三大要點：</strong>
+ <strong>動態陣列三大要點：</strong>
               <ul style="margin-left:18px; margin-top:8px;">
                 <li>當陣列大小需由使用者輸入時，可使用 <code>new[]</code> 配置連續記憶體空間。</li>
                 <li>配置後可以像一般陣列一樣使用 <code>arr[i]</code> 進行索引存取。</li>
@@ -528,27 +523,27 @@
         </div>
 
         <div class="goal-grid">
-          <div class="goal-card" style="border-top-color:var(--danger);">
-            <span class="goal-num" style="background:var(--danger-bg); color:#991b1b;">錯誤 01｜Memory Leak</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--danger-bg); color:var(--text-main, #111827);">錯誤 01｜Memory Leak</span>
             <h3>記憶體洩漏</h3>
             <p>使用了 <code>new</code> 申請記憶體，卻忘記執行 <code>delete</code> 歸還，導致記憶體空間持續被佔用直到程式結束。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--danger);">
-            <span class="goal-num" style="background:var(--danger-bg); color:#991b1b;">錯誤 02｜Double Free</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--danger-bg); color:var(--text-main, #111827);">錯誤 02｜Double Free</span>
             <h3>重複釋放</h3>
             <p>對同一區已經釋放的記憶體位址再次執行 <code>delete</code>，會引發未定義行為並導致程式直接崩潰。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--danger);">
-            <span class="goal-num" style="background:var(--danger-bg); color:#991b1b;">錯誤 03｜Dangling Pointer</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--danger-bg); color:var(--text-main, #111827);">錯誤 03｜Dangling Pointer</span>
             <h3>懸空指標</h3>
             <p>存取已經執行 <code>delete</code> 釋放掉的指標位址（例如繼續讀寫 <code>*p</code>），造成資料毀損或當機。</p>
           </div>
         </div>
 
         <div class="callout-warn">
-          ⚠️ <strong>關鍵配對原則（務必嚴格遵守）：</strong><br>
+ <strong>關鍵配對原則（務必嚴格遵守）：</strong><br>
           • 單一變數配置：<code>new</code> &rarr; <code>delete</code><br>
           • 動態陣列配置：<code>new[]</code> &rarr; <code>delete[]</code>（不可混用，否則會導致部分記憶體無法釋放或程式異常！）
         </div>
@@ -599,8 +594,8 @@
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">08｜課堂動手實作（可開啟右上角 ⏱️ 計時器）</span>
-            <h2 class="slide-title">課堂練習 ⌨️：動態陣列統計與重新配置</h2>
+            <span class="slide-tag">08｜課堂動手實作（可開啟右上角 計時器）</span>
+            <h2 class="slide-title">課堂練習 ⌨：動態陣列統計與重新配置</h2>
           </div>
         </div>
 
@@ -631,7 +626,7 @@
         </table>
 
         <div class="callout-box">
-          💡 <strong>練習 2 思考關鍵：</strong>在 C++ 中 <code>new[]</code> 配置的陣列無法原地直接變大，必須「<strong>配置新空間 &rarr; 複製舊元素 &rarr; 釋放舊空間 &rarr; 指標指向新空間</strong>」，這正是 <code>std::vector</code> 底層自動擴容的核心原理！
+ <strong>練習 2 思考關鍵：</strong>在 C++ 中 <code>new[]</code> 配置的陣列無法原地直接變大，必須「<strong>配置新空間 &rarr; 複製舊元素 &rarr; 釋放舊空間 &rarr; 指標指向新空間</strong>」，這正是 <code>std::vector</code> 底層自動擴容的核心原理！
         </div>
       </div>
       <div class="slide-footer">
@@ -659,7 +654,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">resize_demo.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製參考框架</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製參考框架</button>
             </div>
 <pre class="code-body" style="font-size:0.94rem;"><code><span class="kw">int</span>* arr = <span class="kw">new int</span>[n1];
 <span class="cmt">// ... 輸入前 n1 筆資料 ...</span>
@@ -678,7 +673,7 @@ temp = <span class="kw">nullptr</span>;</code></pre>
 
           <div class="side-explain">
             <div class="note-card">
-              <strong>🔍 為什麼不能直接 <code>arr = new int[n2];</code>？</strong>
+ <strong>為什麼不能直接 <code>arr = new int[n2];</code>？</strong>
               <ul style="margin-left:18px; margin-top:8px;">
                 <li>如果沒有先用 <code>temp</code> 接住新位址並搬移資料，原本 <code>arr</code> 指向的舊資料就會<strong>瞬間遺失</strong>。</li>
                 <li>而且舊的記憶體空間因為沒有執行 <code>delete[]</code>，會立刻變成無法回收的 <strong>Memory Leak</strong>！</li>
@@ -712,21 +707,21 @@ temp = <span class="kw">nullptr</span>;</code></pre>
             <p>動態記憶體是在程式<strong>執行時</strong>彈性向系統（Heap 區）申請空間，能依據實際輸入決定大小。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--accent);">
-            <span class="goal-num" style="background:var(--accent-bg); color:#1e40af;">重點 02｜成對申請與歸還</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--accent-bg); color:var(--text-main, #111827);">重點 02｜成對申請與歸還</span>
             <h3><code>new</code> / <code>delete</code> 配對原則</h3>
             <p><code>new</code> 負責申請，<code>delete</code> / <code>delete[]</code> 負責歸還；單一變數與陣列寫法必須嚴格成對。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:#0d9488;">
-            <span class="goal-num" style="background:#ccfbf1; color:#115e59;">重點 03｜指標安全歸零</span>
+          <div class="goal-card">
+            <span class="goal-num" style="background:var(--bg-subtle, #f3f4f6); color:#115e59;">重點 03｜指標安全歸零</span>
             <h3>養成 <code>nullptr</code> 習慣</h3>
             <p>養成在 <code>delete</code> 後立即將指標歸零（<code>p = nullptr</code>）的良好習慣，杜絕懸空指標與程式崩潰。</p>
           </div>
         </div>
 
         <div class="callout-box">
-          🚀 <strong>下節預告：</strong>學會動態記憶體配置後，我們就具備了在執行期間動態建立節點的能力，下一單元將邁入<strong>結構體（<code>struct</code>）與鏈結串列（Linked List）</strong>！
+ <strong>下節預告：</strong>學會動態記憶體配置後，我們就具備了在執行期間動態建立節點的能力，下一單元將邁入<strong>結構體（<code>struct</code>）與鏈結串列（Linked List）</strong>！
         </div>
       </div>
       <div class="slide-footer">
@@ -740,40 +735,19 @@ temp = <span class="kw">nullptr</span>;</code></pre>
 
 <!-- Bottom Navigation -->
 <nav class="bottom-nav" aria-label="簡報頁面導覽">
-  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)"></button>
   <div class="dots-container" id="dotsContainer"></div>
   <span class="page-counter" id="pageCounter">1 / 11</span>
-  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)"></button>
 </nav>
 
 <script src="../../assets/slide-engine.js"></script>
 <script>
   // 互動步驟分頁切換
-  function showStep(stepIndex, btn) {
-    const container = btn.closest('.slide');
-    container.querySelectorAll('.step-tab').forEach(t => t.classList.remove('active'));
-    btn.classList.add('active');
-    container.querySelectorAll('.stepper-panel').forEach((p, idx) => {
-      p.classList.toggle('active', idx === stepIndex);
-    });
-  }
+  
 
   // 隨堂測驗互動
-  function answerQuiz(btn, isCorrect) {
-    const parent = btn.closest('.quiz-box');
-    parent.querySelectorAll('.quiz-opt').forEach(opt => opt.classList.remove('correct', 'wrong'));
-    btn.classList.add(isCorrect ? 'correct' : 'wrong');
-
-    const fb = parent.querySelector('.quiz-feedback');
-    fb.style.display = 'block';
-    fb.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
-    fb.style.color = isCorrect ? '#14532d' : '#7f1d1d';
-    if (!isCorrect) {
-      fb.innerHTML = '❌ <strong>再想一下喔！</strong>在 Heap 區透過 <code>new[]</code> 手動配置的動態陣列不會自動釋放，且必須搭配帶有中括號的 <code>delete[]</code> 才能完整歸還整段陣列空間。';
-    } else {
-      fb.innerHTML = '✅ <strong>正解為 B（<code>delete[] data; data = nullptr;</code>）！</strong><br>遵循 <code>new[]</code> 配對 <code>delete[]</code> 的原則，並在釋放後將指標設為 <code>nullptr</code> 避免懸空指標。';
-    }
-  }
+  
 </script>
 </body>
 </html>
