@@ -1,0 +1,1060 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C++ Binary Tree 雙向互動式記憶體模擬器</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-panel: #1e293b;
+      --bg-card: #334155;
+      --border-color: #475569;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-green: #4ade80;
+      --accent-amber: #fbbf24;
+      --accent-red: #f87171;
+      --accent-purple: #c084fc;
+      --accent-cyan: #22d3ee;
+      --font-mono: Consolas, Monaco, monospace;
+    }
+    * { box-sizing: border-box; user-select: none; }
+    body { margin:0; padding:0; background:var(--bg-dark); color:var(--text-main); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans TC",sans-serif; display:flex; flex-direction:column; height:100vh; overflow:hidden; }
+    header { background:var(--bg-panel); border-bottom:1px solid var(--border-color); padding:8px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; z-index:20; }
+    .brand { display:flex; align-items:center; gap:8px; font-weight:700; font-size:1.02rem; color:var(--accent-blue); }
+    .engine-badge { font-size:0.72rem; padding:2px 8px; border-radius:12px; background:rgba(248,113,113,.2); color:var(--accent-red); border:1px solid var(--accent-red); }
+    .engine-badge.ready { background:rgba(74,222,128,.15); color:var(--accent-green); border-color:var(--accent-green); }
+    .toolbar-group { display:flex; align-items:center; gap:6px; flex-wrap:wrap; background:rgba(15,23,42,.45); padding:4px 8px; border-radius:8px; border:1px solid rgba(71,85,105,.6); }
+    input[type="number"], input[type="text"], select { background:var(--bg-dark); border:1px solid var(--border-color); color:var(--text-main); padding:5px 9px; border-radius:6px; font-family:var(--font-mono); font-size:.86rem; user-select:text; }
+    input[type="number"] { width:66px; }
+    input[type="text"] { width:92px; }
+    select { cursor:pointer; font-family:inherit; }
+    input:focus, select:focus { outline:none; border-color:var(--accent-blue); }
+    button { background:var(--bg-card); color:var(--text-main); border:1px solid var(--border-color); padding:5px 11px; border-radius:6px; cursor:pointer; font-size:.84rem; font-weight:500; transition:background-color .15s, opacity .15s; display:inline-flex; align-items:center; gap:4px; }
+    button:hover:not(:disabled) { background:#475569; }
+    button:disabled { opacity:.4; cursor:not-allowed; }
+    .btn-primary { background:#0284c7; border-color:#0369a1; } .btn-primary:hover:not(:disabled){ background:#0369a1; }
+    .btn-purple { background:#7e22ce; border-color:#6b21a8; } .btn-purple:hover:not(:disabled){ background:#6b21a8; }
+    .btn-green { background:#15803d; border-color:#166534; } .btn-green:hover:not(:disabled){ background:#166534; }
+    .btn-amber { background:#b45309; border-color:#92400e; } .btn-amber:hover:not(:disabled){ background:#92400e; }
+    .btn-danger { background:#b91c1c; border-color:#991b1b; } .btn-danger:hover:not(:disabled){ background:#991b1b; }
+    .btn-cyan { background:#0e7490; border-color:#155e75; } .btn-cyan:hover:not(:disabled){ background:#155e75; }
+
+    .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,.75); display:none; align-items:center; justify-content:center; z-index:100; backdrop-filter:blur(2px); }
+    .modal-backdrop.active { display:flex; }
+    .modal-box { background:var(--bg-panel); border:1px solid var(--accent-blue); border-radius:10px; padding:18px 20px; width:340px; max-width:90vw; box-shadow:0 12px 32px rgba(0,0,0,.6); }
+    .modal-title { font-weight:700; font-size:.96rem; color:var(--accent-blue); margin-bottom:10px; }
+    .modal-msg { font-size:.88rem; color:var(--text-main); margin-bottom:12px; line-height:1.45; }
+    .modal-input { width:100% !important; margin-bottom:14px; padding:7px 10px; }
+    .modal-actions { display:flex; justify-content:flex-end; gap:8px; }
+
+    .workspace { display:flex; flex:1; overflow:hidden; position:relative; }
+    #canvas-container { flex:1; position:relative; background-image:radial-gradient(#334155 1px, transparent 1px); background-size:24px 24px; overflow:hidden; }
+    .zone-label { position:absolute; top:12px; font-size:.8rem; font-weight:700; color:var(--text-muted); background:rgba(15,23,42,.85); padding:4px 10px; border-radius:4px; border:1px solid var(--border-color); pointer-events:none; z-index:5; }
+    #stack-zone-bg { position:absolute; left:0; top:0; bottom:0; width:245px; background:rgba(30,41,59,.45); border-right:2px dashed var(--border-color); pointer-events:none; }
+    #arrow-layer { position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:10; }
+
+    .ptr-card { position:absolute; left:18px; width:205px; background:var(--bg-panel); border:2px solid var(--accent-purple); border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,.4); z-index:15; transition:top .25s ease; }
+    .ptr-card.dangling-ptr { border-color:var(--accent-red); box-shadow:0 0 12px rgba(248,113,113,.45); }
+    .ptr-header { background:rgba(192,132,252,.2); padding:5px 10px; font-family:var(--font-mono); font-size:.85rem; font-weight:bold; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(192,132,252,.3); border-radius:6px 6px 0 0; }
+    .ptr-card.dangling-ptr .ptr-header { background:rgba(248,113,113,.2); border-bottom-color:rgba(248,113,113,.35); }
+    .ptr-name-label { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:120px; }
+    .ptr-addr { font-size:.72rem; color:var(--text-muted); font-weight:normal; }
+    .ptr-close { cursor:pointer; color:var(--text-muted); font-size:1rem; padding:0 4px; }
+    .ptr-close:hover { color:var(--accent-red); }
+    .ptr-body { padding:8px 10px; display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:.88rem; }
+
+    .node-card { position:absolute; width:200px; background:var(--bg-panel); border:2px solid var(--accent-blue); border-radius:8px; box-shadow:0 6px 16px rgba(0,0,0,.45); z-index:12; transition:left .25s ease, top .25s ease; }
+    .node-card.dragging { transition:none; }
+    .node-card.highlight { border-color:var(--accent-amber); box-shadow:0 0 20px rgba(251,191,36,.8); z-index:16; }
+    .node-card.leaked { border:2px dashed var(--accent-red); opacity:.88; }
+    .node-header { background:rgba(56,189,248,.2); padding:5px 10px; font-family:var(--font-mono); font-size:.82rem; color:var(--accent-blue); font-weight:bold; display:flex; justify-content:space-between; align-items:center; cursor:grab; border-bottom:1px solid var(--border-color); border-radius:6px 6px 0 0; }
+    .node-card.leaked .node-header { background:rgba(248,113,113,.2); color:var(--accent-red); }
+    .node-delete-btn { cursor:pointer; color:var(--text-muted); font-size:.82rem; padding:1px 5px; border-radius:4px; }
+    .node-delete-btn:hover { background:var(--accent-red); color:white; }
+    .node-row { padding:7px 10px; display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:.84rem; border-bottom:1px solid var(--border-color); }
+    .node-row:last-child { border-bottom:none; }
+    .field-label { color:var(--text-muted); font-size:.76rem; }
+    .data-val { font-weight:bold; color:var(--accent-green); background:rgba(74,222,128,.1); padding:2px 8px; border-radius:4px; cursor:pointer; }
+    .leak-badge { position:absolute; bottom:-22px; left:0; width:100%; text-align:center; font-size:.72rem; font-weight:bold; color:var(--accent-red); background:rgba(15,23,42,.95); border-radius:4px; padding:2px 0; pointer-events:none; }
+    .port { width:16px; height:16px; border-radius:50%; background:var(--bg-dark); border:3px solid var(--accent-amber); cursor:crosshair; flex-shrink:0; }
+    .port:hover { background:var(--accent-amber); }
+    .port-left { border-color: #60a5fa; } .port-left:hover { background:#60a5fa; }
+    .port-right { border-color: #f59e0b; } .port-right:hover { background:#f59e0b; }
+    .port-ptr { border-color: var(--accent-purple); } .port-ptr:hover { background:var(--accent-purple); }
+    .val-addr { color:var(--accent-amber); font-weight:600; }
+    .val-dangling { color:var(--accent-red); font-weight:700; }
+    .val-null { color:var(--text-muted); font-style:italic; }
+    .freed-ghost { position:absolute; width:175px; padding:10px; background:rgba(248,113,113,.08); border:2px dashed var(--accent-red); border-radius:8px; font-family:var(--font-mono); font-size:.78rem; color:var(--accent-red); text-align:center; z-index:8; pointer-events:none; transition:left .25s ease, top .25s ease; }
+    .freed-ghost strong { display:block; font-size:.85rem; margin-bottom:3px; }
+
+    aside { width:390px; background:var(--bg-panel); border-left:1px solid var(--border-color); display:flex; flex-direction:column; z-index:20; }
+    .panel-section { padding:11px 14px; border-bottom:1px solid var(--border-color); }
+    .panel-title { font-size:.82rem; font-weight:700; color:#cbd5e1; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; }
+    .cmd-row { display:flex; gap:6px; }
+    .cmd-row input { flex:1; width:auto; }
+    .hint-list { margin-top:8px; display:flex; flex-wrap:wrap; gap:5px; }
+    .hint-chip { font-size:.72rem; padding:3px 7px; border-radius:999px; background:#0f172a; border:1px solid #475569; color:#cbd5e1; cursor:pointer; font-family:var(--font-mono); }
+    .hint-chip:hover { border-color:var(--accent-blue); color:var(--accent-blue); }
+    .log-box { flex:1; min-height:120px; overflow-y:auto; background:#0b1220; border-top:1px solid #1e293b; padding:8px 10px; font-family:var(--font-mono); font-size:.78rem; line-height:1.5; }
+    .log-entry { margin-bottom:6px; border-bottom:1px dashed rgba(71,85,105,.45); padding-bottom:4px; }
+    .log-entry .t { color:#64748b; margin-right:6px; }
+    .log-entry.ok { color:#86efac; } .log-entry.err { color:#fca5a5; } .log-entry.info { color:#93c5fd; } .log-entry.warn { color:#fcd34d; }
+    .status-bar { padding:8px 12px; font-size:.76rem; color:#cbd5e1; background:#111827; border-top:1px solid var(--border-color); line-height:1.5; }
+    .status-bar strong { color:#fff; }
+    .mini { font-size:.74rem; color:var(--text-muted); line-height:1.45; }
+    .trav-out { margin-top:8px; padding:8px; background:#0f172a; border:1px solid #334155; border-radius:6px; font-family:var(--font-mono); font-size:.78rem; color:#e2e8f0; min-height:32px; white-space:pre-wrap; }
+    @media (max-width: 1100px) {
+      body { overflow:auto; height:auto; min-height:100vh; }
+      .workspace { flex-direction:column; overflow:visible; }
+      #canvas-container { min-height:62vh; }
+      aside { width:100%; border-left:none; border-top:1px solid var(--border-color); }
+      #stack-zone-bg { width:180px; }
+      .ptr-card { width:150px; left:10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>C++ Binary Tree 記憶體模擬器</span>
+      <span id="engine-badge" class="engine-badge">Initializing</span>
+    </div>
+
+    <div class="toolbar-group">
+      <label class="mini">data</label>
+      <input id="node-val-input" type="number" value="10">
+      <button id="btn-new-node" class="btn-primary">+ new Node</button>
+      <button id="btn-add-ptr" class="btn-purple">+ 指標</button>
+      <input id="ptr-name-input" type="text" value="cur" maxlength="12" placeholder="ptr name">
+    </div>
+
+    <div class="toolbar-group">
+      <select id="preset-select">
+        <option value="bst">預設：BST 範例</option>
+        <option value="full">預設：完整二元樹</option>
+        <option value="skewed">預設：偏斜樹</option>
+        <option value="single">預設：只有 root</option>
+      </select>
+      <button id="btn-load-preset" class="btn-green">載入範例</button>
+      <button id="btn-arrange" class="btn-amber">整理版面</button>
+      <button id="btn-undo">Undo</button>
+      <button id="btn-redo">Redo</button>
+      <button id="btn-reset" class="btn-danger">重置</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <div id="canvas-container">
+      <div id="stack-zone-bg"></div>
+      <div class="zone-label" style="left:12px;">Stack 區（區域指標）</div>
+      <div class="zone-label" style="left:260px;">Heap 區（new 出來的 TreeNode）</div>
+      <svg id="arrow-layer"></svg>
+      <div id="stack-layer"></div>
+      <div id="heap-layer"></div>
+      <div id="freed-layer"></div>
+    </div>
+
+    <aside>
+      <div class="panel-section">
+        <div class="panel-title">C++ 指令（簡化模擬） <span class="mini">Enter 執行</span></div>
+        <div class="cmd-row">
+          <input id="cpp-cmd" type="text" placeholder="例如：root->left = new Node(5);">
+          <button id="btn-run-cmd" class="btn-primary">執行</button>
+        </div>
+        <div class="hint-list" id="hint-list">
+          <span class="hint-chip" data-cmd="Node* cur = root;">Node* cur = root;</span>
+          <span class="hint-chip" data-cmd="cur = cur->left;">cur = cur->left;</span>
+          <span class="hint-chip" data-cmd="root->right = new Node(20);">root-&gt;right = new Node(20);</span>
+          <span class="hint-chip" data-cmd="cur->left = nullptr;">cur-&gt;left = nullptr;</span>
+          <span class="hint-chip" data-cmd="delete cur;">delete cur;</span>
+        </div>
+        <div class="mini" style="margin-top:8px;">
+          支援：<code>Node* p = new Node(10);</code>、<code>p = q;</code>、<code>p = q-&gt;left;</code>、<code>p-&gt;right = q;</code>、<code>p-&gt;data = 99;</code>、<code>delete p;</code>、<code>p = nullptr;</code><br>
+          Stack 指標右側紫色圓點可拖曳到 TreeNode 改指向；拖到空白處則設為 nullptr。
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="panel-title">走訪 / 搜尋</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+          <button id="btn-preorder" class="btn-cyan">Preorder</button>
+          <button id="btn-inorder" class="btn-cyan">Inorder</button>
+          <button id="btn-postorder" class="btn-cyan">Postorder</button>
+          <button id="btn-levelorder" class="btn-cyan">Level-order</button>
+        </div>
+        <div class="cmd-row">
+          <input id="search-val" type="number" value="7" placeholder="搜尋值">
+          <button id="btn-search" class="btn-amber">搜尋</button>
+          <button id="btn-clear-highlight" >清除標記</button>
+        </div>
+        <div id="trav-out" class="trav-out">走訪結果會顯示在這裡。</div>
+      </div>
+
+      <div class="panel-section" style="padding-bottom:8px;">
+        <div class="panel-title">操作紀錄 <button id="btn-clear-log" style="padding:2px 8px; font-size:.72rem;">清空</button></div>
+      </div>
+      <div id="log-box" class="log-box"></div>
+      <div id="status-bar" class="status-bar"></div>
+    </aside>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div class="modal-box">
+      <div id="modal-title" class="modal-title">提示</div>
+      <div id="modal-msg" class="modal-msg"></div>
+      <input id="modal-input" class="modal-input" type="text" style="display:none;">
+      <div class="modal-actions">
+        <button id="modal-cancel">取消</button>
+        <button id="modal-ok" class="btn-primary">確定</button>
+      </div>
+    </div>
+  </div>  <script>
+  (function () {
+    'use strict';
+
+    // ---------- State ----------
+    var nodes = []; // {id,data,leftId,rightId,leftDanglingAddr,rightDanglingAddr,addr,x,y}
+    var pointers = []; // {id,name,targetId,danglingAddr,x,y,isPrimary}
+    var freedRegions = []; // {id,addr,x,y}
+    var usedAddrs = {};
+    var logHistory = [];
+    var nextNodeId = 1;
+    var nextPtrId = 1;
+    var undoStack = [];
+    var redoStack = [];
+    var draggingNode = null;
+    var wiring = null; // {type:'pointer'|'left'|'right', id, startX,startY, curX,curY}
+    var highlightTimers = [];
+
+    // ---------- Elements ----------
+    var stackLayer = document.getElementById('stack-layer');
+    var heapLayer = document.getElementById('heap-layer');
+    var freedLayer = document.getElementById('freed-layer');
+    var arrowLayer = document.getElementById('arrow-layer');
+    var canvas = document.getElementById('canvas-container');
+    var logBox = document.getElementById('log-box');
+    var statusBar = document.getElementById('status-bar');
+    var travOut = document.getElementById('trav-out');
+    var nodeValInput = document.getElementById('node-val-input');
+    var ptrNameInput = document.getElementById('ptr-name-input');
+    var cppCmdInput = document.getElementById('cpp-cmd');
+    var presetSelect = document.getElementById('preset-select');
+    var engineBadge = document.getElementById('engine-badge');
+    var btnUndo = document.getElementById('btn-undo');
+    var btnRedo = document.getElementById('btn-redo');
+
+    // Modal
+    var modalBackdrop = document.getElementById('modal-backdrop');
+    var modalTitle = document.getElementById('modal-title');
+    var modalMsg = document.getElementById('modal-msg');
+    var modalInput = document.getElementById('modal-input');
+    var modalOk = document.getElementById('modal-ok');
+    var modalCancel = document.getElementById('modal-cancel');
+    var modalOkCb = null;
+    var modalCancelCb = null;
+
+    function showNotice(title, msg, onClose) {
+      modalTitle.textContent = title;
+      modalMsg.textContent = msg;
+      modalInput.style.display = 'none';
+      modalCancel.style.display = 'none';
+      modalBackdrop.classList.add('active');
+      modalOkCb = function(){ closeModal(); if(onClose) onClose(); };
+      modalCancelCb = function(){ closeModal(); if(onClose) onClose(); };
+      setTimeout(function(){ modalOk.focus(); }, 0);
+    }
+    function showPrompt(title, msg, defaultValue, onConfirm) {
+      modalTitle.textContent = title;
+      modalMsg.textContent = msg;
+      modalInput.style.display = 'block';
+      modalInput.value = defaultValue || '';
+      modalCancel.style.display = 'inline-flex';
+      modalBackdrop.classList.add('active');
+      modalOkCb = function(){ var v = modalInput.value; closeModal(); if(onConfirm) onConfirm(v); };
+      modalCancelCb = function(){ closeModal(); };
+      setTimeout(function(){ modalInput.focus(); modalInput.select(); }, 0);
+    }
+    function closeModal() {
+      modalBackdrop.classList.remove('active');
+      modalOkCb = null; modalCancelCb = null;
+    }
+    modalOk.addEventListener('click', function(){ if(modalOkCb) modalOkCb(); });
+    modalCancel.addEventListener('click', function(){ if(modalCancelCb) modalCancelCb(); });
+    modalBackdrop.addEventListener('click', function(e){ if(e.target === modalBackdrop && modalCancel.style.display !== 'none') { if(modalCancelCb) modalCancelCb(); } });
+    modalInput.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); if(modalOkCb) modalOkCb(); } if(e.key==='Escape'){ e.preventDefault(); if(modalCancelCb) modalCancelCb(); } });
+
+    // ---------- Utils ----------
+    function uidNode(){ return nextNodeId++; }
+    function uidPtr(){ return nextPtrId++; }
+    function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function nowTime(){ var d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0'); }
+    function cloneState(){
+      return {
+        nodes: JSON.parse(JSON.stringify(nodes)),
+        pointers: JSON.parse(JSON.stringify(pointers)),
+        freedRegions: JSON.parse(JSON.stringify(freedRegions)),
+        usedAddrs: JSON.parse(JSON.stringify(usedAddrs)),
+        logHistory: JSON.parse(JSON.stringify(logHistory)),
+        nextNodeId: nextNodeId,
+        nextPtrId: nextPtrId
+      };
+    }
+    function restoreState(s){
+      nodes = JSON.parse(JSON.stringify(s.nodes));
+      pointers = JSON.parse(JSON.stringify(s.pointers));
+      freedRegions = JSON.parse(JSON.stringify(s.freedRegions));
+      usedAddrs = JSON.parse(JSON.stringify(s.usedAddrs));
+      logHistory = JSON.parse(JSON.stringify(s.logHistory || []));
+      nextNodeId = s.nextNodeId || 1;
+      nextPtrId = s.nextPtrId || 1;
+      rebuildLogDOM();
+      render();
+    }
+    function pushUndo(){
+      undoStack.push(cloneState());
+      if (undoStack.length > 80) undoStack.shift();
+      redoStack = [];
+      updateHistoryButtons();
+    }
+    function clearHistory(){ undoStack=[]; redoStack=[]; updateHistoryButtons(); }
+    function updateHistoryButtons(){
+      btnUndo.disabled = undoStack.length === 0;
+      btnRedo.disabled = redoStack.length === 0;
+    }
+    function doUndo(){
+      if (!undoStack.length) return;
+      redoStack.push(cloneState());
+      restoreState(undoStack.pop());
+      updateHistoryButtons();
+      log('已復原 (Undo)。', 'info', true);
+    }
+    function doRedo(){
+      if (!redoStack.length) return;
+      undoStack.push(cloneState());
+      restoreState(redoStack.pop());
+      updateHistoryButtons();
+      log('已重做 (Redo)。', 'info', true);
+    }
+
+    function genAddr(){
+      var n = 0; var addr;
+      do {
+        n = Math.floor(Math.random()*9000) + 0x1000;
+        addr = '0x' + n.toString(16).toUpperCase();
+      } while (usedAddrs[addr]);
+      usedAddrs[addr] = true;
+      return addr;
+    }
+
+    function findNodeById(id){ for (var i=0;i<nodes.length;i++) if(nodes[i].id===id) return nodes[i]; return null; }
+    function findPtrByName(name){ for (var i=0;i<pointers.length;i++) if(pointers[i].name===name) return pointers[i]; return null; }
+    function findPtrById(id){ for (var i=0;i<pointers.length;i++) if(pointers[i].id===id) return pointers[i]; return null; }
+
+    // 二元樹不允許同一節點有兩個父節點，也不允許環；連線前先檢查並解除舊父節點
+    function wouldCreateCycle(parent, child){
+      if(!parent || !child) return false;
+      if(child.id===parent.id) return true;
+      var seen={};
+      function reaches(n){
+        if(!n) return false;
+        if(n.id===parent.id) return true;
+        if(seen[n.id]) return false;
+        seen[n.id]=true;
+        return reaches(findNodeById(n.leftId)) || reaches(findNodeById(n.rightId));
+      }
+      return reaches(child);
+    }
+    function detachFromParents(targetNode, keepNode, keepField){
+      if(!targetNode) return;
+      for(var i=0;i<nodes.length;i++){
+        var n=nodes[i];
+        var sides=['left','right'];
+        for(var s=0;s<sides.length;s++){
+          var side=sides[s];
+          if(keepNode && n.id===keepNode.id && side===keepField) continue;
+          if(n[side+'Id']===targetNode.id){
+            n[side+'Id']=null;
+            n[side+'DanglingAddr']=targetNode.addr;
+          }
+        }
+      }
+    }
+
+    function appendLogDOM(item){
+      var div = document.createElement('div');
+      div.className = 'log-entry ' + (item.cls || 'info');
+      div.innerHTML = '<span class="t">[' + esc(item.time) + ']</span>' + esc(item.msg);
+      logBox.appendChild(div);
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+    function rebuildLogDOM(){
+      logBox.innerHTML = '';
+      for (var i=0;i<logHistory.length;i++) appendLogDOM(logHistory[i]);
+    }
+    function log(msg, cls, skipHistory){
+      var item = {time: nowTime(), msg: msg, cls: cls || 'info'};
+      if(!skipHistory) logHistory.push(item);
+      appendLogDOM(item);
+    }
+    function clearLog(){ logHistory = []; rebuildLogDOM(); log('已清空操作紀錄。','info'); }
+
+    // ---------- Presets & creation ----------
+    function makeNode(data, x, y){
+      var node = {
+        id: uidNode(),
+        data: data,
+        addr: genAddr(),
+        leftId: null, rightId: null,
+        leftDanglingAddr: null, rightDanglingAddr: null,
+        x: x, y: y
+      };
+      nodes.push(node);
+      return node;
+    }
+    function makePointer(name, targetId, x, y, isPrimary){
+      var p = {id: uidPtr(), name: name, targetId: targetId, danglingAddr: null, x:x, y:y, isPrimary: !!isPrimary};
+      pointers.push(p);
+      return p;
+    }
+    function describeTarget(node){
+      return node ? '(' + node.addr + ')' : 'nullptr';
+    }
+    function resetAll(){
+      showNotice('重置模擬器', '確定清除目前所有节点、指標與紀錄？', function(){
+        nodes=[]; pointers=[]; freedRegions=[]; usedAddrs={}; logHistory=[];
+        nextNodeId=1; nextPtrId=1; clearHistory(); travOut.textContent='走訪結果會顯示在這裡。';
+        log('已重置模擬器。','warn'); render();
+      });
+    }
+
+    function loadPreset(kind){
+      nodes=[]; pointers=[]; freedRegions=[]; usedAddrs={}; logHistory=[];
+      nextNodeId=1; nextPtrId=1; clearHistory();
+      var root, n2, n3, n4, n5, n6, n7;
+
+      if (kind === 'bst') {
+        root = makeNode(10, 730, 80);
+        n2 = makeNode(5, 500, 230); n3 = makeNode(15, 960, 230);
+        n4 = makeNode(3, 370, 390); n5 = makeNode(7, 630, 390);
+        n6 = makeNode(12, 850, 390); n7 = makeNode(20, 1080, 390);
+        root.leftId=n2.id; root.rightId=n3.id;
+        n2.leftId=n4.id; n2.rightId=n5.id;
+        n3.leftId=n6.id; n3.rightId=n7.id;
+        makePointer('root', root.id, 45, 120, true);
+        log('載入 BST 範例：10 / 5,15 / 3,7,12,20。','ok');
+      } else if (kind === 'full') {
+        root = makeNode(1, 730, 80);
+        n2 = makeNode(2, 480, 230); n3 = makeNode(3, 980, 230);
+        n4 = makeNode(4, 350, 390); n5 = makeNode(5, 610, 390);
+        n6 = makeNode(6, 850, 390); n7 = makeNode(7, 1110, 390);
+        root.leftId=n2.id; root.rightId=n3.id;
+        n2.leftId=n4.id; n2.rightId=n5.id;
+        n3.leftId=n6.id; n3.rightId=n7.id;
+        makePointer('root', root.id, 45, 120, true);
+        log('載入完整二元樹範例：1~7。','ok');
+      } else if (kind === 'skewed') {
+        root = makeNode(10, 560, 80);
+        n2 = makeNode(20, 620, 230); n3 = makeNode(30, 680, 380); n4 = makeNode(40, 740, 530);
+        root.rightId=n2.id; n2.rightId=n3.id; n3.rightId=n4.id;
+        makePointer('root', root.id, 45, 120, true);
+        log('載入偏斜樹範例：全部向右。','ok');
+      } else {
+        root = makeNode(10, 730, 180);
+        makePointer('root', root.id, 45, 120, true);
+        log('載入單節點範例。','ok');
+      }
+      rebuildLogDOM(); autoArrange(false); render();
+    }
+
+    function createNode(){
+      var raw = nodeValInput.value.trim();
+      var val = parseInt(raw, 10);
+      if (isNaN(val)) { showNotice('輸入錯誤','請輸入整數資料值。'); return; }
+      pushUndo();
+      var node = makeNode(val, 520 + Math.random()*220, 120 + Math.random()*280);
+      log('TreeNode* p = new Node(' + val + ');  // ' + node.addr, 'ok');
+      render();
+    }
+
+    function addAuxPointer(){
+      var raw = ptrNameInput.value.trim();
+      if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(raw)) {
+        showNotice('名稱錯誤','指標名稱請使用英文/底線開頭，且只含英數底線。'); return;
+      }
+      if (findPtrByName(raw)) { showNotice('名稱重複','已有同名指標：' + raw); return; }
+      var rootPtr = null;
+      for (var i=0;i<pointers.length;i++) if(pointers[i].isPrimary) { rootPtr=pointers[i]; break; }
+      if (!rootPtr) { showNotice('缺少 root','請先載入範例或建立 root 指標。'); return; }
+      pushUndo();
+      var p = makePointer(raw, rootPtr.targetId, 45, 200 + pointers.length*70, false);
+      log('TreeNode* ' + raw + ' = root;  // ' + describeTarget(findNodeById(p.targetId)), 'ok');
+      render();
+    }
+
+    function deleteNode(nodeId, fromCmd){
+      var node = findNodeById(nodeId);
+      if (!node) return;
+      var isRoot = false;
+      for (var i=0;i<pointers.length;i++) if(pointers[i].targetId===node.id && pointers[i].isPrimary) isRoot=true;
+      if (isRoot) { showNotice('不可刪除','root 仍指向此節點，請先把 root 改指向其他節點或 nullptr。'); return; }
+      if (!fromCmd) pushUndo();
+      var parent = null; var side = '';
+      for (var j=0;j<nodes.length;j++){
+        if(nodes[j].leftId===node.id){ parent=nodes[j]; side='left'; }
+        if(nodes[j].rightId===node.id){ parent=nodes[j]; side='right'; }
+      }
+      if (parent) {
+        if(side==='left'){ parent.leftId=null; parent.leftDanglingAddr=node.addr; }
+        else { parent.rightId=null; parent.rightDanglingAddr=node.addr; }
+      }
+      for (var k=0;k<pointers.length;k++) if(pointers[k].targetId===node.id){ pointers[k].danglingAddr=node.addr; pointers[k].targetId=null; }
+      freedRegions.push({id:'f'+Date.now()+Math.random(), addr:node.addr, x:node.x, y:node.y});
+      nodes = nodes.filter(function(n){ return n.id!==nodeId; });
+      log('delete ' + (parent ? ('root->' + side) : 'p') + ';  // 釋放 ' + node.addr + (parent ? '（子欄位成為 dangling）' : ''), 'warn');
+      if(!fromCmd) render();
+    }
+
+    function editNodeData(nodeId){
+      var node = findNodeById(nodeId);
+      if (!node) return;
+      showPrompt('修改節點資料','輸入新的整數資料值：', String(node.data), function(v){
+        var val = parseInt(v, 10);
+        if(isNaN(val)){ showNotice('輸入錯誤','請輸入整數。'); return; }
+        pushUndo();
+        node.data = val;
+        log('p->data = ' + val + ';  // ' + node.addr, 'ok');
+        render();
+      });
+    }
+
+    // ---------- Traversal ----------
+    function clearHighlights(){
+      var cards = document.querySelectorAll('.node-card.highlight');
+      for(var i=0;i<cards.length;i++) cards[i].classList.remove('highlight');
+      for(var t=0;t<highlightTimers.length;t++) clearTimeout(highlightTimers[t]);
+      highlightTimers=[];
+    }
+    function flashNode(id, delay){
+      var el = document.querySelector('.node-card[data-id="'+id+'"]');
+      if(!el) return;
+      var timer = setTimeout(function(){ el.classList.add('highlight'); }, delay);
+      highlightTimers.push(timer);
+      var timer2 = setTimeout(function(){ el.classList.remove('highlight'); }, delay+260);
+      highlightTimers.push(timer2);
+    }
+    function rootNode(){
+      for(var i=0;i<pointers.length;i++) if(pointers[i].isPrimary && pointers[i].targetId) return findNodeById(pointers[i].targetId);
+      return null;
+    }
+    function traverse(type){
+      clearHighlights();
+      var result=[]; var r=rootNode();
+      if(!r){ travOut.textContent='尚未設定 root，無法走訪。'; return; }
+      function visit(n){ if(!n) return; result.push(n.data); }
+      function pre(n){ if(!n) return; visit(n); pre(findNodeById(n.leftId)); pre(findNodeById(n.rightId)); }
+      function ino(n){ if(!n) return; ino(findNodeById(n.leftId)); visit(n); ino(findNodeById(n.rightId)); }
+      function post(n){ if(!n) return; post(findNodeById(n.leftId)); post(findNodeById(n.rightId)); visit(n); }
+      if(type==='preorder') pre(r);
+      else if(type==='inorder') ino(r);
+      else if(type==='postorder') post(r);
+      else if(type==='levelorder'){
+        var q=[r];
+        while(q.length){ var n=q.shift(); if(!n) continue; visit(n); var l=findNodeById(n.leftId), rr=findNodeById(n.rightId); if(l)q.push(l); if(rr)q.push(rr); }
+      }
+      travOut.textContent = type + ': ' + result.join(' → ');
+      // re-run traversal to collect ids for animation
+      var ids=[];
+      function collect(n, kind){
+        if(!n) return;
+        if(kind==='pre'){ ids.push(n.id); collect(findNodeById(n.leftId),'pre'); collect(findNodeById(n.rightId),'pre'); }
+        else if(kind==='in'){ collect(findNodeById(n.leftId),'in'); ids.push(n.id); collect(findNodeById(n.rightId),'in'); }
+        else if(kind==='post'){ collect(findNodeById(n.leftId),'post'); collect(findNodeById(n.rightId),'post'); ids.push(n.id); }
+      }
+      if(type==='preorder') collect(r,'pre');
+      else if(type==='inorder') collect(r,'in');
+      else if(type==='postorder') collect(r,'post');
+      else {
+        var q2=[r]; while(q2.length){ var m=q2.shift(); if(!m)continue; ids.push(m.id); var l2=findNodeById(m.leftId), r2=findNodeById(m.rightId); if(l2)q2.push(l2); if(r2)q2.push(r2); }
+      }
+      for(var i=0;i<ids.length;i++) flashNode(ids[i], i*260);
+      log(type + ': ' + result.join(' → '), 'info');
+    }
+    function searchValue(){
+      clearHighlights();
+      var val = parseInt(document.getElementById('search-val').value,10);
+      if(isNaN(val)){ showNotice('輸入錯誤','請輸入整數搜尋值。'); return; }
+      var r=rootNode();
+      if(!r){ travOut.textContent='尚未設定 root，無法搜尋。'; return; }
+      var cur=r; var path=[]; var steps=0;
+      while(cur){
+        path.push(cur.id); steps++;
+        if(cur.data===val){
+          travOut.textContent='找到 '+val+'，比較 '+steps+' 次。路徑：'+path.map(function(id){var n=findNodeById(id);return n?n.data:'?';}).join(' → ');
+          for(var i=0;i<path.length;i++) flashNode(path[i], i*260);
+          log('搜尋 '+val+'：找到。','ok'); return;
+        }
+        cur = val < cur.data ? findNodeById(cur.leftId) : findNodeById(cur.rightId);
+      }
+      travOut.textContent='找不到 '+val+'，比較 '+steps+' 次。';
+      for(var j=0;j<path.length;j++) flashNode(path[j], j*260);
+      log('搜尋 '+val+'：找不到。','warn');
+    }
+
+    // ---------- Command parser ----------
+    function validateIdentifier(name){ return /^[A-Za-z_][A-Za-z0-9_]*$/.test(name); }
+    function resolvePointerExpr(expr){
+      expr = expr.trim();
+      if(expr==='nullptr' || expr==='NULL') return {type:'null'};
+      if(/^new\s+Node\s*\(\s*-?\d+\s*\)$/.test(expr)){
+        var v = parseInt(expr.match(/-?\d+/)[0],10);
+        var n = makeNode(v, 520+Math.random()*220, 120+Math.random()*280);
+        return {type:'node', node:n, created:true};
+      }
+      var m = expr.match(/^([A-Za-z_][A-Za-z0-9_]*)(?:\s*->\s*(left|right))?$/);
+      if(!m) return null;
+      var p = findPtrByName(m[1]);
+      if(!p) return null;
+      var target = p.targetId ? findNodeById(p.targetId) : null;
+      if(m[2]) target = target ? findNodeById(target[m[2]+'Id']) : null;
+      return {type:'node', node:target};
+    }
+    function executeCommand(raw){
+      var cmd = raw.trim();
+      if(!cmd) return;
+      if(cmd.charAt(cmd.length-1)===';') cmd=cmd.slice(0,-1).trim();
+      var m;
+
+      // Node* p = new Node(10) / q / q->left / nullptr
+      m = cmd.match(/^Node\s*\*\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$/);
+      if(m){
+        var name=m[1]; var res=resolvePointerExpr(m[2]);
+        if(!res){ log('無法解析右值：'+m[2], 'err'); return; }
+        var existing=findPtrByName(name);
+        if(existing){
+          pushUndo();
+          if(res.type==='null'){ existing.danglingAddr=null; existing.targetId=null; }
+          else if(res.node){ existing.targetId=res.node.id; existing.danglingAddr=null; }
+          log('TreeNode* '+name+' = '+m[2]+';', 'ok');
+          render(); return;
+        }
+        pushUndo();
+        if(res.type==='null'){
+          makePointer(name, null, 45, 200+pointers.length*70, name==='root');
+          log('TreeNode* '+name+' = nullptr;', 'ok');
+        } else if(res.node){
+          makePointer(name, res.node.id, 45, 200+pointers.length*70, name==='root');
+          log('TreeNode* '+name+' = '+m[2]+';  // '+describeTarget(res.node), 'ok');
+        } else { log('右值不是有效節點。','err'); return; }
+        render(); return;
+      }
+
+      // p = q / p = q->left / p = new Node(5) / p = nullptr
+      m = cmd.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$/);
+      if(m){
+        var p=findPtrByName(m[1]);
+        if(!p){ log('找不到指標：'+m[1],'err'); return; }
+        var r2=resolvePointerExpr(m[2]);
+        if(!r2){ log('無法解析右值：'+m[2],'err'); return; }
+        pushUndo();
+        if(r2.type==='null'){ p.targetId=null; p.danglingAddr=null; }
+        else if(r2.node){ p.targetId=r2.node.id; p.danglingAddr=null; }
+        log(m[1]+' = '+m[2]+';'+(r2.node?'  // '+describeTarget(r2.node):''),'ok');
+        render(); return;
+      }
+
+      // p->left = q / p->right = new Node(7) / nullptr
+      m = cmd.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*->\s*(left|right)\s*=\s*(.+)$/);
+      if(m){
+        var ownerPtr=findPtrByName(m[1]);
+        if(!ownerPtr || !ownerPtr.targetId){ log('指標 '+m[1]+' 未指向有效節點。','err'); return; }
+        var owner=findNodeById(ownerPtr.targetId);
+        if(!owner){ log('找不到節點。','err'); return; }
+        var rr=resolvePointerExpr(m[3]);
+        if(!rr){ log('無法解析右值：'+m[3],'err'); return; }
+        pushUndo();
+        var field=m[2]+'Id'; var danglingField=m[2]+'DanglingAddr';
+        if(rr.type==='null'){ owner[field]=null; owner[danglingField]=null; }
+        else if(rr.node){
+          if(wouldCreateCycle(owner, rr.node)){ log('此連線會形成環，二元樹不允許。','err'); return; }
+          detachFromParents(rr.node, owner, m[2]);
+          owner[field]=rr.node.id; owner[danglingField]=null;
+        }
+        log(m[1]+'->'+m[2]+' = '+m[3]+';','ok');
+        render(); return;
+      }
+
+      // p->data = 99
+      m = cmd.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*->\s*data\s*=\s*(-?\d+)$/);
+      if(m){
+        var dp=findPtrByName(m[1]);
+        if(!dp || !dp.targetId){ log('指標 '+m[1]+' 未指向有效節點。','err'); return; }
+        var dn=findNodeById(dp.targetId); if(!dn){ log('找不到節點。','err'); return; }
+        pushUndo(); dn.data=parseInt(m[2],10); log(m[1]+'->data = '+m[2]+';','ok'); render(); return;
+      }
+
+      // delete p
+      m = cmd.match(/^delete\s+([A-Za-z_][A-Za-z0-9_]*)$/);
+      if(m){
+        // delete p 只移除 p 指向的節點；因 p 本身仍是 dangling 指標，故保留紅色懸空標記
+        var delPtr=findPtrByName(m[1]);
+        if(!delPtr || !delPtr.targetId){ log('指標 '+m[1]+' 沒有可刪除的節點。','err'); return; }
+        pushUndo();
+        deleteNode(delPtr.targetId, true);
+        render(); return;
+      }
+
+      log('不支援的指令：'+cmd,'err');
+    }
+
+    // ---------- Analysis / Render ----------
+    function analyze(){
+      var reachable={};
+      var root=rootNode();
+      function walk(n){ if(!n) return; if(reachable[n.id]) return; reachable[n.id]=true; walk(findNodeById(n.leftId)); walk(findNodeById(n.rightId)); }
+      walk(root);
+      var leaked=[]; for(var i=0;i<nodes.length;i++) if(!reachable[nodes[i].id]) leaked.push(nodes[i]);
+      var dangling=0;
+      for(var j=0;j<nodes.length;j++){
+        if(nodes[j].leftDanglingAddr) dangling++;
+        if(nodes[j].rightDanglingAddr) dangling++;
+      }
+      for(var k=0;k<pointers.length;k++) if(pointers[k].danglingAddr) dangling++;
+      return {leaked:leaked, dangling:dangling, reachable:reachable};
+    }
+
+    function makeCurve(x1,y1,x2,y2,color,dashed){
+      var dx = Math.abs(x2-x1)*0.45;
+      var c1x = x1 + (x2>x1 ? dx : -dx);
+      var c2x = x2 - (x2>x1 ? dx : -dx);
+      var dash = dashed ? ' stroke-dasharray="6 5"' : '';
+      return '<path d="M '+x1+' '+y1+' C '+c1x+' '+y1+', '+c2x+' '+y2+', '+x2+' '+y2+'" fill="none" stroke="'+color+'" stroke-width="2"'+dash+' marker-end="url(#arrowhead-'+color.replace('#','')+')" />';
+    }
+    function drawArrows(){
+      var w=canvas.clientWidth, h=canvas.clientHeight;
+      arrowLayer.setAttribute('viewBox','0 0 '+w+' '+h);
+      var defs='<defs>';
+      var colors=['#38bdf8','#60a5fa','#f59e0b','#c084fc','#f87171'];
+      for(var i=0;i<colors.length;i++){
+        var c=colors[i];
+        defs += '<marker id="arrowhead-'+c.replace('#','')+'" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="'+c+'" /></marker>';
+      }
+      defs+='</defs>';
+      var out=defs;
+
+      // pointer -> node
+      for(var p=0;p<pointers.length;p++){
+        var ptr=pointers[p];
+        var sx=ptr.x+205, sy=ptr.y+34;
+        if(ptr.targetId){
+          var tn=findNodeById(ptr.targetId);
+          if(tn){ out += makeCurve(sx, sy, tn.x+20, tn.y+18, ptr.isPrimary?'#38bdf8':'#c084fc', false); }
+        } else if(ptr.danglingAddr){
+          out += makeCurve(sx, sy, sx+80, sy+45, '#f87171', true);
+        }
+      }
+
+      // node left/right edges
+      for(var n=0;n<nodes.length;n++){
+        var node=nodes[n];
+        var bx=node.x+25, by=node.y+110;
+        if(node.leftId){
+          var ln=findNodeById(node.leftId);
+          if(ln) out += makeCurve(bx, by, ln.x+90, ln.y, '#60a5fa', false);
+        } else if(node.leftDanglingAddr){ out += makeCurve(bx, by, bx-30, by+45, '#f87171', true); }
+        var rx=node.x+175, ry=node.y+110;
+        if(node.rightId){
+          var rn=findNodeById(node.rightId);
+          if(rn) out += makeCurve(rx, ry, rn.x+90, rn.y, '#f59e0b', false);
+        } else if(node.rightDanglingAddr){ out += makeCurve(rx, ry, rx+30, ry+45, '#f87171', true); }
+      }
+
+      // wiring preview
+      if(wiring){
+        out += makeCurve(wiring.startX, wiring.startY, wiring.curX, wiring.curY, '#fbbf24', true);
+      }
+      arrowLayer.innerHTML = out;
+    }
+
+    function render(){
+      stackLayer.innerHTML=''; heapLayer.innerHTML=''; freedLayer.innerHTML='';
+      var analysis=analyze();
+      var maxPtrY=0;
+
+      // pointers
+      for(var p=0;p<pointers.length;p++){
+        var ptr=pointers[p];
+        var target=ptr.targetId ? findNodeById(ptr.targetId) : null;
+        var dangling=!target && ptr.danglingAddr;
+        var div=document.createElement('div');
+        div.className='ptr-card' + (dangling?' dangling-ptr':'');
+        div.setAttribute('data-ptr-id', ptr.id);
+        div.style.top = ptr.y + 'px';
+        var targetText = target ? target.addr : (dangling ? ptr.danglingAddr : 'nullptr');
+        div.innerHTML =
+          '<div class="ptr-header"><span class="ptr-name-label">'+esc(ptr.name)+(ptr.isPrimary?' (root)':'')+'</span><span class="ptr-close" data-close-ptr="'+ptr.id+'">×</span></div>'+
+          '<div class="ptr-body"><span>value</span><span class="'+(dangling?'val-dangling':(target?'val-addr':'val-null'))+'">'+esc(targetText)+'</span>'+
+          '<span class="port port-ptr" data-wire-ptr="'+ptr.id+'" title="拖曳以改變 '+esc(ptr.name)+' 的指向"></span></div>';
+        stackLayer.appendChild(div);
+        if(ptr.y>maxPtrY) maxPtrY=ptr.y;
+      }
+
+      // nodes
+      for(var i=0;i<nodes.length;i++){
+        var n=nodes[i];
+        var leaked=analysis.reachable[n.id] ? false : true;
+        var card=document.createElement('div');
+        card.className='node-card'+(leaked?' leaked':'');
+        card.setAttribute('data-id', n.id);
+        card.style.left=n.x+'px'; card.style.top=n.y+'px';
+        var lText=n.leftId ? (findNodeById(n.leftId)||{}).addr : (n.leftDanglingAddr||'nullptr');
+        var rText=n.rightId ? (findNodeById(n.rightId)||{}).addr : (n.rightDanglingAddr||'nullptr');
+        var lCls=n.leftId?'val-addr':(n.leftDanglingAddr?'val-dangling':'val-null');
+        var rCls=n.rightId?'val-addr':(n.rightDanglingAddr?'val-dangling':'val-null');
+        card.innerHTML =
+          '<div class="node-header" data-drag="'+n.id+'"><span>TreeNode @ '+esc(n.addr)+'</span><span class="node-delete-btn" data-delete="'+n.id+'">×</span></div>'+
+          '<div class="node-row"><span class="field-label">data</span><span class="data-val" data-edit="'+n.id+'">'+esc(n.data)+'</span></div>'+
+          '<div class="node-row"><span class="field-label">left</span><span class="'+lCls+'">'+esc(lText)+'</span><span class="port port-left" data-wire="left" data-id="'+n.id+'"></span></div>'+
+          '<div class="node-row"><span class="field-label">right</span><span class="'+rCls+'">'+esc(rText)+'</span><span class="port port-right" data-wire="right" data-id="'+n.id+'"></span></div>'+
+          (leaked?'<div class="leak-badge">⚠ Unreachable / 可能造成記憶體洩漏</div>':'');
+        heapLayer.appendChild(card);
+      }
+
+      // freed ghosts
+      for(var f=0;f<freedRegions.length;f++){
+        var g=freedRegions[f];
+        var ghost=document.createElement('div');
+        ghost.className='freed-ghost';
+        ghost.style.left=g.x+'px'; ghost.style.top=g.y+'px';
+        ghost.innerHTML='<strong>deleted</strong>'+esc(g.addr);
+        freedLayer.appendChild(ghost);
+      }
+
+      drawArrows();
+      updateStatus(analysis);
+      updateHistoryButtons();
+    }
+
+    function updateStatus(analysis){
+      var pointerCount=pointers.length, nodeCount=nodes.length;
+      var root=rootNode();
+      var rootText=root ? (root.addr+' / data='+root.data) : 'nullptr';
+      var leakText=analysis.leaked.length ? analysis.leaked.length+' 個未連通節點' : '無';
+      var danglingText=analysis.dangling ? analysis.dangling+' 個 dangling 參考' : '無';
+      statusBar.innerHTML =
+        '<strong>root:</strong> '+esc(rootText)+' &nbsp;|&nbsp; <strong>指標:</strong> '+pointerCount+' &nbsp;|&nbsp; <strong>節點:</strong> '+nodeCount+
+        '<br><strong>未連通:</strong> '+leakText+' &nbsp;|&nbsp; <strong>懸空參考:</strong> '+danglingText;
+      engineBadge.textContent = analysis.leaked.length || analysis.dangling ? 'WARNING' : 'READY';
+      engineBadge.className = 'engine-badge' + (analysis.leaked.length || analysis.dangling ? '' : ' ready');
+    }
+
+    function autoArrange(save){
+      if(!nodes.length) return;
+      if(save) pushUndo();
+      var root=rootNode();
+      var visited={}; var order=[];
+      function dfs(n,depth){
+        if(!n || visited[n.id]) return;
+        visited[n.id]=true; order.push({node:n,depth:depth});
+        dfs(findNodeById(n.leftId),depth+1);
+        dfs(findNodeById(n.rightId),depth+1);
+      }
+      dfs(root,0);
+      for(var i=0;i<nodes.length;i++) if(!visited[nodes[i].id]) dfs(nodes[i],0);
+      var levelCount={};
+      for(var o=0;o<order.length;o++) levelCount[order[o].depth]=(levelCount[order[o].depth]||0)+1;
+      var maxDepth=0; for(var d in levelCount) if(parseInt(d)>maxDepth) maxDepth=parseInt(d);
+      var maxPer=1; for(var k in levelCount) maxPer=Math.max(maxPer, levelCount[k]);
+      var canvasW=canvas.clientWidth || 1200;
+      var startX=Math.max(300, canvasW-(maxPer*230));
+      for(var q=0;q<order.length;q++){
+        var item=order[q]; var siblings=levelCount[item.depth];
+        var idx=0;
+        for(var z=0;z<=q;z++) if(order[z].depth===item.depth) idx++;
+        var totalW=(siblings-1)*230;
+        item.node.x = Math.max(280, startX + (canvasW-startX-totalW)/2 + (idx-1)*230);
+        item.node.y = 70 + item.depth*150;
+      }
+      for(var p=0;p<pointers.length;p++) pointers[p].y = 100 + p*85;
+      for(var f=0;f<freedRegions.length;f++) freedRegions[f].y = Math.max(200, 200+f*110);
+      render();
+    }
+
+    // ---------- Events ----------
+    function localPoint(e){
+      var rect=canvas.getBoundingClientRect();
+      return {x:(e.clientX-rect.left+canvas.scrollLeft), y:(e.clientY-rect.top+canvas.scrollTop)};
+    }
+    function beginDragNode(e, id){
+      var node=findNodeById(id); if(!node) return;
+      var pt=localPoint(e);
+      draggingNode={id:id, startX:pt.x, startY:pt.y, origX:node.x, origY:node.y};
+      var card=document.querySelector('.node-card[data-id="'+id+'"]');
+      if(card) card.classList.add('dragging');
+      e.preventDefault(); e.stopPropagation();
+    }
+    function beginWire(e, type, id){
+      var node=findNodeById(id); if(!node) return;
+      var pt=localPoint(e);
+      var start = type==='left' ? {x:node.x+25,y:node.y+110} : {x:node.x+175,y:node.y+110};
+      wiring={type:type, id:id, startX:start.x, startY:start.y, curX:pt.x, curY:pt.y};
+      drawArrows();
+      e.preventDefault(); e.stopPropagation();
+    }
+    function beginPtrWire(e, ptrId){
+      var ptr=findPtrById(ptrId); if(!ptr) return;
+      var canvasRect=canvas.getBoundingClientRect();
+      var portRect=e.target.getBoundingClientRect();
+      var startX=portRect.left+portRect.width/2-canvasRect.left+canvas.scrollLeft;
+      var startY=portRect.top+portRect.height/2-canvasRect.top+canvas.scrollTop;
+      var pt=localPoint(e);
+      wiring={type:'pointer', id:ptrId, startX:startX, startY:startY, curX:pt.x, curY:pt.y};
+      drawArrows();
+      e.preventDefault(); e.stopPropagation();
+    }
+    function applyWire(source, targetNode){
+      if(source.type==='pointer'){
+        var ptr=findPtrById(source.id); if(!ptr) return;
+        if(!targetNode && !ptr.targetId && !ptr.danglingAddr) return;
+        if(targetNode && ptr.targetId===targetNode.id && !ptr.danglingAddr) return;
+        pushUndo();
+        ptr.targetId = targetNode ? targetNode.id : null;
+        ptr.danglingAddr = null;
+        log('TreeNode* '+ptr.name+' = '+describeTarget(targetNode)+';', 'ok');
+        render(); return;
+      }
+      var node=findNodeById(source.id); if(!node || !targetNode) return;
+      // prevent self-loop and cycles
+      if(wouldCreateCycle(node, targetNode)){ showNotice('Invalid','此連線會形成環，二元樹不允許。'); return; }
+      pushUndo();
+      var field=source.type+'Id'; var dang=source.type+'DanglingAddr';
+      // remove target from any previous parent
+      detachFromParents(targetNode, node, source.type);
+      node[field]=targetNode.id; node[dang]=null;
+      log('root->'+source.type+' = ('+targetNode.addr+');  // data='+targetNode.data,'ok');
+      render();
+    }
+
+    document.addEventListener('mousedown', function(e){
+      if(modalBackdrop.classList.contains('active')) return;
+      var drag=e.target.getAttribute('data-drag');
+      var wire=e.target.getAttribute('data-wire');
+      var wirePtr=e.target.getAttribute('data-wire-ptr');
+      var del=e.target.getAttribute('data-delete');
+      var edit=e.target.getAttribute('data-edit');
+      var close=e.target.getAttribute('data-close-ptr');
+
+      if(drag) { beginDrag(e, parseInt(drag,10)); return; }
+      if(wirePtr) { beginPtrWire(e, parseInt(wirePtr,10)); return; }
+      if(wire) { beginWire(e, wire, parseInt(e.target.getAttribute('data-id'),10)); return; }
+      if(del) { deleteNode(parseInt(del,10), false); return; }
+      if(edit) { editNodeData(parseInt(edit,10)); return; }
+      if(close) {
+        var pid=parseInt(close,10);
+        var p=findPtrById(pid);
+        if(p && p.isPrimary){ showNotice('不可刪除','root 指標不可刪除。'); return; }
+        pushUndo(); pointers=pointers.filter(function(x){return x.id!==pid;}); log('刪除輔助指標。','warn'); render(); return;
+      }
+    });
+    function beginDrag(e, id){
+      var node=findNodeById(id); if(!node) return;
+      var pt=localPoint(e);
+      draggingNode={id:id, startX:pt.x, startY:pt.y, origX:node.x, origY:node.y};
+      var card=document.querySelector('.node-card[data-id="'+id+'"]');
+      if(card) card.classList.add('dragging');
+      e.preventDefault(); e.stopPropagation();
+    }
+    document.addEventListener('mousemove', function(e){
+      if(!draggingNode && !wiring) return;
+      var pt=localPoint(e);
+      if(draggingNode){
+        var node=findNodeById(draggingNode.id);
+        if(node){
+          var dx=pt.x-draggingNode.startX, dy=pt.y-draggingNode.startY;
+          if(!draggingNode.saved && (Math.abs(dx)>2 || Math.abs(dy)>2)){
+            pushUndo();
+            draggingNode.saved=true;
+          }
+          node.x=Math.max(0, draggingNode.origX + dx);
+          node.y=Math.max(0, draggingNode.origY + dy);
+          var card=document.querySelector('.node-card[data-id="'+node.id+'"]');
+          if(card){ card.style.left=node.x+'px'; card.style.top=node.y+'px'; }
+          drawArrows();
+        }
+      } else if(wiring){
+        wiring.curX=pt.x; wiring.curY=pt.y; drawArrows();
+      }
+    });
+    document.addEventListener('mouseup', function(e){
+      if(draggingNode){
+        var card=document.querySelector('.node-card[data-id="'+draggingNode.id+'"]');
+        if(card) card.classList.remove('dragging');
+        draggingNode=null; render();
+      }
+      if(wiring){
+        var targetEl=document.elementFromPoint(e.clientX,e.clientY);
+        var cardEl=targetEl ? targetEl.closest('.node-card') : null;
+        var targetId=cardEl ? parseInt(cardEl.getAttribute('data-id'),10) : null;
+        var targetNode=targetId ? findNodeById(targetId) : null;
+        var src=wiring; wiring=null;
+        if(targetNode) applyWire(src, targetNode);
+        else if(src.type==='pointer') applyWire(src, null);
+        else { drawArrows(); showNotice('未連接到節點','請把連線拖到目標 TreeNode 卡片上。'); }
+      }
+    });
+
+    // Keyboard Undo/Redo (avoid active inputs like linked-list demo)
+    document.addEventListener('keydown', function(e){
+      if(modalBackdrop.classList.contains('active')) return;
+      var isMod=(e.ctrlKey||e.metaKey)&&!e.altKey;
+      if(!isMod) return;
+      var key=(e.key||'').toLowerCase();
+      var isZ=(e.code==='KeyZ'||key==='z'), isY=(e.code==='KeyY'||key==='y');
+      if(!isZ&&!isY) return;
+      var active=document.activeElement;
+      if(active && (active.tagName==='INPUT'||active.tagName==='TEXTAREA') && active.value && active.value.trim()) return;
+      e.preventDefault(); e.stopPropagation();
+      if(isZ){ e.shiftKey?doRedo():doUndo(); } else doRedo();
+    }, true);
+
+    // Buttons
+    document.getElementById('btn-new-node').addEventListener('click', createNode);
+    document.getElementById('btn-add-ptr').addEventListener('click', addAuxPointer);
+    btnUndo.addEventListener('click', doUndo);
+    btnRedo.addEventListener('click', doRedo);
+    document.getElementById('btn-arrange').addEventListener('click', function(){ autoArrange(true); });
+    document.getElementById('btn-reset').addEventListener('click', resetAll);
+    document.getElementById('btn-clear-log').addEventListener('click', clearLog);
+    document.getElementById('btn-load-preset').addEventListener('click', function(){ loadPreset(presetSelect.value); });
+    presetSelect.addEventListener('change', function(){ loadPreset(presetSelect.value); });
+    document.getElementById('btn-run-cmd').addEventListener('click', function(){ executeCommand(cppCmdInput.value); cppCmdInput.value=''; cppCmdInput.focus(); });
+    cppCmdInput.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); executeCommand(cppCmdInput.value); cppCmdInput.value=''; } });
+    document.getElementById('btn-preorder').addEventListener('click', function(){ traverse('preorder'); });
+    document.getElementById('btn-inorder').addEventListener('click', function(){ traverse('inorder'); });
+    document.getElementById('btn-postorder').addEventListener('click', function(){ traverse('postorder'); });
+    document.getElementById('btn-levelorder').addEventListener('click', function(){ traverse('levelorder'); });
+    document.getElementById('btn-search').addEventListener('click', searchValue);
+    document.getElementById('btn-clear-highlight').addEventListener('click', clearHighlights);
+    document.getElementById('search-val').addEventListener('keydown', function(e){ if(e.key==='Enter') searchValue(); });
+    nodeValInput.addEventListener('keydown', function(e){ if(e.key==='Enter') createNode(); });
+    ptrNameInput.addEventListener('keydown', function(e){ if(e.key==='Enter') addAuxPointer(); });
+
+    var chips=document.querySelectorAll('.hint-chip');
+    for(var c=0;c<chips.length;c++){
+      chips[c].addEventListener('click', function(){
+        cppCmdInput.value=this.getAttribute('data-cmd');
+        cppCmdInput.focus();
+      });
+    }
+    window.addEventListener('resize', function(){ drawArrows(); });
+
+    // Init
+    loadPreset('bst');
+    log('Binary Tree 模擬器就緒。可用左/右 port 拖曳連接節點。','ok', true);
+    render();
+  })();
+  </script>
+</body>
+</html>
