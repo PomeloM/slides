@@ -1,0 +1,671 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1 認識軟式飛鏢與場地安全｜基礎軟式飛鏢</title>
+<link rel="stylesheet" href="../../assets/slide-theme.css">
+</head>
+<body class="theme-darts">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge" id="courseBadge">基礎軟式飛鏢</span>
+    <span class="brand-title">Unit 1 認識軟式飛鏢與場地安全（2 小時）</span>
+  </div>
+  <div class="controls-top">
+    <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂計時器 (T)"><span>⏱️</span> 計時器</button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽 (O)"><span>📑</span> 總覽</button>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕 (F)"><span>⛶</span> 全螢幕</button>
+  </div>
+</header>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="timer-widget" id="timerWidget">
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 練習計時器</div>
+  <div class="timer-display" id="timerDisplay">05:00</div>
+  <div class="timer-btns">
+    <button onclick="setTimer(300)">5分</button>
+    <button onclick="setTimer(600)">10分</button>
+    <button onclick="startStopTimer()" id="timerToggleBtn">開始</button>
+    <button onclick="resetTimer()">重設</button>
+  </div>
+</div>
+
+<main class="stage">
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- Slide 1: 封面 -->
+    <section class="slide slide-cover active" data-index="0">
+      <div>
+        <div class="cover-pill">國立新竹科學園區實驗高級中等學校｜體育課程講義</div>
+        <h1 class="cover-main-title">Unit 1 認識軟式飛鏢與場地安全</h1>
+        <div class="cover-sub-title">基礎軟式飛鏢 10 小時課程｜第一單元（2 小時）</div>
+        <div class="cover-meta">
+          <span>🎯 主題：認識運動、器材、場地與安全</span>
+          <span>｜</span>
+          <span>📅 建議：2 節課（每節 50 分鐘）</span>
+        </div>
+        <div><button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button></div>
+      </div>
+    </section>
+
+    <!-- Slide 2: 10小時課程地圖 -->
+    <section class="slide" data-index="1">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">課程規劃｜10 小時 / 5 單元</span>
+            <h2 class="slide-title">基礎軟式飛鏢完整課程地圖（10 小時）</h2>
+          </div>
+        </div>
+
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th style="width:12%;">單元</th>
+              <th style="width:28%;">主題</th>
+              <th style="width:10%;">時數</th>
+              <th>核心內容與能力目標</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Unit 1</strong></td>
+              <td>認識軟式飛鏢與場地安全</td>
+              <td>2 hr</td>
+              <td>飛鏢起源與特色、鏢靶/飛鏢構造、軟硬鏢差異、場地規格、安全與禮儀。</td>
+            </tr>
+            <tr>
+              <td><strong>Unit 2</strong></td>
+              <td>站姿與握鏢</td>
+              <td>2 hr</td>
+              <td>站姿重心、腳位與身體對線；三指/四指握法；常見錯誤修正與定點練習。</td>
+            </tr>
+            <tr>
+              <td><strong>Unit 3</strong></td>
+              <td>出鏢動作與控鏢</td>
+              <td>2 hr</td>
+              <td>Setup / Pull back / Release / Follow through 四步驟、力度控制、節奏與自我觀察。</td>
+            </tr>
+            <tr>
+              <td><strong>Unit 4</strong></td>
+              <td>計分方式與基礎賽制</td>
+              <td>2 hr</td>
+              <td>靶面計分、Count-Up 計分練習、01（301/501）規則、Bust 爆鏢判定與比賽禮儀。</td>
+            </tr>
+            <tr>
+              <td><strong>Unit 5</strong></td>
+              <td>練習方法、心態與驗收</td>
+              <td>2 hr</td>
+              <td>專注與想像練習、CRICKET/COUNT-UP/紅心訓練法、期末驗收與自我回饋。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout-box">
+          💡 <strong>教學安排建議：</strong>每單元 2 小時可拆為 2 堂 50 分鐘課（共 10 堂）。前 5 分鐘暖身/複習，中段示範與練習，最後 5–10 分鐘統整與紀錄。
+        </div>
+      </div>
+      <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
+    </section>
+
+    <!-- Slide 3: 學習目標 -->
+    <section class="slide" data-index="2">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">01｜本單元目標</span>
+            <h2 class="slide-title">Unit 1 學習目標（2 小時）</h2>
+          </div>
+        </div>
+        <div class="goal-grid">
+          <div class="goal-card">
+            <span class="goal-num">認知</span>
+            <h3>認識飛鏢運動</h3>
+            <p>能說明飛鏢運動的特色、起源，並認識代表性選手與賽事發展。</p>
+          </div>
+          <div class="goal-card">
+            <span class="goal-num">技能</span>
+            <h3>辨識器材與場地</h3>
+            <p>能正確辨識鏢靶分區、飛鏢四部位，並說出軟式飛鏢場地標準規格。</p>
+          </div>
+          <div class="goal-card">
+            <span class="goal-num">態度</span>
+            <h3>建立安全與禮儀</h3>
+            <p>能遵守投擲安全規範與比賽禮儀，養成尊重他人與安全第一的習慣。</p>
+          </div>
+        </div>
+        <div class="callout-box">📌 <strong>本單元對應 PDF：</strong>認識階段（飛鏢介紹簡介與基本規則、飛鏢與鏢靶構造、基本禮儀與注意事項）。</div>
+      </div>
+      <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
+    </section>
+
+    <!-- Slide 4: 飛鏢運動特色 (layout04) -->
+    <section class="slide" data-index="3">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">02｜飛鏢介紹</span>
+            <h2 class="slide-title">飛鏢運動特色：精準、專注、可親近</h2>
+          </div>
+        </div>
+        <div class="media-layout">
+          <div class="screenshot-frame">
+            <!-- 建議放圖：軟式飛鏢機台/電子鏢靶實拍照片（教室或社團場地） -->
+            <!-- 建議放圖：學生在投擲線後練習的全景照片（可看見鏢靶與站位） -->
+            <img class="screenshot-img" src="images/unit1-darts-intro.jpg" alt="軟式飛鏢機台與練習情境"
+                 onload="this.parentElement.classList.add('has-image')"
+                 onerror="this.parentElement.classList.remove('has-image')">
+            <div class="placeholder-guide">
+              <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+              <strong>建議放置圖片</strong>
+              <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+                1. 軟式飛鏢電子靶/機台實拍照<br>
+                2. 學生站在投擲線後練習的情境照<br>
+                檔名建議：<code>images/unit1-darts-intro.jpg</code>
+              </p>
+            </div>
+          </div>
+          <div class="checklist-panel">
+            <h3 style="font-size:1.05rem; color:var(--primary);">🎯 飛鏢運動的特色</h3>
+            <div class="check-item"><strong>精準與技巧兼具：</strong>不是比力氣，而是比穩定度、準度與專注力。</div>
+            <div class="check-item"><strong>起源於英國：</strong>發展成熟，全球有職業賽事與休閒人口。</div>
+            <div class="check-item"><strong>手眼協調訓練：</strong>培養手眼協調、注意力、節奏感與心理穩定。</div>
+            <div class="check-item"><strong>入門友善：</strong>場地需求小、規則可簡可繁，適合課堂分組練習。</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
+    </section>
+
+    <!-- Slide 5: 歷史 (layout04) -->
+    <section class="slide" data-index="4">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">02｜飛鏢由來</span>
+            <h2 class="slide-title">飛鏢的歷史：從士兵遊戲到現代競技</h2>
+          </div>
+        </div>
+        <div class="media-layout">
+          <div class="screenshot-frame">
+            <!-- 建議放圖：樹幹年輪橫切面照片（用來說明鏢靶分區靈感來源） -->
+            <!-- 建議放圖：早期飛鏢/酒吧飛鏢歷史圖片（可用公有領域圖片） -->
+            <img class="screenshot-img" src="images/unit1-history-tree-rings.jpg" alt="樹幹年輪與飛鏢靶面由來"
+                 onload="this.parentElement.classList.add('has-image')"
+                 onerror="this.parentElement.classList.remove('has-image')">
+            <div class="placeholder-guide">
+              <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+              <strong>建議放置圖片</strong>
+              <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+                1. 樹幹年輪橫切面照片（對應靶面分區靈感）<br>
+                2. 早期英國飛鏢歷史圖（公有領域/授權圖片）<br>
+                檔名建議：<code>images/unit1-history-tree-rings.jpg</code>
+              </p>
+            </div>
+          </div>
+          <div class="checklist-panel">
+            <h3 style="font-size:1.05rem; color:var(--primary);">📜 發展重點</h3>
+            <div class="check-item"><strong>時間：</strong>可追溯至 14 世紀英格蘭。</div>
+            <div class="check-item"><strong>起源：</strong>士兵將箭矢投向木桶底或樹幹切面，作為休閒與準度練習。</div>
+            <div class="check-item"><strong>靶面靈感：</strong>樹幹年輪與自然分割，被認為啟發了鏢靶分區設計。</div>
+            <div class="check-item"><strong>演變：</strong>從軍事/酒館遊戲，發展為今日有規則的國際競技運動。</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
+    </section>
+
+    <!-- Slide 6: 知名選手 (layout04) -->
+    <section class="slide" data-index="5">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">02｜選手與典範</span>
+            <h2 class="slide-title">認識世界級飛鏢選手</h2>
+          </div>
+        </div>
+        <div class="media-layout">
+          <div class="screenshot-frame">
+            <!-- 建議放圖：Phil Taylor 比賽照片或海報（注意版權，建議用可授權圖片/官網宣傳素材連結截圖替代） -->
+            <!-- 建議放圖：Luke Littler 比賽照片（PDC 相關授權素材） -->
+            <!-- 替代方案：放「選手資料卡」自己製作的圖卡（姓名/國籍/成就）避免版權問題 -->
+            <img class="screenshot-img" src="images/unit1-players.jpg" alt="飛鏢選手 Phil Taylor 與 Luke Littler"
+                 onload="this.parentElement.classList.add('has-image')"
+                 onerror="this.parentElement.classList.remove('has-image')">
+            <div class="placeholder-guide">
+              <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+              <strong>建議放置圖片</strong>
+              <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+                1. Phil Taylor / Luke Littler 資料卡（自製）<br>
+                2. 或可授權的比賽照片（確認版權）<br>
+                檔名建議：<code>images/unit1-players.jpg</code>
+              </p>
+            </div>
+          </div>
+          <div class="checklist-panel">
+            <h3 style="font-size:1.05rem; color:var(--primary);">🌟 代表選手（PDF 內容）</h3>
+            <div class="check-item"><strong>Phil Taylor（The Power / 英國）：</strong>被廣泛認為是史上最偉大的飛鏢選手之一，16 次世界冠軍，職業賽事成就極高。</div>
+            <div class="check-item"><strong>Luke Littler（The Nuke / 英國）：</strong>2007 年出生，新世代飛鏢選手，青年即登上世界舞台，展現飛鏢運動的年輕化趨勢。</div>
+            <div class="check-item"><strong>觀察重點：</strong>頂尖選手的共同點不是蠻力，而是<strong>穩定節奏、固定動作、心理素質</strong>。</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
+    </section>
+    <!-- Slide 7: 鏢靶構造 (layout04) -->
+    <section class="slide" data-index="6">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">03｜鏢靶構造</span>
+            <h2 class="slide-title">鏢靶分區與名稱（一定要會看）</h2>
+          </div>
+        </div>
+        <div class="media-layout">
+          <div class="screenshot-frame">
+            <!-- 建議放圖：標準鏢靶分區示意圖（標註 Single/Double/Triple/Bull/Outer Bull/20區） -->
+            <!-- 建議放圖：可自行繪製的鏢靶標註圖 PNG（清楚標出雙倍環、三倍環、紅心） -->
+            <img class="screenshot-img" src="images/unit1-board-zones.png" alt="鏢靶分區示意圖"
+                 onload="this.parentElement.classList.add('has-image')"
+                 onerror="this.parentElement.classList.remove('has-image')">
+            <div class="placeholder-guide">
+              <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+              <strong>建議放置圖片</strong>
+              <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+                1. 標準鏢靶分區示意圖（標註 Double/Triple/Bull）<br>
+                2. 20 分區在上方、顏色紅綠黑白分區清楚的圖<br>
+                檔名建議：<code>images/unit1-board-zones.png</code>
+              </p>
+            </div>
+          </div>
+          <div class="checklist-panel">
+            <h3 style="font-size:1.05rem; color:var(--primary);">🎯 鏢靶各區說明</h3>
+            <div class="check-item"><strong>單倍區（Single）：</strong>射中該數字區域，得分 = 該數字（1～20）。</div>
+            <div class="check-item"><strong>雙倍區（Double）：</strong>最外圈細環，得分 = 該數字 × 2。</div>
+            <div class="check-item"><strong>三倍區（Triple）：</strong>內側細環，得分 = 該數字 × 3（高分關鍵）。</div>
+            <div class="check-item"><strong>紅心 Bull：</strong>靶心中心。內紅心（Bullseye）50 分，外紅心（Outer Bull）25 分（依機台/規則設定）。</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
+    </section>
+
+    <!-- Slide 8: 計分範例 -->
+    <section class="slide" data-index="7">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">03｜計分怎麼算</span>
+            <h2 class="slide-title">鏢靶計分範例（課堂口頭練習）</h2>
+          </div>
+        </div>
+        <div class="code-split">
+          <div>
+            <table class="lab-table">
+              <thead><tr><th>射中位置</th><th>計算方式</th><th>得分</th></tr></thead>
+              <tbody>
+                <tr><td>20 的單倍區</td><td>20 × 1</td><td><strong>20</strong></td></tr>
+                <tr><td>20 的雙倍區（Double 20）</td><td>20 × 2</td><td><strong>40</strong></td></tr>
+                <tr><td>20 的三倍區（Triple 20）</td><td>20 × 3</td><td><strong>60</strong>（單鏢最高）</td></tr>
+                <tr><td>外紅心 Outer Bull</td><td>固定分數</td><td><strong>25</strong></td></tr>
+                <tr><td>內紅心 Bullseye</td><td>固定分數</td><td><strong>50</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="side-explain">
+            <div class="note-card">
+              <strong>🧮 課堂搶答</strong>
+              <ul style="margin-left:18px; margin-top:6px; line-height:1.8;">
+                <li>Triple 19 = ？（57）</li>
+                <li>Double 16 = ？（32）</li>
+                <li>Single 5 + Triple 20 + Bullseye = ？（115）</li>
+              </ul>
+            </div>
+            <div class="console-box">
+              <span class="console-label">重點</span>
+              先看「哪一個數字區」，再看「單/雙/三倍」。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
+    </section>
+
+    <!-- Slide 9: 軟鏢 vs 硬鏢 (layout04) -->
+    <section class="slide" data-index="8">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">04｜軟鏢與硬鏢</span>
+            <h2 class="slide-title">硬式飛鏢 vs. 軟式飛鏢</h2>
+          </div>
+        </div>
+        <div class="media-layout">
+          <div class="screenshot-frame">
+            <!-- 建議放圖：硬式鋼鏢與軟式塑膠鏢頭特寫對比照 -->
+            <!-- 建議放圖：硬靶（麻質）與軟靶（電子塑膠孔）並排照片 -->
+            <img class="screenshot-img" src="images/unit1-soft-vs-hard.jpg" alt="軟式飛鏢與硬式飛鏢比較"
+                 onload="this.parentElement.classList.add('has-image')"
+                 onerror="this.parentElement.classList.remove('has-image')">
+            <div class="placeholder-guide">
+              <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+              <strong>建議放置圖片</strong>
+              <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+                1. 鋼鏢頭 vs 塑膠鏢頭近拍對比<br>
+                2. 麻質硬靶 vs 電子軟靶並排照<br>
+                檔名建議：<code>images/unit1-soft-vs-hard.jpg</code>
+              </p>
+            </div>
+          </div>
+          <div>
+            <table class="lab-table">
+              <thead><tr><th>項目</th><th>硬式飛鏢</th><th>軟式飛鏢</th></tr></thead>
+              <tbody>
+                <tr><td>鏢頭</td><td>金屬（鋼）</td><td>塑膠（較安全）</td></tr>
+                <tr><td>鏢靶</td><td>麻質硬靶</td><td>電子軟靶（塑膠洞孔）</td></tr>
+                <tr><td>計分</td><td>手動計分</td><td>電子自動計分</td></tr>
+                <tr><td>流行地區</td><td>歐洲常見</td><td>亞洲常見（台灣普及）</td></tr>
+                <tr><td>課堂適合度</td><td>需較高場地控管</td><td>較適合校園入門教學</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
+    </section>
+
+    <!-- Slide 10: 鏢靶種類 (layout04) -->
+    <section class="slide" data-index="9">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">04｜鏢靶種類</span>
+            <h2 class="slide-title">硬靶與電子軟靶的材質與特性</h2>
+          </div>
+        </div>
+        <div class="media-layout">
+          <div class="screenshot-frame">
+            <!-- 建議放圖：麻質硬靶近拍（可看見纖維/劍麻材質） -->
+            <!-- 建議放圖：電子軟靶面板近拍（可看見蜂巢洞孔） -->
+            <img class="screenshot-img" src="images/unit1-board-types.jpg" alt="硬靶與電子軟靶材質"
+                 onload="this.parentElement.classList.add('has-image')"
+                 onerror="this.parentElement.classList.remove('has-image')">
+            <div class="placeholder-guide">
+              <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+              <strong>建議放置圖片</strong>
+              <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+                1. 劍麻硬靶纖維紋理近拍<br>
+                2. 電子軟靶洞孔面板近拍<br>
+                檔名建議：<code>images/unit1-board-types.jpg</code>
+              </p>
+            </div>
+          </div>
+          <div class="checklist-panel">
+            <h3 style="font-size:1.05rem; color:var(--primary);">🔎 材質與規格</h3>
+            <div class="check-item"><strong>硬靶：</strong>常見為麻質（劍麻纖維）壓製，職業賽事常用；靶面直徑約 13.5 吋（34.29 cm）。</div>
+            <div class="check-item"><strong>軟靶：</strong>塑膠/電子靶面有細孔，供塑膠鏢頭嵌入；靶面直徑約 15.5 吋（39.37 cm）。</div>
+            <div class="check-item"><strong>軟靶優點：</strong>電子計分、適合入門與商用機台（如 Dartslive / Phoenix 等）。</div>
+            <div class="check-item"><strong>課堂使用：</strong>本課程以<strong>軟式飛鏢</strong>為主。</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
+    </section>
+
+    <!-- Slide 11: 飛鏢構造 (layout04) -->
+    <section class="slide" data-index="10">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">05｜飛鏢構造</span>
+            <h2 class="slide-title">飛鏢四部位：Tip / Barrel / Shaft / Flight</h2>
+          </div>
+        </div>
+        <div class="media-layout">
+          <div class="screenshot-frame">
+            <!-- 建議放圖：飛鏢分解圖（標註 Tip、Barrel、Shaft、Flight 四部位） -->
+            <!-- 建議放圖：實體軟式飛鏢拆解照片（平放於桌面，旁邊標註名稱） -->
+            <img class="screenshot-img" src="images/unit1-dart-parts.png" alt="飛鏢四部位分解圖"
+                 onload="this.parentElement.classList.add('has-image')"
+                 onerror="this.parentElement.classList.remove('has-image')">
+            <div class="placeholder-guide">
+              <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+              <strong>建議放置圖片</strong>
+              <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+                1. 飛鏢四部位分解標註圖（Tip/Barrel/Shaft/Flight）<br>
+                2. 實體飛鏢拆解照片（清楚可見各部件）<br>
+                檔名建議：<code>images/unit1-dart-parts.png</code>
+              </p>
+            </div>
+          </div>
+          <div class="checklist-panel">
+            <h3 style="font-size:1.05rem; color:var(--primary);">🔧 四部位功能</h3>
+            <div class="check-item"><strong>鏢頭 Tip：</strong>射入鏢靶的前端；軟鏢為塑膠材質。</div>
+            <div class="check-item"><strong>鏢身 Barrel：</strong>握持重心位置，影響手感與穩定；選購以好握為主。</div>
+            <div class="check-item"><strong>鏢桿 Shaft：</strong>連接鏢身與鏢翼，影響長度與平衡；新手建議中等長度。</div>
+            <div class="check-item"><strong>鏢翼 Flight：</strong>穩定飛行軌跡；新手建議較大鏢翼（較穩）。</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
+    </section>
+
+    <!-- Slide 12: 場地規格 (layout04) -->
+    <section class="slide" data-index="11">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">06｜場地規格</span>
+            <h2 class="slide-title">標準場地規格：高度、距離、投擲線</h2>
+          </div>
+        </div>
+        <div class="media-layout">
+          <div class="screenshot-frame">
+            <!-- 建議放圖：場地規格側視圖（標註 173cm 靶心高度、237cm/244cm 投擲距離、投擲線） -->
+            <!-- 建議放圖：實際場地丈量照片（捲尺量靶心高度或地面投擲線） -->
+            <img class="screenshot-img" src="images/unit1-venue-spec.png" alt="飛鏢場地規格示意圖"
+                 onload="this.parentElement.classList.add('has-image')"
+                 onerror="this.parentElement.classList.remove('has-image')">
+            <div class="placeholder-guide">
+              <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+              <strong>建議放置圖片</strong>
+              <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+                1. 場地側視規格圖（標 173cm / 237cm / 244cm）<br>
+                2. 教室實際丈量照片（靶心高度、投擲線）<br>
+                檔名建議：<code>images/unit1-venue-spec.png</code>
+              </p>
+            </div>
+          </div>
+          <div class="checklist-panel">
+            <h3 style="font-size:1.05rem; color:var(--primary);">📏 必記規格（PDF）</h3>
+            <div class="check-item"><strong>鏢靶高度：</strong>鏢靶<strong>中心點</strong>距離地面 <strong>173 cm</strong>。</div>
+            <div class="check-item"><strong>投擲距離：</strong>鏢靶面至投擲線距離 <strong>237 cm</strong>（軟鏢常用）／<strong>244 cm</strong>（依規則/場地標準）。</div>
+            <div class="check-item"><strong>投擲線：</strong>站立不可踩越投擲線（Oche）。</div>
+            <div class="check-item"><strong>安全空間：</strong>鏢靶前方與兩側保持淨空，觀賽者站在投擲者後方安全區。</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
+    </section>
+
+    <!-- Slide 13: 安全規範 -->
+    <section class="slide" data-index="12">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">07｜安全規範</span>
+            <h2 class="slide-title">飛鏢投擲安全：上課第一守則</h2>
+          </div>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-box good">
+            <h3 style="color:#166534;">✅ 必須做到</h3>
+            <ul class="compare-list">
+              <li>投鏢前確認鏢靶前方<strong>無人</strong>、區域淨空。</li>
+              <li>三鏢投完後再一起走到靶前拔鏢。</li>
+              <li>等待時站在投擲者後方安全區，不越過投擲線。</li>
+              <li>拔鏢時注意後方是否有人靠近。</li>
+              <li>聽從教師指令，依序輪流投擲。</li>
+            </ul>
+          </div>
+          <div class="compare-box bad">
+            <h3 style="color:#991b1b;">🚫 絕對禁止</h3>
+            <ul class="compare-list">
+              <li><strong>禁止對人投擲</strong>或將飛鏢指向他人。</li>
+              <li><strong>禁止嬉鬧揮舞</strong>飛鏢（鏢頭有硬度，會受傷）。</li>
+              <li><strong>禁止有人拔鏢時投擲</strong>。</li>
+              <li>禁止未站定就出手、禁止越線投擲。</li>
+              <li>禁止用飛鏢戳刺非鏢靶物品。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout-box">⚠️ <strong>課堂規則：</strong>飛鏢是運動器材，不是玩具。只要有一次危險動作，該回合立即停止練習。</div>
+      </div>
+      <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
+    </section>
+
+    <!-- Slide 14: 禮儀 -->
+    <section class="slide" data-index="13">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">07｜飛鏢禮儀</span>
+            <h2 class="slide-title">比賽與練習禮儀（PDF 重點整理）</h2>
+          </div>
+        </div>
+        <div class="goal-grid">
+          <div class="goal-card">
+            <span class="goal-num">賽前</span>
+            <h3>互相致意</h3>
+            <p>比賽前互相握手/碰拳示意，向裁判或記分人員致意，確認規則與輪序。</p>
+          </div>
+          <div class="goal-card">
+            <span class="goal-num">比賽中</span>
+            <h3>尊重投擲者</h3>
+            <p>不橫越投擲路線、不站在線前觀望、不喧嘩干擾、不在對手投鏢時施壓。</p>
+          </div>
+          <div class="goal-card">
+            <span class="goal-num">賽後</span>
+            <h3>有風度</h3>
+            <p>不因勝負情緒失控，尊重裁判判定；對手投完再計分，不急著評論。</p>
+          </div>
+        </div>
+        <div class="compare-box" style="margin-top:14px;">
+          <h3>📋 補充禮儀（PDF）</h3>
+          <ul class="compare-list">
+            <li>對手投鏢時保持安靜與安全距離。</li>
+            <li>不要站在投鏢者鏢線視線中間觀看。</li>
+            <li>投鏢不可拖太久，保持比賽節奏。</li>
+            <li>小心對待鏢靶與飛鏢器材，不敲打、不亂丟。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
+    </section>
+
+    <!-- Slide 15: Quiz -->
+    <section class="slide" data-index="14">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">08｜隨堂檢測</span>
+            <h2 class="slide-title">Unit 1 快問快答</h2>
+          </div>
+        </div>
+        <div class="quiz-box">
+          <div class="quiz-question">Q1：軟式飛鏢標準場地中，鏢靶中心距離地面高度是多少？</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 153 cm 太低。">A. 153 cm</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 173 cm</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 193 cm 太高。">C. 193 cm</button>
+          </div>
+          <div class="quiz-feedback" data-default-correct="✅ 正確！鏢靶中心距地面 173 cm。"></div>
+        </div>
+        <div class="quiz-box" style="margin-top:16px;">
+          <div class="quiz-question">Q2：有人在靶前拔鏢時，後面的同學應該怎麼做？</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 非常危險！有人在前方時絕對不能投擲。">A. 快點投完比較有效率</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 在投擲線後等待，確認淨空再投</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 不行，拔鏢時前方有人是危險狀況。">C. 只要瞄準旁邊就可以投</button>
+          </div>
+          <div class="quiz-feedback" data-default-correct="✅ 正確！前方有人時絕對禁止投擲，安全第一。"></div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
+    </section>
+
+    <!-- Slide 16: 課堂實作 -->
+    <section class="slide" data-index="15">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">09｜課堂實作（2 小時）</span>
+            <h2 class="slide-title">Unit 1 實作任務與觀察紀錄</h2>
+          </div>
+        </div>
+        <table class="lab-table">
+          <thead><tr><th style="width:18%;">時段</th><th style="width:30%;">任務</th><th>內容與完成標準</th></tr></thead>
+          <tbody>
+            <tr><td><span class="level-pill lvl-basic">第 1 節 10'</span></td><td><strong>器材認識</strong></td><td>能指出鏢靶單/雙/三倍/Bull，並辨識鏢頭、鏢身、鏢桿、鏢翼。</td></tr>
+            <tr><td><span class="level-pill lvl-basic">第 1 節 20'</span></td><td><strong>場地規格丈量</strong></td><td>分組丈量靶心高度 173 cm、投擲線距離 237/244 cm，完成場地紀錄表。</td></tr>
+            <tr><td><span class="level-pill lvl-adv">第 2 節 20'</span></td><td><strong>安全演練</strong></td><td>演練「投擲—等待—拔鏢—退回」流程；全組無危險動作。</td></tr>
+            <tr><td><span class="level-pill lvl-adv">第 2 節 20'</span></td><td><strong>計分練習</strong></td><td>教師報分區（如 T20、D16、Bull），學生口答得分；每人至少答對 3 題。</td></tr>
+          </tbody>
+        </table>
+        <div class="callout-box">📝 <strong>課堂紀錄：</strong>拍攝場地規格標示照片（投擲線/靶高）存檔，作為下一單元站姿練習的場地基準。</div>
+      </div>
+      <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
+    </section>
+
+    <!-- Slide 17: 總結 -->
+    <section class="slide" data-index="16">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">10｜總結</span>
+            <h2 class="slide-title">Unit 1 重點回顧與下一單元預告</h2>
+          </div>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-box">
+            <h3>📌 本單元重點</h3>
+            <ul class="compare-list">
+              <li>飛鏢是重視<strong>精準、節奏、專注</strong>的運動。</li>
+              <li>鏢靶要會看：<strong>Single / Double / Triple / Bull</strong>。</li>
+              <li>場地規格：靶心高 <strong>173 cm</strong>，投擲距離 <strong>237～244 cm</strong>。</li>
+              <li>安全第一：前方淨空才投鏢、有人拔鏢絕不投擲。</li>
+            </ul>
+          </div>
+          <div class="compare-box" style="background:var(--primary-bg); border-color:var(--primary-light);">
+            <h3 style="color:var(--primary);">➡️ 下一單元 Unit 2</h3>
+            <ul class="compare-list">
+              <li><strong>主題：</strong>站姿（Stance）與握鏢（Grip）</li>
+              <li><strong>時數：</strong>2 小時</li>
+              <li><strong>課前準備：</strong>穿著方便活動的服裝與包鞋。</li>
+              <li><strong>預習問題：</strong>投鏢時身體應該用力甩動，還是保持穩定？</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>國立新竹科學園區實驗高級中等學校｜基礎軟式飛鏢</span><span class="footer-page"></span></div>
+    </section>
+
+  </div>
+</main>
+
+<nav class="bottom-nav" aria-label="簡報導覽">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁">❮</button>
+  <div class="dots-container" id="dotsContainer"></div>
+  <span class="page-counter" id="pageCounter">1 / 17</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁">❯</button>
+</nav>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="放大檢視圖片">
+</div>
+
+<script src="../../assets/slide-engine.js"></script>
+</body>
+</html>

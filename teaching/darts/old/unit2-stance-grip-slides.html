@@ -1,0 +1,395 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 站姿與握鏢｜基礎軟式飛鏢</title>
+<link rel="stylesheet" href="../../assets/slide-theme.css">
+</head>
+<body class="theme-darts">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge" id="courseBadge">基礎軟式飛鏢</span>
+    <span class="brand-title">Unit 2 站姿與握鏢（2 小時）</span>
+  </div>
+  <div class="controls-top">
+    <button class="btn-icon" onclick="toggleTimer()" title="計時器 (T)"><span>⏱️</span> 計時器</button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽 (O)"><span>📑</span> 總覽</button>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕 (F)"><span>⛶</span> 全螢幕</button>
+  </div>
+</header>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<div class="timer-widget" id="timerWidget">
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 練習計時器</div>
+  <div class="timer-display" id="timerDisplay">05:00</div>
+  <div class="timer-btns">
+    <button onclick="setTimer(180)">3分</button><button onclick="setTimer(300)">5分</button><button onclick="setTimer(600)">10分</button>
+    <button onclick="startStopTimer()" id="timerToggleBtn">開始</button><button onclick="resetTimer()">重設</button>
+  </div>
+</div>
+
+<main class="stage"><div class="slides-wrapper" id="slidesWrapper">
+
+  <!-- Slide 1 封面 -->
+  <section class="slide slide-cover active" data-index="0">
+    <div>
+      <div class="cover-pill">國立新竹科學園區實驗高級中等學校｜體育課程講義</div>
+      <h1 class="cover-main-title">Unit 2 站姿與握鏢</h1>
+      <div class="cover-sub-title">基礎軟式飛鏢 10 小時課程｜第二單元（2 小時）</div>
+      <div class="cover-meta"><span>🎯 主題：Stance 站姿 / Grip 握鏢</span><span>｜</span><span>📅 2 節課（每節 50 分鐘）</span></div>
+      <div><button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button></div>
+    </div>
+  </section>
+
+  <!-- Slide 2 本單元目標 -->
+  <section class="slide" data-index="1">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">01｜本單元目標</span><h2 class="slide-title">Unit 2 學習目標與課堂流程（2 小時）</h2></div></div>
+      <div class="goal-grid">
+        <div class="goal-card"><span class="goal-num">認知</span><h3>理解穩定姿勢的重要性</h3><p>能說明站姿與握鏢如何影響準度與穩定性，知道「可重複」比「用力」更重要。</p></div>
+        <div class="goal-card"><span class="goal-num">技能</span><h3>建立正確站姿與握法</h3><p>能做出側身站姿、重心前傾、手肘穩定的投擲準備姿勢；能使用三指/四指握法握鏢。</p></div>
+        <div class="goal-card"><span class="goal-num">態度</span><h3>養成安全投擲習慣</h3><p>練習前能自我檢查場地淨空與站位，投擲時遵守安全規範與輪流秩序。</p></div>
+      </div>
+      <div class="compare-box" style="margin-top:14px;">
+        <h3>⏱️ 2 小時節次建議</h3>
+        <ul class="compare-list">
+          <li><strong>第 1 節（50'）：</strong>站姿觀念與示範（15'）→ 站姿分解練習（25'）→ 同儕觀察回饋（10'）。</li>
+          <li><strong>第 2 節（50'）：</strong>握鏢示範（10'）→ 握鏢與站姿整合（25'）→ 定點投擲練習與收操（15'）。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 2｜站姿與握鏢</span><span class="footer-page"></span></div>
+  </section>
+
+    <!-- Slide 3 站姿總覽 (layout04) -->
+  <section class="slide" data-index="2">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">02｜Stance 站姿</span><h2 class="slide-title">站姿總覽：穩定、放鬆、可重複</h2></div></div>
+      <div class="media-layout">
+        <div class="screenshot-frame">
+          <!-- 建議放圖：正確飛鏢站姿側面全身照（標註前腳、後腳、重心、肩膀、視線） -->
+          <!-- 建議放圖：教師示範站姿照片，背景可見鏢靶與投擲線 -->
+          <img class="screenshot-img" src="images/unit2-stance-overview.jpg" alt="飛鏢站姿側面示範"
+               onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
+          <div class="placeholder-guide">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+            <strong>建議放置圖片</strong>
+            <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+              1. 正確站姿側面全身照（標註前腳/重心/手肘/視線）<br>
+              2. 教師示範投擲準備姿勢照片<br>
+              檔名建議：<code>images/unit2-stance-overview.jpg</code>
+            </p>
+          </div>
+        </div>
+        <div class="checklist-panel">
+          <h3 style="font-size:1.05rem; color:var(--primary);">🧍 站姿核心原則（PDF）</h3>
+          <div class="check-item"><strong>站立方式：</strong>側身站立，投擲手同側腳在前（右手投鏢，右腳在前）。</div>
+          <div class="check-item"><strong>穩定：</strong>整個身體保持穩定，投擲時盡量減少身體其他部位移動。</div>
+          <div class="check-item"><strong>放鬆：</strong>姿勢放鬆、不僵硬；特別注意肩膀與手腕不要緊繃。</div>
+          <div class="check-item"><strong>可重複：</strong>找到自己舒服、穩定、可重複的姿勢，透過大量練習形成肌肉記憶。</div>
+        </div>
+      </div>
+      <div class="callout-box">📌 <strong>PDF 重點：</strong>良好的站姿是基礎，但不一定能直接提高準確性；重點是減少失誤，讓你在長時間練習與比賽中保持狀態。</div>
+    </div>
+    <div class="slide-footer"><span>Unit 2｜站姿與握鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <!-- Slide 4 腳位與重心 (layout04) -->
+  <section class="slide" data-index="3">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">02｜Stance 站姿</span><h2 class="slide-title">腳位與重心：前腳穩、後腳輔</h2></div></div>
+      <div class="media-layout">
+        <div class="screenshot-frame">
+          <!-- 建議放圖：腳位俯視圖（投擲線、前腳腳尖朝向靶心、後腳角度） -->
+          <!-- 建議放圖：腳部特寫照片，標註「前腳承重」「後腳跟微抬但不離地」 -->
+          <img class="screenshot-img" src="images/unit2-foot-position.png" alt="飛鏢站姿腳位與重心"
+               onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
+          <div class="placeholder-guide">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+            <strong>建議放置圖片</strong>
+            <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+              1. 腳位俯視示意圖（前腳朝靶心、後腳輔助）<br>
+              2. 側面腳部特寫（後腳跟微抬）<br>
+              檔名建議：<code>images/unit2-foot-position.png</code>
+            </p>
+          </div>
+        </div>
+        <div class="checklist-panel">
+          <h3 style="font-size:1.05rem; color:var(--primary);">👣 腳位檢查表</h3>
+          <div class="check-item"><strong>前腳：</strong>投擲側腳在前，腳尖朝向鏢靶方向（協助瞄準線）。</div>
+          <div class="check-item"><strong>重心：</strong>重心微前傾於前腳，身體穩定不後仰。</div>
+          <div class="check-item"><strong>後腳：</strong>後腳跟可微抬起，但<strong>不要完全離地</strong>，作為平衡輔助。</div>
+          <div class="check-item"><strong>站距：</strong>雙腳舒適站開，不要併太緊也不要過寬；以不晃動為準。</div>
+          <div class="check-item"><strong>投擲線：</strong>前腳可貼近投擲線，但不可踩越。</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 2｜站姿與握鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <!-- Slide 5 上半身與手臂 (layout04) -->
+  <section class="slide" data-index="4">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">02｜Stance 站姿</span><h2 class="slide-title">上半身、手臂與視線對位</h2></div></div>
+      <div class="media-layout">
+        <div class="screenshot-frame">
+          <!-- 建議放圖：投擲側上半身示意圖（標註肩膀放鬆、上臂抬起、手肘約90度、前臂指向鏢靶） -->
+          <!-- 建議放圖：正面視角照片（眼睛—鏢—靶心成一直線） -->
+          <img class="screenshot-img" src="images/unit2-upper-body.png" alt="上半身手臂與視線"
+               onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
+          <div class="placeholder-guide">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+            <strong>建議放置圖片</strong>
+            <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+              1. 側面示意圖：上臂、手肘 90°、前臂朝靶<br>
+              2. 正面/瞄準視角：眼睛、飛鏢、目標成一直線<br>
+              檔名建議：<code>images/unit2-upper-body.png</code>
+            </p>
+          </div>
+        </div>
+        <div class="checklist-panel">
+          <h3 style="font-size:1.05rem; color:var(--primary);">🎯 上半身檢查表（PDF）</h3>
+          <div class="check-item"><strong>肩膀：</strong>放鬆下沉，不聳肩。</div>
+          <div class="check-item"><strong>上臂/手肘：</strong>手肘抬起並彎曲約 90 度，作為穩定支點。</div>
+          <div class="check-item"><strong>前臂：</strong>持鏢前臂朝向目標，保持穩定。</div>
+          <div class="check-item"><strong>軀幹：</strong>身體挺立但不僵硬，避免扭轉晃動。</div>
+          <div class="check-item"><strong>視線：</strong>眼睛直視目標（紅心/目標區），保持瞄準線。</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 2｜站姿與握鏢</span><span class="footer-page"></span></div>
+  </section>
+  <!-- Slide 6 握鏢總覽 (layout04) -->
+  <section class="slide" data-index="5">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">03｜Grip 握鏢</span><h2 class="slide-title">握鏢（Grip）：穩定但不僵硬</h2></div></div>
+      <div class="media-layout">
+        <div class="screenshot-frame">
+          <!-- 建議放圖：握鏢手部近拍（可清楚看到手指位置、鏢身重心） -->
+          <!-- 建議放圖：握鏢正面與側面各一張，標註拇指/食指/中指位置 -->
+          <img class="screenshot-img" src="images/unit2-grip-overview.jpg" alt="握鏢手部近拍"
+               onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
+          <div class="placeholder-guide">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+            <strong>建議放置圖片</strong>
+            <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+              1. 握鏢手部近拍（拇指、食指、中指位置清楚）<br>
+              2. 鏢身重心位置標註圖<br>
+              檔名建議：<code>images/unit2-grip-overview.jpg</code>
+            </p>
+          </div>
+        </div>
+        <div class="checklist-panel">
+          <h3 style="font-size:1.05rem; color:var(--primary);">✋ 握鏢五大原則</h3>
+          <div class="check-item"><strong>力度適中：</strong>不要握太緊，以免影響手腕與手指的靈活度。</div>
+          <div class="check-item"><strong>一致性：</strong>每次握鏢方式相同，才能建立穩定手感。</div>
+          <div class="check-item"><strong>舒適為主：</strong>選擇最適合自己的握法，不必硬套他人。</div>
+          <div class="check-item"><strong>保持平衡：</strong>確保飛鏢在手中平衡，重心點自然落在手指支撐處。</div>
+          <div class="check-item"><strong>不碰鏢翼：</strong>手指避免接觸鏢翼/尾端，以免影響飛行軌跡。</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 2｜站姿與握鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <!-- Slide 7 三指握法 (layout04) -->
+  <section class="slide" data-index="6">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">03｜Grip 握鏢</span><h2 class="slide-title">三指握法（新手建議）</h2></div></div>
+      <div class="media-layout">
+        <div class="screenshot-frame">
+          <!-- 建議放圖：三指握法特寫（拇指在一側，食指與中指在另一側夾住鏢身） -->
+          <!-- 建議放圖：三指握法手指接觸點標註圖 -->
+          <img class="screenshot-img" src="images/unit2-grip-3finger.jpg" alt="三指握法"
+               onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
+          <div class="placeholder-guide">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+            <strong>建議放置圖片</strong>
+            <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+              1. 三指握法近拍（拇指+食指+中指）<br>
+              2. 手指接觸鏢身位置標註圖<br>
+              檔名建議：<code>images/unit2-grip-3finger.jpg</code>
+            </p>
+          </div>
+        </div>
+        <div class="checklist-panel">
+          <h3 style="font-size:1.05rem; color:var(--primary);">3️⃣ 三指握法要點（PDF）</h3>
+          <div class="check-item"><strong>手指：</strong>用拇指、食指、中指三指握住飛鏢鏢身。</div>
+          <div class="check-item"><strong>位置：</strong>三指放在鏢身重心附近，讓鏢身自然平衡。</div>
+          <div class="check-item"><strong>特色：</strong>最常見的握法之一，控制與放鏢較直覺。</div>
+          <div class="check-item"><strong>適合：</strong>初學者、想先建立穩定基本功的學生。</div>
+          <div class="check-item"><strong>檢查：</strong>握住後鏢尖自然指向目標方向，不歪斜。</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 2｜站姿與握鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <!-- Slide 8 四指握法 (layout04) -->
+  <section class="slide" data-index="7">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">03｜Grip 握鏢</span><h2 class="slide-title">四指握法（穩定控制）</h2></div></div>
+      <div class="media-layout">
+        <div class="screenshot-frame">
+          <!-- 建議放圖：四指握法特寫（拇指+食指+中指+無名指） -->
+          <!-- 建議放圖：三指與四指握法並排比較圖 -->
+          <img class="screenshot-img" src="images/unit2-grip-4finger.jpg" alt="四指握法"
+               onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
+          <div class="placeholder-guide">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+            <strong>建議放置圖片</strong>
+            <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+              1. 四指握法近拍（多一指輔助）<br>
+              2. 三指 vs 四指並排比較圖<br>
+              檔名建議：<code>images/unit2-grip-4finger.jpg</code>
+            </p>
+          </div>
+        </div>
+        <div class="checklist-panel">
+          <h3 style="font-size:1.05rem; color:var(--primary);">4️⃣ 四指握法要點（PDF）</h3>
+          <div class="check-item"><strong>手指：</strong>在三指基礎上增加無名指輔助支撐。</div>
+          <div class="check-item"><strong>特色：</strong>接觸點更多，控制感與穩定性可能提升。</div>
+          <div class="check-item"><strong>適合：</strong>想要更精確控制、手較大或覺得三指不夠穩的玩家。</div>
+          <div class="check-item"><strong>注意：</strong>手指越多，放鏢時越要練習「一致放開」，避免卡鏢。</div>
+          <div class="check-item"><strong>建議：</strong>新手先從三指開始，熟悉後再嘗試四指。</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 2｜站姿與握鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <!-- Slide 9 常見錯誤 -->
+  <section class="slide" data-index="8">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">04｜常見錯誤修正</span><h2 class="slide-title">站姿與握鏢常見錯誤</h2></div></div>
+      <div class="compare-grid">
+        <div class="compare-box good">
+          <h3 style="color:#166534;">✅ 正確做法</h3>
+          <ul class="compare-list">
+            <li><strong>站姿穩定：</strong>側身、重心前腳、後腳輔助平衡。</li>
+            <li><strong>身體放鬆：</strong>肩膀下沉、手腕自然，不聳肩不鎖死。</li>
+            <li><strong>握鏢一致：</strong>每次握在相同位置，力道適中。</li>
+            <li><strong>只動前臂：</strong>投擲時身體其他部位盡量不動。</li>
+            <li><strong>視線鎖定：</strong>眼睛看目標，不看鏢、不看旁邊。</li>
+          </ul>
+        </div>
+        <div class="compare-box bad">
+          <h3 style="color:#991b1b;">🚫 常見錯誤</h3>
+          <ul class="compare-list">
+            <li><strong>身體晃動：</strong>投擲時身體跟著前後搖，導致落點飄移。</li>
+            <li><strong>握太緊：</strong>手指發白、放鏢不順、鏢易亂飛。</li>
+            <li><strong>手肘亂飄：</strong>手肘沒有固定支點，每次出手角度不同。</li>
+            <li><strong>碰到鏢翼：</strong>手指干擾尾翼，飛行軌跡不穩。</li>
+            <li><strong>姿勢太僵：</strong>全身用力反而失去協調與節奏。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 2｜站姿與握鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <!-- Slide 10 安全提醒（PDF p22） -->
+  <section class="slide" data-index="9">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">05｜投擲前安全檢查</span><h2 class="slide-title">飛鏢投擲注意事項（PDF 重點）</h2></div></div>
+      <div class="goal-grid">
+        <div class="goal-card"><span class="goal-num">投擲前</span><h3>確認淨空</h3><p>投鏢前確認鏢靶與前方區域無人，後方安全再投擲。</p></div>
+        <div class="goal-card"><span class="goal-num">投擲後</span><h3>站定再行動</h3><p>投鏢完畢站立穩定確認落點，不要立刻衝上前拔鏢。</p></div>
+        <div class="goal-card"><span class="goal-num">拔鏢時</span><h3>輪流與等待</h3><p>由投擲者自行取鏢；取鏢時他人不得進入投擲區；下一位等待者保持距離。</p></div>
+      </div>
+      <div class="compare-box bad" style="margin-top:14px;">
+        <h3 style="color:#991b1b;">🚫 課堂安全規則</h3>
+        <ul class="compare-list">
+          <li>未輪到者禁止進入投擲區域。</li>
+          <li>有人在鏢靶前方時，後方<strong>禁止投擲</strong>。</li>
+          <li>下一位投擲者須在前一位離開投擲區後，才可進入準備。</li>
+          <li>鏢具僅能用於鏢靶，不可指人、敲擊或玩拋接。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 2｜站姿與握鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <!-- Slide 11 實作任務 -->
+  <section class="slide" data-index="10">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">06｜課堂實作（2 小時）</span><h2 class="slide-title">Unit 2 練習菜單</h2></div></div>
+      <table class="lab-table">
+        <thead><tr><th style="width:18%;">時段</th><th style="width:26%;">練習</th><th>內容與檢核點</th></tr></thead>
+        <tbody>
+          <tr><td><span class="level-pill lvl-basic">第1節 15'</span></td><td><strong>空手站姿定型</strong></td><td>不拿鏢，練習側身站位、重心前腳、手肘 90°、視線鎖定。每人對鏡/同儕檢查 3 次。</td></tr>
+          <tr><td><span class="level-pill lvl-basic">第1節 25'</span></td><td><strong>持鏢站姿保持</strong></td><td>拿鏢做瞄準姿勢（不出手），保持 10 秒 × 10 回合。檢查肩膀是否聳起、手肘是否飄動。</td></tr>
+          <tr><td><span class="level-pill lvl-adv">第2節 20'</span></td><td><strong>握鏢轉換練習</strong></td><td>嘗試三指與四指握法，各投擲 12 鏢（4 回合），記錄哪種較穩、較順手。</td></tr>
+          <tr><td><span class="level-pill lvl-adv">第2節 20'</span></td><td><strong>定點近距離投擲</strong></td><td>以大區域（20 分區整區）為目標，重點不在分數，在於每次站姿與握法一致。</td></tr>
+        </tbody>
+      </table>
+      <div class="callout-box">📝 <strong>觀察紀錄表（建議）：</strong>同儕互評「腳位 ☐ / 重心 ☐ / 手肘 ☐ / 放鬆 ☐ / 握法一致 ☐」，每項 1 分。</div>
+    </div>
+    <div class="slide-footer"><span>Unit 2｜站姿與握鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <!-- Slide 12 Quiz -->
+  <section class="slide" data-index="11">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">07｜隨堂檢測</span><h2 class="slide-title">Unit 2 快問快答</h2></div></div>
+      <div class="quiz-box">
+        <div class="quiz-question">Q1：右手投鏢時，下列哪個站姿描述較正確？</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 雙腳正面朝靶且與肩同寬，容易讓身體晃動，也不利於瞄準線。">A. 雙腳正面朝向鏢靶，與肩同寬站立</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 側身站立，右腳在前，重心微前傾，後腳跟可微抬</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 身體後仰會讓重心不穩，影響出手一致性。">C. 身體後仰，讓手臂更有力甩出</button>
+        </div>
+        <div class="quiz-feedback" data-default-correct="✅ 正確！側身、前腳承重、重心微前傾，有助於穩定與瞄準。"></div>
+      </div>
+      <div class="quiz-box" style="margin-top:16px;">
+        <div class="quiz-question">Q2：握鏢時最適當的力道是？</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 握太緊會讓手指和手腕僵硬，放鏢不順。">A. 越緊越好，才不會掉</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 穩定握住但不緊繃，能順暢放鏢</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 太鬆會導致飛鏢不穩、出手前就晃動。">C. 越鬆越好，幾乎不用力</button>
+        </div>
+        <div class="quiz-feedback" data-default-correct="✅ 正確！握鏢要「穩而不緊」，保持一致與放鬆。"></div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 2｜站姿與握鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <!-- Slide 13 總結 -->
+  <section class="slide" data-index="12">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">08｜總結</span><h2 class="slide-title">Unit 2 重點回顧與下一單元預告</h2></div></div>
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h3>📌 本單元重點</h3>
+          <ul class="compare-list">
+            <li>站姿四要素：<strong>側身、重心前、身體穩、姿勢鬆</strong>。</li>
+            <li>手肘彎曲約 90 度，視線鎖定目標。</li>
+            <li>握鏢原則：<strong>不緊、一致、舒適、平衡、不碰鏢翼</strong>。</li>
+            <li>新手建議三指握法起步，熟悉後再嘗試四指。</li>
+          </ul>
+        </div>
+        <div class="compare-box" style="background:var(--primary-bg); border-color:var(--primary-light);">
+          <h3 style="color:var(--primary);">➡️ 下一單元 Unit 3</h3>
+          <ul class="compare-list">
+            <li><strong>主題：</strong>出鏢動作與控鏢（Setup / Pull back / Release / Follow through）</li>
+            <li><strong>時數：</strong>2 小時</li>
+            <li><strong>預習：</strong>投鏢時是「整隻手臂一起動」還是「以前臂為主、手肘當支點」？</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>國立新竹科學園區實驗高級中等學校｜基礎軟式飛鏢</span><span class="footer-page"></span></div>
+  </section>
+
+</div></main>
+<nav class="bottom-nav" aria-label="簡報導覽">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()">❮</button>
+  <div class="dots-container" id="dotsContainer"></div>
+  <span class="page-counter" id="pageCounter">1 / 13</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()">❯</button>
+</nav>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()"><img id="lightboxImg" src="" alt="放大檢視圖片"></div>
+<script src="../../assets/slide-engine.js"></script>
+</body>
+</html>

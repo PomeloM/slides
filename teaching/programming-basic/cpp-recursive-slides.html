@@ -15,14 +15,14 @@
   </div>
   <div class="controls-top">
     <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
-      <span>⏱️</span> 計時器
-    </button>
+      計時器
+</button>
     <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
-      <span>📑</span> 總覽
-    </button>
+      總覽
+</button>
     <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
-      <span>⛶</span> 全螢幕
-    </button>
+      全螢幕
+</button>
   </div>
 </header>
 
@@ -32,7 +32,7 @@
 
 <!-- 課堂實作計時器小工具 -->
 <div class="timer-widget" id="timerWidget">
-  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習計時器</div>
+  <div style="font-size:0.8rem; color:#9CA3AF; font-weight:600;">課堂練習計時器</div>
   <div class="timer-display" id="timerDisplay">05:00</div>
   <div class="timer-btns">
     <button onclick="setTimer(300)">5分</button>
@@ -54,9 +54,9 @@
         <h1 class="cover-main-title">C++ 語言基礎：遞迴 (Recursion)</h1>
         <div class="cover-sub-title">函式呼叫堆疊 (Call Stack)、階乘與費式數列、河內塔與迷宮求解</div>
         <div class="cover-meta">
-          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>‍ 授課教師：廖祐梓</span>
           <span>｜</span>
-          <span>💻 C++ 程式設計基礎</span>
+          <span>C++ 程式設計基礎</span>
         </div>
         <div>
           <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
@@ -83,21 +83,21 @@
             <p>在一個函式的定義中，直接或間接<strong>呼叫函式自己</strong>，即稱之為遞迴函式。每次呼叫都會產生獨立的函式執行個體 (Function Calls)。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--accent);">
-            <span class="goal-num" style="background:var(--accent-bg); color:#115e59;">要件 1｜Base Case</span>
+          <div class="goal-card">
+            <span class="goal-num">要件 1｜Base Case</span>
             <h3>基底條件（終止條件）</h3>
             <p>決定遞迴<strong>何時停止</strong>的最小已知答案。若缺少基底條件，函式將無限自我呼叫並導致堆疊溢位 (Stack Overflow)。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--warn);">
-            <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">要件 2｜Recursive Case</span>
+          <div class="goal-card">
+            <span class="goal-num">要件 2｜Recursive Case</span>
             <h3>遞迴關係（問題拆解）</h3>
             <p>將原問題<strong>逐步簡化</strong>為規模更小的同類子問題，持續逼近並最終符合基底條件。</p>
           </div>
         </div>
 
         <div class="callout-box">
-          📚 <strong>記憶體運作機制：</strong>當函式呼叫自己時，系統會使用<strong>堆疊 (Stack)</strong> 結構（後進先出 LIFO）來管理每次呼叫的參數與區域變數狀態，直到觸發基底條件後才依序回溯完成計算。
+           <strong>記憶體運作機制：</strong>當函式呼叫自己時，系統會使用<strong>堆疊 (Stack)</strong> 結構（後進先出 LIFO）來管理每次呼叫的參數與區域變數狀態，直到觸發基底條件後才依序回溯完成計算。
         </div>
       </div>
       <div class="slide-footer">
@@ -122,7 +122,7 @@
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">half_it.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -152,7 +152,7 @@
 0
             </div>
             <div class="note-card">
-              <h3 style="color:var(--primary); margin-bottom:8px;">🔍 執行流程逐步追蹤</h3>
+              <h3 style="color:var(--primary); margin-bottom:8px;">執行流程逐步追蹤</h3>
               <p>假設呼叫 <code>halfIt(16)</code>，每次進入 <code>else</code> 先除以 2 並印出，再呼叫下一層：</p>
               <p style="margin-top:8px; font-family:monospace; font-weight:700; color:var(--primary);">
                 16 → 8 → 4 → 2 → 1 → 0 (觸發 if (value == 0) return; 停止)
@@ -182,9 +182,9 @@
         <div class="stack-demo">
           <div>
             <div class="stack-controls">
-              <button class="btn-action" onclick="stepStack(1)">⬇️ 推入下一步 (Push / Unwind)</button>
-              <button class="btn-action secondary" onclick="stepStack(-1)">⬆️ 上一步</button>
-              <button class="btn-action secondary" onclick="resetStack()">🔄 重設</button>
+              <button class="btn-action" onclick="stepStack(1)">⬇ 推入下一步 (Push / Unwind)</button>
+              <button class="btn-action secondary" onclick="stepStack(-1)">⬆ 上一步</button>
+              <button class="btn-action secondary" onclick="resetStack()">重設</button>
             </div>
             <div class="stack-box" id="stackBox">
               <!-- 由 JS 動態產生堆疊狀態 -->
@@ -193,7 +193,7 @@
 
           <div class="side-explain">
             <div class="note-card">
-              <h3 style="color:var(--primary); margin-bottom:6px;">📉 遞迴展開階段 (Push)</h3>
+              <h3 style="color:var(--primary); margin-bottom:6px;">遞迴展開階段 (Push)</h3>
               <pre style="font-family:monospace; font-size:0.86rem; line-height:1.45; color:var(--text-main);">factorial(5) → 5 * factorial(4)
 factorial(4) → 4 * factorial(3)
 factorial(3) → 3 * factorial(2)
@@ -202,7 +202,7 @@ factorial(1) → 1 * factorial(0)
 factorial(0) = 1  (基底條件達成！)</pre>
             </div>
             <div class="note-card">
-              <h3 style="color:var(--accent); margin-bottom:6px;">📈 回溯計算階段 (Pop & Return)</h3>
+              <h3 style="color:var(--primary); margin-bottom:6px;">回溯計算階段 (Pop & Return)</h3>
               <pre style="font-family:monospace; font-size:0.86rem; line-height:1.45; color:var(--text-main);">1 → 1 * 1 = 1
   → 2 * 1 = 2
   → 3 * 2 = 6
@@ -233,11 +233,11 @@ factorial(0) = 1  (基底條件達成！)</pre>
         <div class="compare-grid">
           <!-- 直接遞迴 -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--primary);">🔁 1. 直接遞迴 (Direct Recursion)</h3>
+            <h3 style="color:var(--primary);">1. 直接遞迴 (Direct Recursion)</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">direct_recursion.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
               </div>
 <pre class="code-body"><code><span class="kw">void</span> recursiveFunc() {
     <span class="kw">if</span> (base_case)
@@ -252,11 +252,11 @@ factorial(0) = 1  (基底條件達成！)</pre>
 
           <!-- 間接遞迴 -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--accent);">🔄 2. 間接遞迴 (Indirect Recursion)</h3>
+            <h3 style="color:var(--primary);">2. 間接遞迴 (Indirect Recursion)</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">indirect_recursion.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
               </div>
 <pre class="code-body"><code><span class="kw">void</span> A() {
     <span class="kw">if</span> (condition) <span class="kw">return</span>;
@@ -294,11 +294,11 @@ factorial(0) = 1  (基底條件達成！)</pre>
         <div class="compare-grid">
           <!-- 迴圈版本 -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--text-muted);">🔄 (1) 使用迴圈的方式計算階乘</h3>
+            <h3 style="color:var(--text-muted);">(1) 使用迴圈的方式計算階乘</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">factorial_loop.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
               </div>
 <pre class="code-body"><code><span class="kw">int</span> main() {
     <span class="kw">int</span> n = <span class="num">5</span>;
@@ -315,11 +315,11 @@ factorial(0) = 1  (基底條件達成！)</pre>
 
           <!-- 遞迴版本 -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--primary);">✨ (2) 使用遞迴的方式計算階乘</h3>
+            <h3 style="color:var(--primary);">(2) 使用遞迴的方式計算階乘</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">factorial_rec.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
               </div>
 <pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -359,17 +359,17 @@ factorial(0) = 1  (基底條件達成！)</pre>
         </div>
 
         <div class="callout-box" style="margin-top:0; margin-bottom:14px;">
-          📐 <strong>數學遞迴定義：</strong> $F(1) = 1,\; F(2) = 1$（基底條件）；當 $n \ge 3$ 時，$F(n) = F(n-1) + F(n-2)$。
+           <strong>數學遞迴定義：</strong> $F(1) = 1,\; F(2) = 1$（基底條件）；當 $n \ge 3$ 時，$F(n) = F(n-1) + F(n-2)$。
         </div>
 
         <div class="compare-grid">
           <!-- 迴圈版本 -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:8px;">
-            <h3 style="color:var(--accent);">⚡ (1) 迴圈版本（線性時間高效率）</h3>
+            <h3 style="color:var(--primary);">(1) 迴圈版本（線性時間高效率）</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">fib_loop.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
               </div>
 <pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -393,11 +393,11 @@ factorial(0) = 1  (基底條件達成！)</pre>
 
           <!-- 遞迴版本 -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:8px;">
-            <h3 style="color:var(--primary);">🌳 (2) 遞迴版本（樹狀展開呼叫）</h3>
+            <h3 style="color:var(--primary);">(2) 遞迴版本（樹狀展開呼叫）</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">fib_rec.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
               </div>
 <pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -437,7 +437,7 @@ factorial(0) = 1  (基底條件達成！)</pre>
           <!-- 左側規則與分解思維 -->
           <div class="side-explain">
             <div class="note-card">
-              <h3 style="color:var(--primary); margin-bottom:8px;">📜 河內塔三大規則</h3>
+              <h3 style="color:var(--primary); margin-bottom:8px;">河內塔三大規則</h3>
               <ul>
                 <li>每次<strong>只能移動一個</strong>最上方的圓盤。</li>
                 <li>任何時刻<strong>不能將較大的圓盤放在較小的圓盤上</strong>。</li>
@@ -445,7 +445,7 @@ factorial(0) = 1  (基底條件達成！)</pre>
               </ul>
             </div>
             <div class="note-card">
-              <h3 style="color:var(--accent); margin-bottom:8px;">🧠 遞迴三步驟拆解 ($n$ 個圓盤)</h3>
+              <h3 style="color:var(--primary); margin-bottom:8px;">遞迴三步驟拆解 ($n$ 個圓盤)</h3>
               <ol>
                 <li>將上方 <code>n - 1</code> 個圓盤從 <code>src</code> 移到暫存柱 <code>tmp</code>（借助 <code>des</code>）。</li>
                 <li>將第 <code>n</code> 個最大圓盤直接從 <code>src</code> 移到目標柱 <code>des</code>。</li>
@@ -457,7 +457,7 @@ factorial(0) = 1  (基底條件達成！)</pre>
           <!-- 右側互動河內塔動畫 -->
           <div class="hanoi-stage">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <strong style="color:var(--primary);">🗼 $n = 3$ 河內塔逐步演示（共 $2^3 - 1 = 7$ 步）</strong>
+              <strong style="color:var(--primary);">$n = 3$ 河內塔逐步演示（共 $2^3 - 1 = 7$ 步）</strong>
               <div style="display:flex; gap:6px;">
                 <button class="btn-action" onclick="stepHanoi(1)">下一步搬移 →</button>
                 <button class="btn-action secondary" onclick="resetHanoi()">重設</button>
@@ -511,8 +511,8 @@ factorial(0) = 1  (基底條件達成！)</pre>
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">hanoi.cpp</span></div>
               <div style="display:flex; gap:6px;">
-                <button class="btn-copy-code" onclick="toggleHanoiCode()" id="btnHanoiToggle">👁️ 顯示參考解答</button>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+                <button class="btn-copy-code" onclick="toggleHanoiCode()" id="btnHanoiToggle">顯示參考解答</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
               </div>
             </div>
 <pre class="code-body" id="hanoiCodeBlock"><code><span class="inc">#include &lt;iostream&gt;</span>
@@ -531,7 +531,7 @@ factorial(0) = 1  (基底條件達成！)</pre>
 
           <div class="side-explain">
             <div class="note-card">
-              <h3 style="color:var(--primary); margin-bottom:8px;">💡 實作思考引導</h3>
+              <h3 style="color:var(--primary); margin-bottom:8px;">實作思考引導</h3>
               <ul>
                 <li><strong>基底條件 (Base Case)：</strong>當 <code>n == 1</code> 時，只需直接印出 <code>Move disk 1 from src to des</code> 並 <code>return</code>。</li>
                 <li><strong>遞迴呼叫 1：</strong><code>hanoi(n - 1, src, des, tmp);</code>（注意目標柱與暫存柱參數位置互換！）。</li>
@@ -540,7 +540,7 @@ factorial(0) = 1  (基底條件達成！)</pre>
               </ul>
             </div>
             <div class="warn-box" style="margin-top:0;">
-              🔗 線上互動練習：<a href="https://www.mathsisfun.com/games/towerofhanoi.html" target="_blank" style="color:#92400e; font-weight:700;">Math is Fun — Tower of Hanoi</a>
+               線上互動練習：<a href="https://www.mathsisfun.com/games/towerofhanoi.html" target="_blank" style="color:var(--primary); font-weight:700;">Math is Fun — Tower of Hanoi</a>
             </div>
           </div>
         </div>
@@ -567,7 +567,7 @@ factorial(0) = 1  (基底條件達成！)</pre>
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">maze_challenge.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -597,10 +597,10 @@ factorial(0) = 1  (基底條件達成！)</pre>
 
           <div class="side-explain">
             <div class="note-card" style="text-align:center;">
-              <h3 style="color:var(--primary); margin-bottom:6px;">🗺️ 5×5 迷宮地圖配置（<code>1</code>=通路，<code>0</code>=牆壁）</h3>
+              <h3 style="color:var(--primary); margin-bottom:6px;">5×5 迷宮地圖配置（<code>1</code>=通路，<code>0</code>=牆壁）</h3>
               <div class="maze-grid" id="mazeGrid"></div>
               <div style="margin-top:8px; display:flex; gap:8px; justify-content:center;">
-                <button class="btn-action" onclick="toggleMazePath()" id="btnMazePath">✨ 顯示可行路徑</button>
+                <button class="btn-action" onclick="toggleMazePath()" id="btnMazePath">顯示可行路徑</button>
               </div>
               <p style="margin-top:8px; font-size:0.86rem; color:var(--text-muted);">
                 起點 <code>(0,0)</code> → 終點 <code>(4,4)</code>，可往上下左右四個方向探索！
@@ -632,8 +632,8 @@ factorial(0) = 1  (基底條件達成！)</pre>
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">maze_solution.cpp</span></div>
               <div style="display:flex; gap:6px;">
-                <button class="btn-copy-code" onclick="toggleMazeSolution()" id="btnMazeSol">👁️ 展開完整解答</button>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+                <button class="btn-copy-code" onclick="toggleMazeSolution()" id="btnMazeSol">展開完整解答</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
               </div>
             </div>
 <pre class="code-body code-compact" id="mazeSolBlock"><code><span class="kw">bool</span> solveMaze(<span class="kw">int</span> x, <span class="kw">int</span> y) {
@@ -644,7 +644,7 @@ factorial(0) = 1  (基底條件達成！)</pre>
 
           <div class="side-explain">
             <div class="note-card">
-              <h3 style="color:var(--primary); margin-bottom:8px;">🧩 回溯法四個核心步驟</h3>
+              <h3 style="color:var(--primary); margin-bottom:8px;">回溯法四個核心步驟</h3>
               <ol>
                 <li><strong>終點檢查（Base Case）：</strong>若 <code>x == N-1 && y == N-1</code>，代表抵達終點，回傳 <code>true</code>。</li>
                 <li><strong>合法位置檢查：</strong>確認 <code>(x, y)</code> 未超出邊界且 <code>maze[x][y] == 1</code>（未走過的通路）。</li>
@@ -679,13 +679,13 @@ factorial(0) = 1  (基底條件達成！)</pre>
           </div>
 
           <div class="quiz-options">
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>沒有基底條件會導致無限遞迴 (Stack Overflow)；雙分支遞迴版費式數列有大量重複計算，效率低於迴圈版；A 呼叫 B、B 呼叫 A 屬於間接遞迴。">A. 遞迴函式可以省略基底條件 (Base Case)，系統會自動在執行 100 次後停止</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>沒有基底條件會導致無限遞迴 (Stack Overflow)；雙分支遞迴版費式數列有大量重複計算，效率低於迴圈版；A 呼叫 B、B 呼叫 A 屬於間接遞迴。">A. 遞迴函式可以省略基底條件 (Base Case)，系統會自動在執行 100 次後停止</button>
             <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 系統使用堆疊 (Stack) 暫存每次遞迴呼叫的狀態，直到基底條件達成後再依序回溯</button>
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>沒有基底條件會導致無限遞迴 (Stack Overflow)；雙分支遞迴版費式數列有大量重複計算，效率低於迴圈版；A 呼叫 B、B 呼叫 A 屬於間接遞迴。">C. 計算費式數列 F(n) 時，遞迴版本的執行效率一定比迴圈版本高</button>
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>沒有基底條件會導致無限遞迴 (Stack Overflow)；雙分支遞迴版費式數列有大量重複計算，效率低於迴圈版；A 呼叫 B、B 呼叫 A 屬於間接遞迴。">D. 函式 A 呼叫函式 B、函式 B 再呼叫函式 A 稱為直接遞迴 (Direct Recursion)</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>沒有基底條件會導致無限遞迴 (Stack Overflow)；雙分支遞迴版費式數列有大量重複計算，效率低於迴圈版；A 呼叫 B、B 呼叫 A 屬於間接遞迴。">C. 計算費式數列 F(n) 時，遞迴版本的執行效率一定比迴圈版本高</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>沒有基底條件會導致無限遞迴 (Stack Overflow)；雙分支遞迴版費式數列有大量重複計算，效率低於迴圈版；A 呼叫 B、B 呼叫 A 屬於間接遞迴。">D. 函式 A 呼叫函式 B、函式 B 再呼叫函式 A 稱為直接遞迴 (Direct Recursion)</button>
           </div>
 
-          <div class="quiz-feedback" id="quizFeedback" data-default-correct="✅ <strong>正解為 B！</strong><br>每次遞迴呼叫都會在系統堆疊 (Call Stack) 推入新的執行狀態，直到基底條件達成後再依序彈出回溯計算。"></div>
+          <div class="quiz-feedback" id="quizFeedback" data-default-correct=" <strong>正解為 B！</strong><br>每次遞迴呼叫都會在系統堆疊 (Call Stack) 推入新的執行狀態，直到基底條件達成後再依序彈出回溯計算。"></div>
         </div>
       </div>
       <div class="slide-footer">
@@ -701,7 +701,7 @@ factorial(0) = 1  (基底條件達成！)</pre>
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">12｜課堂上機練習與延伸閱讀（可開啟右上角 ⏱️ 計時器）</span>
+            <span class="slide-tag">12｜課堂上機練習與延伸閱讀（可開啟右上角  計時器）</span>
             <h2 class="slide-title">遞迴實作分級任務與延伸閱讀資源</h2>
           </div>
         </div>
@@ -734,7 +734,7 @@ factorial(0) = 1  (基底條件達成！)</pre>
         </table>
 
         <div class="callout-box">
-          🌐 <strong>延伸閱讀與視覺化工具：</strong><br>
+           <strong>延伸閱讀與視覺化工具：</strong><br>
           • <strong>演算法筆記：</strong><a href="https://openhome.cc/Gossip/AlgorithmGossip/MultiColorHanoiTower.htm" target="_blank" style="color:var(--primary); font-weight:700;">雙色、三色河內塔問題解析</a><br>
           • <strong>互動動畫演示：</strong><a href="https://visualgo.net/en/recursion" target="_blank" style="color:var(--primary); font-weight:700;">VisuAlgo 遞迴樹與 Call Stack 視覺化工具</a>
         </div>
@@ -793,7 +793,7 @@ factorial(0) = 1  (基底條件達成！)</pre>
       { text: 'factorial(3)', status: '等待 3 * factorial(2)', cls: '' },
       { text: 'factorial(2)', status: '等待 2 * factorial(1)', cls: '' },
       { text: 'factorial(1)', status: '等待 1 * factorial(0)', cls: '' },
-      { text: 'factorial(0)', status: '🎯 Base Case! 回傳 1', cls: 'base' }
+      { text: 'factorial(0)', status: ' Base Case! 回傳 1', cls: 'base' }
     ],
     [
       { text: 'factorial(5)', status: '等待 5 * factorial(4)', cls: '' },
@@ -818,7 +818,7 @@ factorial(0) = 1  (基底條件達成！)</pre>
       { text: 'factorial(4)', status: '回傳 4 * 6 = 24', cls: 'resolved' }
     ],
     [
-      { text: 'factorial(5)', status: '✅ 完成！回傳 5 * 24 = 120', cls: 'base' }
+      { text: 'factorial(5)', status: ' 完成！回傳 5 * 24 = 120', cls: 'base' }
     ]
   ];
   let stackIdx = 0;
@@ -857,7 +857,7 @@ factorial(0) = 1  (基底條件達成！)</pre>
     { A: [], B: [2,1], C: [3], msg: '步驟 4 / 7：移動最大圓盤 3 從 A → C' },
     { A: [1], B: [2], C: [3], msg: '步驟 5 / 7：移動圓盤 1 從 B → A' },
     { A: [1], B: [], C: [3,2], msg: '步驟 6 / 7：移動圓盤 2 從 B → C' },
-    { A: [], B: [], C: [3,2,1], msg: '步驟 7 / 7：移動圓盤 1 從 A → C（🎉 全部完成！）' }
+    { A: [], B: [], C: [3,2,1], msg: '步驟 7 / 7：移動圓盤 1 從 A → C（ 全部完成！）' }
   ];
   let hanoiStepIdx = 0;
 
@@ -894,7 +894,7 @@ factorial(0) = 1  (基底條件達成！)</pre>
     const block = document.getElementById('hanoiCodeBlock');
     const btn = document.getElementById('btnHanoiToggle');
     if (hanoiSolved) {
-      btn.textContent = '🙈 隱藏解答';
+      btn.textContent = ' 隱藏解答';
       block.innerHTML = `<code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
 
@@ -914,7 +914,7 @@ factorial(0) = 1  (基底條件達成！)</pre>
     <span class="kw">return</span> <span class="num">0</span>;
 }</code>`;
     } else {
-      btn.textContent = '👁️ 顯示參考解答';
+      btn.textContent = ' 顯示參考解答';
       block.innerHTML = `<code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
 
@@ -972,7 +972,7 @@ factorial(0) = 1  (基底條件達成！)</pre>
 
   function toggleMazePath() {
     showMazePathFlag = !showMazePathFlag;
-    document.getElementById('btnMazePath').textContent = showMazePathFlag ? '🙈 隱藏路徑' : '✨ 顯示可行路徑';
+    document.getElementById('btnMazePath').textContent = showMazePathFlag ? ' 隱藏路徑' : ' 顯示可行路徑';
     renderMaze();
   }
   renderMaze();
@@ -983,7 +983,7 @@ factorial(0) = 1  (基底條件達成！)</pre>
     const block = document.getElementById('mazeSolBlock');
     const btn = document.getElementById('btnMazeSol');
     if (mazeSolved) {
-      btn.textContent = '🙈 隱藏解答';
+      btn.textContent = ' 隱藏解答';
       block.innerHTML = `<code><span class="kw">bool</span> solveMaze(<span class="kw">int</span> x, <span class="kw">int</span> y) {
     <span class="kw">if</span> (x == N - <span class="num">1</span> &amp;&amp; y == N - <span class="num">1</span>) {
         <span class="kw">return</span> <span class="kw">true</span>;
@@ -998,7 +998,7 @@ factorial(0) = 1  (基底條件達成！)</pre>
     <span class="kw">return</span> <span class="kw">false</span>;
 }</code>`;
     } else {
-      btn.textContent = '👁️ 展開完整解答';
+      btn.textContent = ' 展開完整解答';
       block.innerHTML = `<code><span class="kw">bool</span> solveMaze(<span class="kw">int</span> x, <span class="kw">int</span> y) {
     <span class="cmt">// 點擊右上角「展開完整解答」檢視參考實作</span>
     <span class="kw">return</span> <span class="kw">false</span>;

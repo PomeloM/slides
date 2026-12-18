@@ -15,14 +15,14 @@
   </div>
   <div class="controls-top">
     <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
-      <span>⏱️</span> 計時器
-    </button>
+      計時器
+</button>
     <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
-      <span>📑</span> 總覽
-    </button>
+      總覽
+</button>
     <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
-      <span>⛶</span> 全螢幕
-    </button>
+      全螢幕
+</button>
   </div>
 </header>
 
@@ -32,7 +32,7 @@
 
 <!-- 課堂實作計時器小工具 -->
 <div class="timer-widget" id="timerWidget">
-  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習計時器</div>
+  <div style="font-size:0.8rem; color:#9CA3AF; font-weight:600;">課堂練習計時器</div>
   <div class="timer-display" id="timerDisplay">05:00</div>
   <div class="timer-btns">
     <button onclick="setTimer(300)">5分</button>
@@ -54,9 +54,9 @@
         <h1 class="cover-main-title">C++ 語言基礎：函式 (Function)</h1>
         <div class="cover-sub-title">內建函式、亂數生成器 rand()、自定義函式三要件與變數範圍 (Scope)</div>
         <div class="cover-meta">
-          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>‍ 授課教師：廖祐梓</span>
           <span>｜</span>
-          <span>💻 C++ 程式設計基礎</span>
+          <span>C++ 程式設計基礎</span>
         </div>
         <div>
           <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
@@ -98,11 +98,11 @@
 
         <div class="compare-grid" style="margin-top:16px;">
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:6px;">🧱 程式的基本區塊 (Building Block)</h3>
+            <h3 style="color:var(--primary); margin-bottom:6px;">程式的基本區塊 (Building Block)</h3>
             <p>一個程式由許多各自完成特定功能（輸入、計算、輸出）的部分組成，遵循 <strong>Input → Process → Output (I-P-O)</strong> 模型。在其他語言中也常稱為程序 (procedure)、副程式 (subprogram) 或方法 (method)。</p>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--accent); margin-bottom:6px;">📐 數學代數 vs. C++ 函式</h3>
+            <h3 style="color:var(--primary); margin-bottom:6px;">數學代數 vs. C++ 函式</h3>
             <p>數學代數中：$f(x) = 2x + 5$，代入引數 $1, 2, 3$ 對應至唯一結果 $7, 9, 11$。<br>C++ 中函式執行後可<strong>回傳值</strong>，也可<strong>不回傳任何結果</strong>（稱為 <code>void</code> 函式）。</p>
           </div>
         </div>
@@ -136,7 +136,7 @@
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">cmath_sqrt.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;cmath&gt;</span>
 
@@ -144,7 +144,7 @@
 <span class="kw">double</span> bonus = sqrt(sales) / <span class="num">10</span>;</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:8px;">📚 常用三大標頭檔</h3>
+            <h3 style="color:var(--primary); margin-bottom:8px;">常用三大標頭檔</h3>
             <ul>
               <li><code>&lt;cmath&gt;</code>：數學相關函式（如 <code>sqrt</code>、<code>pow</code>、<code>floor</code>）。</li>
               <li><code>&lt;cstdlib&gt;</code>：標準函式庫（一般工具程式，如 <code>abs</code>、<code>rand</code>、<code>exit</code>）。</li>
@@ -159,7 +159,7 @@
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">pow_round.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;cmath&gt;</span>
 
@@ -171,7 +171,7 @@ cout &lt;&lt; ceil(val) &lt;&lt; <span class="str">" vs. "</span> &lt;&lt; floor
 <span class="cmt">// 輸出: 50 vs. 49</span></code></pre>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:8px;">🔢 次方與取整函式</h3>
+            <h3 style="color:var(--primary); margin-bottom:8px;">次方與取整函式</h3>
             <ul>
               <li><code>pow(x, y)</code>：需要 2 個參數，計算 $x^y$，回傳 <code>double</code>。</li>
               <li><code>ceil(x)</code>：回傳 $\ge x$ 的<strong>無條件進位</strong>結果（<code>double</code>）。</li>
@@ -185,7 +185,7 @@ cout &lt;&lt; ceil(val) &lt;&lt; <span class="str">" vs. "</span> &lt;&lt; floor
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">abs_family.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;cstdlib&gt;</span> <span class="cmt">// 提供 abs, labs</span>
 <span class="inc">#include &lt;cmath&gt;</span>   <span class="cmt">// 提供 fabs</span>
@@ -195,7 +195,7 @@ cout &lt;&lt; ceil(val) &lt;&lt; <span class="str">" vs. "</span> &lt;&lt; floor
 <span class="kw">double</span> c = fabs(<span class="num">-3.14</span>); <span class="cmt">// 3.14</span></code></pre>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:8px;">⚠️ 注意標頭檔差異！</h3>
+            <h3 style="color:var(--primary); margin-bottom:8px;">注意標頭檔差異！</h3>
             <ul>
               <li><code>abs(x)</code>：回傳<strong>整數 <code>int</code></strong> 絕對值（位於 <code>&lt;cstdlib&gt;</code>）。</li>
               <li><code>labs(x)</code>：回傳<strong>長整數 <code>long</code></strong> 絕對值（位於 <code>&lt;cstdlib&gt;</code>）。</li>
@@ -278,7 +278,7 @@ cout &lt;&lt; ceil(val) &lt;&lt; <span class="str">" vs. "</span> &lt;&lt; floor
         </table>
 
         <div class="callout-box">
-          🛑 <strong>不需回傳值的內建函式 (Predefined <code>void</code> Functions)：</strong><br>
+           <strong>不需回傳值的內建函式 (Predefined <code>void</code> Functions)：</strong><br>
           <code>void</code> 函式執行特定工作後<strong>不回傳任何值</strong>，呼叫時不需指派變數接收結果。例如 <code>exit(1);</code>（位於 <code>&lt;cstdlib&gt;</code>），呼叫後會立即結束程式。
         </div>
       </div>
@@ -302,7 +302,7 @@ cout &lt;&lt; ceil(val) &lt;&lt; <span class="str">" vs. "</span> &lt;&lt; floor
 
         <div class="compare-grid">
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--primary);">🎲 <code>rand()</code> 與 <code>RAND_MAX</code></h3>
+            <h3 style="color:var(--primary);"><code>rand()</code> 與 <code>RAND_MAX</code></h3>
             <div class="note-card">
               <ul>
                 <li>定義於 <code>&lt;cstdlib&gt;</code> 標頭檔中，無需傳入引數，根據全域狀態產生隨機整數。</li>
@@ -314,7 +314,7 @@ cout &lt;&lt; ceil(val) &lt;&lt; <span class="str">" vs. "</span> &lt;&lt; floor
           </div>
 
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--accent);">📐 兩大基礎範圍調整公式</h3>
+            <h3 style="color:var(--primary);">兩大基礎範圍調整公式</h3>
             <div class="note-card">
               <p style="margin-bottom:8px;"><strong>應用 1：縮放亂數範圍 <code>rand() % N</code></strong></p>
               <ul>
@@ -359,7 +359,7 @@ cout &lt;&lt; ceil(val) &lt;&lt; <span class="str">" vs. "</span> &lt;&lt; floor
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">rand_bucket_0_99.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="cmt">// Ex 1: 產生範圍 [0, 99] 的均勻隨機數</span>
 <span class="kw">const int</span> bucket = RAND_MAX / <span class="num">100</span>;
@@ -369,7 +369,7 @@ cout &lt;&lt; ceil(val) &lt;&lt; <span class="str">" vs. "</span> &lt;&lt; floor
 } <span class="kw">while</span> (r &gt;= <span class="num">100</span>);</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:8px;">🪣 為什麼需要分桶 (Bucket)？</h3>
+            <h3 style="color:var(--primary); margin-bottom:8px;">為什麼需要分桶 (Bucket)？</h3>
             <ul>
               <li><code>rand()</code> 屬於偽隨機亂數生成器 (PRNG)，當目標範圍 <code>N</code> 較大（如 <code>N=20000</code>）且無法整除 <code>RAND_MAX + 1</code> 時，直接使用 <code>% N</code> 會導致較小的數字出現機率偏高。</li>
               <li><strong>解決方式：</strong>將 <code>RAND_MAX</code> 均分為 <code>N</code> 個等寬桶子（<code>bucket = RAND_MAX / N</code>），若 <code>r &gt;= N</code> 則重新抽取直到落在有效範圍內。</li>
@@ -382,7 +382,7 @@ cout &lt;&lt; ceil(val) &lt;&lt; <span class="str">" vs. "</span> &lt;&lt; floor
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">rand_bucket_13_26.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="cmt">// Ex 2: 產生範圍 [13, 26] 的隨機數（共 14 個整數）</span>
 <span class="kw">const int</span> bucket = RAND_MAX / <span class="num">14</span>;
@@ -393,7 +393,7 @@ cout &lt;&lt; ceil(val) &lt;&lt; <span class="str">" vs. "</span> &lt;&lt; floor
 r += <span class="num">13</span>;</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:8px;">🧮 計算區間個數</h3>
+            <h3 style="color:var(--primary); margin-bottom:8px;">計算區間個數</h3>
             <p>從 <code>13</code> 到 <code>26</code> 總共有 $26 - 13 + 1 = 14$ 個整數，因此先用分桶法均勻產生 <code>[0, 13]</code>，最後再加上起始偏移量 <code>13</code> 即可得到 <code>[13, 26]</code>。</p>
           </div>
         </div>
@@ -403,13 +403,13 @@ r += <span class="num">13</span>;</code></pre>
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">rand_float.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="cmt">// Ex 3: 產生範圍 [0.0, 3.0] 的隨機浮點數</span>
 <span class="kw">double</span> r = ((RAND_MAX - rand()) / <span class="kw">static_cast</span>&lt;<span class="kw">double</span>&gt;(RAND_MAX)) * <span class="num">3.0</span>;</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:8px;">🎯 <code>static_cast&lt;double&gt;</code> 強制轉型</h3>
+            <h3 style="color:var(--primary); margin-bottom:8px;"><code>static_cast&lt;double&gt;</code> 強制轉型</h3>
             <p>因為 <code>RAND_MAX</code> 與 <code>rand()</code> 都是整數，若直接相除會發生<strong>整數無條件捨去</strong>（結果變成 0）。必須使用 <code>static_cast&lt;double&gt;(RAND_MAX)</code> 轉為浮點數，才能確保 <code>[0.0, 1.0]</code> 比例再乘上 <code>3.0</code> 的計算精度！</p>
           </div>
         </div>
@@ -453,7 +453,7 @@ r += <span class="num">13</span>;</code></pre>
         </div>
 
         <div class="callout-box">
-          🔑 <strong>使用自定義函式的三要件：</strong><br>
+           <strong>使用自定義函式的三要件：</strong><br>
           <strong>1. 函式宣告 (Function Declaration)</strong>：在 <code>main()</code> 之前告知編譯器函式名稱、回傳型態與參數列表。<br>
           <strong>2. 函式定義 (Function Definition)</strong>：撰寫函式的實際執行內容與 <code>return</code> 運算結果（通常放在 <code>main()</code> 之後或獨立 <code>.cpp</code> 檔）。<br>
           <strong>3. 函式呼叫 (Function Call)</strong>：在需要執行該功能處寫出函式名稱並傳入實際引數。
@@ -484,7 +484,7 @@ r += <span class="num">13</span>;</code></pre>
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">total_cost.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -519,7 +519,7 @@ r += <span class="num">13</span>;</code></pre>
 
           <div class="side-explain">
             <div class="note-card">
-              <h3 style="color:var(--primary); margin-bottom:8px;">🔍 三要件對應位置</h3>
+              <h3 style="color:var(--primary); margin-bottom:8px;">三要件對應位置</h3>
               <ol>
                 <li><strong>函式宣告（第 5 行）：</strong>以分號 <code>;</code> 結尾，讓編譯器在讀到 <code>main()</code> 時先認識 <code>totalCost</code> 的型態介面。</li>
                 <li><strong>函式呼叫（第 17 行）：</strong>將使用者輸入的 <code>number</code> 與 <code>price</code> 傳入函式，並用 <code>bill</code> 接收回傳值。</li>
@@ -550,7 +550,7 @@ r += <span class="num">13</span>;</code></pre>
         <div class="compare-grid">
           <!-- 左側：Parameter vs Argument -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--primary);">🏷️ 形式參數 (Parameter) vs. 實際引數 (Argument)</h3>
+            <h3 style="color:var(--primary);">形式參數 (Parameter) vs. 實際引數 (Argument)</h3>
             <table class="lab-table">
               <thead>
                 <tr>
@@ -577,11 +577,11 @@ bill = totalCost(<span class="num">5</span>, <span class="num">10.0</span>);    
 
           <!-- 右側：void 函式 -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--accent);">📢 <code>void</code> 函式（無回傳值的自定義函式）</h3>
+            <h3 style="color:var(--primary);"><code>void</code> 函式（無回傳值的自定義函式）</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">void_func.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
 <pre class="code-body code-compact"><code><span class="cmt">// 宣告</span>
 <span class="kw">void</span> showResults(<span class="kw">double</span> fDegrees, <span class="kw">double</span> cDegrees);
@@ -593,7 +593,7 @@ bill = totalCost(<span class="num">5</span>, <span class="num">10.0</span>);    
 }</code></pre>
             </div>
             <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
-              💡 <code>void</code> 函式只負責執行動作（如印出畫面），不回傳結果。內部通常不寫 <code>return</code>，但可用 <code>return;</code> 提前強制結束函式。
+               <code>void</code> 函式只負責執行動作（如印出畫面），不回傳結果。內部通常不寫 <code>return</code>，但可用 <code>return;</code> 提前強制結束函式。
             </div>
           </div>
         </div>
@@ -623,21 +623,21 @@ bill = totalCost(<span class="num">5</span>, <span class="num">10.0</span>);    
             <p>只能在宣告它的函式或區塊內存取；不同函式可使用相同變數名稱互不影響。生命週期從進入區塊開始，離開區塊即銷毀。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--warn);">
-            <span class="goal-num" style="background:var(--warn-bg); color:#92400e;">2. 全域變數 (Global)</span>
+          <div class="goal-card">
+            <span class="goal-num">2. 全域變數 (Global)</span>
             <h3>定義在所有函式外部</h3>
             <p>全程式所有函式皆可存取，生命週期貫穿整個程式執行期間。通常僅用來定義 <code>const</code> 全域常數，應謹慎避免濫用。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--accent);">
-            <span class="goal-num" style="background:var(--accent-bg); color:#115e59;">3. 程式區塊 (Block Scope)</span>
+          <div class="goal-card">
+            <span class="goal-num">3. 程式區塊 (Block Scope)</span>
             <h3>定義在 <code>{ }</code> 大括號內</h3>
             <p>包含 <code>if</code>、<code>for</code> 迴圈或巢狀 <code>{ }</code> 內的變數，作用範圍僅限於該組大括號內，且內部同名變數會遮蔽外部變數。</p>
           </div>
         </div>
 
         <div class="callout-box">
-          🧭 <strong>Scope 核心定義：</strong>變數的範圍 (Scope) 指的是變數在程式中的<strong>可見範圍</strong>（即該變數可以被合法存取的程式碼區域），而生命週期 (Lifetime) 則是指該變數在記憶體中存活的時間區段。
+           <strong>Scope 核心定義：</strong>變數的範圍 (Scope) 指的是變數在程式中的<strong>可見範圍</strong>（即該變數可以被合法存取的程式碼區域），而生命週期 (Lifetime) 則是指該變數在記憶體中存活的時間區段。
         </div>
       </div>
       <div class="slide-footer">
@@ -661,11 +661,11 @@ bill = totalCost(<span class="num">5</span>, <span class="num">10.0</span>);    
         <div class="compare-grid">
           <!-- Local -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--primary);">🏠 範例：區域變數 (Local Variables)</h3>
+            <h3 style="color:var(--primary);">範例：區域變數 (Local Variables)</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">local_scope.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
 <pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -689,11 +689,11 @@ bill = totalCost(<span class="num">5</span>, <span class="num">10.0</span>);    
 
           <!-- Global -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--warn);">🌐 範例：全域變數 (Global Variables)</h3>
+            <h3 style="color:var(--primary);">範例：全域變數 (Global Variables)</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">global_scope.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
 <pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -737,18 +737,18 @@ bill = totalCost(<span class="num">5</span>, <span class="num">10.0</span>);    
         <div class="compare-grid">
           <!-- 迴圈區塊 -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--danger);">🚫 迴圈區塊範圍範例（編譯錯誤陷阱）</h3>
+            <h3 style="color:var(--primary);">迴圈區塊範圍範例（編譯錯誤陷阱）</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">loop_scope.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
 <pre class="code-body"><code><span class="kw">int</span> sum = <span class="num">0</span>;
 <span class="kw">for</span> (<span class="kw">int</span> ctr = <span class="num">0</span>; ctr &lt; <span class="num">10</span>; ctr++) {
     <span class="cmt">// ctr 的範圍僅限於此迴圈內</span>
     sum += ctr;
 }
-cout &lt;&lt; ctr; <span class="cmt">// ❌ 錯誤！ctr 超出了作用範圍</span></code></pre>
+cout &lt;&lt; ctr; <span class="cmt">//  錯誤！ctr 超出了作用範圍</span></code></pre>
             </div>
             <div class="danger-box" style="margin-top:0;">
               在 <code>for (...)</code> 括號內宣告的控制變數 <code>ctr</code>，一旦離開迴圈的大括號 <code>}</code> 就會被銷毀，外部無法再存取。
@@ -757,11 +757,11 @@ cout &lt;&lt; ctr; <span class="cmt">// ❌ 錯誤！ctr 超出了作用範圍</
 
           <!-- 巢狀區塊遮蔽 -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--primary);">🪆 巢狀區塊範例（變數遮蔽 Shadow）</h3>
+            <h3 style="color:var(--primary);">巢狀區塊範例（變數遮蔽 Shadow）</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">nested_scope.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
 <pre class="code-body"><code>{
     <span class="kw">int</span> var = <span class="num">100</span>; <span class="cmt">// 外部區塊 var</span>
@@ -773,7 +773,7 @@ cout &lt;&lt; ctr; <span class="cmt">// ❌ 錯誤！ctr 超出了作用範圍</
 }</code></pre>
             </div>
             <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
-              ⚠️ <strong>變數遮蔽 (Shadow)：</strong>內部區塊宣告同名變數時，會暫時遮蔽外部的 <code>var</code>；離開內部區塊後，外部的 <code>var</code>（100）依然不受影響。
+               <strong>變數遮蔽 (Shadow)：</strong>內部區塊宣告同名變數時，會暫時遮蔽外部的 <code>var</code>；離開內部區塊後，外部的 <code>var</code>（100）依然不受影響。
             </div>
           </div>
         </div>
@@ -797,25 +797,25 @@ cout &lt;&lt; ctr; <span class="cmt">// ❌ 錯誤！ctr 超出了作用範圍</
         </div>
 
         <div class="compare-grid">
-          <div class="goal-card" style="border-top-color:var(--primary);">
+          <div class="goal-card">
             <span class="goal-num">原則 1</span>
             <h3>優先使用區域變數</h3>
             <p>儘量將變數宣告在需要它的函式或最小區塊內，避免宣告不必要的全域變數，降低函式間的耦合度。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--accent);">
+          <div class="goal-card">
             <span class="goal-num">原則 2</span>
             <h3>使用 <code>const</code> 宣告全域常數</h3>
             <p>若確實需要跨函式共用的數值（如稅率 <code>TAXRATE</code>、圓周率 <code>PI</code>），請加上 <code>const</code> 宣告為唯讀常數，避免意外被修改。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--warn);">
+          <div class="goal-card">
             <span class="goal-num">原則 3</span>
             <h3>清楚區分變數作用範圍</h3>
             <p>避免在巢狀區塊或內外層使用完全相同的變數名稱造成遮蔽 (Shadowing)，減少閱讀與追蹤數值的混淆。</p>
           </div>
 
-          <div class="goal-card" style="border-top-color:var(--danger);">
+          <div class="goal-card">
             <span class="goal-num">原則 4</span>
             <h3>避免過度使用全域變數</h3>
             <p>可任意修改的全域變數會讓任何函式都能更動狀態，使程式在大型專案中極難維護與除錯。</p>
@@ -846,13 +846,13 @@ cout &lt;&lt; ctr; <span class="cmt">// ❌ 錯誤！ctr 超出了作用範圍</
           </div>
 
           <div class="quiz-options">
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>C++ 不允許在函式內部定義其他函式；<code>void</code> 函式無回傳值不能指派給變數；<code>for</code> 括號內宣告的變數離開迴圈就會失效。">A. 在 main() 內部可以再定義另一個自定義函式</button>
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>C++ 不允許在函式內部定義其他函式；<code>void</code> 函式無回傳值不能指派給變數；<code>for</code> 括號內宣告的變數離開迴圈就會失效。">B. void 函式呼叫時必須寫成 int x = showResults(10, 20);</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>C++ 不允許在函式內部定義其他函式；<code>void</code> 函式無回傳值不能指派給變數；<code>for</code> 括號內宣告的變數離開迴圈就會失效。">A. 在 main() 內部可以再定義另一個自定義函式</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>C++ 不允許在函式內部定義其他函式；<code>void</code> 函式無回傳值不能指派給變數；<code>for</code> 括號內宣告的變數離開迴圈就會失效。">B. void 函式呼叫時必須寫成 int x = showResults(10, 20);</button>
             <button class="quiz-opt" onclick="answerQuiz(this, true)">C. 內部區塊宣告與外部同名的變數時，會暫時遮蔽 (Shadow) 外部變數</button>
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>C++ 不允許在函式內部定義其他函式；<code>void</code> 函式無回傳值不能指派給變數；<code>for</code> 括號內宣告的變數離開迴圈就會失效。">D. for (int ctr = 0; ctr &lt; 10; ctr++) 結束後，在迴圈外仍可印出 ctr</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>C++ 不允許在函式內部定義其他函式；<code>void</code> 函式無回傳值不能指派給變數；<code>for</code> 括號內宣告的變數離開迴圈就會失效。">D. for (int ctr = 0; ctr &lt; 10; ctr++) 結束後，在迴圈外仍可印出 ctr</button>
           </div>
 
-          <div class="quiz-feedback" id="quizFeedback" data-default-correct="✅ <strong>正解為 C！</strong><br>在巢狀程式區塊中，內部區塊宣告同名變數時會暫時遮蔽 (Shadow) 外部變數，直到離開內部區塊後外部變數才恢復可見。"></div>
+          <div class="quiz-feedback" id="quizFeedback" data-default-correct=" <strong>正解為 C！</strong><br>在巢狀程式區塊中，內部區塊宣告同名變數時會暫時遮蔽 (Shadow) 外部變數，直到離開內部區塊後外部變數才恢復可見。"></div>
         </div>
       </div>
       <div class="slide-footer">
@@ -868,7 +868,7 @@ cout &lt;&lt; ctr; <span class="cmt">// ❌ 錯誤！ctr 超出了作用範圍</
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">14｜課堂動手寫程式（可開啟右上角 ⏱️ 計時器）</span>
+            <span class="slide-tag">14｜課堂動手寫程式（可開啟右上角  計時器）</span>
             <h2 class="slide-title">函式 Function 與亂數上機實作任務</h2>
           </div>
         </div>

@@ -1,10 +1,286 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unit 5 練習方法、心理素質與期末驗收｜基礎軟式飛鏢</title>
 <link rel="stylesheet" href="../../assets/slide-theme.css">
+
+<style id="minimal-orange-theme">
+  :root {
+    --primary: #ea580c !important;
+    --primary-light: #fdba74 !important;
+    --primary-bg: #fff7ed !important;
+    --accent: #f97316 !important;
+    --text-main: #18181b !important;
+    --text-muted: #52525b !important;
+    --border-color: #e4e4e7 !important;
+    --bg-canvas: #fafafa !important;
+    --bg-card: #ffffff !important;
+  }
+
+  body, body.theme-darts {
+    background: var(--bg-canvas) !important;
+    color: var(--text-main) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif !important;
+  }
+
+  .topbar {
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    box-shadow: none !important;
+  }
+
+  .brand-badge {
+    background: var(--primary) !important;
+    color: #ffffff !important;
+    border-radius: 4px !important;
+    font-weight: 700 !important;
+  }
+
+  .brand-title {
+    color: var(--text-main) !important;
+  }
+
+  .btn-icon {
+    background: transparent !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+  }
+
+  .btn-icon:hover {
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+    background: var(--primary-bg) !important;
+  }
+
+  .progress-track {
+    background: #f4f4f5 !important;
+    height: 3px !important;
+  }
+
+  .progress-fill {
+    background: var(--primary) !important;
+  }
+
+  .slide {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+  }
+
+  .slide-cover {
+    background: #ffffff !important;
+    border-top: 4px solid var(--primary) !important;
+    color: var(--text-main) !important;
+  }
+
+  .cover-pill {
+    background: var(--primary-bg) !important;
+    color: var(--primary) !important;
+    border: 1px solid var(--primary-light) !important;
+    border-radius: 4px !important;
+  }
+
+  .cover-main-title {
+    color: var(--text-main) !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .cover-sub-title {
+    color: var(--text-muted) !important;
+  }
+
+  .cover-meta {
+    color: var(--text-muted) !important;
+  }
+
+  .cover-start-btn {
+    background: var(--primary) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+
+  .cover-start-btn:hover {
+    background: #c2410c !important;
+  }
+
+  .slide-tag {
+    background: var(--primary-bg) !important;
+    color: var(--primary) !important;
+    border: none !important;
+    border-left: 3px solid var(--primary) !important;
+    border-radius: 0 4px 4px 0 !important;
+  }
+
+  .slide-title {
+    color: var(--text-main) !important;
+  }
+
+  .goal-card, .compare-box, .note-card, .checklist-panel, .screenshot-frame {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+
+  .goal-card {
+    border-top: 3px solid var(--primary) !important;
+  }
+
+  .goal-num {
+    background: var(--primary-bg) !important;
+    color: var(--primary) !important;
+    border-radius: 4px !important;
+  }
+
+  .compare-box.good {
+    border-top: 3px solid #16a34a !important;
+    background: #ffffff !important;
+  }
+
+  .compare-box.bad {
+    border-top: 3px solid #dc2626 !important;
+    background: #ffffff !important;
+  }
+
+  .callout-box {
+    background: var(--primary-bg) !important;
+    border: none !important;
+    border-left: 4px solid var(--primary) !important;
+    color: var(--text-main) !important;
+    border-radius: 0 6px 6px 0 !important;
+  }
+
+  .console-box {
+    background: #f4f4f5 !important;
+    color: var(--text-main) !important;
+    border-left: 4px solid var(--primary) !important;
+    border-radius: 0 6px 6px 0 !important;
+  }
+
+  .console-label {
+    background: var(--primary) !important;
+    color: #ffffff !important;
+  }
+
+  .lab-table {
+    border: 1px solid var(--border-color) !important;
+    box-shadow: none !important;
+  }
+
+  .lab-table th {
+    background: #f4f4f5 !important;
+    color: var(--text-main) !important;
+    border-bottom: 2px solid var(--primary) !important;
+  }
+
+  .lab-table td {
+    border-bottom: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+  }
+
+  .lab-table tr:hover td {
+    background: var(--primary-bg) !important;
+  }
+
+  .level-pill {
+    background: var(--primary-bg) !important;
+    color: var(--primary) !important;
+    border: 1px solid var(--primary-light) !important;
+    border-radius: 4px !important;
+  }
+
+  .check-item {
+    border-left: 2px solid var(--primary-light) !important;
+    padding-left: 10px !important;
+  }
+
+  .quiz-box {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    border-left: 4px solid var(--primary) !important;
+    box-shadow: none !important;
+  }
+
+  .quiz-opt {
+    background: #fafafa !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+  }
+
+  .quiz-opt:hover {
+    border-color: var(--primary) !important;
+    background: var(--primary-bg) !important;
+  }
+
+  .bottom-nav {
+    background: #ffffff !important;
+    border-top: 1px solid var(--border-color) !important;
+    box-shadow: none !important;
+  }
+
+  .nav-btn {
+    background: transparent !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+  }
+
+  .nav-btn:hover {
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+  }
+
+  .dot.active {
+    background: var(--primary) !important;
+  }
+
+  .timer-widget {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    border-top: 3px solid var(--primary) !important;
+    color: var(--text-main) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06) !important;
+  }
+
+  .timer-display {
+    color: var(--primary) !important;
+  }
+
+  .timer-btns button {
+    border: 1px solid var(--border-color) !important;
+    background: #fafafa !important;
+    color: var(--text-main) !important;
+  }
+
+  .timer-btns button:hover {
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+  }
+
+  .slide-footer {
+    border-top: 1px solid var(--border-color) !important;
+    color: var(--text-muted) !important;
+  }
+
+  strong {
+    color: var(--primary);
+  }
+
+  h1 strong, h2 strong, h3 strong, .lab-table td strong {
+    color: inherit;
+  }
+
+  .check-item strong {
+    color: var(--text-main);
+  }
+</style>
+
 </head>
 <body class="theme-darts">
 
@@ -14,14 +290,14 @@
     <span class="brand-title">Unit 5 練習方法、心理素質與期末驗收（2 小時）</span>
   </div>
   <div class="controls-top">
-    <button class="btn-icon" onclick="toggleTimer()" title="計時器 (T)"><span>⏱️</span> 計時器</button>
-    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽 (O)"><span>📑</span> 總覽</button>
+    <button class="btn-icon" onclick="toggleTimer()" title="計時器 (T)">計時器</button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽 (O)">總覽</button>
     <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕 (F)"><span>⛶</span> 全螢幕</button>
   </div>
 </header>
 <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 <div class="timer-widget" id="timerWidget">
-  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 練習計時器</div>
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">練習計時器</div>
   <div class="timer-display" id="timerDisplay">05:00</div>
   <div class="timer-btns">
     <button onclick="setTimer(180)">3分</button><button onclick="setTimer(300)">5分</button><button onclick="setTimer(600)">10分</button>
@@ -36,7 +312,7 @@
       <div class="cover-pill">國立新竹科學園區實驗高級中等學校｜體育課程講義</div>
       <h1 class="cover-main-title">Unit 5 練習方法、心理素質與期末驗收</h1>
       <div class="cover-sub-title">基礎軟式飛鏢 10 小時課程｜第五單元（2 小時）</div>
-      <div class="cover-meta"><span>🎯 主題：專注 / 想像練習 / 訓練法 / 驗收</span><span>｜</span><span>📅 2 節課（每節 50 分鐘）</span></div>
+      <div class="cover-meta"><span>主題：專注 / 想像練習 / 訓練法 / 驗收</span><span>｜</span><span>2 節課（每節 50 分鐘）</span></div>
       <div><button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button></div>
     </div>
   </section>
@@ -50,7 +326,7 @@
         <div class="goal-card"><span class="goal-num">態度</span><h3>完成驗收與自我反思</h3><p>能在驗收中展現安全、禮儀與穩定動作，並根據數據設定下一步目標。</p></div>
       </div>
       <div class="compare-box" style="margin-top:14px;">
-        <h3>⏱️ 2 小時節次建議</h3>
+        <h3>2 小時節次建議</h3>
         <ul class="compare-list">
           <li><strong>第 1 節（50'）：</strong>心理素質與想像練習（15'）→ 練習方法分站（30'）→ 紀錄（5'）。</li>
           <li><strong>第 2 節（50'）：</strong>期末驗收（35'）→ 成績統計與自我回饋（15'）。</li>
@@ -70,7 +346,6 @@
           <img class="screenshot-img" src="images/unit5-mental-focus.jpg" alt="飛鏢專注與心理準備"
                onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
           <div class="placeholder-guide">
-            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
             <strong>建議放置圖片</strong>
             <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
               1. 投鏢前專注瞄準/呼吸調整的照片<br>
@@ -80,7 +355,7 @@
           </div>
         </div>
         <div class="checklist-panel">
-          <h3 style="font-size:1.05rem; color:var(--primary);">🧠 想像練習重點（PDF）</h3>
+          <h3 style="font-size:1.05rem; color:var(--primary);">想像練習重點（PDF）</h3>
           <div class="check-item"><strong>想像力的作用：</strong>在腦中預演正確動作，可以幫助建立信心與動作穩定。</div>
           <div class="check-item"><strong>身心連結：</strong>想像練習能刺激神經與肌肉的協調，強化動作控制。</div>
           <div class="check-item"><strong>專注當下：</strong>每一鏢只想「這一鏢的動作與目標」，不糾結上一鏢失誤。</div>
@@ -96,7 +371,7 @@
       <div class="slide-header"><div><span class="slide-tag">02｜心理素質</span><h2 class="slide-title">用大腦「看見」正確動作</h2></div></div>
       <div class="compare-grid">
         <div class="compare-box">
-          <h3>🎯 想像練習步驟（PDF）</h3>
+          <h3>想像練習步驟（PDF）</h3>
           <ul class="compare-list">
             <li><strong>1. 先觀察正確動作：</strong>看老師示範或自己的正確影片。</li>
             <li><strong>2. 閉眼回想細節：</strong>站姿、手肘、拉鏢、放鏢、跟進。</li>
@@ -105,7 +380,7 @@
           </ul>
         </div>
         <div class="compare-box" style="background:var(--primary-bg); border-color:var(--primary-light);">
-          <h3 style="color:var(--primary);">🧘 緊張時怎麼辦</h3>
+          <h3 style="color:var(--primary);">緊張時怎麼辦</h3>
           <ul class="compare-list">
             <li><strong>深呼吸：</strong>吸氣 4 拍、吐氣 4 拍，放鬆肩膀。</li>
             <li><strong>回到流程：</strong>不要想「一定要中」，改想「做好這次動作」。</li>
@@ -114,7 +389,7 @@
           </ul>
         </div>
       </div>
-      <div class="callout-box">📌 <strong>PDF 精神：</strong>有意識地用大腦思考與記憶身體動作細節，一次一個重點進行研究與調整。</div>
+      <div class="callout-box"><strong>PDF 精神：</strong>有意識地用大腦思考與記憶身體動作細節，一次一個重點進行研究與調整。</div>
     </div>
     <div class="slide-footer"><span>Unit 5｜練習方法、心理素質與期末驗收</span><span class="footer-page"></span></div>
   </section>
@@ -139,7 +414,7 @@
           <p><strong>做法：</strong>8 回合 24 鏢累計總分；以 400 分起跳逐步提升目標。<br><strong>目的：</strong>練穩定得分與整體表現。<br><strong>紀錄：</strong>每次總分與最高回合分數。</p>
         </div>
       </div>
-      <div class="callout-box">📊 <strong>建議目標：</strong>Count-Up 先以 400 分為基準，每次進步 20～50 分；紅心練習先追求「穩定碰到紅心區」再追求高命中數。</div>
+      <div class="callout-box"><strong>建議目標：</strong>Count-Up 先以 400 分為基準，每次進步 20～50 分；紅心練習先追求「穩定碰到紅心區」再追求高命中數。</div>
     </div>
     <div class="slide-footer"><span>Unit 5｜練習方法、心理素質與期末驗收</span><span class="footer-page"></span></div>
   </section>
@@ -154,7 +429,6 @@
           <img class="screenshot-img" src="images/unit5-practice-log.png" alt="飛鏢練習紀錄表"
                onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
           <div class="placeholder-guide">
-            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
             <strong>建議放置圖片</strong>
             <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
               1. 練習紀錄表模板（日期/模式/分數/反思）<br>
@@ -173,7 +447,7 @@
               <tr><td>____</td><td>501</td><td>__ 回合</td><td>____________</td></tr>
             </tbody>
           </table>
-          <div class="callout-box" style="margin-top:10px;">📝 每次練習只記一個最需要改進的動作：站姿 / 握鏢 / 手肘 / 放鏢 / 跟進 / 節奏。</div>
+          <div class="callout-box" style="margin-top:10px;">每次練習只記一個最需要改進的動作：站姿 / 握鏢 / 手肘 / 放鏢 / 跟進 / 節奏。</div>
         </div>
       </div>
     </div>
@@ -206,7 +480,7 @@
           </tr>
         </tbody>
       </table>
-      <div class="callout-box">✅ <strong>教師可調整：</strong>若班級為初次接觸，可將 501 改為 301，或將「完成歸零」改為「扣分最多者得分」。</div>
+      <div class="callout-box"><strong>教師可調整：</strong>若班級為初次接觸，可將 501 改為 301，或將「完成歸零」改為「扣分最多者得分」。</div>
     </div>
     <div class="slide-footer"><span>Unit 5｜練習方法、心理素質與期末驗收</span><span class="footer-page"></span></div>
   </section>
@@ -232,7 +506,7 @@
       <div class="slide-header"><div><span class="slide-tag">05｜自我反思</span><h2 class="slide-title">課程回饋：我的飛鏢學習紀錄</h2></div></div>
       <div class="compare-grid">
         <div class="compare-box">
-          <h3>📝 學生自評問題</h3>
+          <h3>學生自評問題</h3>
           <ul class="compare-list">
             <li>我最進步的地方是：＿＿＿＿＿＿＿＿＿</li>
             <li>我最需要改進的是：站姿 / 握鏢 / 出鏢 / 節奏 / 計分（圈選）</li>
@@ -242,7 +516,7 @@
           </ul>
         </div>
         <div class="compare-box" style="background:var(--primary-bg); border-color:var(--primary-light);">
-          <h3 style="color:var(--primary);">🎯 教師回饋重點</h3>
+          <h3 style="color:var(--primary);">教師回饋重點</h3>
           <ul class="compare-list">
             <li>肯定具體行為（例：你的跟進動作很穩定）。</li>
             <li>給一個可執行的下一步（例：下次專注手肘固定）。</li>
@@ -268,7 +542,7 @@
           <tr><td><strong>Unit 5</strong></td><td>練習方法、專注與自我修正</td><td>用紀錄練習，用專注進步。</td></tr>
         </tbody>
       </table>
-      <div class="callout-box" style="margin-top:14px;">🏁 <strong>結語：</strong>飛鏢的進步來自「可重複的動作」與「持續的紀錄」。每次練習只改一個小地方，你就會越來越穩。</div>
+      <div class="callout-box" style="margin-top:14px;"><strong>結語：</strong>飛鏢的進步來自「可重複的動作」與「持續的紀錄」。每次練習只改一個小地方，你就會越來越穩。</div>
     </div>
     <div class="slide-footer"><span>國立新竹科學園區實驗高級中等學校｜基礎軟式飛鏢</span><span class="footer-page"></span></div>
   </section>

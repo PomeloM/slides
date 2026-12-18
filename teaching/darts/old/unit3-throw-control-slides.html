@@ -1,0 +1,358 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3 出鏢動作與控鏢｜基礎軟式飛鏢</title>
+<link rel="stylesheet" href="../../assets/slide-theme.css">
+</head>
+<body class="theme-darts">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge" id="courseBadge">基礎軟式飛鏢</span>
+    <span class="brand-title">Unit 3 出鏢動作與控鏢（2 小時）</span>
+  </div>
+  <div class="controls-top">
+    <button class="btn-icon" onclick="toggleTimer()" title="計時器 (T)"><span>⏱️</span> 計時器</button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽 (O)"><span>📑</span> 總覽</button>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕 (F)"><span>⛶</span> 全螢幕</button>
+  </div>
+</header>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<div class="timer-widget" id="timerWidget">
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 練習計時器</div>
+  <div class="timer-display" id="timerDisplay">05:00</div>
+  <div class="timer-btns">
+    <button onclick="setTimer(180)">3分</button><button onclick="setTimer(300)">5分</button><button onclick="setTimer(600)">10分</button>
+    <button onclick="startStopTimer()" id="timerToggleBtn">開始</button><button onclick="resetTimer()">重設</button>
+  </div>
+</div>
+
+<main class="stage"><div class="slides-wrapper" id="slidesWrapper">
+
+  <section class="slide slide-cover active" data-index="0">
+    <div>
+      <div class="cover-pill">國立新竹科學園區實驗高級中等學校｜體育課程講義</div>
+      <h1 class="cover-main-title">Unit 3 出鏢動作與控鏢</h1>
+      <div class="cover-sub-title">基礎軟式飛鏢 10 小時課程｜第三單元（2 小時）</div>
+      <div class="cover-meta"><span>🎯 主題：出鏢四步驟 / 力度 / 節奏</span><span>｜</span><span>📅 2 節課（每節 50 分鐘）</span></div>
+      <div><button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button></div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="1">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">01｜本單元目標</span><h2 class="slide-title">Unit 3 學習目標與流程（2 小時）</h2></div></div>
+      <div class="goal-grid">
+        <div class="goal-card"><span class="goal-num">認知</span><h3>理解出鏢四步驟</h3><p>能說出 Setup、Pull back、Release、Follow through 的動作重點與順序。</p></div>
+        <div class="goal-card"><span class="goal-num">技能</span><h3>建立穩定出鏢動作</h3><p>能以前臂擺動、手肘固定為主完成出鏢，並維持一致的放鏢節奏。</p></div>
+        <div class="goal-card"><span class="goal-num">態度</span><h3>培養自我觀察能力</h3><p>能透過同儕觀察或錄影，檢視手肘、放鏢與跟進動作並做修正。</p></div>
+      </div>
+      <div class="compare-box" style="margin-top:14px;">
+        <h3>⏱️ 2 小時節次建議</h3>
+        <ul class="compare-list">
+          <li><strong>第 1 節（50'）：</strong>四步驟示範（15'）→ 分解練習（25'）→ 動作檢核（10'）。</li>
+          <li><strong>第 2 節（50'）：</strong>節奏與力度控制（15'）→ 目標區練習（25'）→ 錄影自評/收拾（10'）。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 3｜出鏢動作與控鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="2">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">02｜動作全貌</span><h2 class="slide-title">出鏢四步驟：Set up → Pull back → Release → Follow through</h2></div></div>
+      <div class="media-layout">
+        <div class="screenshot-frame">
+          <!-- 建議放圖：出鏢四步驟連續動作分解圖（同一人側面4格：瞄準/拉鏢/放鏢/跟進） -->
+          <!-- 建議放圖：可用連拍照片排成四格，箭頭標示手臂移動方向 -->
+          <img class="screenshot-img" src="images/unit3-throw-4steps.png" alt="出鏢四步驟分解圖"
+               onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
+          <div class="placeholder-guide">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+            <strong>建議放置圖片</strong>
+            <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+              1. 四步驟側面連拍圖（Setup/Pull back/Release/Follow through）<br>
+              2. 每格標註手肘位置與前臂方向<br>
+              檔名建議：<code>images/unit3-throw-4steps.png</code>
+            </p>
+          </div>
+        </div>
+        <div class="checklist-panel">
+          <h3 style="font-size:1.05rem; color:var(--primary);">🧩 四步驟口訣</h3>
+          <div class="check-item"><strong>1. Setup（預備/瞄準）：</strong>對準目標，建立起始姿勢。</div>
+          <div class="check-item"><strong>2. Pull back（拉鏢）：</strong>前臂後拉到穩定點，手肘不動。</div>
+          <div class="check-item"><strong>3. Release（放鏢）：</strong>順勢前送並自然放開手指。</div>
+          <div class="check-item"><strong>4. Follow through（跟進）：</strong>手臂伸直指向目標，完成動作。</div>
+          <div class="check-item"><strong>關鍵：</strong>動作要順、要穩、要可重複。</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 3｜出鏢動作與控鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="3">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">02｜Step 1</span><h2 class="slide-title">Setup（預備/瞄準）：先對準，再出手</h2></div></div>
+      <div class="media-layout">
+        <div class="screenshot-frame">
+          <!-- 建議放圖：瞄準姿勢特寫（眼睛-鏢尖-目標同一直線） -->
+          <!-- 建議放圖：從選手眼睛視角看鏢靶的示意圖（Aiming line） -->
+          <img class="screenshot-img" src="images/unit3-setup-aim.jpg" alt="Setup 瞄準姿勢"
+               onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
+          <div class="placeholder-guide">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+            <strong>建議放置圖片</strong>
+            <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+              1. Setup 側面照（手肘抬起、鏢尖朝目標）<br>
+              2. 眼睛—飛鏢—靶心瞄準線示意圖<br>
+              檔名建議：<code>images/unit3-setup-aim.jpg</code>
+            </p>
+          </div>
+        </div>
+        <div class="checklist-panel">
+          <h3 style="font-size:1.05rem; color:var(--primary);">🎯 Setup 要點</h3>
+          <div class="check-item"><strong>視線：</strong>眼睛鎖定目標（例如紅心或 T20），不要飄移。</div>
+          <div class="check-item"><strong>手肘：</strong>抬起穩定，作為之後出鏢的支點。</div>
+          <div class="check-item"><strong>鏢尖：</strong>鏢尖朝向目標方向，手腕自然。</div>
+          <div class="check-item"><strong>肩膀：</strong>放鬆不聳肩，避免一開始就緊繃。</div>
+          <div class="check-item"><strong>心理：</strong>先確認目標再出手，不急投。</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 3｜出鏢動作與控鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="4">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">02｜Step 2</span><h2 class="slide-title">Pull back（拉鏢）：找到自己的 A 點到 B 點</h2></div></div>
+      <div class="media-layout">
+        <div class="screenshot-frame">
+          <!-- 建議放圖：拉鏢動作側面圖，標註 A點(瞄準位) 與 B點(拉鏢後位置) -->
+          <!-- 建議放圖：前臂後拉軌跡箭頭，手肘固定點標記 -->
+          <img class="screenshot-img" src="images/unit3-pullback-ab.png" alt="Pull back A點B點"
+               onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
+          <div class="placeholder-guide">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+            <strong>建議放置圖片</strong>
+            <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+              1. 拉鏢側面圖：標示 A 點（預備）與 B 點（拉回）<br>
+              2. 手肘固定、前臂後拉軌跡箭頭<br>
+              檔名建議：<code>images/unit3-pullback-ab.png</code>
+            </p>
+          </div>
+        </div>
+        <div class="checklist-panel">
+          <h3 style="font-size:1.05rem; color:var(--primary);">↩️ Pull back 要點（PDF）</h3>
+          <div class="check-item"><strong>動作：</strong>前臂向後拉，將鏢拉至靠近臉側/眼前的穩定位置。</div>
+          <div class="check-item"><strong>固定：</strong>手肘盡量固定不前後移動，只以前臂擺動。</div>
+          <div class="check-item"><strong>個人化：</strong>找到自己可重複的 B 點（拉鏢位置）並記住。</div>
+          <div class="check-item"><strong>放鬆：</strong>拉回過程保持順暢，不要卡住也不要太快。</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 3｜出鏢動作與控鏢</span><span class="footer-page"></span></div>
+  </section>
+  <section class="slide" data-index="5">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">02｜Step 3</span><h2 class="slide-title">Release（放鏢）：順勢放開，不用蠻力</h2></div></div>
+      <div class="media-layout">
+        <div class="screenshot-frame">
+          <!-- 建議放圖：放鏢瞬間側面特寫（手指放開、鏢離手） -->
+          <!-- 建議放圖：放鏢點 C 點示意圖（A-B-C 三點路徑） -->
+          <img class="screenshot-img" src="images/unit3-release.jpg" alt="Release 放鏢瞬間"
+               onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
+          <div class="placeholder-guide">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+            <strong>建議放置圖片</strong>
+            <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+              1. 放鏢瞬間手部特寫（手指自然放開）<br>
+              2. A(預備)-B(拉回)-C(放鏢) 三點路徑示意圖<br>
+              檔名建議：<code>images/unit3-release.jpg</code>
+            </p>
+          </div>
+        </div>
+        <div class="checklist-panel">
+          <h3 style="font-size:1.05rem; color:var(--primary);">🚀 Release 要點（PDF）</h3>
+          <div class="check-item"><strong>順勢送出：</strong>前臂向前加速，手指自然放開飛鏢。</div>
+          <div class="check-item"><strong>不要勾手指：</strong>放鏢後手指不要向下勾，會改變出鏢方向。</div>
+          <div class="check-item"><strong>力道平順：</strong>用穩定速度出手，不是突然爆發蠻力。</div>
+          <div class="check-item"><strong>手肘固定：</strong>手肘仍是支點，避免整隻手臂往前衝。</div>
+          <div class="check-item"><strong>手腕穩定：</strong>除非進階技巧，新手先保持手腕穩定。</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 3｜出鏢動作與控鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="6">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">02｜Step 4</span><h2 class="slide-title">Follow through（跟進）：手指向目標</h2></div></div>
+      <div class="media-layout">
+        <div class="screenshot-frame">
+          <!-- 建議放圖：跟進動作側面照（出鏢後手臂伸直，手指指向鏢靶） -->
+          <!-- 建議放圖：正確跟進 vs 錯誤縮手 對比圖 -->
+          <img class="screenshot-img" src="images/unit3-follow-through.jpg" alt="Follow through 跟進動作"
+               onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
+          <div class="placeholder-guide">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+            <strong>建議放置圖片</strong>
+            <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+              1. 出鏢後跟進動作（手臂伸直指向目標）<br>
+              2. 正確跟進 vs 放鏢後立刻縮手 對比圖<br>
+              檔名建議：<code>images/unit3-follow-through.jpg</code>
+            </p>
+          </div>
+        </div>
+        <div class="checklist-panel">
+          <h3 style="font-size:1.05rem; color:var(--primary);">👉 Follow through 要點（PDF）</h3>
+          <div class="check-item"><strong>動作：</strong>出鏢後手臂自然伸直，手指指向目標方向。</div>
+          <div class="check-item"><strong>口訣：</strong>「手伸直就對了」——讓動作完整收尾。</div>
+          <div class="check-item"><strong>目的：</strong>維持出手方向一致，避免放鏢後立刻縮手拉偏。</div>
+          <div class="check-item"><strong>檢查：</strong>投完後手指應該還指著你原本瞄準的位置。</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 3｜出鏢動作與控鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="7">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">03｜力度與節奏</span><h2 class="slide-title">力度控制（RFD 概念）與節奏</h2></div></div>
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h3>⚡ 力度控制（Rate of Force Development 概念）</h3>
+          <ul class="compare-list">
+            <li><strong>RFD：</strong>指快速產生力量的能力，不是單純「很大力」。</li>
+            <li><strong>飛鏢應用：</strong>出手要<strong>平順加速</strong>，而不是暴衝亂甩。</li>
+            <li><strong>新手重點：</strong>先求每次力量一致，再追求速度或力道變化。</li>
+            <li><strong>常見問題：</strong>太用力會讓肩膀聳起、手腕亂動、落點不穩。</li>
+          </ul>
+        </div>
+        <div class="compare-box" style="background:var(--primary-bg); border-color:var(--primary-light);">
+          <h3 style="color:var(--primary);">🎵 投擲節奏（Rhythm）</h3>
+          <ul class="compare-list">
+            <li><strong>節奏：</strong>從瞄準到放鏢，動作流暢、穩定、有一致拍子。</li>
+            <li><strong>一輪三鏢：</strong>每鏢之間節奏盡量一致，避免前快後慢。</li>
+            <li><strong>重置動作：</strong>拔鏢/等待後，回到相同 Setup 起點。</li>
+            <li><strong>好處：</strong>節奏穩定可提高準度，也能幫助專注與放鬆。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout-box">💡 <strong>教學提示：</strong>可用口令練習「1瞄準—2拉回—3放出—4跟進」，幫助學生建立一致節奏。</div>
+    </div>
+    <div class="slide-footer"><span>Unit 3｜出鏢動作與控鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="8">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">04｜自我觀察</span><h2 class="slide-title">觀察與修正：用錄影看自己的動作</h2></div></div>
+      <div class="media-layout">
+        <div class="screenshot-frame">
+          <!-- 建議放圖：手機側拍學生投擲的示意照（架腳架從側面拍） -->
+          <!-- 建議放圖：影片截圖標註手肘固定點、出手角度、跟進位置 -->
+          <img class="screenshot-img" src="images/unit3-video-observe.jpg" alt="錄影觀察投擲動作"
+               onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
+          <div class="placeholder-guide">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+            <strong>建議放置圖片</strong>
+            <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+              1. 側面錄影觀察示範（手機架設位置）<br>
+              2. 動作截圖標註：手肘是否固定、是否有跟進<br>
+              檔名建議：<code>images/unit3-video-observe.jpg</code>
+            </p>
+          </div>
+        </div>
+        <div class="checklist-panel">
+          <h3 style="font-size:1.05rem; color:var(--primary);">📱 錄影觀察清單（PDF）</h3>
+          <div class="check-item"><strong>手肘：</strong>出鏢前後手肘位置是否固定？</div>
+          <div class="check-item"><strong>動作範圍：</strong>是否主要以前臂擺動，而非整隻手臂甩動？</div>
+          <div class="check-item"><strong>放鏢後：</strong>手臂是否有伸直跟進（Follow through）？</div>
+          <div class="check-item"><strong>身體：</strong>肩膀、軀幹是否跟著晃動？</div>
+          <div class="check-item"><strong>節奏：</strong>三鏢的速度與節奏是否一致？</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 3｜出鏢動作與控鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="9">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">05｜課堂實作（2 小時）</span><h2 class="slide-title">Unit 3 練習菜單</h2></div></div>
+      <table class="lab-table">
+        <thead><tr><th style="width:18%;">時段</th><th style="width:26%;">練習</th><th>內容與檢核點</th></tr></thead>
+        <tbody>
+          <tr><td><span class="level-pill lvl-basic">第1節 15'</span></td><td><strong>四步驟空拋分解</strong></td><td>不投靶，依口令做 Setup→Pull back→Release→Follow through，每步停 2 秒確認姿勢。</td></tr>
+          <tr><td><span class="level-pill lvl-basic">第1節 25'</span></td><td><strong>近距離動作定型</strong></td><td>站近一點（安全前提下）投大目標區，重點檢查手肘固定與跟進。</td></tr>
+          <tr><td><span class="level-pill lvl-adv">第2節 20'</span></td><td><strong>節奏三鏢練習</strong></td><td>每回合 3 鏢，固定節奏出手；同儕計時/觀察三鏢節奏是否一致。</td></tr>
+          <tr><td><span class="level-pill lvl-adv">第2節 20'</span></td><td><strong>錄影自評</strong></td><td>側面錄 1 回合（3 鏢），用觀察清單自評並寫下 1 個要改進的動作。</td></tr>
+        </tbody>
+      </table>
+      <div class="callout-box">📝 <strong>本單元小作業：</strong>完成一張動作自評表（手肘/前臂/跟進/節奏各 1–5 分），下次上課前交回。</div>
+    </div>
+    <div class="slide-footer"><span>Unit 3｜出鏢動作與控鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="10">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">06｜隨堂檢測</span><h2 class="slide-title">Unit 3 快問快答</h2></div></div>
+      <div class="quiz-box">
+        <div class="quiz-question">Q1：出鏢時最理想的主要動作來源是？</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 整隻手臂大幅甩動會讓動作不穩定、落點飄。">A. 整隻手臂用力甩出</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 手肘作為支點，前臂平順向前擺動</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 只有手腕抖動容易造成方向不穩，新手先求前臂穩定。">C. 只有手腕快速抖動</button>
+        </div>
+        <div class="quiz-feedback" data-default-correct="✅ 正確！手肘固定、前臂擺動是建立穩定出鏢的關鍵。"></div>
+      </div>
+      <div class="quiz-box" style="margin-top:16px;">
+        <div class="quiz-question">Q2：Follow through（跟進）的主要目的是什麼？</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answerQuiz(this, true)">A. 讓出手方向完整一致，避免放鏢後縮手拉偏</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 跟進不是為了增加力氣，而是維持方向一致。">B. 讓飛鏢飛得更用力</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 跟進與比賽禮儀不同，是動作技術的一部分。">C. 只是好看，沒有實際作用</button>
+        </div>
+        <div class="quiz-feedback" data-default-correct="✅ 正確！跟進能幫助方向穩定，完成完整出手動作。"></div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 3｜出鏢動作與控鏢</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="11">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">07｜總結</span><h2 class="slide-title">Unit 3 重點回顧與下一單元預告</h2></div></div>
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h3>📌 本單元重點</h3>
+          <ul class="compare-list">
+            <li>四步驟：<strong>Setup → Pull back → Release → Follow through</strong>。</li>
+            <li>手肘是支點，前臂是主要擺動部位。</li>
+            <li>力度求平順一致，節奏求穩定可重複。</li>
+            <li>用錄影與觀察清單找出自己的動作問題。</li>
+          </ul>
+        </div>
+        <div class="compare-box" style="background:var(--primary-bg); border-color:var(--primary-light);">
+          <h3 style="color:var(--primary);">➡️ 下一單元 Unit 4</h3>
+          <ul class="compare-list">
+            <li><strong>主題：</strong>計分方式與基礎賽制（Count-Up / 01）</li>
+            <li><strong>時數：</strong>2 小時</li>
+            <li><strong>預習：</strong>501 分從 501 開始往下扣，什麼情況會發生「爆鏢 Bust」？</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>國立新竹科學園區實驗高級中等學校｜基礎軟式飛鏢</span><span class="footer-page"></span></div>
+  </section>
+
+</div></main>
+<nav class="bottom-nav" aria-label="簡報導覽">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()">❮</button>
+  <div class="dots-container" id="dotsContainer"></div>
+  <span class="page-counter" id="pageCounter">1 / 12</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()">❯</button>
+</nav>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()"><img id="lightboxImg" src="" alt="放大檢視圖片"></div>
+<script src="../../assets/slide-engine.js"></script>
+</body>
+</html>

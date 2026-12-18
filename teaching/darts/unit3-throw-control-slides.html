@@ -1,10 +1,286 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unit 3 出鏢動作與控鏢｜基礎軟式飛鏢</title>
 <link rel="stylesheet" href="../../assets/slide-theme.css">
+
+<style id="minimal-orange-theme">
+  :root {
+    --primary: #ea580c !important;
+    --primary-light: #fdba74 !important;
+    --primary-bg: #fff7ed !important;
+    --accent: #f97316 !important;
+    --text-main: #18181b !important;
+    --text-muted: #52525b !important;
+    --border-color: #e4e4e7 !important;
+    --bg-canvas: #fafafa !important;
+    --bg-card: #ffffff !important;
+  }
+
+  body, body.theme-darts {
+    background: var(--bg-canvas) !important;
+    color: var(--text-main) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif !important;
+  }
+
+  .topbar {
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    box-shadow: none !important;
+  }
+
+  .brand-badge {
+    background: var(--primary) !important;
+    color: #ffffff !important;
+    border-radius: 4px !important;
+    font-weight: 700 !important;
+  }
+
+  .brand-title {
+    color: var(--text-main) !important;
+  }
+
+  .btn-icon {
+    background: transparent !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+  }
+
+  .btn-icon:hover {
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+    background: var(--primary-bg) !important;
+  }
+
+  .progress-track {
+    background: #f4f4f5 !important;
+    height: 3px !important;
+  }
+
+  .progress-fill {
+    background: var(--primary) !important;
+  }
+
+  .slide {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+  }
+
+  .slide-cover {
+    background: #ffffff !important;
+    border-top: 4px solid var(--primary) !important;
+    color: var(--text-main) !important;
+  }
+
+  .cover-pill {
+    background: var(--primary-bg) !important;
+    color: var(--primary) !important;
+    border: 1px solid var(--primary-light) !important;
+    border-radius: 4px !important;
+  }
+
+  .cover-main-title {
+    color: var(--text-main) !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .cover-sub-title {
+    color: var(--text-muted) !important;
+  }
+
+  .cover-meta {
+    color: var(--text-muted) !important;
+  }
+
+  .cover-start-btn {
+    background: var(--primary) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+
+  .cover-start-btn:hover {
+    background: #c2410c !important;
+  }
+
+  .slide-tag {
+    background: var(--primary-bg) !important;
+    color: var(--primary) !important;
+    border: none !important;
+    border-left: 3px solid var(--primary) !important;
+    border-radius: 0 4px 4px 0 !important;
+  }
+
+  .slide-title {
+    color: var(--text-main) !important;
+  }
+
+  .goal-card, .compare-box, .note-card, .checklist-panel, .screenshot-frame {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+
+  .goal-card {
+    border-top: 3px solid var(--primary) !important;
+  }
+
+  .goal-num {
+    background: var(--primary-bg) !important;
+    color: var(--primary) !important;
+    border-radius: 4px !important;
+  }
+
+  .compare-box.good {
+    border-top: 3px solid #16a34a !important;
+    background: #ffffff !important;
+  }
+
+  .compare-box.bad {
+    border-top: 3px solid #dc2626 !important;
+    background: #ffffff !important;
+  }
+
+  .callout-box {
+    background: var(--primary-bg) !important;
+    border: none !important;
+    border-left: 4px solid var(--primary) !important;
+    color: var(--text-main) !important;
+    border-radius: 0 6px 6px 0 !important;
+  }
+
+  .console-box {
+    background: #f4f4f5 !important;
+    color: var(--text-main) !important;
+    border-left: 4px solid var(--primary) !important;
+    border-radius: 0 6px 6px 0 !important;
+  }
+
+  .console-label {
+    background: var(--primary) !important;
+    color: #ffffff !important;
+  }
+
+  .lab-table {
+    border: 1px solid var(--border-color) !important;
+    box-shadow: none !important;
+  }
+
+  .lab-table th {
+    background: #f4f4f5 !important;
+    color: var(--text-main) !important;
+    border-bottom: 2px solid var(--primary) !important;
+  }
+
+  .lab-table td {
+    border-bottom: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+  }
+
+  .lab-table tr:hover td {
+    background: var(--primary-bg) !important;
+  }
+
+  .level-pill {
+    background: var(--primary-bg) !important;
+    color: var(--primary) !important;
+    border: 1px solid var(--primary-light) !important;
+    border-radius: 4px !important;
+  }
+
+  .check-item {
+    border-left: 2px solid var(--primary-light) !important;
+    padding-left: 10px !important;
+  }
+
+  .quiz-box {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    border-left: 4px solid var(--primary) !important;
+    box-shadow: none !important;
+  }
+
+  .quiz-opt {
+    background: #fafafa !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+  }
+
+  .quiz-opt:hover {
+    border-color: var(--primary) !important;
+    background: var(--primary-bg) !important;
+  }
+
+  .bottom-nav {
+    background: #ffffff !important;
+    border-top: 1px solid var(--border-color) !important;
+    box-shadow: none !important;
+  }
+
+  .nav-btn {
+    background: transparent !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+  }
+
+  .nav-btn:hover {
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+  }
+
+  .dot.active {
+    background: var(--primary) !important;
+  }
+
+  .timer-widget {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    border-top: 3px solid var(--primary) !important;
+    color: var(--text-main) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06) !important;
+  }
+
+  .timer-display {
+    color: var(--primary) !important;
+  }
+
+  .timer-btns button {
+    border: 1px solid var(--border-color) !important;
+    background: #fafafa !important;
+    color: var(--text-main) !important;
+  }
+
+  .timer-btns button:hover {
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+  }
+
+  .slide-footer {
+    border-top: 1px solid var(--border-color) !important;
+    color: var(--text-muted) !important;
+  }
+
+  strong {
+    color: var(--primary);
+  }
+
+  h1 strong, h2 strong, h3 strong, .lab-table td strong {
+    color: inherit;
+  }
+
+  .check-item strong {
+    color: var(--text-main);
+  }
+</style>
+
 </head>
 <body class="theme-darts">
 
@@ -14,14 +290,14 @@
     <span class="brand-title">Unit 3 出鏢動作與控鏢（2 小時）</span>
   </div>
   <div class="controls-top">
-    <button class="btn-icon" onclick="toggleTimer()" title="計時器 (T)"><span>⏱️</span> 計時器</button>
-    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽 (O)"><span>📑</span> 總覽</button>
+    <button class="btn-icon" onclick="toggleTimer()" title="計時器 (T)">計時器</button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽 (O)">總覽</button>
     <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕 (F)"><span>⛶</span> 全螢幕</button>
   </div>
 </header>
 <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 <div class="timer-widget" id="timerWidget">
-  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 練習計時器</div>
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">練習計時器</div>
   <div class="timer-display" id="timerDisplay">05:00</div>
   <div class="timer-btns">
     <button onclick="setTimer(180)">3分</button><button onclick="setTimer(300)">5分</button><button onclick="setTimer(600)">10分</button>
@@ -36,7 +312,7 @@
       <div class="cover-pill">國立新竹科學園區實驗高級中等學校｜體育課程講義</div>
       <h1 class="cover-main-title">Unit 3 出鏢動作與控鏢</h1>
       <div class="cover-sub-title">基礎軟式飛鏢 10 小時課程｜第三單元（2 小時）</div>
-      <div class="cover-meta"><span>🎯 主題：出鏢四步驟 / 力度 / 節奏</span><span>｜</span><span>📅 2 節課（每節 50 分鐘）</span></div>
+      <div class="cover-meta"><span>主題：出鏢四步驟 / 力度 / 節奏</span><span>｜</span><span>2 節課（每節 50 分鐘）</span></div>
       <div><button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button></div>
     </div>
   </section>
@@ -50,7 +326,7 @@
         <div class="goal-card"><span class="goal-num">態度</span><h3>培養自我觀察能力</h3><p>能透過同儕觀察或錄影，檢視手肘、放鏢與跟進動作並做修正。</p></div>
       </div>
       <div class="compare-box" style="margin-top:14px;">
-        <h3>⏱️ 2 小時節次建議</h3>
+        <h3>2 小時節次建議</h3>
         <ul class="compare-list">
           <li><strong>第 1 節（50'）：</strong>四步驟示範（15'）→ 分解練習（25'）→ 動作檢核（10'）。</li>
           <li><strong>第 2 節（50'）：</strong>節奏與力度控制（15'）→ 目標區練習（25'）→ 錄影自評/收拾（10'）。</li>
@@ -70,7 +346,6 @@
           <img class="screenshot-img" src="images/unit3-throw-4steps.png" alt="出鏢四步驟分解圖"
                onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
           <div class="placeholder-guide">
-            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
             <strong>建議放置圖片</strong>
             <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
               1. 四步驟側面連拍圖（Setup/Pull back/Release/Follow through）<br>
@@ -80,7 +355,7 @@
           </div>
         </div>
         <div class="checklist-panel">
-          <h3 style="font-size:1.05rem; color:var(--primary);">🧩 四步驟口訣</h3>
+          <h3 style="font-size:1.05rem; color:var(--primary);">四步驟口訣</h3>
           <div class="check-item"><strong>1. Setup（預備/瞄準）：</strong>對準目標，建立起始姿勢。</div>
           <div class="check-item"><strong>2. Pull back（拉鏢）：</strong>前臂後拉到穩定點，手肘不動。</div>
           <div class="check-item"><strong>3. Release（放鏢）：</strong>順勢前送並自然放開手指。</div>
@@ -102,7 +377,6 @@
           <img class="screenshot-img" src="images/unit3-setup-aim.jpg" alt="Setup 瞄準姿勢"
                onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
           <div class="placeholder-guide">
-            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
             <strong>建議放置圖片</strong>
             <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
               1. Setup 側面照（手肘抬起、鏢尖朝目標）<br>
@@ -112,7 +386,7 @@
           </div>
         </div>
         <div class="checklist-panel">
-          <h3 style="font-size:1.05rem; color:var(--primary);">🎯 Setup 要點</h3>
+          <h3 style="font-size:1.05rem; color:var(--primary);">Setup 要點</h3>
           <div class="check-item"><strong>視線：</strong>眼睛鎖定目標（例如紅心或 T20），不要飄移。</div>
           <div class="check-item"><strong>手肘：</strong>抬起穩定，作為之後出鏢的支點。</div>
           <div class="check-item"><strong>鏢尖：</strong>鏢尖朝向目標方向，手腕自然。</div>
@@ -134,7 +408,6 @@
           <img class="screenshot-img" src="images/unit3-pullback-ab.png" alt="Pull back A點B點"
                onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
           <div class="placeholder-guide">
-            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
             <strong>建議放置圖片</strong>
             <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
               1. 拉鏢側面圖：標示 A 點（預備）與 B 點（拉回）<br>
@@ -144,7 +417,7 @@
           </div>
         </div>
         <div class="checklist-panel">
-          <h3 style="font-size:1.05rem; color:var(--primary);">↩️ Pull back 要點（PDF）</h3>
+          <h3 style="font-size:1.05rem; color:var(--primary);">Pull back 要點（PDF）</h3>
           <div class="check-item"><strong>動作：</strong>前臂向後拉，將鏢拉至靠近臉側/眼前的穩定位置。</div>
           <div class="check-item"><strong>固定：</strong>手肘盡量固定不前後移動，只以前臂擺動。</div>
           <div class="check-item"><strong>個人化：</strong>找到自己可重複的 B 點（拉鏢位置）並記住。</div>
@@ -164,7 +437,6 @@
           <img class="screenshot-img" src="images/unit3-release.jpg" alt="Release 放鏢瞬間"
                onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
           <div class="placeholder-guide">
-            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
             <strong>建議放置圖片</strong>
             <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
               1. 放鏢瞬間手部特寫（手指自然放開）<br>
@@ -174,7 +446,7 @@
           </div>
         </div>
         <div class="checklist-panel">
-          <h3 style="font-size:1.05rem; color:var(--primary);">🚀 Release 要點（PDF）</h3>
+          <h3 style="font-size:1.05rem; color:var(--primary);">Release 要點（PDF）</h3>
           <div class="check-item"><strong>順勢送出：</strong>前臂向前加速，手指自然放開飛鏢。</div>
           <div class="check-item"><strong>不要勾手指：</strong>放鏢後手指不要向下勾，會改變出鏢方向。</div>
           <div class="check-item"><strong>力道平順：</strong>用穩定速度出手，不是突然爆發蠻力。</div>
@@ -196,7 +468,6 @@
           <img class="screenshot-img" src="images/unit3-follow-through.jpg" alt="Follow through 跟進動作"
                onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
           <div class="placeholder-guide">
-            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
             <strong>建議放置圖片</strong>
             <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
               1. 出鏢後跟進動作（手臂伸直指向目標）<br>
@@ -206,7 +477,7 @@
           </div>
         </div>
         <div class="checklist-panel">
-          <h3 style="font-size:1.05rem; color:var(--primary);">👉 Follow through 要點（PDF）</h3>
+          <h3 style="font-size:1.05rem; color:var(--primary);">Follow through 要點（PDF）</h3>
           <div class="check-item"><strong>動作：</strong>出鏢後手臂自然伸直，手指指向目標方向。</div>
           <div class="check-item"><strong>口訣：</strong>「手伸直就對了」——讓動作完整收尾。</div>
           <div class="check-item"><strong>目的：</strong>維持出手方向一致，避免放鏢後立刻縮手拉偏。</div>
@@ -222,7 +493,7 @@
       <div class="slide-header"><div><span class="slide-tag">03｜力度與節奏</span><h2 class="slide-title">力度控制（RFD 概念）與節奏</h2></div></div>
       <div class="compare-grid">
         <div class="compare-box">
-          <h3>⚡ 力度控制（Rate of Force Development 概念）</h3>
+          <h3>力度控制（Rate of Force Development 概念）</h3>
           <ul class="compare-list">
             <li><strong>RFD：</strong>指快速產生力量的能力，不是單純「很大力」。</li>
             <li><strong>飛鏢應用：</strong>出手要<strong>平順加速</strong>，而不是暴衝亂甩。</li>
@@ -231,7 +502,7 @@
           </ul>
         </div>
         <div class="compare-box" style="background:var(--primary-bg); border-color:var(--primary-light);">
-          <h3 style="color:var(--primary);">🎵 投擲節奏（Rhythm）</h3>
+          <h3 style="color:var(--primary);">投擲節奏（Rhythm）</h3>
           <ul class="compare-list">
             <li><strong>節奏：</strong>從瞄準到放鏢，動作流暢、穩定、有一致拍子。</li>
             <li><strong>一輪三鏢：</strong>每鏢之間節奏盡量一致，避免前快後慢。</li>
@@ -240,7 +511,7 @@
           </ul>
         </div>
       </div>
-      <div class="callout-box">💡 <strong>教學提示：</strong>可用口令練習「1瞄準—2拉回—3放出—4跟進」，幫助學生建立一致節奏。</div>
+      <div class="callout-box"><strong>教學提示：</strong>可用口令練習「1瞄準—2拉回—3放出—4跟進」，幫助學生建立一致節奏。</div>
     </div>
     <div class="slide-footer"><span>Unit 3｜出鏢動作與控鏢</span><span class="footer-page"></span></div>
   </section>
@@ -255,7 +526,6 @@
           <img class="screenshot-img" src="images/unit3-video-observe.jpg" alt="錄影觀察投擲動作"
                onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
           <div class="placeholder-guide">
-            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
             <strong>建議放置圖片</strong>
             <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
               1. 側面錄影觀察示範（手機架設位置）<br>
@@ -265,7 +535,7 @@
           </div>
         </div>
         <div class="checklist-panel">
-          <h3 style="font-size:1.05rem; color:var(--primary);">📱 錄影觀察清單（PDF）</h3>
+          <h3 style="font-size:1.05rem; color:var(--primary);">錄影觀察清單（PDF）</h3>
           <div class="check-item"><strong>手肘：</strong>出鏢前後手肘位置是否固定？</div>
           <div class="check-item"><strong>動作範圍：</strong>是否主要以前臂擺動，而非整隻手臂甩動？</div>
           <div class="check-item"><strong>放鏢後：</strong>手臂是否有伸直跟進（Follow through）？</div>
@@ -289,7 +559,7 @@
           <tr><td><span class="level-pill lvl-adv">第2節 20'</span></td><td><strong>錄影自評</strong></td><td>側面錄 1 回合（3 鏢），用觀察清單自評並寫下 1 個要改進的動作。</td></tr>
         </tbody>
       </table>
-      <div class="callout-box">📝 <strong>本單元小作業：</strong>完成一張動作自評表（手肘/前臂/跟進/節奏各 1–5 分），下次上課前交回。</div>
+      <div class="callout-box"><strong>本單元小作業：</strong>完成一張動作自評表（手肘/前臂/跟進/節奏各 1–5 分），下次上課前交回。</div>
     </div>
     <div class="slide-footer"><span>Unit 3｜出鏢動作與控鏢</span><span class="footer-page"></span></div>
   </section>
@@ -300,20 +570,20 @@
       <div class="quiz-box">
         <div class="quiz-question">Q1：出鏢時最理想的主要動作來源是？</div>
         <div class="quiz-options">
-          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 整隻手臂大幅甩動會讓動作不穩定、落點飄。">A. 整隻手臂用力甩出</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="整隻手臂大幅甩動會讓動作不穩定、落點飄。">A. 整隻手臂用力甩出</button>
           <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 手肘作為支點，前臂平順向前擺動</button>
-          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 只有手腕抖動容易造成方向不穩，新手先求前臂穩定。">C. 只有手腕快速抖動</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="只有手腕抖動容易造成方向不穩，新手先求前臂穩定。">C. 只有手腕快速抖動</button>
         </div>
-        <div class="quiz-feedback" data-default-correct="✅ 正確！手肘固定、前臂擺動是建立穩定出鏢的關鍵。"></div>
+        <div class="quiz-feedback" data-default-correct="正確！手肘固定、前臂擺動是建立穩定出鏢的關鍵。"></div>
       </div>
       <div class="quiz-box" style="margin-top:16px;">
         <div class="quiz-question">Q2：Follow through（跟進）的主要目的是什麼？</div>
         <div class="quiz-options">
           <button class="quiz-opt" onclick="answerQuiz(this, true)">A. 讓出手方向完整一致，避免放鏢後縮手拉偏</button>
-          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 跟進不是為了增加力氣，而是維持方向一致。">B. 讓飛鏢飛得更用力</button>
-          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 跟進與比賽禮儀不同，是動作技術的一部分。">C. 只是好看，沒有實際作用</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="跟進不是為了增加力氣，而是維持方向一致。">B. 讓飛鏢飛得更用力</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="跟進與比賽禮儀不同，是動作技術的一部分。">C. 只是好看，沒有實際作用</button>
         </div>
-        <div class="quiz-feedback" data-default-correct="✅ 正確！跟進能幫助方向穩定，完成完整出手動作。"></div>
+        <div class="quiz-feedback" data-default-correct="正確！跟進能幫助方向穩定，完成完整出手動作。"></div>
       </div>
     </div>
     <div class="slide-footer"><span>Unit 3｜出鏢動作與控鏢</span><span class="footer-page"></span></div>
@@ -324,7 +594,7 @@
       <div class="slide-header"><div><span class="slide-tag">07｜總結</span><h2 class="slide-title">Unit 3 重點回顧與下一單元預告</h2></div></div>
       <div class="compare-grid">
         <div class="compare-box">
-          <h3>📌 本單元重點</h3>
+          <h3>本單元重點</h3>
           <ul class="compare-list">
             <li>四步驟：<strong>Setup → Pull back → Release → Follow through</strong>。</li>
             <li>手肘是支點，前臂是主要擺動部位。</li>
@@ -333,7 +603,7 @@
           </ul>
         </div>
         <div class="compare-box" style="background:var(--primary-bg); border-color:var(--primary-light);">
-          <h3 style="color:var(--primary);">➡️ 下一單元 Unit 4</h3>
+          <h3 style="color:var(--primary);">下一單元 Unit 4</h3>
           <ul class="compare-list">
             <li><strong>主題：</strong>計分方式與基礎賽制（Count-Up / 01）</li>
             <li><strong>時數：</strong>2 小時</li>

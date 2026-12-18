@@ -15,14 +15,14 @@
   </div>
   <div class="controls-top">
     <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
-      <span>⏱️</span> 計時器
-    </button>
+      計時器
+</button>
     <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
-      <span>📑</span> 總覽
-    </button>
+      總覽
+</button>
     <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
-      <span>⛶</span> 全螢幕
-    </button>
+      全螢幕
+</button>
   </div>
 </header>
 
@@ -32,7 +32,7 @@
 
 <!-- 課堂實作計時器小工具 -->
 <div class="timer-widget" id="timerWidget">
-  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習計時器</div>
+  <div style="font-size:0.8rem; color:#9CA3AF; font-weight:600;">課堂練習計時器</div>
   <div class="timer-display" id="timerDisplay">05:00</div>
   <div class="timer-btns">
     <button onclick="setTimer(300)">5分</button>
@@ -54,9 +54,9 @@
         <h1 class="cover-main-title">C++ 程式語言 Part I 基礎語法</h1>
         <div class="cover-sub-title">開發環境、程式架構、基本輸入輸出、變數型態與運算子</div>
         <div class="cover-meta">
-          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>‍ 授課教師：廖祐梓</span>
           <span>｜</span>
-          <span>💻 C++ 程式設計基礎</span>
+          <span>C++ 程式設計基礎</span>
         </div>
         <div>
           <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
@@ -81,30 +81,30 @@
             <span class="goal-num">線上編譯器 01｜免安裝首選</span>
             <h3>OnlineGDB C++ Compiler</h3>
             <p>開啟瀏覽器即可撰寫、編譯與除錯，適合課堂快速測試語法。</p>
-            <a class="env-link" href="https://www.onlinegdb.com/online_c++_compiler" target="_blank">🔗 前往 OnlineGDB 線上編譯器 →</a>
+            <a class="env-link" href="https://www.onlinegdb.com/online_c++_compiler" target="_blank">前往 OnlineGDB 線上編譯器 →</a>
           </div>
           <div class="goal-card">
             <span class="goal-num">線上編譯器 02｜雲端專案</span>
             <h3>Repl.it 線上編譯環境</h3>
             <p>支援雲端儲存程式碼與多檔案專案管理。</p>
-            <a class="env-link" href="https://repl.it/" target="_blank">🔗 前往 Replit 線上環境 →</a>
+            <a class="env-link" href="https://repl.it/" target="_blank">前往 Replit 線上環境 →</a>
           </div>
           <div class="goal-card">
             <span class="goal-num">單機軟體 01｜輕量快速</span>
             <h3>Dev-C++ Compiler</h3>
             <p>Windows 經典輕量級 C/C++ 整合開發環境，開啟速度極快。</p>
-            <a class="env-link" href="https://sourceforge.net/projects/orwelldevcpp/" target="_blank">🔗 下載 Dev-C++ →</a>
+            <a class="env-link" href="https://sourceforge.net/projects/orwelldevcpp/" target="_blank">下載 Dev-C++ →</a>
           </div>
           <div class="goal-card">
             <span class="goal-num">單機軟體 02｜跨平台 IDE</span>
             <h3>Code::Blocks C++ Compiler</h3>
             <p>支援 Windows / macOS / Linux 的開源 C++ 開發工具。</p>
-            <a class="env-link" href="https://www.codeblocks.org/" target="_blank">🔗 前往 Code::Blocks 官網 →</a>
+            <a class="env-link" href="https://www.codeblocks.org/" target="_blank">前往 Code::Blocks 官網 →</a>
           </div>
         </div>
 
         <div class="callout-box">
-          💡 <strong>課堂建議：</strong>同學可先打開 <strong>OnlineGDB</strong> 跟著老師同步操作，右側講義中的每一段範例程式碼都可以直接點選<strong>「📋 複製程式碼」</strong>貼上執行！
+           <strong>課堂建議：</strong>同學可先打開 <strong>OnlineGDB</strong> 跟著老師同步操作，右側講義中的每一段範例程式碼都可以直接點選<strong>「複製程式碼」</strong>貼上執行！
         </div>
       </div>
       <div class="slide-footer">
@@ -132,7 +132,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">hello.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="cmt">// This is my first C++ program</span>
 <span class="inc">#include &lt;iostream&gt;</span>
@@ -146,11 +146,11 @@
 
           <div class="side-explain">
             <div class="console-box">
-              <span class="console-label">▶ 執行結果 (Output)</span>
+              <span class="console-label">執行結果 (Output)</span>
               Hello, World!
             </div>
             <div class="note-card">
-              <strong>🔍 逐行程式碼解釋：</strong>
+              <strong>逐行程式碼解釋：</strong>
               <ul>
                 <li><code>#include &lt;iostream&gt;</code>：加入 iostream 標頭檔來使用輸入／輸出功能。</li>
                 <li><code>using namespace std;</code>：允許直接使用 <code>std</code> 命名空間中的函式與物件（如 <code>cout</code>）。</li>
@@ -191,7 +191,7 @@
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">keywords.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -202,7 +202,7 @@
 }</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="margin-bottom:8px; color:var(--primary);">🔑 關鍵字 (Keywords)</h3>
+            <h3 style="margin-bottom:8px; color:var(--primary);">關鍵字 (Keywords)</h3>
             <p style="margin-bottom:10px;">C++ 中有屬於語言內建的<strong>保留字</strong>，具有特殊語法意義，<strong>不能拿來當作變數名稱</strong>：</p>
             <ul>
               <li><code>int</code>：定義整數類型變數。</li>
@@ -217,7 +217,7 @@
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">string.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -229,7 +229,7 @@
 }</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="margin-bottom:8px; color:var(--primary);">💬 字串 (String)</h3>
+            <h3 style="margin-bottom:8px; color:var(--primary);">字串 (String)</h3>
             <ul>
               <li>C++ 中的字串必須使用<strong>雙引號 <code>""</code></strong> 包住。</li>
               <li>例如：<code>"Hello, World!"</code> 是一個字串常數。</li>
@@ -243,7 +243,7 @@
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">comments.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -257,7 +257,7 @@
 }</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="margin-bottom:8px; color:var(--primary);">📝 註解 (Comments)</h3>
+            <h3 style="margin-bottom:8px; color:var(--primary);">註解 (Comments)</h3>
             <p style="margin-bottom:10px;">註解是寫給人看的說明文字，編譯器會自動忽略它：</p>
             <ul>
               <li><code>//</code> <strong>單行註解</strong>：從 <code>//</code> 開始到該行結束皆為註解。</li>
@@ -287,11 +287,11 @@
         <div class="compare-grid">
           <!-- cout -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--primary);">📤 <code>cout</code> 格式化輸出（使用 <code>&lt;&lt;</code>）</h3>
+            <h3 style="color:var(--primary);"><code>cout</code> 格式化輸出（使用 <code>&lt;&lt;</code>）</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">output.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
 <pre class="code-body"><code><span class="kw">int</span> x = <span class="num">42</span>;
 <span class="kw">float</span> y = <span class="num">12.345</span>;
@@ -301,25 +301,25 @@ cout &lt;&lt; <span class="str">"y = "</span> &lt;&lt; y &lt;&lt; endl;
 cout &lt;&lt; <span class="str">"s = "</span> &lt;&lt; s &lt;&lt; endl;</code></pre>
             </div>
             <div class="console-box">
-              <span class="console-label">▶ 執行輸出</span>
+              <span class="console-label">執行輸出</span>
               x = 42<br>y = 12.345<br>s = world
             </div>
           </div>
 
           <!-- cin -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--accent);">📥 <code>cin</code> 格式化輸入（使用 <code>&gt;&gt;</code>）</h3>
+            <h3 style="color:var(--primary);"><code>cin</code> 格式化輸入（使用 <code>&gt;&gt;</code>）</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">input.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
 <pre class="code-body"><code><span class="kw">int</span> x;
 cin &gt;&gt; x;
 cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;&lt; endl;</code></pre>
             </div>
             <div class="note-card">
-              <strong>💡 箭頭方向記憶口訣：</strong>
+              <strong>箭頭方向記憶口訣：</strong>
               <ul>
                 <li><code>cout &lt;&lt; 資料</code>：資料流<strong>向螢幕（左）</strong>輸出。</li>
                 <li><code>cin &gt;&gt; 變數</code>：鍵盤資料流<strong>進變數（右）</strong>儲存。</li>
@@ -381,7 +381,7 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
             </table>
 
             <div class="callout-box" style="margin-top:14px;">
-              📌 <strong>特別注意引號差別：</strong><br>
+               <strong>特別注意引號差別：</strong><br>
               單一字元 <code>char</code> 使用<strong>單引號 <code>'A'</code></strong>；字串 <code>string</code> 使用<strong>雙引號 <code>"Hello"</code></strong>！
             </div>
           </div>
@@ -389,7 +389,7 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">datatypes.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -448,7 +448,7 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
             </table>
 
             <div class="warn-box">
-              ⚠️ <strong>重要觀念提醒：</strong><br>
+               <strong>重要觀念提醒：</strong><br>
               C++ <strong>兩個整數相除，結果也是整數</strong>（小數部分會無條件捨去）！例如 <code>10 / 3</code> 的結果是 <code>3</code>，而不是 <code>3.3333</code>。
             </div>
           </div>
@@ -456,7 +456,7 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">arithmetic.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -512,14 +512,14 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
             </table>
 
             <div class="callout-box" style="margin-top:12px; padding:10px 14px; font-size:0.9rem;">
-              💡 <strong>注意：</strong>比較「是否相等」要用<strong>兩個等號 <code>==</code></strong>；一個等號 <code>=</code> 是指定（賦值）的意思！輸出時 <code>1</code> 代表成立（true）、<code>0</code> 代表不成立（false）。
+               <strong>注意：</strong>比較「是否相等」要用<strong>兩個等號 <code>==</code></strong>；一個等號 <code>=</code> 是指定（賦值）的意思！輸出時 <code>1</code> 代表成立（true）、<code>0</code> 代表不成立（false）。
             </div>
           </div>
 
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">relational.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -562,13 +562,13 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
           </div>
 
           <div class="quiz-options">
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>提醒：C++ 兩個整數相除，小數點會無條件捨去，而 <code>%</code> 是取餘數。">A. 3.4 2</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>提醒：C++ 兩個整數相除，小數點會無條件捨去，而 <code>%</code> 是取餘數。">A. 3.4 2</button>
             <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 3 2</button>
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>提醒：C++ 兩個整數相除，小數點會無條件捨去，而 <code>%</code> 是取餘數。">C. 3 0.4</button>
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>提醒：C++ 兩個整數相除，小數點會無條件捨去，而 <code>%</code> 是取餘數。">D. 2 3</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>提醒：C++ 兩個整數相除，小數點會無條件捨去，而 <code>%</code> 是取餘數。">C. 3 0.4</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>提醒：C++ 兩個整數相除，小數點會無條件捨去，而 <code>%</code> 是取餘數。">D. 2 3</button>
           </div>
 
-          <div class="quiz-feedback" id="quizFeedback" data-default-correct="✅ <strong>正解為 B（3 2）！</strong><br>因為 <code>17 / 5</code> 為整數除法，商數為 <strong>3</strong>（捨去 0.4）；而 <code>17 % 5</code> 為取餘數，<code>17 = 5 × 3 + 2</code>，餘數為 <strong>2</strong>。"></div>
+          <div class="quiz-feedback" id="quizFeedback" data-default-correct=" <strong>正解為 B（3 2）！</strong><br>因為 <code>17 / 5</code> 為整數除法，商數為 <strong>3</strong>（捨去 0.4）；而 <code>17 % 5</code> 為取餘數，<code>17 = 5 × 3 + 2</code>，餘數為 <strong>2</strong>。"></div>
         </div>
       </div>
       <div class="slide-footer">
@@ -584,7 +584,7 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">09｜課堂動手寫程式（可開啟右上角 ⏱️ 計時器）</span>
+            <span class="slide-tag">09｜課堂動手寫程式（可開啟右上角  計時器）</span>
             <h2 class="slide-title">今日上機實作練習任務</h2>
           </div>
         </div>
@@ -642,7 +642,7 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
 
         <div class="compare-grid">
           <div class="compare-box">
-            <h3>📝 今日學習四大重點</h3>
+            <h3>今日學習四大重點</h3>
             <ul class="compare-list">
               <li><strong>1. 基本骨架：</strong><code>#include &lt;iostream&gt;</code>、<code>using namespace std;</code> 與 <code>int main()</code>。</li>
               <li><strong>2. 輸入輸出：</strong><code>cout &lt;&lt;</code> 負責輸出、<code>cin &gt;&gt;</code> 負責讀取使用者輸入。</li>
@@ -651,8 +651,8 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
             </ul>
           </div>
 
-          <div class="compare-box" style="background:var(--primary-bg); border-color:var(--primary-light);">
-            <h3 style="color:var(--primary);">🚀 課後練習與下節預告</h3>
+          <div class="compare-box">
+            <h3 style="color:var(--primary);">課後練習與下節預告</h3>
             <ul class="compare-list">
               <li><strong>課後練習：</strong>確認本節範例程式皆能在 OnlineGDB 或 Dev-C++ 成功編譯執行。</li>
               <li><strong>常見除錯檢查：</strong>忘記在句尾加分號 <code>;</code>、引號或大括號 <code>{}</code> 沒有成對出現。</li>

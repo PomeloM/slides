@@ -1,10 +1,286 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unit 1 認識軟式飛鏢與場地安全｜基礎軟式飛鏢</title>
 <link rel="stylesheet" href="../../assets/slide-theme.css">
+
+<style id="minimal-orange-theme">
+  :root {
+    --primary: #ea580c !important;
+    --primary-light: #fdba74 !important;
+    --primary-bg: #fff7ed !important;
+    --accent: #f97316 !important;
+    --text-main: #18181b !important;
+    --text-muted: #52525b !important;
+    --border-color: #e4e4e7 !important;
+    --bg-canvas: #fafafa !important;
+    --bg-card: #ffffff !important;
+  }
+
+  body, body.theme-darts {
+    background: var(--bg-canvas) !important;
+    color: var(--text-main) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif !important;
+  }
+
+  .topbar {
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    box-shadow: none !important;
+  }
+
+  .brand-badge {
+    background: var(--primary) !important;
+    color: #ffffff !important;
+    border-radius: 4px !important;
+    font-weight: 700 !important;
+  }
+
+  .brand-title {
+    color: var(--text-main) !important;
+  }
+
+  .btn-icon {
+    background: transparent !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+  }
+
+  .btn-icon:hover {
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+    background: var(--primary-bg) !important;
+  }
+
+  .progress-track {
+    background: #f4f4f5 !important;
+    height: 3px !important;
+  }
+
+  .progress-fill {
+    background: var(--primary) !important;
+  }
+
+  .slide {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+  }
+
+  .slide-cover {
+    background: #ffffff !important;
+    border-top: 4px solid var(--primary) !important;
+    color: var(--text-main) !important;
+  }
+
+  .cover-pill {
+    background: var(--primary-bg) !important;
+    color: var(--primary) !important;
+    border: 1px solid var(--primary-light) !important;
+    border-radius: 4px !important;
+  }
+
+  .cover-main-title {
+    color: var(--text-main) !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .cover-sub-title {
+    color: var(--text-muted) !important;
+  }
+
+  .cover-meta {
+    color: var(--text-muted) !important;
+  }
+
+  .cover-start-btn {
+    background: var(--primary) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+
+  .cover-start-btn:hover {
+    background: #c2410c !important;
+  }
+
+  .slide-tag {
+    background: var(--primary-bg) !important;
+    color: var(--primary) !important;
+    border: none !important;
+    border-left: 3px solid var(--primary) !important;
+    border-radius: 0 4px 4px 0 !important;
+  }
+
+  .slide-title {
+    color: var(--text-main) !important;
+  }
+
+  .goal-card, .compare-box, .note-card, .checklist-panel, .screenshot-frame {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+
+  .goal-card {
+    border-top: 3px solid var(--primary) !important;
+  }
+
+  .goal-num {
+    background: var(--primary-bg) !important;
+    color: var(--primary) !important;
+    border-radius: 4px !important;
+  }
+
+  .compare-box.good {
+    border-top: 3px solid #16a34a !important;
+    background: #ffffff !important;
+  }
+
+  .compare-box.bad {
+    border-top: 3px solid #dc2626 !important;
+    background: #ffffff !important;
+  }
+
+  .callout-box {
+    background: var(--primary-bg) !important;
+    border: none !important;
+    border-left: 4px solid var(--primary) !important;
+    color: var(--text-main) !important;
+    border-radius: 0 6px 6px 0 !important;
+  }
+
+  .console-box {
+    background: #f4f4f5 !important;
+    color: var(--text-main) !important;
+    border-left: 4px solid var(--primary) !important;
+    border-radius: 0 6px 6px 0 !important;
+  }
+
+  .console-label {
+    background: var(--primary) !important;
+    color: #ffffff !important;
+  }
+
+  .lab-table {
+    border: 1px solid var(--border-color) !important;
+    box-shadow: none !important;
+  }
+
+  .lab-table th {
+    background: #f4f4f5 !important;
+    color: var(--text-main) !important;
+    border-bottom: 2px solid var(--primary) !important;
+  }
+
+  .lab-table td {
+    border-bottom: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+  }
+
+  .lab-table tr:hover td {
+    background: var(--primary-bg) !important;
+  }
+
+  .level-pill {
+    background: var(--primary-bg) !important;
+    color: var(--primary) !important;
+    border: 1px solid var(--primary-light) !important;
+    border-radius: 4px !important;
+  }
+
+  .check-item {
+    border-left: 2px solid var(--primary-light) !important;
+    padding-left: 10px !important;
+  }
+
+  .quiz-box {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    border-left: 4px solid var(--primary) !important;
+    box-shadow: none !important;
+  }
+
+  .quiz-opt {
+    background: #fafafa !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+  }
+
+  .quiz-opt:hover {
+    border-color: var(--primary) !important;
+    background: var(--primary-bg) !important;
+  }
+
+  .bottom-nav {
+    background: #ffffff !important;
+    border-top: 1px solid var(--border-color) !important;
+    box-shadow: none !important;
+  }
+
+  .nav-btn {
+    background: transparent !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+  }
+
+  .nav-btn:hover {
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+  }
+
+  .dot.active {
+    background: var(--primary) !important;
+  }
+
+  .timer-widget {
+    background: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    border-top: 3px solid var(--primary) !important;
+    color: var(--text-main) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06) !important;
+  }
+
+  .timer-display {
+    color: var(--primary) !important;
+  }
+
+  .timer-btns button {
+    border: 1px solid var(--border-color) !important;
+    background: #fafafa !important;
+    color: var(--text-main) !important;
+  }
+
+  .timer-btns button:hover {
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+  }
+
+  .slide-footer {
+    border-top: 1px solid var(--border-color) !important;
+    color: var(--text-muted) !important;
+  }
+
+  strong {
+    color: var(--primary);
+  }
+
+  h1 strong, h2 strong, h3 strong, .lab-table td strong {
+    color: inherit;
+  }
+
+  .check-item strong {
+    color: var(--text-main);
+  }
+</style>
+
 </head>
 <body class="theme-darts">
 
@@ -14,15 +290,15 @@
     <span class="brand-title">Unit 1 認識軟式飛鏢與場地安全（2 小時）</span>
   </div>
   <div class="controls-top">
-    <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂計時器 (T)"><span>⏱️</span> 計時器</button>
-    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽 (O)"><span>📑</span> 總覽</button>
+    <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂計時器 (T)">計時器</button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽 (O)">總覽</button>
     <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕 (F)"><span>⛶</span> 全螢幕</button>
   </div>
 </header>
 <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
 <div class="timer-widget" id="timerWidget">
-  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 練習計時器</div>
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">練習計時器</div>
   <div class="timer-display" id="timerDisplay">05:00</div>
   <div class="timer-btns">
     <button onclick="setTimer(300)">5分</button>
@@ -42,9 +318,9 @@
         <h1 class="cover-main-title">Unit 1 認識軟式飛鏢與場地安全</h1>
         <div class="cover-sub-title">基礎軟式飛鏢 10 小時課程｜第一單元（2 小時）</div>
         <div class="cover-meta">
-          <span>🎯 主題：認識運動、器材、場地與安全</span>
+          <span>主題：認識運動、器材、場地與安全</span>
           <span>｜</span>
-          <span>📅 建議：2 節課（每節 50 分鐘）</span>
+          <span>建議：2 節課（每節 50 分鐘）</span>
         </div>
         <div><button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button></div>
       </div>
@@ -104,7 +380,7 @@
         </table>
 
         <div class="callout-box">
-          💡 <strong>教學安排建議：</strong>每單元 2 小時可拆為 2 堂 50 分鐘課（共 10 堂）。前 5 分鐘暖身/複習，中段示範與練習，最後 5–10 分鐘統整與紀錄。
+          <strong>教學安排建議：</strong>每單元 2 小時可拆為 2 堂 50 分鐘課（共 10 堂）。前 5 分鐘暖身/複習，中段示範與練習，最後 5–10 分鐘統整與紀錄。
         </div>
       </div>
       <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
@@ -136,7 +412,7 @@
             <p>能遵守投擲安全規範與比賽禮儀，養成尊重他人與安全第一的習慣。</p>
           </div>
         </div>
-        <div class="callout-box">📌 <strong>本單元對應 PDF：</strong>認識階段（飛鏢介紹簡介與基本規則、飛鏢與鏢靶構造、基本禮儀與注意事項）。</div>
+        <div class="callout-box"><strong>本單元對應 PDF：</strong>認識階段（飛鏢介紹簡介與基本規則、飛鏢與鏢靶構造、基本禮儀與注意事項）。</div>
       </div>
       <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
     </section>
@@ -158,7 +434,6 @@
                  onload="this.parentElement.classList.add('has-image')"
                  onerror="this.parentElement.classList.remove('has-image')">
             <div class="placeholder-guide">
-              <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
               <strong>建議放置圖片</strong>
               <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
                 1. 軟式飛鏢電子靶/機台實拍照<br>
@@ -168,7 +443,7 @@
             </div>
           </div>
           <div class="checklist-panel">
-            <h3 style="font-size:1.05rem; color:var(--primary);">🎯 飛鏢運動的特色</h3>
+            <h3 style="font-size:1.05rem; color:var(--primary);">飛鏢運動的特色</h3>
             <div class="check-item"><strong>精準與技巧兼具：</strong>不是比力氣，而是比穩定度、準度與專注力。</div>
             <div class="check-item"><strong>起源於英國：</strong>發展成熟，全球有職業賽事與休閒人口。</div>
             <div class="check-item"><strong>手眼協調訓練：</strong>培養手眼協調、注意力、節奏感與心理穩定。</div>
@@ -196,7 +471,6 @@
                  onload="this.parentElement.classList.add('has-image')"
                  onerror="this.parentElement.classList.remove('has-image')">
             <div class="placeholder-guide">
-              <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
               <strong>建議放置圖片</strong>
               <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
                 1. 樹幹年輪橫切面照片（對應靶面分區靈感）<br>
@@ -206,7 +480,7 @@
             </div>
           </div>
           <div class="checklist-panel">
-            <h3 style="font-size:1.05rem; color:var(--primary);">📜 發展重點</h3>
+            <h3 style="font-size:1.05rem; color:var(--primary);">發展重點</h3>
             <div class="check-item"><strong>時間：</strong>可追溯至 14 世紀英格蘭。</div>
             <div class="check-item"><strong>起源：</strong>士兵將箭矢投向木桶底或樹幹切面，作為休閒與準度練習。</div>
             <div class="check-item"><strong>靶面靈感：</strong>樹幹年輪與自然分割，被認為啟發了鏢靶分區設計。</div>
@@ -235,7 +509,6 @@
                  onload="this.parentElement.classList.add('has-image')"
                  onerror="this.parentElement.classList.remove('has-image')">
             <div class="placeholder-guide">
-              <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
               <strong>建議放置圖片</strong>
               <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
                 1. Phil Taylor / Luke Littler 資料卡（自製）<br>
@@ -245,7 +518,7 @@
             </div>
           </div>
           <div class="checklist-panel">
-            <h3 style="font-size:1.05rem; color:var(--primary);">🌟 代表選手（PDF 內容）</h3>
+            <h3 style="font-size:1.05rem; color:var(--primary);">代表選手（PDF 內容）</h3>
             <div class="check-item"><strong>Phil Taylor（The Power / 英國）：</strong>被廣泛認為是史上最偉大的飛鏢選手之一，16 次世界冠軍，職業賽事成就極高。</div>
             <div class="check-item"><strong>Luke Littler（The Nuke / 英國）：</strong>2007 年出生，新世代飛鏢選手，青年即登上世界舞台，展現飛鏢運動的年輕化趨勢。</div>
             <div class="check-item"><strong>觀察重點：</strong>頂尖選手的共同點不是蠻力，而是<strong>穩定節奏、固定動作、心理素質</strong>。</div>
@@ -271,7 +544,6 @@
                  onload="this.parentElement.classList.add('has-image')"
                  onerror="this.parentElement.classList.remove('has-image')">
             <div class="placeholder-guide">
-              <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
               <strong>建議放置圖片</strong>
               <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
                 1. 標準鏢靶分區示意圖（標註 Double/Triple/Bull）<br>
@@ -281,7 +553,7 @@
             </div>
           </div>
           <div class="checklist-panel">
-            <h3 style="font-size:1.05rem; color:var(--primary);">🎯 鏢靶各區說明</h3>
+            <h3 style="font-size:1.05rem; color:var(--primary);">鏢靶各區說明</h3>
             <div class="check-item"><strong>單倍區（Single）：</strong>射中該數字區域，得分 = 該數字（1～20）。</div>
             <div class="check-item"><strong>雙倍區（Double）：</strong>最外圈細環，得分 = 該數字 × 2。</div>
             <div class="check-item"><strong>三倍區（Triple）：</strong>內側細環，得分 = 該數字 × 3（高分關鍵）。</div>
@@ -316,7 +588,7 @@
           </div>
           <div class="side-explain">
             <div class="note-card">
-              <strong>🧮 課堂搶答</strong>
+              <strong>課堂搶答</strong>
               <ul style="margin-left:18px; margin-top:6px; line-height:1.8;">
                 <li>Triple 19 = ？（57）</li>
                 <li>Double 16 = ？（32）</li>
@@ -350,7 +622,6 @@
                  onload="this.parentElement.classList.add('has-image')"
                  onerror="this.parentElement.classList.remove('has-image')">
             <div class="placeholder-guide">
-              <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
               <strong>建議放置圖片</strong>
               <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
                 1. 鋼鏢頭 vs 塑膠鏢頭近拍對比<br>
@@ -393,7 +664,6 @@
                  onload="this.parentElement.classList.add('has-image')"
                  onerror="this.parentElement.classList.remove('has-image')">
             <div class="placeholder-guide">
-              <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
               <strong>建議放置圖片</strong>
               <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
                 1. 劍麻硬靶纖維紋理近拍<br>
@@ -403,7 +673,7 @@
             </div>
           </div>
           <div class="checklist-panel">
-            <h3 style="font-size:1.05rem; color:var(--primary);">🔎 材質與規格</h3>
+            <h3 style="font-size:1.05rem; color:var(--primary);">材質與規格</h3>
             <div class="check-item"><strong>硬靶：</strong>常見為麻質（劍麻纖維）壓製，職業賽事常用；靶面直徑約 13.5 吋（34.29 cm）。</div>
             <div class="check-item"><strong>軟靶：</strong>塑膠/電子靶面有細孔，供塑膠鏢頭嵌入；靶面直徑約 15.5 吋（39.37 cm）。</div>
             <div class="check-item"><strong>軟靶優點：</strong>電子計分、適合入門與商用機台（如 Dartslive / Phoenix 等）。</div>
@@ -431,7 +701,6 @@
                  onload="this.parentElement.classList.add('has-image')"
                  onerror="this.parentElement.classList.remove('has-image')">
             <div class="placeholder-guide">
-              <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
               <strong>建議放置圖片</strong>
               <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
                 1. 飛鏢四部位分解標註圖（Tip/Barrel/Shaft/Flight）<br>
@@ -441,7 +710,7 @@
             </div>
           </div>
           <div class="checklist-panel">
-            <h3 style="font-size:1.05rem; color:var(--primary);">🔧 四部位功能</h3>
+            <h3 style="font-size:1.05rem; color:var(--primary);">四部位功能</h3>
             <div class="check-item"><strong>鏢頭 Tip：</strong>射入鏢靶的前端；軟鏢為塑膠材質。</div>
             <div class="check-item"><strong>鏢身 Barrel：</strong>握持重心位置，影響手感與穩定；選購以好握為主。</div>
             <div class="check-item"><strong>鏢桿 Shaft：</strong>連接鏢身與鏢翼，影響長度與平衡；新手建議中等長度。</div>
@@ -469,7 +738,6 @@
                  onload="this.parentElement.classList.add('has-image')"
                  onerror="this.parentElement.classList.remove('has-image')">
             <div class="placeholder-guide">
-              <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
               <strong>建議放置圖片</strong>
               <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
                 1. 場地側視規格圖（標 173cm / 237cm / 244cm）<br>
@@ -479,7 +747,7 @@
             </div>
           </div>
           <div class="checklist-panel">
-            <h3 style="font-size:1.05rem; color:var(--primary);">📏 必記規格（PDF）</h3>
+            <h3 style="font-size:1.05rem; color:var(--primary);">必記規格（PDF）</h3>
             <div class="check-item"><strong>鏢靶高度：</strong>鏢靶<strong>中心點</strong>距離地面 <strong>173 cm</strong>。</div>
             <div class="check-item"><strong>投擲距離：</strong>鏢靶面至投擲線距離 <strong>237 cm</strong>（軟鏢常用）／<strong>244 cm</strong>（依規則/場地標準）。</div>
             <div class="check-item"><strong>投擲線：</strong>站立不可踩越投擲線（Oche）。</div>
@@ -501,7 +769,7 @@
         </div>
         <div class="compare-grid">
           <div class="compare-box good">
-            <h3 style="color:#166534;">✅ 必須做到</h3>
+            <h3 style="color:#166534;">必須做到</h3>
             <ul class="compare-list">
               <li>投鏢前確認鏢靶前方<strong>無人</strong>、區域淨空。</li>
               <li>三鏢投完後再一起走到靶前拔鏢。</li>
@@ -511,7 +779,7 @@
             </ul>
           </div>
           <div class="compare-box bad">
-            <h3 style="color:#991b1b;">🚫 絕對禁止</h3>
+            <h3 style="color:#991b1b;">絕對禁止</h3>
             <ul class="compare-list">
               <li><strong>禁止對人投擲</strong>或將飛鏢指向他人。</li>
               <li><strong>禁止嬉鬧揮舞</strong>飛鏢（鏢頭有硬度，會受傷）。</li>
@@ -521,7 +789,7 @@
             </ul>
           </div>
         </div>
-        <div class="callout-box">⚠️ <strong>課堂規則：</strong>飛鏢是運動器材，不是玩具。只要有一次危險動作，該回合立即停止練習。</div>
+        <div class="callout-box"><strong>課堂規則：</strong>飛鏢是運動器材，不是玩具。只要有一次危險動作，該回合立即停止練習。</div>
       </div>
       <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
     </section>
@@ -553,7 +821,7 @@
           </div>
         </div>
         <div class="compare-box" style="margin-top:14px;">
-          <h3>📋 補充禮儀（PDF）</h3>
+          <h3>補充禮儀（PDF）</h3>
           <ul class="compare-list">
             <li>對手投鏢時保持安靜與安全距離。</li>
             <li>不要站在投鏢者鏢線視線中間觀看。</li>
@@ -577,20 +845,20 @@
         <div class="quiz-box">
           <div class="quiz-question">Q1：軟式飛鏢標準場地中，鏢靶中心距離地面高度是多少？</div>
           <div class="quiz-options">
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 153 cm 太低。">A. 153 cm</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="153 cm 太低。">A. 153 cm</button>
             <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 173 cm</button>
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 193 cm 太高。">C. 193 cm</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="193 cm 太高。">C. 193 cm</button>
           </div>
-          <div class="quiz-feedback" data-default-correct="✅ 正確！鏢靶中心距地面 173 cm。"></div>
+          <div class="quiz-feedback" data-default-correct="正確！鏢靶中心距地面 173 cm。"></div>
         </div>
         <div class="quiz-box" style="margin-top:16px;">
           <div class="quiz-question">Q2：有人在靶前拔鏢時，後面的同學應該怎麼做？</div>
           <div class="quiz-options">
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 非常危險！有人在前方時絕對不能投擲。">A. 快點投完比較有效率</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="非常危險！有人在前方時絕對不能投擲。">A. 快點投完比較有效率</button>
             <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 在投擲線後等待，確認淨空再投</button>
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 不行，拔鏢時前方有人是危險狀況。">C. 只要瞄準旁邊就可以投</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="不行，拔鏢時前方有人是危險狀況。">C. 只要瞄準旁邊就可以投</button>
           </div>
-          <div class="quiz-feedback" data-default-correct="✅ 正確！前方有人時絕對禁止投擲，安全第一。"></div>
+          <div class="quiz-feedback" data-default-correct="正確！前方有人時絕對禁止投擲，安全第一。"></div>
         </div>
       </div>
       <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
@@ -614,7 +882,7 @@
             <tr><td><span class="level-pill lvl-adv">第 2 節 20'</span></td><td><strong>計分練習</strong></td><td>教師報分區（如 T20、D16、Bull），學生口答得分；每人至少答對 3 題。</td></tr>
           </tbody>
         </table>
-        <div class="callout-box">📝 <strong>課堂紀錄：</strong>拍攝場地規格標示照片（投擲線/靶高）存檔，作為下一單元站姿練習的場地基準。</div>
+        <div class="callout-box"><strong>課堂紀錄：</strong>拍攝場地規格標示照片（投擲線/靶高）存檔，作為下一單元站姿練習的場地基準。</div>
       </div>
       <div class="slide-footer"><span>Unit 1｜認識軟式飛鏢與場地安全</span><span class="footer-page"></span></div>
     </section>
@@ -630,7 +898,7 @@
         </div>
         <div class="compare-grid">
           <div class="compare-box">
-            <h3>📌 本單元重點</h3>
+            <h3>本單元重點</h3>
             <ul class="compare-list">
               <li>飛鏢是重視<strong>精準、節奏、專注</strong>的運動。</li>
               <li>鏢靶要會看：<strong>Single / Double / Triple / Bull</strong>。</li>
@@ -639,7 +907,7 @@
             </ul>
           </div>
           <div class="compare-box" style="background:var(--primary-bg); border-color:var(--primary-light);">
-            <h3 style="color:var(--primary);">➡️ 下一單元 Unit 2</h3>
+            <h3 style="color:var(--primary);">下一單元 Unit 2</h3>
             <ul class="compare-list">
               <li><strong>主題：</strong>站姿（Stance）與握鏢（Grip）</li>
               <li><strong>時數：</strong>2 小時</li>

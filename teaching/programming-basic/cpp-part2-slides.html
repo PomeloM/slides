@@ -15,14 +15,14 @@
   </div>
   <div class="controls-top">
     <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
-      <span>⏱️</span> 計時器
-    </button>
+      計時器
+</button>
     <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
-      <span>📑</span> 總覽
-    </button>
+      總覽
+</button>
     <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
-      <span>⛶</span> 全螢幕
-    </button>
+      全螢幕
+</button>
   </div>
 </header>
 
@@ -32,7 +32,7 @@
 
 <!-- 課堂實作計時器小工具 -->
 <div class="timer-widget" id="timerWidget">
-  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習計時器</div>
+  <div style="font-size:0.8rem; color:#9CA3AF; font-weight:600;">課堂練習計時器</div>
   <div class="timer-display" id="timerDisplay">05:00</div>
   <div class="timer-btns">
     <button onclick="setTimer(300)">5分</button>
@@ -54,9 +54,9 @@
         <h1 class="cover-main-title">C++ 程式語言 Part II 流程控制</h1>
         <div class="cover-sub-title">選擇結構（if / switch）、重複結構（while / for）、break &amp; continue 與巢狀迴圈</div>
         <div class="cover-meta">
-          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>‍ 授課教師：廖祐梓</span>
           <span>｜</span>
-          <span>💻 C++ 程式設計基礎</span>
+          <span>C++ 程式設計基礎</span>
         </div>
         <div>
           <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
@@ -83,12 +83,12 @@
 
           <div class="side-explain">
             <div class="note-card">
-              <h3 style="color:var(--primary); margin-bottom:8px;">🔀 選擇結構三大類型</h3>
+              <h3 style="color:var(--primary); margin-bottom:8px;">選擇結構三大類型</h3>
               <p>單向選擇、雙向選擇及多重選擇，皆可使用 <code>if</code> 敘述語法結構來實現。</p>
             </div>
 
             <div class="note-card">
-              <h3 style="color:var(--primary); margin-bottom:8px;">⚖️ 布林運算式 (Boolean expression)</h3>
+              <h3 style="color:var(--primary); margin-bottom:8px;">布林運算式 (Boolean expression)</h3>
               <p>大部分選擇結構由<strong>布林運算式</strong>來控制。布林運算式指可判斷對或錯（<code>true</code> 或 <code>false</code>）的算式，例如變數或常數間的比較（如 <code>score &gt;= 60</code>）。</p>
             </div>
           </div>
@@ -123,7 +123,7 @@
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">if_single.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="cmt">// 單向選擇語法結構：</span>
 <span class="kw">if</span> (decision_maker)
@@ -136,7 +136,7 @@
     cout &lt;&lt; <span class="str">"a 小於 b"</span> &lt;&lt; endl;</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:8px;">📌 運作原理</h3>
+            <h3 style="color:var(--primary); margin-bottom:8px;">運作原理</h3>
             <ul>
               <li><code>decision_maker</code> 為一個邏輯運算式（布林運算式）。</li>
               <li>當條件成立（<code>true</code>）時，執行 <code>action_statement</code>；若不成立（<code>false</code>），則直接跳過不執行。</li>
@@ -149,13 +149,13 @@
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">if_ex1.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="kw">if</span> (score &gt;= <span class="num">60</span>)
     cout &lt;&lt; <span class="str">"pass!"</span> &lt;&lt; endl;</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:8px;">📝 範例 1 解析</h3>
+            <h3 style="color:var(--primary); margin-bottom:8px;">範例 1 解析</h3>
             <p>當變數 <code>score</code> 大於或等於 <code>60</code> 時，螢幕會印出 <code>pass!</code>；若未滿 60 分，則不會有任何輸出。</p>
           </div>
         </div>
@@ -165,14 +165,14 @@
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">if_ex2.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="kw">if</span> (var &lt; <span class="num">0</span>)
     var = -var;
 cout &lt;&lt; var &lt;&lt; endl;</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:8px;">📝 範例 2 解析（取絕對值）</h3>
+            <h3 style="color:var(--primary); margin-bottom:8px;">範例 2 解析（取絕對值）</h3>
             <p>若 <code>var</code> 小於 0（負數），就將它變號為正數 <code>-var</code>；若原本就是正數或 0，則跳過變號步驟，最後統一輸出 <code>var</code>。</p>
           </div>
         </div>
@@ -206,7 +206,7 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">ifelse_ex1.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="cmt">// 雙向選擇語法結構：</span>
 <span class="kw">if</span> (decision_maker)
@@ -221,7 +221,7 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
     cout &lt;&lt; <span class="str">"fail!!"</span> &lt;&lt; endl;</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:8px;">⚖️ 雙向選擇結構</h3>
+            <h3 style="color:var(--primary); margin-bottom:8px;">雙向選擇結構</h3>
             <p>基於邏輯運算式，二選一執行其中一條路徑：</p>
             <ul>
               <li>條件為 <code>true</code>：執行 <code>if</code> 下方的敘述。</li>
@@ -235,7 +235,7 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">ifelse_ex2.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="kw">if</span> (hours &gt; <span class="num">40</span>)
     pay = rate * <span class="num">40</span> + <span class="num">1.5</span> * rate * (hours - <span class="num">40</span>);
@@ -243,7 +243,7 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
     pay = rate * hours;</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:8px;">💰 範例 2 解析（工時薪資）</h3>
+            <h3 style="color:var(--primary); margin-bottom:8px;">範例 2 解析（工時薪資）</h3>
             <ul>
               <li>當工時 <code>hours &gt; 40</code> 時，前 40 小時以原時薪計算，超過 40 小時的部分給予 <strong>1.5 倍</strong>加班費。</li>
               <li>否則（<code>hours &lt;= 40</code>），直接以 <code>rate * hours</code> 計算。</li>
@@ -256,7 +256,7 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">compound.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="kw">if</span> (age &gt;= <span class="num">18</span>)
 {
@@ -265,7 +265,7 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
 }</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:8px;">📦 複合指令 (Compound Statement)</h3>
+            <h3 style="color:var(--primary); margin-bottom:8px;">複合指令 (Compound Statement)</h3>
             <p>當選擇結構中需要執行<strong>兩個以上指令</strong>時，稱為複合指令。此時必須使用<strong>大括弧 <code>{ }</code></strong> 將指令包起來，代表大括弧範圍內屬於同一結構。</p>
           </div>
         </div>
@@ -291,11 +291,11 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
         <div class="compare-grid">
           <!-- 巢狀 if -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--primary);">🪆 巢狀 if 結構（結構包在另一個結構中）</h3>
+            <h3 style="color:var(--primary);">巢狀 if 結構（結構包在另一個結構中）</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">nested_if.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
 <pre class="code-body"><code><span class="kw">if</span> (score_A &gt; score_B)
     <span class="kw">if</span> (score_C &gt; score_A)
@@ -309,17 +309,17 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
         MAX = score_B;</code></pre>
             </div>
             <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
-              ⚠️ <strong>配對原則：</strong>每個 <code>else</code> 會在和它<strong>前面最接近的 <code>if</code></strong> 產生配對。
+               <strong>配對原則：</strong>每個 <code>else</code> 會在和它<strong>前面最接近的 <code>if</code></strong> 產生配對。
             </div>
           </div>
 
           <!-- if chain -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--accent);">⛓️ if 鏈（<code>if / else if / else</code> 多重選擇）</h3>
+            <h3 style="color:var(--primary);">if 鏈（<code>if / else if / else</code> 多重選擇）</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">if_chain.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
 <pre class="code-body"><code><span class="kw">if</span> (score &gt;= <span class="num">80.0</span>)
     grade = <span class="str">'A'</span>;
@@ -331,7 +331,7 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
     grade = <span class="str">'F'</span>;</code></pre>
             </div>
             <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
-              📌 <strong>規則：</strong>第一個條件用 <code>if</code>，中間條件皆用 <code>else if</code>，最後收尾用 <code>else</code>，程式將從中<strong>擇一執行</strong>。
+               <strong>規則：</strong>第一個條件用 <code>if</code>，中間條件皆用 <code>else if</code>，最後收尾用 <code>else</code>，程式將從中<strong>擇一執行</strong>。
             </div>
           </div>
         </div>
@@ -364,7 +364,7 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">switch_syntax.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="kw">switch</span> (control_expr)
 { <span class="cmt">// 複合結構開始</span>
@@ -381,7 +381,7 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
 }</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:8px;">🔑 四大重要關鍵字</h3>
+            <h3 style="color:var(--primary); margin-bottom:8px;">四大重要關鍵字</h3>
             <ul>
               <li><code>switch</code>：判斷單一變數或運算式 <code>control_expr</code> 的值。</li>
               <li><code>case</code>：依序比較常數值（注意後面是<strong>冒號 <code>:</code></strong>）。</li>
@@ -396,7 +396,7 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">month_switch.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="kw">switch</span> (month)
 {
@@ -439,13 +439,13 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
           </div>
 
           <div class="side-explain">
-            <div class="goal-card" style="border-top-color:var(--primary);">
+            <div class="goal-card">
               <span class="goal-num">前測試迴圈 (Pre-test)</span>
               <h3><code>while</code> 迴圈 與 <code>for</code> 迴圈</h3>
               <p>先檢查條件是否成立，成立才進入執行迴圈內容。兩者屬於<strong>前測試迴圈</strong>，語法上可以互相替代。</p>
             </div>
 
-            <div class="goal-card" style="border-top-color:var(--accent);">
+            <div class="goal-card">
               <span class="goal-num">後測試迴圈 (Post-test)</span>
               <h3><code>do-while</code> 迴圈</h3>
               <p>先執行一次迴圈主體，再檢查條件是否繼續，屬於<strong>後測試迴圈</strong>（至少會執行一次）。</p>
@@ -482,7 +482,7 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">while_syntax.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="kw">while</span> (entry_condition)
 {
@@ -490,7 +490,7 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
 }</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:8px;">🔄 運作流程與無窮迴圈</h3>
+            <h3 style="color:var(--primary); margin-bottom:8px;">運作流程與無窮迴圈</h3>
             <ul>
               <li><code>entry_condition</code> 為進入迴圈的邏輯運算式，成立時執行 <code>statement_while</code>，完畢後再次評估條件，直到不再是 <code>true</code>（若為單行指令，<code>{ }</code> 可省略）。</li>
               <li><strong>無窮迴圈：</strong>當條件判斷<strong>恆真</strong>時將無止盡執行，必須加入更新控制變數或跳出條件來避免。</li>
@@ -503,7 +503,7 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">while_ex1.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="kw">int</span> idx = <span class="num">0</span>;
 <span class="kw">while</span> (idx &lt; <span class="num">10</span>)
@@ -515,11 +515,11 @@ cout &lt;&lt; endl;</code></pre>
           </div>
           <div class="side-explain">
             <div class="console-box">
-              <span class="console-label">🖥️ 執行結果 (Output)</span>
+              <span class="console-label">執行結果 (Output)</span>
               0 4 8 12 16
             </div>
             <div class="note-card">
-              <strong>🔍 追蹤過程：</strong><br>
+              <strong>追蹤過程：</strong><br>
               <code>idx</code> 依序為 <code>0, 2, 4, 6, 8</code>（皆小於 10），輸出 <code>2 * idx</code> 即為 <code>0 4 8 12 16</code>；當 <code>idx</code> 變成 <code>10</code> 時結束迴圈。
             </div>
           </div>
@@ -530,7 +530,7 @@ cout &lt;&lt; endl;</code></pre>
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">while_ex2.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="kw">int</span> idx = <span class="num">20</span>;
 <span class="kw">while</span> (idx &lt; <span class="num">20</span>)
@@ -542,11 +542,11 @@ cout &lt;&lt; endl;</code></pre>
           </div>
           <div class="side-explain">
             <div class="console-box">
-              <span class="console-label">🖥️ 執行結果 (Output)</span>
+              <span class="console-label">執行結果 (Output)</span>
               （無任何數字輸出，僅換行）
             </div>
             <div class="note-card">
-              <strong>💡 為什麼沒輸出？</strong><br>
+              <strong>為什麼沒輸出？</strong><br>
               因為 <code>while</code> 是<strong>前測試迴圈</strong>，一開始 <code>idx = 20</code> 就不滿足 <code>idx &lt; 20</code>，迴圈主體<strong>一次都不會執行</strong>！
             </div>
           </div>
@@ -573,23 +573,23 @@ cout &lt;&lt; endl;</code></pre>
         <div class="code-split">
           <div class="note-card" style="display:flex; flex-direction:column; justify-content:space-between;">
             <div>
-              <h3 style="color:var(--primary); margin-bottom:10px;">📋 題目說明</h3>
+              <h3 style="color:var(--primary); margin-bottom:10px;">題目說明</h3>
               <p style="margin-bottom:14px;">給定兩個整數，請求出它們的最大公因數（Greatest Common Divisor）。</p>
 
               <div class="compare-grid" style="gap:12px;">
                 <div class="console-box">
-                  <span class="console-label">📥 範例輸入</span>
+                  <span class="console-label">範例輸入</span>
                   12 15<br>1 100
                 </div>
                 <div class="console-box">
-                  <span class="console-label">📤 範例輸出</span>
+                  <span class="console-label">範例輸出</span>
                   3<br>1
                 </div>
               </div>
             </div>
 
             <div class="callout-box" style="margin-top:14px;">
-              💡 <strong>思考提示（輾轉相除法）：</strong><br>
+               <strong>思考提示（輾轉相除法）：</strong><br>
               利用 <code>while (b != 0)</code> 搭配取餘數運算子 <code>%</code>，反覆將 <code>a % b</code> 交給下一輪計算，直到餘數為 0！
             </div>
           </div>
@@ -597,7 +597,7 @@ cout &lt;&lt; endl;</code></pre>
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">zj_a024_gcd.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製參考解答</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製參考解答</button>
             </div>
 <pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -637,11 +637,11 @@ cout &lt;&lt; endl;</code></pre>
 
         <div class="compare-grid">
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--primary);">🧱 <code>for</code> 迴圈標準結構</h3>
+            <h3 style="color:var(--primary);"><code>for</code> 迴圈標準結構</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">for_syntax.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
 <pre class="code-body"><code><span class="kw">for</span> (init_stmt; loop_cond; update_stmt)
 {
@@ -659,11 +659,11 @@ cout &lt;&lt; endl;</code></pre>
           </div>
 
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--accent);">✨ 範例 1 與預先宣告寫法</h3>
+            <h3 style="color:var(--primary);">範例 1 與預先宣告寫法</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">for_ex1.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
 <pre class="code-body"><code><span class="cmt">// 寫法 A：在 for 括號內宣告控制變數</span>
 <span class="kw">for</span> (<span class="kw">int</span> count = <span class="num">2</span>; count &lt;= <span class="num">20</span>; count += <span class="num">2</span>)
@@ -679,7 +679,7 @@ cout &lt;&lt; endl;</code></pre>
 }</code></pre>
             </div>
             <div class="console-box">
-              <span class="console-label">🖥️ 輸出結果</span>
+              <span class="console-label">輸出結果</span>
               2 4 6 8 10 12 14 16 18 20
             </div>
           </div>
@@ -706,11 +706,11 @@ cout &lt;&lt; endl;</code></pre>
         <div class="compare-grid">
           <!-- break -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--danger);">🛑 <code>break</code>：強制結束整個結構</h3>
+            <h3 style="color:var(--primary);"><code>break</code>：強制結束整個結構</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">break_demo.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
 <pre class="code-body"><code><span class="kw">for</span> (<span class="kw">int</span> idx = <span class="num">2</span>; idx &lt;= <span class="num">30</span>; idx += <span class="num">2</span>)
 {
@@ -720,7 +720,7 @@ cout &lt;&lt; endl;</code></pre>
 }</code></pre>
             </div>
             <div class="console-box">
-              <span class="console-label">🖥️ 執行輸出</span>
+              <span class="console-label">執行輸出</span>
               2 4 6 8
             </div>
             <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
@@ -730,11 +730,11 @@ cout &lt;&lt; endl;</code></pre>
 
           <!-- continue -->
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--warn);">⏭️ <code>continue</code>：略過本輪剩餘指令</h3>
+            <h3 style="color:var(--primary);"><code>continue</code>：略過本輪剩餘指令</h3>
             <div class="code-window">
               <div class="code-topbar">
                 <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">continue_demo.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製</button>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
 <pre class="code-body"><code><span class="kw">int</span> idx = <span class="num">0</span>;
 <span class="kw">while</span> (idx &lt; <span class="num">10</span>)
@@ -746,7 +746,7 @@ cout &lt;&lt; endl;</code></pre>
 }</code></pre>
             </div>
             <div class="console-box">
-              <span class="console-label">🖥️ 執行輸出</span>
+              <span class="console-label">執行輸出</span>
               1 2 3 4 6 7 8 9 10
             </div>
             <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
@@ -780,7 +780,7 @@ cout &lt;&lt; endl;</code></pre>
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">multiplication_table.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="kw">for</span> (<span class="kw">int</span> idx = <span class="num">1</span>; idx &lt;= <span class="num">9</span>; idx++) <span class="cmt">// outer loop</span>
 {
@@ -795,7 +795,7 @@ cout &lt;&lt; endl;</code></pre>
 
           <div class="side-explain">
             <div class="console-box">
-              <span class="console-label">🖥️ 執行輸出片段</span>
+              <span class="console-label">執行輸出片段</span>
               1-multiples:<br>
               1 2 3 4 5 6 7 8 9<br>
               2-multiples:<br>
@@ -803,7 +803,7 @@ cout &lt;&lt; endl;</code></pre>
               ...
             </div>
             <div class="note-card">
-              <strong>🔍 巢狀迴圈執行規則：</strong>
+              <strong>巢狀迴圈執行規則：</strong>
               <ul>
                 <li><strong>外層迴圈 (Outer Loop)：</strong>控制列數（<code>idx</code> 從 1 到 9）。</li>
                 <li><strong>內層迴圈 (Inner Loop)：</strong>外層每執行 1 次，內層就會完整跑完 <code>jdx = 1 ~ 9</code> 共 9 次。</li>
@@ -837,13 +837,13 @@ cout &lt;&lt; endl;</code></pre>
           </div>
 
           <div class="quiz-options">
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>在 <code>while</code> 迴圈執行 <code>continue</code> 時，會直接跳回頂端檢查條件，若更新變數寫在後面就會永遠卡在同一個數值！">A. 程式會自動跳出迴圈並正常結束</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>在 <code>while</code> 迴圈執行 <code>continue</code> 時，會直接跳回頂端檢查條件，若更新變數寫在後面就會永遠卡在同一個數值！">A. 程式會自動跳出迴圈並正常結束</button>
             <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 造成無窮迴圈（Infinite Loop）</button>
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>在 <code>while</code> 迴圈執行 <code>continue</code> 時，會直接跳回頂端檢查條件，若更新變數寫在後面就會永遠卡在同一個數值！">C. 編譯器會顯示語法錯誤</button>
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>在 <code>while</code> 迴圈執行 <code>continue</code> 時，會直接跳回頂端檢查條件，若更新變數寫在後面就會永遠卡在同一個數值！">D. 只會跳過 3 並繼續印出 4 和 5</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>在 <code>while</code> 迴圈執行 <code>continue</code> 時，會直接跳回頂端檢查條件，若更新變數寫在後面就會永遠卡在同一個數值！">C. 編譯器會顯示語法錯誤</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>在 <code>while</code> 迴圈執行 <code>continue</code> 時，會直接跳回頂端檢查條件，若更新變數寫在後面就會永遠卡在同一個數值！">D. 只會跳過 3 並繼續印出 4 和 5</button>
           </div>
 
-          <div class="quiz-feedback" id="quizFeedback" data-default-correct="✅ <strong>正解為 B（造成無窮迴圈）！</strong><br>因為 <code>while</code> 遇到 <code>continue</code> 會直接跳回開頭檢查 <code>idx &lt; 5</code>，如果 <code>idx++</code> 放在後面沒被執行到，<code>idx</code> 就會永遠停留在 3，形成無窮迴圈。"></div>
+          <div class="quiz-feedback" id="quizFeedback" data-default-correct=" <strong>正解為 B（造成無窮迴圈）！</strong><br>因為 <code>while</code> 遇到 <code>continue</code> 會直接跳回開頭檢查 <code>idx &lt; 5</code>，如果 <code>idx++</code> 放在後面沒被執行到，<code>idx</code> 就會永遠停留在 3，形成無窮迴圈。"></div>
         </div>
       </div>
       <div class="slide-footer">
@@ -859,7 +859,7 @@ cout &lt;&lt; endl;</code></pre>
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">13｜課堂動手寫程式（可開啟右上角 ⏱️ 計時器）</span>
+            <span class="slide-tag">13｜課堂動手寫程式（可開啟右上角  計時器）</span>
             <h2 class="slide-title">Part II 流程控制上機實作任務</h2>
           </div>
         </div>

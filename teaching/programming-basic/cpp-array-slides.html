@@ -15,14 +15,14 @@
   </div>
   <div class="controls-top">
     <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂實作倒數計時器 (T)">
-      <span>⏱️</span> 計時器
-    </button>
+      計時器
+</button>
     <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">
-      <span>📑</span> 總覽
-    </button>
+      總覽
+</button>
     <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">
-      <span>⛶</span> 全螢幕
-    </button>
+      全螢幕
+</button>
   </div>
 </header>
 
@@ -32,7 +32,7 @@
 
 <!-- 課堂實作計時器小工具 -->
 <div class="timer-widget" id="timerWidget">
-  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 課堂練習計時器</div>
+  <div style="font-size:0.8rem; color:#9CA3AF; font-weight:600;">課堂練習計時器</div>
   <div class="timer-display" id="timerDisplay">05:00</div>
   <div class="timer-btns">
     <button onclick="setTimer(300)">5分</button>
@@ -54,9 +54,9 @@
         <h1 class="cover-main-title">C++ 語言基礎：陣列 (Array)</h1>
         <div class="cover-sub-title">一維與二維陣列宣告初始化、索引存取、記憶體位址與排序演算法</div>
         <div class="cover-meta">
-          <span>👨‍🏫 授課教師：廖祐梓</span>
+          <span>‍ 授課教師：廖祐梓</span>
           <span>｜</span>
-          <span>💻 C++ 程式設計基礎</span>
+          <span>C++ 程式設計基礎</span>
         </div>
         <div>
           <button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button>
@@ -97,7 +97,7 @@
         </div>
 
         <div class="callout-box">
-          📌 <strong>關鍵索引規則：</strong>在 C/C++ 語言中，陣列的<strong>索引起始值永遠為 <code>0</code></strong>！若宣告大小為 $N$ 的陣列，其合法索引值範圍為 <code>0</code> 到 <code>N - 1</code>。
+           <strong>關鍵索引規則：</strong>在 C/C++ 語言中，陣列的<strong>索引起始值永遠為 <code>0</code></strong>！若宣告大小為 $N$ 的陣列，其合法索引值範圍為 <code>0</code> 到 <code>N - 1</code>。
         </div>
       </div>
       <div class="slide-footer">
@@ -129,13 +129,13 @@
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">declare_only.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="cmt">// 宣告由五個整數所組成的陣列</span>
 <span class="kw">int</span> score[<span class="num">5</span>];</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:8px;">📦 等同於宣告 5 個相同型態的變數</h3>
+            <h3 style="color:var(--primary); margin-bottom:8px;">等同於宣告 5 個相同型態的變數</h3>
             <div class="array-slots">
               <div class="slot-item"><div class="slot-idx">score[0]</div><div class="slot-val">?</div></div>
               <div class="slot-item"><div class="slot-idx">score[1]</div><div class="slot-val">?</div></div>
@@ -152,7 +152,7 @@
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">init_list.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="kw">int</span> x[<span class="num">5</span>] = {<span class="num">-45</span>, <span class="num">6</span>, <span class="num">0</span>, <span class="num">72</span>, <span class="num">1543</span>};
 <span class="kw">int</span> y[] = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>};
@@ -163,7 +163,7 @@
 };</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:8px;">✨ 初始化列表規則</h3>
+            <h3 style="color:var(--primary); margin-bottom:8px;">初始化列表規則</h3>
             <ul>
               <li><code>x[5]</code>：明確指定大小為 5，並依序填入 <code>x[0]</code> ~ <code>x[4]</code>。</li>
               <li><code>y[]</code>：省略大小時，編譯器會自動依據大括弧內的元素個數決定陣列大小（此例為 3）。</li>
@@ -177,14 +177,14 @@
           <div class="code-window">
             <div class="code-topbar">
               <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">init_loop.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body"><code><span class="kw">int</span> x[<span class="num">5</span>];
 <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++)
     x[i] = <span class="num">0</span>;</code></pre>
           </div>
           <div class="note-card">
-            <h3 style="color:var(--primary); margin-bottom:8px;">🔄 迴圈批次設定初值</h3>
+            <h3 style="color:var(--primary); margin-bottom:8px;">迴圈批次設定初值</h3>
             <p style="margin-bottom:10px;">當陣列元素數量龐大時，最常搭配 <code>for (int i = 0; i &lt; N; i++)</code> 逐一走訪每個索引位置並設為 <code>0</code> 或指定規律數值。</p>
             <p><strong>區分重點：</strong>在宣告語句中，<code>[5]</code> 代表<strong>陣列大小</strong>；在其他程式敘述中，<code>x[i]</code> 的中括弧皆是指<strong>索引值</strong>。</p>
           </div>
@@ -210,7 +210,7 @@
 
         <div class="compare-grid">
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--primary);">🚀 陣列常見的程式應用</h3>
+            <h3 style="color:var(--primary);">陣列常見的程式應用</h3>
             <div class="note-card">
               <ul>
                 <li>針對一群相同類型資料的<strong>第 $i$ 個元素</strong>進行隨機存取。</li>
@@ -229,7 +229,7 @@
           </div>
 
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--danger);">🚨 務必牢記的三大提醒</h3>
+            <h3 style="color:var(--primary);">務必牢記的三大提醒</h3>
             <div class="danger-box" style="margin-top:0;">
               <strong>1. 陣列索引值從 <code>0</code> 開始</strong><br>
               第一個元素是 <code>arr[0]</code>，不是 <code>arr[1]</code>！
@@ -270,7 +270,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">score_max_diff.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="kw">using namespace</span> std;
@@ -304,7 +304,7 @@
 
           <div class="side-explain">
             <div class="console-box">
-              <span class="console-label">🖥️ 執行輸入與輸出結果</span>
+              <span class="console-label">執行輸入與輸出結果</span>
               Enter 5 scores:<br>
               <strong style="color:#fff;">5 9 2 10 6</strong><br>
               The highest score is 10<br>
@@ -317,7 +317,7 @@
               6 off by 4
             </div>
             <div class="note-card">
-              <strong>💡 為什麼一定要用陣列？</strong><br>
+              <strong>為什麼一定要用陣列？</strong><br>
               因為我們必須先讀完所有 5 個分數才能確定最大值 <code>max</code>，之後還需要再次用到原本的 5 個分數計算 <code>max - score[i]</code>，陣列能完整保留這 5 筆資料。
             </div>
           </div>
@@ -348,7 +348,7 @@
 
           <div class="side-explain">
             <div class="note-card">
-              <h3 style="color:var(--primary); margin-bottom:6px;">🧠 變數儲存的兩項資訊</h3>
+              <h3 style="color:var(--primary); margin-bottom:6px;">變數儲存的兩項資訊</h3>
               <p style="margin-bottom:6px;">記憶體是以<strong>位元組 (byte)</strong> 為單位的連續空間，每個變數包含：</p>
               <ul>
                 <li><strong>記憶體位址 (Address)：</strong>記錄變數在記憶體中的起始位址。</li>
@@ -357,7 +357,7 @@
             </div>
 
             <div class="note-card">
-              <h3 style="color:var(--accent); margin-bottom:6px;">📏 連續記憶體空間：<code>int a[6];</code></h3>
+              <h3 style="color:var(--primary); margin-bottom:6px;">連續記憶體空間：<code>int a[6];</code></h3>
               <p>系統會配置足夠存放 6 個整數的<strong>連續記憶體空間</strong>，並記錄起始位址（即 <code>a[0]</code> 的位址），其餘元素則依索引順序緊接在後排列。</p>
             </div>
           </div>
@@ -399,7 +399,7 @@
           </div>
 
           <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--accent);">🎯 選擇排序法 (Selection Sort)</h3>
+            <h3 style="color:var(--primary);">選擇排序法 (Selection Sort)</h3>
             <div class="note-card">
               <ul>
                 <li><strong>核心概念：</strong>每一回合從尚未排序的區間中，挑選出<strong>最小值</strong>放到最前面。</li>
@@ -416,7 +416,7 @@
         </div>
 
         <div class="callout-box">
-          📊 <strong>範例資料測試：</strong>原始未排序陣列 <code>{34, 56, 4, 10, 77, 51, 93, 30, 5, 52}</code> 經由這兩種排序法處理後，都會輸出由小到大排列的 <code>4 5 10 30 34 51 52 56 77 93</code>。
+           <strong>範例資料測試：</strong>原始未排序陣列 <code>{34, 56, 4, 10, 77, 51, 93, 30, 5, 52}</code> 經由這兩種排序法處理後，都會輸出由小到大排列的 <code>4 5 10 30 34 51 52 56 77 93</code>。
         </div>
       </div>
       <div class="slide-footer">
@@ -444,7 +444,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">insertion_sort.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="inc">#include &lt;iomanip&gt;</span>
@@ -477,14 +477,14 @@
 
           <div class="side-explain">
             <div class="console-box">
-              <span class="console-label">🖥️ 輸出結果（搭配 setw(4) 對齊）</span>
+              <span class="console-label">輸出結果（搭配 setw(4) 對齊）</span>
               Unsorted array:<br>
               &nbsp;&nbsp;34&nbsp;&nbsp;56&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;10&nbsp;&nbsp;77&nbsp;&nbsp;51&nbsp;&nbsp;93&nbsp;&nbsp;30&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;52<br>
               Sorted array:<br>
               &nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;10&nbsp;&nbsp;30&nbsp;&nbsp;34&nbsp;&nbsp;51&nbsp;&nbsp;52&nbsp;&nbsp;56&nbsp;&nbsp;77&nbsp;&nbsp;93
             </div>
             <div class="note-card">
-              <strong>🔍 程式關鍵細節：</strong>
+              <strong>程式關鍵細節：</strong>
               <ul>
                 <li><code>#include &lt;iomanip&gt;</code> 與 <code>setw(4)</code>：設定每個數字輸出佔 4 格寬度，讓排版整齊。</li>
                 <li><code>while ((moveItem &gt; 0) &amp;&amp; (data[moveItem - 1] &gt; insert))</code>：只要還沒退到索引 0 且左邊元素較大，就持續向右搬移。</li>
@@ -518,7 +518,7 @@
                 <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
                 <span style="margin-left:6px;">selection_sort.cpp</span>
               </div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">📋 複製程式碼</button>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
             </div>
 <pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
 <span class="inc">#include &lt;iomanip&gt;</span>
@@ -556,7 +556,7 @@
 
           <div class="side-explain">
             <div class="note-card">
-              <strong>🔍 程式關鍵細節：</strong>
+              <strong>程式關鍵細節：</strong>
               <ul>
                 <li><strong>外層迴圈 <code>i</code>：</strong>代表目前要決定第 <code>i</code> 個位置的最終最小值。</li>
                 <li><strong>內層迴圈 <code>j</code>：</strong>從 <code>i + 1</code> 往後尋找比 <code>min</code> 更小的數，更新 <code>min</code> 與位置 <code>at</code>。</li>
@@ -564,7 +564,7 @@
               </ul>
             </div>
             <div class="callout-box" style="margin-top:0;">
-              💡 <strong>思考比較：</strong>選擇排序每回合最多只做 <strong>1 次交換</strong>，而插入排序則是在內部進行連續的<strong>元素平移</strong>。
+               <strong>思考比較：</strong>選擇排序每回合最多只做 <strong>1 次交換</strong>，而插入排序則是在內部進行連續的<strong>元素平移</strong>。
             </div>
           </div>
         </div>
@@ -593,13 +593,13 @@
           </div>
 
           <div class="quiz-options">
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>C/C++ 陣列索引從 <code>0</code> 開始，大小為 5 的陣列只有 <code>score[0]</code> ~ <code>score[4]</code>，且 C/C++ 編譯器不會自動檢查索引是否越界！">A. score[5] 的值是 100</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>C/C++ 陣列索引從 <code>0</code> 開始，大小為 5 的陣列只有 <code>score[0]</code> ~ <code>score[4]</code>，且 C/C++ 編譯器不會自動檢查索引是否越界！">A. score[5] 的值是 100</button>
             <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 合法索引值範圍是 0 到 4，且在記憶體中連續存放</button>
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>C/C++ 陣列索引從 <code>0</code> 開始，大小為 5 的陣列只有 <code>score[0]</code> ~ <code>score[4]</code>，且 C/C++ 編譯器不會自動檢查索引是否越界！">C. 存取 score[5] 時編譯器會直接顯示編譯錯誤</button>
-            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下喔！</strong>C/C++ 陣列索引從 <code>0</code> 開始，大小為 5 的陣列只有 <code>score[0]</code> ~ <code>score[4]</code>，且 C/C++ 編譯器不會自動檢查索引是否越界！">D. score[1] 代表第一個元素 80</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>C/C++ 陣列索引從 <code>0</code> 開始，大小為 5 的陣列只有 <code>score[0]</code> ~ <code>score[4]</code>，且 C/C++ 編譯器不會自動檢查索引是否越界！">C. 存取 score[5] 時編譯器會直接顯示編譯錯誤</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback=" <strong>再想一下喔！</strong>C/C++ 陣列索引從 <code>0</code> 開始，大小為 5 的陣列只有 <code>score[0]</code> ~ <code>score[4]</code>，且 C/C++ 編譯器不會自動檢查索引是否越界！">D. score[1] 代表第一個元素 80</button>
           </div>
 
-          <div class="quiz-feedback" id="quizFeedback" data-default-correct="✅ <strong>正解為 B！</strong><br>C++ 陣列索引從 <code>0</code> 開始到 <code>陣列大小 - 1</code>（即 <code>0 ~ 4</code>），且所有元素會依序配置在<strong>連續的記憶體空間</strong>中。"></div>
+          <div class="quiz-feedback" id="quizFeedback" data-default-correct=" <strong>正解為 B！</strong><br>C++ 陣列索引從 <code>0</code> 開始到 <code>陣列大小 - 1</code>（即 <code>0 ~ 4</code>），且所有元素會依序配置在<strong>連續的記憶體空間</strong>中。"></div>
         </div>
       </div>
       <div class="slide-footer">
@@ -615,7 +615,7 @@
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">10｜課堂動手寫程式（可開啟右上角 ⏱️ 計時器）</span>
+            <span class="slide-tag">10｜課堂動手寫程式（可開啟右上角  計時器）</span>
             <h2 class="slide-title">陣列與排序上機實作任務</h2>
           </div>
         </div>

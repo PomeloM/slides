@@ -1,0 +1,367 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4 計分方式與基礎賽制｜基礎軟式飛鏢</title>
+<link rel="stylesheet" href="../../assets/slide-theme.css">
+</head>
+<body class="theme-darts">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge" id="courseBadge">基礎軟式飛鏢</span>
+    <span class="brand-title">Unit 4 計分方式與基礎賽制（2 小時）</span>
+  </div>
+  <div class="controls-top">
+    <button class="btn-icon" onclick="toggleTimer()" title="計時器 (T)"><span>⏱️</span> 計時器</button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽 (O)"><span>📑</span> 總覽</button>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕 (F)"><span>⛶</span> 全螢幕</button>
+  </div>
+</header>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<div class="timer-widget" id="timerWidget">
+  <div style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⏱️ 練習計時器</div>
+  <div class="timer-display" id="timerDisplay">05:00</div>
+  <div class="timer-btns">
+    <button onclick="setTimer(180)">3分</button><button onclick="setTimer(300)">5分</button><button onclick="setTimer(600)">10分</button>
+    <button onclick="startStopTimer()" id="timerToggleBtn">開始</button><button onclick="resetTimer()">重設</button>
+  </div>
+</div>
+
+<main class="stage"><div class="slides-wrapper" id="slidesWrapper">
+
+  <section class="slide slide-cover active" data-index="0">
+    <div>
+      <div class="cover-pill">國立新竹科學園區實驗高級中等學校｜體育課程講義</div>
+      <h1 class="cover-main-title">Unit 4 計分方式與基礎賽制</h1>
+      <div class="cover-sub-title">基礎軟式飛鏢 10 小時課程｜第四單元（2 小時）</div>
+      <div class="cover-meta"><span>🎯 主題：計分 / Count-Up / 01 賽制 / Bust</span><span>｜</span><span>📅 2 節課（每節 50 分鐘）</span></div>
+      <div><button class="cover-start-btn" onclick="nextSlide()">開始上課 →</button></div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="1">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">01｜本單元目標</span><h2 class="slide-title">Unit 4 學習目標與流程（2 小時）</h2></div></div>
+      <div class="goal-grid">
+        <div class="goal-card"><span class="goal-num">認知</span><h3>理解計分與賽制規則</h3><p>能正確計算單/雙/三倍與紅心分數；能說明 Count-Up 與 01 賽制規則與勝負條件。</p></div>
+        <div class="goal-card"><span class="goal-num">技能</span><h3>實際計分與策略選擇</h3><p>能在練習中即時計分、記錄分數，並理解 01 賽制中的爆鏢（Bust）判斷。</p></div>
+        <div class="goal-card"><span class="goal-num">態度</span><h3>比賽禮儀與公平競賽</h3><p>能遵守比賽流程、尊重對手與裁判/記分人員，勝不驕敗不餒。</p></div>
+      </div>
+      <div class="compare-box" style="margin-top:14px;">
+        <h3>⏱️ 2 小時節次建議</h3>
+        <ul class="compare-list">
+          <li><strong>第 1 節（50'）：</strong>計分複習與 Count-Up 規則（15'）→ Count-Up 實作（30'）→ 成績紀錄（5'）。</li>
+          <li><strong>第 2 節（50'）：</strong>01 賽制與 Bust 說明（15'）→ 301/501 體驗賽（30'）→ 反思（5'）。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 4｜計分方式與基礎賽制</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="2">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">02｜計分複習</span><h2 class="slide-title">鏢靶計分規則快複習</h2></div></div>
+      <div class="media-layout">
+        <div class="screenshot-frame">
+          <!-- 建議放圖：鏢靶計分示意圖（標註 20 區的 Single/Double/Triple 得分 20/40/60） -->
+          <!-- 建議放圖：電子飛鏢機計分畫面照片（顯示得分與剩餘分數） -->
+          <img class="screenshot-img" src="images/unit4-score-board.png" alt="鏢靶計分示意圖"
+               onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
+          <div class="placeholder-guide">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+            <strong>建議放置圖片</strong>
+            <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+              1. 鏢靶分數標註圖（以 20 區示範單/雙/三倍）<br>
+              2. 電子鏢靶計分畫面實拍<br>
+              檔名建議：<code>images/unit4-score-board.png</code>
+            </p>
+          </div>
+        </div>
+        <div class="checklist-panel">
+          <h3 style="font-size:1.05rem; color:var(--primary);">🧮 計分規則</h3>
+          <div class="check-item"><strong>單倍 Single：</strong>該數字 × 1。</div>
+          <div class="check-item"><strong>雙倍 Double：</strong>該數字 × 2（外圈細環）。</div>
+          <div class="check-item"><strong>三倍 Triple：</strong>該數字 × 3（內圈細環）。</div>
+          <div class="check-item"><strong>Outer Bull：</strong>25 分（外紅心）。</div>
+          <div class="check-item"><strong>Bullseye：</strong>50 分（內紅心）。</div>
+          <div class="check-item"><strong>單鏢最高：</strong>Triple 20 = 60 分。</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 4｜計分方式與基礎賽制</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="3">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">02｜計分練習</span><h2 class="slide-title">三鏢一回合計分練習</h2></div></div>
+      <div class="code-split">
+        <div>
+          <table class="lab-table">
+            <thead><tr><th>回合</th><th>第1鏢</th><th>第2鏢</th><th>第3鏢</th><th>回合分數</th></tr></thead>
+            <tbody>
+              <tr><td>範例</td><td>S20 (20)</td><td>T20 (60)</td><td>D20 (40)</td><td><strong>120</strong></td></tr>
+              <tr><td>練習A</td><td>S5 (5)</td><td>T19 (57)</td><td>Outer Bull (25)</td><td><strong>？</strong></td></tr>
+              <tr><td>練習B</td><td>D16 (32)</td><td>S16 (16)</td><td>T16 (48)</td><td><strong>？</strong></td></tr>
+              <tr><td>練習C</td><td>Bullseye (50)</td><td>S1 (1)</td><td>Miss (0)</td><td><strong>？</strong></td></tr>
+            </tbody>
+          </table>
+          <div class="callout-box" style="margin-top:10px;">答案：A = 87、B = 96、C = 51</div>
+        </div>
+        <div class="side-explain">
+          <div class="note-card">
+            <strong>📝 記分縮寫</strong>
+            <ul style="margin-left:18px; margin-top:6px; line-height:1.8;">
+              <li><strong>S</strong> = Single（單倍）</li>
+              <li><strong>D</strong> = Double（雙倍）</li>
+              <li><strong>T</strong> = Triple（三倍）</li>
+              <li><strong>SB</strong> = Outer Bull（25）</li>
+              <li><strong>DB / Bull</strong> = Bullseye（50）</li>
+            </ul>
+          </div>
+          <div class="console-box">
+            <span class="console-label">課堂任務</span>
+            每組互相報鏢、互相計分，練習口頭算分。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 4｜計分方式與基礎賽制</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="4">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">03｜Count-Up</span><h2 class="slide-title">Count-Up 賽制（PDF：課堂驗收重點）</h2></div></div>
+      <div class="media-layout">
+        <div class="screenshot-frame">
+          <!-- 建議放圖：Count-Up 計分表（8回合/24鏢，累計總分） -->
+          <!-- 建議放圖：電子鏢靶機選擇 Count-Up 模式畫面 -->
+          <img class="screenshot-img" src="images/unit4-countup.png" alt="Count-Up 計分表"
+               onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
+          <div class="placeholder-guide">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+            <strong>建議放置圖片</strong>
+            <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+              1. Count-Up 計分紀錄表（可自製表格）<br>
+              2. 電子鏢機 Count-Up 模式畫面截圖<br>
+              檔名建議：<code>images/unit4-countup.png</code>
+            </p>
+          </div>
+        </div>
+        <div class="checklist-panel">
+          <h3 style="font-size:1.05rem; color:var(--primary);">🔢 Count-Up 規則（PDF）</h3>
+          <div class="check-item"><strong>起始分數：</strong>從 0 分開始累加。</div>
+          <div class="check-item"><strong>回合：</strong>每回合投擲 3 支鏢，共 8 回合（24 支鏢）。</div>
+          <div class="check-item"><strong>計分：</strong>每鏢得分加總，最後看總分。</div>
+          <div class="check-item"><strong>勝負：</strong>總分最高者獲勝。</div>
+          <div class="check-item"><strong>適合用途：</strong>新手練習、個人測驗、課堂驗收（規則簡單好上手）。</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 4｜計分方式與基礎賽制</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="5">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">03｜Count-Up</span><h2 class="slide-title">Count-Up 實作：個人紀錄表</h2></div></div>
+      <table class="lab-table">
+        <thead><tr><th>回合</th><th>第1鏢</th><th>第2鏢</th><th>第3鏢</th><th>回合小計</th><th>累計總分</th></tr></thead>
+        <tbody>
+          <tr><td>R1</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>R2</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>R3</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>R4</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>R5</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>R6</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>R7</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>R8</td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="callout-box">🎯 <strong>課堂目標：</strong>完成 8 回合 Count-Up，記錄總分。下次比較是否進步（進步比勝負重要）。</div>
+    </div>
+    <div class="slide-footer"><span>Unit 4｜計分方式與基礎賽制</span><span class="footer-page"></span></div>
+  </section>
+  <section class="slide" data-index="6">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">04｜01 賽制</span><h2 class="slide-title">01 GAMES（301 / 501）規則說明</h2></div></div>
+      <div class="media-layout">
+        <div class="screenshot-frame">
+          <!-- 建議放圖：01 遊戲計分畫面（顯示剩餘分數 Remaining） -->
+          <!-- 建議放圖：301/501 扣分流程示意圖（501 → 441 → ... → 0） -->
+          <img class="screenshot-img" src="images/unit4-01-game.png" alt="01賽制計分畫面"
+               onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image')">
+          <div class="placeholder-guide">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🖼️</div>
+            <strong>建議放置圖片</strong>
+            <p style="font-size:0.86rem; margin-top:6px; line-height:1.6;">
+              1. 電子鏢靶 501 模式畫面（剩餘分數）<br>
+              2. 501 扣分流程圖（自行繪製）<br>
+              檔名建議：<code>images/unit4-01-game.png</code>
+            </p>
+          </div>
+        </div>
+        <div class="checklist-panel">
+          <h3 style="font-size:1.05rem; color:var(--primary);">🎯 01 賽制規則（PDF）</h3>
+          <div class="check-item"><strong>種類：</strong>301、501、701、901、1101、1501…（結尾為 01）。</div>
+          <div class="check-item"><strong>起始：</strong>從固定分數開始（常見 301 / 501）。</div>
+          <div class="check-item"><strong>玩法：</strong>每鏢得分從剩餘分數中扣除。</div>
+          <div class="check-item"><strong>勝利條件：</strong>最先將分數剛好扣到 <strong>0</strong> 的玩家獲勝。</div>
+          <div class="check-item"><strong>課堂建議：</strong>新手先用 301 練習，熟悉後再挑戰 501。</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 4｜計分方式與基礎賽制</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="7">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">04｜01 賽制</span><h2 class="slide-title">爆鏢（BUST）是什麼？</h2></div></div>
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h3>💥 BUST 爆鏢判定（PDF）</h3>
+          <ul class="compare-list">
+            <li><strong>定義：</strong>該鏢/該回合扣分後，剩餘分數<strong>小於 0</strong>（或不合法歸零），稱為 BUST。</li>
+            <li><strong>結果：</strong>本回合得分<strong>不算</strong>，分數退回該回合開始前的剩餘分數。</li>
+            <li><strong>回合結束：</strong>發生 BUST 後，該玩家本回合立即結束，換對手。</li>
+            <li><strong>策略意義：</strong>接近 0 分時要「算好再投」，不能只求高分。</li>
+          </ul>
+        </div>
+        <div class="compare-box" style="background:var(--primary-bg); border-color:var(--primary-light);">
+          <h3 style="color:var(--primary);">📘 範例</h3>
+          <ul class="compare-list">
+            <li>剩餘 32 分，射中 <strong>D16（32）</strong> → 剛好歸零，✅ 獲勝。</li>
+            <li>剩餘 32 分，射中 <strong>T20（60）</strong> → 扣過頭，小於 0，❌ BUST。</li>
+            <li>剩餘 20 分，射中 <strong>S20（20）</strong> → 一般規則可歸零（依賽制；正式賽常要求 Double Out）。</li>
+            <li>剩餘 1 分 → 無法用雙倍正常收尾，容易形成困境（需依規則處理）。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout-box">⚠️ <strong>課堂版本：</strong>入門課先採「剛好歸零即可」簡化規則；進階再加入 Double Out（雙倍區結鏢）。</div>
+    </div>
+    <div class="slide-footer"><span>Unit 4｜計分方式與基礎賽制</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="8">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">04｜01 賽制</span><h2 class="slide-title">501 扣分實戰演練</h2></div></div>
+      <table class="lab-table">
+        <thead><tr><th>回合</th><th>投擲前剩餘</th><th>本回合得分</th><th>投擲後剩餘</th><th>備註</th></tr></thead>
+        <tbody>
+          <tr><td>R1</td><td>501</td><td>60（T20）</td><td>441</td><td>正常</td></tr>
+          <tr><td>R2</td><td>441</td><td>45（S5+S20+S20）</td><td>396</td><td>正常</td></tr>
+          <tr><td>R3</td><td>100</td><td>60</td><td>40</td><td>剩 40 可收尾</td></tr>
+          <tr><td>R4</td><td>40</td><td>40（D20）</td><td>0</td><td><strong>✅ 歸零獲勝</strong></td></tr>
+          <tr><td>情境B</td><td>40</td><td>60（T20）</td><td>40</td><td><strong>❌ BUST，退回 40</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="compare-box" style="margin-top:14px;">
+        <h3>🧠 收尾思考題</h3>
+        <ul class="compare-list">
+          <li>剩餘 32 分，應該瞄哪裡？（D16）</li>
+          <li>剩餘 40 分，應該瞄哪裡？（D20）</li>
+          <li>剩餘 50 分，最直接的選擇？（Bullseye / 依規則）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 4｜計分方式與基礎賽制</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="9">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">05｜禮儀與流程</span><h2 class="slide-title">比賽流程與禮儀（PDF）</h2></div></div>
+      <div class="goal-grid">
+        <div class="goal-card"><span class="goal-num">賽前</span><h3>確認與致意</h3><p>確認賽制（Count-Up/301/501）、投擲順序、記分方式；選手互相握手/碰拳致意。</p></div>
+        <div class="goal-card"><span class="goal-num">賽中</span><h3>專注與尊重</h3><p>輪到自己才進入投擲區；對手投鏢時保持安靜與距離；不干擾、不評論、不催促。</p></div>
+        <div class="goal-card"><span class="goal-num">賽後</span><h3>紀錄與風度</h3><p>確認分數紀錄無誤，向對手致意；檢討自己的節奏與策略，不抱怨器材或運氣。</p></div>
+      </div>
+      <div class="compare-box bad" style="margin-top:14px;">
+        <h3 style="color:#991b1b;">🚫 比賽中常見不當行為</h3>
+        <ul class="compare-list">
+          <li>站在對手視線範圍、投擲區前方觀看。</li>
+          <li>對手失誤時大聲反應或施壓。</li>
+          <li>投鏢拖延過久，影響比賽節奏。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 4｜計分方式與基礎賽制</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="10">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">06｜課堂實作（2 小時）</span><h2 class="slide-title">Unit 4 實作任務</h2></div></div>
+      <table class="lab-table">
+        <thead><tr><th style="width:18%;">時段</th><th style="width:28%;">任務</th><th>內容與檢核點</th></tr></thead>
+        <tbody>
+          <tr><td><span class="level-pill lvl-basic">第1節 15'</span></td><td><strong>計分口答</strong></td><td>教師隨機報鏢（如 T19/D8/SB），學生立即口答分數；每人 5 題。</td></tr>
+          <tr><td><span class="level-pill lvl-basic">第1節 30'</span></td><td><strong>Count-Up 個人賽</strong></td><td>完成 8 回合 Count-Up，填寫紀錄表，算出總分。</td></tr>
+          <tr><td><span class="level-pill lvl-adv">第2節 30'</span></td><td><strong>301 雙人對抗</strong></td><td>兩人一組進行 301（簡化規則），練習扣分計算與 BUST 判斷；一人投鏢、一人記分後交換。</td></tr>
+          <tr><td><span class="level-pill lvl-boss">延伸</span></td><td><strong>501 體驗</strong></td><td>時間允許可挑戰 501，體驗長局策略與收尾壓力。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer"><span>Unit 4｜計分方式與基礎賽制</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="11">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">07｜隨堂檢測</span><h2 class="slide-title">Unit 4 快問快答</h2></div></div>
+      <div class="quiz-box">
+        <div class="quiz-question">Q1：Count-Up 比賽中，每回合投幾支鏢？通常共幾回合？</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 不是 1 鏢 10 回合喔。">A. 每回合 1 鏢，共 10 回合</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, true)">B. 每回合 3 鏢，共 8 回合（24 鏢）</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 回合數與鏢數不對。">C. 每回合 5 鏢，共 5 回合</button>
+        </div>
+        <div class="quiz-feedback" data-default-correct="✅ 正確！Count-Up 為每回合 3 鏢、共 8 回合，累計總分。"></div>
+      </div>
+      <div class="quiz-box" style="margin-top:16px;">
+        <div class="quiz-question">Q2：501 賽制中，剩餘 20 分時射中 T20（60 分），會發生什麼事？</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 不會直接獲勝，因為分數扣過頭了。">A. 直接獲勝</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ 不會扣成負分後繼續，而是 BUST。">B. 剩餘 -40 分繼續比賽</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, true)">C. BUST 爆鏢，本回合不計分，回到 20 分</button>
+        </div>
+        <div class="quiz-feedback" data-default-correct="✅ 正確！超過剩餘分數即為 BUST，本回合分數不算。"></div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Unit 4｜計分方式與基礎賽制</span><span class="footer-page"></span></div>
+  </section>
+
+  <section class="slide" data-index="12">
+    <div>
+      <div class="slide-header"><div><span class="slide-tag">08｜總結</span><h2 class="slide-title">Unit 4 重點回顧與下一單元預告</h2></div></div>
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h3>📌 本單元重點</h3>
+          <ul class="compare-list">
+            <li>計分要快且準：S/D/T/Bull 要能立即換算。</li>
+            <li><strong>Count-Up：</strong>0 分起算累加，8 回合 24 鏢比總分。</li>
+            <li><strong>01（301/501）：</strong>從固定分數倒扣，剛好歸零獲勝。</li>
+            <li><strong>BUST：</strong>扣過頭不計分，回到該回合前分數。</li>
+          </ul>
+        </div>
+        <div class="compare-box" style="background:var(--primary-bg); border-color:var(--primary-light);">
+          <h3 style="color:var(--primary);">➡️ 下一單元 Unit 5</h3>
+          <ul class="compare-list">
+            <li><strong>主題：</strong>練習方法、心理素質與期末驗收</li>
+            <li><strong>時數：</strong>2 小時</li>
+            <li><strong>預習：</strong>想一想：比賽緊張時，怎麼讓自己維持同樣的投擲節奏？</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>國立新竹科學園區實驗高級中等學校｜基礎軟式飛鏢</span><span class="footer-page"></span></div>
+  </section>
+
+</div></main>
+<nav class="bottom-nav" aria-label="簡報導覽">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()">❮</button>
+  <div class="dots-container" id="dotsContainer"></div>
+  <span class="page-counter" id="pageCounter">1 / 13</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()">❯</button>
+</nav>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()"><img id="lightboxImg" src="" alt="放大檢視圖片"></div>
+<script src="../../assets/slide-engine.js"></script>
+</body>
+</html>
