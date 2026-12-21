@@ -1,4 +1,4 @@
-﻿let currentDomain = 'all';
+﻿﻿let currentDomain = 'all';
 let currentTag = 'all';
 let currentShareUrl = '';
 
@@ -11,7 +11,7 @@ function setDomain(domain, btn) {
   const showSubTags = (domain === 'all' || domain === 'teaching');
   if (subTagsRow) subTagsRow.style.display = showSubTags ? 'flex' : 'none';
 
-  // 離開教學相關分類時，重設子主題篩選
+  // 切換非教學分類時，重設子主題篩選
   if (!showSubTags && currentTag !== 'all') {
     currentTag = 'all';
     document.querySelectorAll('.tag-pill').forEach(t => t.classList.toggle('active', t.dataset.tag === 'all'));
@@ -69,7 +69,134 @@ function filterCards() {
   }
 }
 
-// 產生分享用完整網址與 QR Code
+function normalizeSlides(data) {
+  if (!Array.isArray(data)) return [];
+  return data.map((item) => {
+    const tags = Array.isArray(item.tags)
+      ? item.tags.map(t => String(t).trim()).filter(Boolean)
+      : String(item.tags || '').split(',').map(t => t.trim()).filter(Boolean);
+    const badgeClass = item.badgeClass || (item.badge && item.badge.class) || (item.domain === 'teaching' ? 'teaching' : item.domain === 'admin' ? 'admin' : 'slate');
+    const badgeText = item.badgeText || (item.badge && item.badge.text) || '';
+    const href = item.href || item.path || '';
+    return {
+      domain: item.domain || 'teaching',
+      tags,
+      badgeClass,
+      badgeText,
+      meta: item.meta || '',
+      title: item.title || '',
+      descHtml: item.descHtml || item.desc || '',
+      href,
+      cta: item.cta || (item.domain === 'admin' ? '進入操作指南 →' : item.domain === 'template' ? '開啟模板 →' : '進入課堂簡報 →'),
+      shareTitle: item.shareTitle || item.title || '',
+      sharePath: item.sharePath || href
+    };
+  }).filter(item => item.title && item.href);
+}
+
+function renderSlides(slides) {
+  const grid = document.getElementById('slidesGrid');
+  if (!grid) return;
+
+  grid.innerHTML = '';
+  const fragment = document.createDocumentFragment();
+
+  slides.forEach((slide) => {
+    const card = document.createElement('article');
+    card.className = 'slide-card';
+    card.setAttribute('data-domain', slide.domain);
+    card.setAttribute('data-tags', slide.tags.join(','));
+
+    const content = document.createElement('div');
+
+    const top = document.createElement('div');
+    top.className = 'card-top';
+
+    const badge = document.createElement('span');
+    badge.className = `cat-badge ${slide.badgeClass}`.trim();
+    badge.textContent = slide.badgeText;
+    top.appendChild(badge);
+
+    if (slide.meta) {
+      const meta = document.createElement('span');
+      meta.className = 'card-meta';
+      meta.textContent = slide.meta;
+      top.appendChild(meta);
+    }
+
+    const title = document.createElement('h2');
+    title.className = 'card-title';
+    title.textContent = slide.title;
+
+    const desc = document.createElement('p');
+    desc.className = 'card-desc';
+    // descHtml 來自 repo 內維護的資料（可含 <code>）；請勿放入不可信外部內容
+    desc.innerHTML = slide.descHtml || '';
+
+    content.appendChild(top);
+    content.appendChild(title);
+    content.appendChild(desc);
+
+    const actions = document.createElement('div');
+    actions.className = 'card-actions';
+
+    const open = document.createElement('a');
+    open.className = `btn-open${slide.domain === 'teaching' ? ' teach-btn' : ''}`;
+    open.href = slide.href;
+    open.textContent = slide.cta;
+    actions.appendChild(open);
+
+    const qr = document.createElement('button');
+    qr.className = 'btn-qr';
+    qr.type = 'button';
+    qr.textContent = '📱 分享';
+    qr.addEventListener('click', () => openShareModal(slide.shareTitle, slide.sharePath));
+    actions.appendChild(qr);
+
+    card.appendChild(content);
+    card.appendChild(actions);
+    fragment.appendChild(card);
+  });
+
+  grid.appendChild(fragment);
+}
+
+async function loadPortalSlides() {
+  // 優先讀取 JSON（後續異動只需更新 assets/slides.json）
+  // 若在 file:// 直接開啟被瀏覽器擋住，則回退到 assets/portal-slides.js 的 window.PORTAL_SLIDES
+  try {
+    const res = await fetch('assets/slides.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
+    const slides = normalizeSlides(json);
+    if (slides.length) return slides;
+  } catch (_) {
+    // fallback below
+  }
+
+  if (Array.isArray(window.PORTAL_SLIDES)) {
+    return normalizeSlides(window.PORTAL_SLIDES);
+  }
+  return [];
+}
+
+async function initPortal() {
+  const subTagsRow = document.getElementById('subTagsRow');
+  if (subTagsRow) subTagsRow.style.display = 'flex';
+
+  const slides = await loadPortalSlides();
+  renderSlides(slides);
+
+  const emptyEl = document.getElementById('emptyState');
+  if (!slides.length && emptyEl) {
+    emptyEl.style.display = 'block';
+    emptyEl.textContent = '無法載入簡報清單。請確認 assets/slides.json 或 assets/portal-slides.js 是否存在。';
+  }
+
+  filterCards();
+}
+
+// 產生分享用網址與 QR Code
 function openShareModal(title, relativePath) {
   const fullUrl = new URL(relativePath, window.location.href).href;
   currentShareUrl = fullUrl;
@@ -123,7 +250,5 @@ async function copyShareUrl() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  const subTagsRow = document.getElementById('subTagsRow');
-  if (subTagsRow) subTagsRow.style.display = 'flex';
-  filterCards();
+  initPortal();
 });

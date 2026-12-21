@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
@@ -9,24 +9,24 @@
 <body>
 
 <header class="hero">
-  <div class="school-pill">國立新竹科學園區實驗高級中等學校｜廖祐梓組長</div>
-  <h1 class="hero-title">數位教學與校務簡報資源中心</h1>
-  <p class="hero-subtitle">整合程式設計基礎、進階演算法課程教材與校內系統操作說明，支援課堂投影及師生手機掃描即時查閱。</p>
+  <div class="school-pill">國立新竹科學園區實驗高級中等學校｜數位學習室</div>
+  <h1 class="hero-title">數位教學與行政簡報資源中心</h1>
+  <p class="hero-subtitle">整合程式設計基礎、進階演算法課程講義與校內系統操作指南，支援課堂投影與師生行動端即時查閱。</p>
 </header>
 
 <main class="container">
-  <!-- 雙層分類與搜尋工具列 -->
+  <!-- 頂層分類與搜尋工具列 -->
   <div class="toolbar">
     <div class="toolbar-top">
       <div class="domain-tabs" id="domainTabs">
-        <button class="domain-btn active" data-domain="all" onclick="setDomain('all', this)">📚 全部資源</button>
-        <button class="domain-btn" data-domain="teaching" onclick="setDomain('teaching', this)">🎓 課堂教學簡報</button>
-        <button class="domain-btn" data-domain="admin" onclick="setDomain('admin', this)">📢 行政教學宣導</button>
-        <button class="domain-btn" data-domain="template" onclick="setDomain('template', this)">🧩 模板母版</button>
+        <button class="domain-btn active" data-domain="all" onclick="setDomain('all', this)">全部資源</button>
+        <button class="domain-btn" data-domain="teaching" onclick="setDomain('teaching', this)">課堂教學簡報</button>
+        <button class="domain-btn" data-domain="admin" onclick="setDomain('admin', this)">行政教學宣導</button>
+        <button class="domain-btn" data-domain="template" onclick="setDomain('template', this)">模板母版</button>
       </div>
 
       <div class="search-box">
-        <span class="search-icon">🔎</span>
+        <span class="search-icon">🔍</span>
         <input type="text" id="searchInput" placeholder="搜尋課程、單元、關鍵字..." oninput="filterCards()">
       </div>
     </div>
@@ -49,484 +49,35 @@
     <span class="section-status" id="sectionStatus">顯示全部資源</span>
   </div>
 
-  <section class="slides-grid" id="slidesGrid">
-
-    <!-- =========================================================
-         【程式設計基礎】teaching/programming-basic/ (6 份)
-         ========================================================= -->
-    <article class="slide-card" data-domain="teaching" data-tags="程式設計基礎">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">程式設計基礎｜Part 1</span>
-          <span class="card-meta">C++ 基礎語法</span>
-        </div>
-        <h2 class="card-title">C++ 程式設計基礎（一）：環境建置、變數與輸入輸出</h2>
-        <p class="card-desc">認識 C++ 程式架構、基本資料型態、變數宣告與 <code>cin</code> / <code>cout</code> 標準輸入輸出操作。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/programming-basic/cpp-part1-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('C++ 程式設計基礎（一）', 'teaching/programming-basic/cpp-part1-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="程式設計基礎">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">程式設計基礎｜Part 2</span>
-          <span class="card-meta">C++ 流程控制</span>
-        </div>
-        <h2 class="card-title">C++ 程式設計基礎（二）：條件判斷與迴圈結構</h2>
-        <p class="card-desc">掌握 <code>if-else</code> 邏輯判斷、巢狀分支以及 <code>for</code> / <code>while</code> 迴圈重複結構與實戰練習。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/programming-basic/cpp-part2-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('C++ 程式設計基礎（二）', 'teaching/programming-basic/cpp-part2-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="程式設計基礎">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">程式設計基礎｜陣列</span>
-          <span class="card-meta">C++ 陣列應用</span>
-        </div>
-        <h2 class="card-title">C++ 陣列（Array）：一維與二維陣列實務</h2>
-        <p class="card-desc">學習連續記憶體空間配置、陣列索引走訪、二維矩陣操作與常見資料統計題型。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/programming-basic/cpp-array-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('C++ 陣列（Array）', 'teaching/programming-basic/cpp-array-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="程式設計基礎">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">程式設計基礎｜函式</span>
-          <span class="card-meta">C++ 模組化設計</span>
-        </div>
-        <h2 class="card-title">C++ 函式（Function）：參數傳遞與變數作用域</h2>
-        <p class="card-desc">了解函式宣告與呼叫、傳值呼叫（Call by Value）與傳參考呼叫（Call by Reference）差異。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/programming-basic/cpp-function-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('C++ 函式（Function）', 'teaching/programming-basic/cpp-function-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="程式設計基礎,演算法">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">程式設計基礎｜遞迴</span>
-          <span class="card-meta">C++ 遞迴思維</span>
-        </div>
-        <h2 class="card-title">C++ 遞迴（Recursion）：自我呼叫與終止條件</h2>
-        <p class="card-desc">拆解遞迴關係式與 Base Case 終止條件，透過階乘、費氏數列與河內塔建立問題拆解思維。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/programming-basic/cpp-recursive-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('C++ 遞迴（Recursion）', 'teaching/programming-basic/cpp-recursive-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="程式設計基礎,資料結構">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">程式設計基礎｜STL</span>
-          <span class="card-meta">C++ 標準模板庫</span>
-        </div>
-        <h2 class="card-title">C++ STL 標準模板庫與 <code>vector</code> 動態陣列</h2>
-        <p class="card-desc">掌握 <code>vector</code> 動態擴充、迭代器操作以及 <code>sort()</code> 等常用 STL 演算法函式。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/programming-basic/cpp-STL-and-vector-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('C++ STL 與 vector 動態陣列', 'teaching/programming-basic/cpp-STL-and-vector-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <!-- =========================================================
-         【進階程式設計】teaching/advanced-programming/ (Unit 1 ~ 10 + 互動工具)
-         ========================================================= -->
-    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">進階程式設計｜單元一</span>
-          <span class="card-meta">指標基礎</span>
-        </div>
-        <h2 class="card-title">單元一：指標基礎（Pointer）</h2>
-        <p class="card-desc">理解記憶體位址概念、取址運算子 <code>&amp;</code>、間接取值運算子 <code>*</code> 與指標變數操作。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit1-pointer-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('單元一：指標基礎（Pointer）', 'teaching/advanced-programming/unit1-pointer-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">進階程式設計｜單元二</span>
-          <span class="card-meta">指標與函式</span>
-        </div>
-        <h2 class="card-title">單元二：指標與函式（Pointer &amp; Function）</h2>
-        <p class="card-desc">掌握傳址呼叫（Call by Address）、指標與一維陣列的等價關係以及函式回傳指標技巧。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit2-pointer-and-function-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('單元二：指標與函式', 'teaching/advanced-programming/unit2-pointer-and-function-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">進階程式設計｜單元三</span>
-          <span class="card-meta">動態記憶體</span>
-        </div>
-        <h2 class="card-title">單元三：動態記憶體配置（Dynamic Memory Allocation）</h2>
-        <p class="card-desc">區分 Stack 與 Heap 記憶體配置，熟悉 <code>new</code> / <code>delete</code> 動態配置與避免記憶體洩漏（Memory Leak）。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit3-dynamic-memory-allocate-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('單元三：動態記憶體配置', 'teaching/advanced-programming/unit3-dynamic-memory-allocate-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計,資料結構">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">進階程式設計｜單元四</span>
-          <span class="card-meta">結構體與指標</span>
-        </div>
-        <h2 class="card-title">單元四：結構體與指標（Struct &amp; Pointer）</h2>
-        <p class="card-desc">結合自訂資料結構 <code>struct</code> 與指標，使用箭頭運算子 <code>-&gt;</code> 存取節點成員，為鏈結串列打下基礎。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit4-struct-and-pointer-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('單元四：結構體與指標', 'teaching/advanced-programming/unit4-struct-and-pointer-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計,資料結構">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">進階程式設計｜單元五</span>
-          <span class="card-meta">資料結構</span>
-        </div>
-        <h2 class="card-title">單元五：鏈結串列（Linked List）</h2>
-        <p class="card-desc">實作單向鏈結串列節點建立、走訪、頭尾插入與刪除操作，比較與陣列的效能差異。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit5-linked-list-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('單元五：鏈結串列（Linked List）', 'teaching/advanced-programming/unit5-linked-list-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計,資料結構">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">進階程式設計｜互動工具</span>
-          <span class="card-meta">Linked List 模擬器</span>
-        </div>
-        <h2 class="card-title">C++ Linked List 雙向互動式記憶體模擬器</h2>
-        <p class="card-desc">以視覺化方式操作單向鏈結串列的新增、插入、刪除與走訪，對照節點記憶體位址與指標變化，輔助理解 Linked List 運作。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/advanced-programming/linked-list-demo.html">開啟互動工具 →</a>
-        <button class="btn-qr" onclick="openShareModal('C++ Linked List 雙向互動式記憶體模擬器', 'teaching/advanced-programming/linked-list-demo.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計,資料結構">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">進階程式設計｜互動工具</span>
-          <span class="card-meta">Binary Tree 模擬器</span>
-        </div>
-        <h2 class="card-title">C++ Binary Tree 雙向互動式記憶體模擬器</h2>
-        <p class="card-desc">以視覺化方式操作二元樹節點建立、左右子節點連接、指標導向、資料修改與刪除，並示範 Preorder / Inorder / Postorder / Level-order 走訪與搜尋。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/advanced-programming/binary-tree-demo.html">開啟互動工具 →</a>
-        <button class="btn-qr" onclick="openShareModal('C++ Binary Tree 雙向互動式記憶體模擬器', 'teaching/advanced-programming/binary-tree-demo.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計,資料結構">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">進階程式設計｜單元六</span>
-          <span class="card-meta">資料結構</span>
-        </div>
-        <h2 class="card-title">單元六：堆疊（Stack）</h2>
-        <p class="card-desc">掌握後進先出（LIFO）特性、<code>push</code> / <code>pop</code> 操作實作，以及括號配對與後序式求值應用。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit6-stack-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('單元六：堆疊（Stack）', 'teaching/advanced-programming/unit6-stack-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計,資料結構">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">進階程式設計｜單元七</span>
-          <span class="card-meta">資料結構</span>
-        </div>
-        <h2 class="card-title">單元七：佇列（Queue）</h2>
-        <p class="card-desc">理解先進先出（FIFO）運作原理、環狀佇列實作與廣度優先搜尋（BFS）排程應用。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit7-queue-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('單元七：佇列（Queue）', 'teaching/advanced-programming/unit7-queue-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計,資料結構">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">進階程式設計｜單元八</span>
-          <span class="card-meta">樹狀資料結構</span>
-        </div>
-        <h2 class="card-title">單元八：二元樹（Binary Tree）</h2>
-        <p class="card-desc">認識樹狀結構專有名詞、二元樹陣列與指標表示法，以及前序、中序、後序三種遞迴走訪。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit8-binary-tree-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('單元八：二元樹（Binary Tree）', 'teaching/advanced-programming/unit8-binary-tree-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計,演算法">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">進階程式設計｜單元九</span>
-          <span class="card-meta">演算法策略</span>
-        </div>
-        <h2 class="card-title">單元九：貪心演算法（Greedy Algorithm）</h2>
-        <p class="card-desc">探討局部最佳解策略、貪心選擇性質，並透過找零錢問題與單一機器工作排程甘特圖驗證適用限制。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit9-greedy-algorithm-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('單元九：貪心演算法（Greedy Algorithm）', 'teaching/advanced-programming/unit9-greedy-algorithm-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="進階程式設計,演算法">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">進階程式設計｜單元十</span>
-          <span class="card-meta">演算法策略</span>
-        </div>
-        <h2 class="card-title">單元十：分而治之演算法（Divide and Conquer）</h2>
-        <p class="card-desc">拆解分解、解決、合併三步驟，透過貼 L 形瓷磚幾何拆解與合併排序（Merge Sort）互動模擬器實作 O(n log n) 排序。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/advanced-programming/unit10-divide-and-conquer-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('單元十：分而治之演算法（Divide and Conquer）', 'teaching/advanced-programming/unit10-divide-and-conquer-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <!-- =========================================================
-         【行政與學生宣導】admin/E-portfolio/
-         ========================================================= -->
-    <article class="slide-card" data-domain="admin" data-tags="學習歷程">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge">行政宣導｜學習歷程</span>
-          <span class="card-meta">學生端操作指引</span>
-        </div>
-        <h2 class="card-title">學習歷程檔案平台｜學生端使用說明</h2>
-        <p class="card-desc">完整介紹校網與 1Campus 登入路徑、檔案櫃功能、課程學習成果與多元表現流程、上傳規格限制及學年重要期程。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open" href="admin/E-portfolio/index.html">開啟簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('學習歷程檔案平台｜學生端使用說明', 'admin/E-portfolio/index.html')">📱 分享</button>
-      </div>
-    </article>
-
-    
-    <!-- =========================================================
-         【體育課｜軟式飛鏢】teaching/darts/ (5 units / 10 hours + 賽事系統)
-         ========================================================= -->
-    <article class="slide-card" data-domain="teaching" data-tags="軟式飛鏢">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">軟式飛鏢｜Unit 1</span>
-          <span class="card-meta">2 小時｜認識與安全</span>
-        </div>
-        <h2 class="card-title">Unit 1 認識軟式飛鏢與場地安全</h2>
-        <p class="card-desc">飛鏢運動特色與歷史、鏢靶與飛鏢構造、軟硬鏢差異、場地規格（靶心 173 cm / 投擲距離 237–244 cm）、安全規範與禮儀。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/darts/unit1-darts-intro-safety-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('Unit 1 認識軟式飛鏢與場地安全', 'teaching/darts/unit1-darts-intro-safety-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="軟式飛鏢">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">軟式飛鏢｜Unit 2</span>
-          <span class="card-meta">2 小時｜站姿與握鏢</span>
-        </div>
-        <h2 class="card-title">Unit 2 站姿與握鏢</h2>
-        <p class="card-desc">側身站姿、重心與腳位、手肘/視線對位、三指與四指握法、常見錯誤修正與安全檢查清單。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/darts/unit2-stance-grip-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('Unit 2 站姿與握鏢', 'teaching/darts/unit2-stance-grip-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="軟式飛鏢">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">軟式飛鏢｜Unit 3</span>
-          <span class="card-meta">2 小時｜出鏢與控鏢</span>
-        </div>
-        <h2 class="card-title">Unit 3 出鏢動作與控鏢</h2>
-        <p class="card-desc">Setup / Pull back / Release / Follow through 四步驟、力度與節奏控制、錄影觀察與自我修正練習。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/darts/unit3-throw-control-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('Unit 3 出鏢動作與控鏢', 'teaching/darts/unit3-throw-control-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="軟式飛鏢">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">軟式飛鏢｜Unit 4</span>
-          <span class="card-meta">2 小時｜計分與賽制</span>
-        </div>
-        <h2 class="card-title">Unit 4 計分方式與基礎賽制</h2>
-        <p class="card-desc">鏢靶計分與縮寫、Count-Up（8 回合 24 鏢）實作、01（301/501）扣分規則、BUST 爆鏢判定與比賽流程禮儀。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/darts/unit4-scoring-games-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('Unit 4 計分方式與基礎賽制', 'teaching/darts/unit4-scoring-games-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="軟式飛鏢">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">軟式飛鏢｜Unit 5</span>
-          <span class="card-meta">2 小時｜練習與驗收</span>
-        </div>
-        <h2 class="card-title">Unit 5 練習方法、心理素質與期末驗收</h2>
-        <p class="card-desc">想像練習與專注策略、紅心/CRICKET/Count-Up 訓練法、期末驗收（紅心挑戰 + Count-Up + 501）與動作品質 Rubric。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/darts/unit5-practice-mindset-assessment-slides.html">進入課堂簡報 →</a>
-        <button class="btn-qr" onclick="openShareModal('Unit 5 練習方法、心理素質與期末驗收', 'teaching/darts/unit5-practice-mindset-assessment-slides.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="teaching" data-tags="軟式飛鏢">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">軟式飛鏢｜賽事系統</span>
-          <span class="card-meta">對戰與靶位控場</span>
-        </div>
-        <h2 class="card-title">飛鏢賽事對戰與靶位控場系統</h2>
-        <p class="card-desc">課堂賽事用對戰編排與靶位分配工具，支援賽事流程控場與現場靶機安排，適合飛鏢單元活動與比賽使用。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/darts/tourment-v3.html">開啟系統 →</a>
-        <button class="btn-qr" onclick="openShareModal('飛鏢賽事對戰與靶位控場系統', 'teaching/darts/tourment-v3.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <!-- =========================================================
-         【遊戲設計】teaching/game-design/
-         ========================================================= -->
-    <article class="slide-card" data-domain="teaching" data-tags="遊戲設計">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge teaching">遊戲設計｜提案說明</span>
-          <span class="card-meta">Game Pitch 指引</span>
-        </div>
-        <h2 class="card-title">遊戲設計提案報告（Game Pitch）說明文件</h2>
-        <p class="card-desc">說明 5 分鐘遊戲提案簡報的結構、每頁重點與製作提醒，協助學生整理概念並完成可展示的遊戲設計提案。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open teach-btn" href="teaching/game-design/game-patch-instruction.html">開啟說明頁 →</a>
-        <button class="btn-qr" onclick="openShareModal('遊戲設計提案報告（Game Pitch）說明文件', 'teaching/game-design/game-patch-instruction.html')">📱 分享</button>
-      </div>
-    </article>
-<!-- =========================================================
-         【公版母版】根目錄 template 系列
-         ========================================================= -->
-    <!-- <article class="slide-card" data-domain="template" data-tags="模板母版,進階程式設計,程式設計基礎">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge slate">公版母版｜教學專用</span>
-          <span class="card-meta">teaching-template.html</span>
-        </div>
-        <h2 class="card-title">課堂教學簡報專用母版（Teaching Template）</h2>
-        <p class="card-desc">內建程式碼視窗與一鍵複製、隨堂快問快答互動檢測、課堂實作計時器及雙欄比較版型，供備課製作新單元時套用。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open" href="teaching-template.html" style="background:#475569;">檢視母版 →</a>
-        <button class="btn-qr" onclick="openShareModal('課堂教學簡報專用母版', 'teaching-template.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="template" data-tags="模板母版,學習歷程">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge slate">公版母版｜行政專用</span>
-          <span class="card-meta">admin-template.html</span>
-        </div>
-        <h2 class="card-title">行政與校務宣導專用母版（Admin Template）</h2>
-        <p class="card-desc">專為校內系統操作說明、學生宣導與研習簡報設計，內建大圖截圖燈箱放大框、步驟流程圖與重要時程表。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open" href="admin-template.html" style="background:#475569;">檢視母版 →</a>
-        <button class="btn-qr" onclick="openShareModal('行政與校務宣導專用母版', 'admin-template.html')">📱 分享</button>
-      </div>
-    </article>
-
-    <article class="slide-card" data-domain="template" data-tags="模板母版">
-      <div>
-        <div class="card-top">
-          <span class="cat-badge slate">公版母版｜基礎通用</span>
-          <span class="card-meta">template.html</span>
-        </div>
-        <h2 class="card-title">HTML 互動簡報通用基礎母版（Base Template）</h2>
-        <p class="card-desc">串接 <code>assets/slide-theme.css</code> 與 <code>assets/slide-engine.js</code> 的最精簡骨架頁面，支援多主題色一鍵切換。</p>
-      </div>
-      <div class="card-actions">
-        <a class="btn-open" href="template.html" style="background:#475569;">檢視母版 →</a>
-        <button class="btn-qr" onclick="openShareModal('HTML 互動簡報通用基礎母版', 'template.html')">📱 分享</button>
-      </div>
-    </article> -->
-
+  <section class="slides-grid" id="slidesGrid" aria-live="polite">
+    <!-- 簡報卡片由 assets/portal.js 動態載入：優先讀取 assets/slides.json，失敗時回退 assets/portal-slides.js -->
   </section>
 
   <div class="empty-state" id="emptyState">
-    找不到符合條件的簡報，請嘗試清除搜尋關鍵字或切換回「全部資源」。
+    找不到符合條件的簡報，請嘗試切換分類或清空搜尋關鍵字。
   </div>
+
 </main>
 
-<!-- 分享與 QR Code 彈窗 -->
+<footer class="footer">
+  © 國立新竹科學園區實驗高級中等學校｜簡報資源整合首頁
+</footer>
+
+<!-- 分享 QR Code 彈窗 -->
 <div class="modal-backdrop" id="shareModal" onclick="closeShareModal(event)">
-  <div class="modal-box" onclick="event.stopPropagation()">
-    <div class="modal-title" id="modalTitle">簡報分享</div>
-    <div style="font-size:0.85rem; color:var(--text-muted);">上課或說明時，可直接掃描此 QR Code 供學生開啟。</div>
-    <div class="qr-img-wrap">
-      <img id="qrImage" src="" alt="QR Code">
-    </div>
+  <div class="modal-box">
+    <h3 class="modal-title">📱 分享簡報連結</h3>
+    <p class="modal-subtitle" id="modalTitle">簡報標題</p>
+    <img id="qrImage" class="qr-img" src="" alt="QR Code">
     <div class="modal-url" id="modalUrl"></div>
-    <div class="modal-btns">
+    <div class="modal-actions">
       <button class="btn-copy" id="btnCopy" onclick="copyShareUrl()">複製網址</button>
-      <button class="btn-close-modal" onclick="closeShareModal()">關閉</button>
+      <button class="btn-close-modal" onclick="document.getElementById('shareModal').classList.remove('open')">關閉</button>
     </div>
   </div>
 </div>
 
+<script src="assets/portal-slides.js"></script>
 <script src="assets/portal.js"></script>
 </body>
 </html>
