@@ -962,6 +962,85 @@
       .topbar { padding: 12px 16px; }
       .container { padding: 14px 16px 36px 16px; }
     }
+
+    /* ====== 可收合面板共用樣式 ====== */
+    .collapsible-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+
+    .collapsible-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      cursor: pointer;
+      user-select: none;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.15s ease;
+    }
+
+    .collapsible-header:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .collapsible-card.is-collapsed .collapsible-header {
+      border-bottom-color: transparent;
+    }
+
+    .collapsible-header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-collapse {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-600);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+    }
+
+    .btn-collapse:hover {
+      background-color: var(--slate-800);
+      color: #ffffff;
+      border-color: var(--slate-800);
+    }
+
+    .collapse-chevron {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .collapsible-card.is-collapsed .collapse-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .collapsible-body {
+      padding: 16px 18px;
+    }
+
+    .collapsible-card.is-collapsed .collapsible-body {
+      display: none;
+    }
+
+    /* 當 setup-panel 放進 collapsible-body 時，移除重複的外框與間距 */
+    .collapsible-body .setup-panel {
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      margin-bottom: 0;
+    }
   </style>
 </head>
 <body>
@@ -996,8 +1075,24 @@
       <div id="championName"></div>
     </div>
 
-    <!-- 賽程生成設定面板 -->
-    <section class="setup-panel">
+    <!-- 賽程生成設定面板（可收合） -->
+    <section class="collapsible-card" id="setupCard">
+      <div class="collapsible-header" onclick="toggleSection('setupCard')">
+        <div class="dashboard-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          賽程設定與分享（參賽名單、賽制與對戰表生成、同步輸出）
+        </div>
+        <div class="collapsible-header-right">
+          <button type="button" class="btn-collapse" onclick="event.stopPropagation(); toggleSection('setupCard')">
+            <span class="collapse-chevron">▼</span>
+            <span class="collapse-label">收合</span>
+          </button>
+        </div>
+      </div>
+      <div class="collapsible-body">
+        <div class="setup-panel">
       <div class="setup-group">
         <div class="setup-title">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1064,33 +1159,43 @@
           清除本機暫存並重置
         </button>
       </div>
+        </div>
+      </div>
     </section>
 
-    <!-- 獨立靶位管理與即時調度看板 -->
-    <section class="board-dashboard" id="boardDashboard">
-      <div class="dashboard-header">
+    <!-- 獨立靶位管理與即時調度看板（可收合） -->
+    <section class="board-dashboard collapsible-card" id="boardDashboard" style="padding:0;">
+      <div class="collapsible-header" onclick="toggleSection('boardDashboard')">
         <div class="dashboard-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
           </svg>
           比賽靶位即時調度與廣播看板（比賽期間可隨時增減機台，不重置賽程）
         </div>
-        <div class="board-summary-badges">
-          <span class="badge-idle" id="idleCountBadge">空閒靶位：7</span>
-          <span class="badge-busy" id="busyCountBadge">比賽中：0</span>
+        <div class="collapsible-header-right">
+          <div class="board-summary-badges">
+            <span class="badge-idle" id="idleCountBadge">空閒靶位：7</span>
+            <span class="badge-busy" id="busyCountBadge">比賽中：0</span>
+          </div>
+          <button type="button" class="btn-collapse" onclick="event.stopPropagation(); toggleSection('boardDashboard')">
+            <span class="collapse-chevron">▼</span>
+            <span class="collapse-label">收合</span>
+          </button>
         </div>
       </div>
 
-      <div class="board-config-bar">
-        <span class="board-config-label">可用靶位清單：</span>
-        <input type="text" id="boardsInput" value="藍牙靶 A, 藍牙靶 B, 藍牙靶 C, 藍牙靶 D, 藍牙靶 E, 藍牙靶 F, 後方機台" oninput="handleBoardsConfigChange()" placeholder="以逗號分隔機台名稱，修改後即時套用">
-        <div class="quick-add-group">
-          <input type="text" id="quickAddBoardInput" placeholder="輸入新靶位名稱..." onkeydown="if(event.key==='Enter') quickAddBoard()">
-          <button class="btn-add-board" onclick="quickAddBoard()">+ 新增靶位</button>
+      <div class="collapsible-body">
+        <div class="board-config-bar">
+          <span class="board-config-label">可用靶位清單：</span>
+          <input type="text" id="boardsInput" value="藍牙靶 A, 藍牙靶 B, 藍牙靶 C, 藍牙靶 D, 藍牙靶 E, 藍牙靶 F, 後方機台" oninput="handleBoardsConfigChange()" placeholder="以逗號分隔機台名稱，修改後即時套用">
+          <div class="quick-add-group">
+            <input type="text" id="quickAddBoardInput" placeholder="輸入新靶位名稱..." onkeydown="if(event.key==='Enter') quickAddBoard()">
+            <button class="btn-add-board" onclick="quickAddBoard()">+ 新增靶位</button>
+          </div>
         </div>
-      </div>
 
-      <div class="board-grid" id="boardGrid"></div>
+        <div class="board-grid" id="boardGrid"></div>
+      </div>
     </section>
 
     <!-- 多組循環預賽區塊 -->
@@ -1373,11 +1478,11 @@
               <div>${p1} <span style="color:#94a3b8;">vs</span> ${p2}</div>
             </div>
             <div class="board-card-actions">
-              <button class="btn-announce" onclick="copyBoardAnnouncement('${boardName}', '${activeMatchId}')">
+              <button class="btn-announce" onclick="speakBoardAnnouncement('${boardName}', '${activeMatchId}')">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
                 </svg>
-                複製廣播呼叫
+                語音廣播呼叫
               </button>
               <button class="btn-clear-board" title="結束佔用並設為空閒" onclick="releaseBoardByName('${boardName}')">釋放</button>
             </div>
@@ -1406,19 +1511,37 @@
     document.getElementById('busyCountBadge').innerText = `比賽中：${busyCount}`;
   }
 
-  async function copyBoardAnnouncement(boardName, matchId) {
+  function speakBoardAnnouncement(boardName, matchId) {
     const p1 = document.getElementById(`${matchId}-P1`)?.value.trim() || "待定選手";
     const p2 = document.getElementById(`${matchId}-P2`)?.value.trim() || "待定選手";
     const shortMatchCode = formatMatchDisplayCode(matchId);
 
-    const msg = `【賽事廣播通知】\n請場次 [${shortMatchCode}] 的「${p1}」與「${p2}」，立即前往【${boardName}】進行比賽！`;
+    const speechText = `賽事廣播通知。請場次 ${shortMatchCode} 的 ${p1} 與 ${p2}，立即前往 ${boardName} 進行比賽。`;
 
-    try {
-      await navigator.clipboard.writeText(msg);
-      alert(`已複製廣播內容：\n\n${msg}`);
-    } catch (err) {
-      prompt("複製失敗，請手動複製以下廣播文字：", msg);
+    if (!('speechSynthesis' in window)) {
+      alert(`您的瀏覽器不支援語音播報功能。\n\n廣播內容：\n${speechText}`);
+      return;
     }
+
+    // 取消目前正在播放的語音，避免重疊
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(speechText);
+    utterance.lang = 'zh-TW';
+    utterance.rate = 0.95; // 語速稍微放慢，讓選手聽清楚
+    utterance.pitch = 1.0;
+
+    // 優先選用繁體中文語音
+    const voices = window.speechSynthesis.getVoices();
+    const zhTWVoice = voices.find(v => v.lang === 'zh-TW' || v.lang.includes('zh-TW'));
+    const zhVoice = voices.find(v => v.lang.startsWith('zh'));
+    if (zhTWVoice) {
+      utterance.voice = zhTWVoice;
+    } else if (zhVoice) {
+      utterance.voice = zhVoice;
+    }
+
+    window.speechSynthesis.speak(utterance);
   }
 
   // ====== 智慧 4 人 / 3 人分組演算法 ======
@@ -1899,6 +2022,7 @@
       rrGroupsData = [];
       renderKnockoutStage(rawPlayers, mode === 'double', null, true);
     }
+    toggleSection('setupCard', true);
   }
 
   function renderBracket(containerId, roundCount, initialNames, prefix, styleClass) {
@@ -2637,6 +2761,19 @@
     } catch (err) {
       prompt("複製失敗，請手動全選複製以下戰報內容：", report.trim());
     }
+  }
+
+  // 切換區塊收合 / 展開
+  function toggleSection(sectionId, forceCollapse = null) {
+    const el = document.getElementById(sectionId);
+    if (!el) return;
+    const shouldCollapse = forceCollapse !== null
+      ? forceCollapse
+      : !el.classList.contains('is-collapsed');
+
+    el.classList.toggle('is-collapsed', shouldCollapse);
+    const label = el.querySelector('.collapse-label');
+    if (label) label.textContent = shouldCollapse ? '展開' : '收合';
   }
 
   function clearLocalBackup() {
