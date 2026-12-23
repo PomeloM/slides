@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
@@ -81,22 +81,30 @@
             <img class="screenshot-img" src="https://i.imgur.com/6A4Qc06.png" alt="選擇結構流程圖">
           </div>
 
-          <div class="side-explain">
+                    <div class="side-explain">
             <div class="note-card">
-              <h3 style="color:var(--primary); margin-bottom:8px;">選擇結構三大類型</h3>
-              <p>單向選擇、雙向選擇及多重選擇，皆可使用 <code>if</code> 敘述語法結構來實現。</p>
+              <h3 style="color:var(--primary); margin-bottom:8px;">選擇結構與布林運算式</h3>
+              <p>單向/雙向/多重選擇都可用 <code>if</code> 實現；條件由<strong>布林運算式</strong>控制（結果為 <code>true</code> 或 <code>false</code>，例如 <code>score &gt;= 60</code>）。</p>
             </div>
 
             <div class="note-card">
-              <h3 style="color:var(--primary); margin-bottom:8px;">布林運算式 (Boolean expression)</h3>
-              <p>大部分選擇結構由<strong>布林運算式</strong>來控制。布林運算式指可判斷對或錯（<code>true</code> 或 <code>false</code>）的算式，例如變數或常數間的比較（如 <code>score &gt;= 60</code>）。</p>
+              <h3 style="color:var(--primary); margin-bottom:8px;">邏輯運算子（組合條件）</h3>
+              <ul>
+                <li><code>&amp;&amp;</code>（AND）：兩邊都成立才成立</li>
+                <li><code>||</code>（OR）：任一邊成立就成立</li>
+                <li><code>!</code>（NOT）：把真假反過來</li>
+              </ul>
             </div>
-          </div>
-        </div>
+
+            <div class="note-card">
+              <h3 style="color:var(--primary); margin-bottom:8px;">短路求值 (Short-circuit)</h3>
+              <p><code>&amp;&amp;</code> 左邊已是 <code>false</code> 時，右邊不再執行；<code>||</code> 左邊已是 <code>true</code> 時，右邊不再執行。</p>
+            </div>
+          </div>        </div>
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part II 流程控制</span>
-        <span>第 2 頁 / 共 14 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -179,7 +187,7 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part II 流程控制</span>
-        <span>第 3 頁 / 共 14 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -272,7 +280,7 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part II 流程控制</span>
-        <span>第 4 頁 / 共 14 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -338,7 +346,7 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part II 流程控制</span>
-        <span>第 5 頁 / 共 14 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -388,7 +396,10 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
               <li><code>break</code>：執行完該區塊指令後，立即跳出整個 <code>switch</code> 結構。</li>
               <li><code>default</code>：若找不到任何符合的 <code>case</code>，則執行 <code>default</code> 區塊。</li>
             </ul>
-          </div>
+          
+            <div class="warn-box" style="margin-top:10px;">
+              <strong>注意 fall-through：</strong>若漏寫 <code>break</code>，會繼續往下執行下一個 <code>case</code>（有時故意使用，但初學先記得加 <code>break</code>）。
+            </div></div>
         </div>
 
         <!-- Tab 1 -->
@@ -417,7 +428,7 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part II 流程控制</span>
-        <span>第 6 頁 / 共 14 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -429,33 +440,57 @@ cout &lt;&lt; var &lt;&lt; endl;</code></pre>
         <div class="slide-header">
           <div>
             <span class="slide-tag">06｜重複結構 (Repetition Structure)</span>
-            <h2 class="slide-title">C++ 三種迴圈結構總覽</h2>
+            <h2 class="slide-title">三種迴圈：<code>while</code> / <code>for</code> / <code>do-while</code></h2>
           </div>
         </div>
 
-        <div class="media-layout">
-          <div class="screenshot-frame has-image">
-            <img class="screenshot-img" src="https://i.imgur.com/M5B3RwS.png" alt="重複結構流程圖">
+        <div class="compare-grid">
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">前測試迴圈 (Pre-test)</h3>
+            <div class="note-card" style="padding:10px 14px; font-size:0.92rem;">
+              <strong><code>while</code> / <code>for</code></strong>：先檢查條件，條件成立才執行本體。<br>
+              若一開始條件不成立，<strong>可能一次都不執行</strong>。
+            </div>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">while_vs_for.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
+              </div>
+<pre class="code-body"><code><span class="kw">while</span> (condition) {
+    <span class="cmt">// 可能 0 次</span>
+}
+
+<span class="kw">for</span> (init; condition; update) {
+    <span class="cmt">// 可能 0 次</span>
+}</code></pre>
+            </div>
           </div>
 
-          <div class="side-explain">
-            <div class="goal-card">
-              <span class="goal-num">前測試迴圈 (Pre-test)</span>
-              <h3><code>while</code> 迴圈 與 <code>for</code> 迴圈</h3>
-              <p>先檢查條件是否成立，成立才進入執行迴圈內容。兩者屬於<strong>前測試迴圈</strong>，語法上可以互相替代。</p>
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">後測試迴圈 (Post-test)</h3>
+            <div class="note-card" style="padding:10px 14px; font-size:0.92rem;">
+              <strong><code>do-while</code></strong>：先執行本體，再檢查條件。<br>
+              因此<strong>至少會執行 1 次</strong>（常用於選單/輸入驗證）。
             </div>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">do_while.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
+              </div>
+<pre class="code-body"><code><span class="kw">int</span> n;
+<span class="kw">do</span> {
+    cout &lt;&lt; <span class="str">"輸入 1~5: "</span>;
+    cin &gt;&gt; n;
+} <span class="kw">while</span> (n &lt; <span class="num">1</span> || n &gt; <span class="num">5</span>);
 
-            <div class="goal-card">
-              <span class="goal-num">後測試迴圈 (Post-test)</span>
-              <h3><code>do-while</code> 迴圈</h3>
-              <p>先執行一次迴圈主體，再檢查條件是否繼續，屬於<strong>後測試迴圈</strong>（至少會執行一次）。</p>
+cout &lt;&lt; <span class="str">"你輸入了 "</span> &lt;&lt; n &lt;&lt; endl;</code></pre>
             </div>
           </div>
         </div>
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part II 流程控制</span>
-        <span>第 7 頁 / 共 14 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -554,7 +589,7 @@ cout &lt;&lt; endl;</code></pre>
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part II 流程控制</span>
-        <span>第 8 頁 / 共 14 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -619,7 +654,7 @@ cout &lt;&lt; endl;</code></pre>
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part II 流程控制</span>
-        <span>第 9 頁 / 共 14 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -687,7 +722,7 @@ cout &lt;&lt; endl;</code></pre>
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part II 流程控制</span>
-        <span>第 10 頁 / 共 14 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -757,7 +792,7 @@ cout &lt;&lt; endl;</code></pre>
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part II 流程控制</span>
-        <span>第 11 頁 / 共 14 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -807,7 +842,7 @@ cout &lt;&lt; endl;</code></pre>
               <ul>
                 <li><strong>外層迴圈 (Outer Loop)：</strong>控制列數（<code>idx</code> 從 1 到 9）。</li>
                 <li><strong>內層迴圈 (Inner Loop)：</strong>外層每執行 1 次，內層就會完整跑完 <code>jdx = 1 ~ 9</code> 共 9 次。</li>
-                <li>總共會執行 $9 	imes 9 = 81$ 次乘法輸出。</li>
+                <li>總共會執行 9 × 9 = 81 次乘法輸出。</li>
               </ul>
             </div>
           </div>
@@ -815,7 +850,7 @@ cout &lt;&lt; endl;</code></pre>
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part II 流程控制</span>
-        <span>第 12 頁 / 共 14 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -848,7 +883,7 @@ cout &lt;&lt; endl;</code></pre>
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part II 流程控制</span>
-        <span>第 13 頁 / 共 14 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -899,10 +934,49 @@ cout &lt;&lt; endl;</code></pre>
       </div>
       <div class="slide-footer">
         <span>國立新竹科學園區實驗高級中等學校｜C++ 程式設計基礎</span>
-        <span>第 14 頁 / 共 14 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
+
+    <!-- =========================================================
+         Slide 15：本節重點回顧
+         ========================================================= -->
+    <section class="slide" data-index="14">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">14｜重點回顧與下章預告</span>
+            <h2 class="slide-title">Part II 流程控制重點總結</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box">
+            <h3>本章重點</h3>
+            <ul class="compare-list">
+              <li><strong>條件分支：</strong><code>if / else if / else</code> 做條件分支；<code>switch</code> 適合單一變數比對固定值，記得 <code>break</code>（避免 fall-through）。</li>
+              <li><strong>邏輯運算與短路：</strong><code>&amp;&amp;</code>、<code>||</code>、<code>!</code> 可組合條件；短路求值可減少不必要的判斷。</li>
+              <li><strong>三種迴圈：</strong><code>while</code>、<code>for</code>（前測）與 <code>do-while</code>（後測，至少執行 1 次，常用於輸入驗證/選單）。</li>
+              <li><strong>迴圈控制：</strong>設好初始值/條件/更新避免無窮迴圈；必要時用 <code>break</code> 跳出、<code>continue</code> 跳過本輪。</li>
+            </ul>
+          </div>
+
+          <div class="compare-box">
+            <h3 style="color:var(--primary);">課後練習與下章預告</h3>
+            <ul class="compare-list">
+              <li><strong>課後練習：</strong>把課堂 3 題在 OnlineGDB / Dev-C++ 跑過，刻意測試邊界值（例如 60、80、0）。</li>
+              <li><strong>常見錯誤：</strong><code>if</code> 後面多加 <code>;</code>、忘記 <code>break</code>、迴圈沒更新導致無窮迴圈。</li>
+              <li><strong>下章預告（Part III）：</strong>陣列（Array）與字串處理，搭配迴圈批次處理資料。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>國立新竹科學園區實驗高級中等學校｜C++ 程式設計教學</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -910,7 +984,7 @@ cout &lt;&lt; endl;</code></pre>
 <nav class="bottom-nav" aria-label="簡報頁面導覽">
   <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
   <div class="dots-container" id="dotsContainer"></div>
-  <span class="page-counter" id="pageCounter">1 / 14</span>
+  <span class="page-counter" id="pageCounter">1 / 15</span>
   <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
 </nav>
 

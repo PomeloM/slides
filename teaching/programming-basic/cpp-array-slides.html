@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
@@ -102,7 +102,7 @@
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜陣列 Array</span>
-        <span>第 2 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -192,7 +192,7 @@
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜陣列 Array</span>
-        <span>第 3 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -222,6 +222,7 @@
                     <li><strong>線性搜尋 (Linear search)</strong></li>
                     <li><strong>插入排序法 (Insertion sort)</strong></li>
                     <li><strong>選擇排序法 (Selection sort)</strong></li>
+                    <li><strong>氣泡排序法 (Bubble sort)</strong></li>
                   </ul>
                 </li>
               </ul>
@@ -247,7 +248,7 @@
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜陣列 Array</span>
-        <span>第 4 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -325,7 +326,7 @@
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜陣列 Array</span>
-        <span>第 5 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -365,74 +366,150 @@
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜陣列 Array</span>
-        <span>第 6 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
-    <!-- =========================================================
-         Slide 7：排序演算法概觀（插入排序 vs 選擇排序）
+        <!-- =========================================================
+         Slide 6：線性搜尋 (Linear Search)
          ========================================================= -->
     <section class="slide" data-index="6">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">06｜陣列經典演算法</span>
-            <h2 class="slide-title">基礎排序演算法比較：插入排序 vs. 選擇排序</h2>
+            <span class="slide-tag">06｜陣列應用：搜尋</span>
+            <h2 class="slide-title">線性搜尋 (Linear Search)</h2>
           </div>
         </div>
 
-        <div class="compare-grid">
-          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--primary);">🃏 插入排序法 (Insertion Sort)</h3>
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">linear_search.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
+            </div>
+<pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> arr[<span class="num">6</span>] = {<span class="num">12</span>, <span class="num">7</span>, <span class="num">5</span>, <span class="num">19</span>, <span class="num">7</span>, <span class="num">3</span>};
+    <span class="kw">int</span> n = <span class="num">6</span>;
+    <span class="kw">int</span> target = <span class="num">19</span>;
+    <span class="kw">int</span> index = -<span class="num">1</span>; <span class="cmt">// -1 代表找不到</span>
+
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="kw">if</span> (arr[i] == target) {
+            index = i;
+            <span class="kw">break</span>; <span class="cmt">// 找到就提早結束</span>
+        }
+    }
+
+    <span class="kw">if</span> (index != -<span class="num">1</span>)
+        cout &lt;&lt; <span class="str">"找到 "</span> &lt;&lt; target
+             &lt;&lt; <span class="str">"，索引是 "</span> &lt;&lt; index &lt;&lt; endl;
+    <span class="kw">else</span>
+        cout &lt;&lt; <span class="str">"找不到 "</span> &lt;&lt; target &lt;&lt; endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="console-box">
+              <span class="console-label">執行結果</span>
+              找到 19，索引是 3
+            </div>
             <div class="note-card">
+              <strong>線性搜尋重點</strong>
               <ul>
-                <li><strong>核心概念：</strong>如同整理手中的撲克牌，將陣列分為「已排序區」與「未排序區」。</li>
-                <li><strong>運作步驟：</strong>
-                  <ol style="margin-left:18px; margin-top:4px;">
-                    <li>從第 2 個元素（<code>next = 1</code>）開始取出，暫存於 <code>insert</code>。</li>
-                    <li>由右往左比較已排序區，只要元素比 <code>insert</code> 大，就<strong>往右移一格</strong>（<code>data[moveItem] = data[moveItem - 1]</code>）。</li>
-                    <li>找到正確位置後，將 <code>insert</code> 插入該空位。</li>
-                  </ol>
-                </li>
+                <li>從索引 <code>0</code> 開始<strong>一個一個比對</strong>到最後。</li>
+                <li>用 <code>index = -1</code> 當作「找不到」的預設值。</li>
+                <li>找到目標後可用 <code>break</code> 提早離開迴圈（節省時間）。</li>
+                <li>若陣列中有重複值，這個寫法會找到<strong>第一個</strong>符合的位置。</li>
               </ul>
             </div>
           </div>
-
-          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--primary);">選擇排序法 (Selection Sort)</h3>
-            <div class="note-card">
-              <ul>
-                <li><strong>核心概念：</strong>每一回合從尚未排序的區間中，挑選出<strong>最小值</strong>放到最前面。</li>
-                <li><strong>運作步驟：</strong>
-                  <ol style="margin-left:18px; margin-top:4px;">
-                    <li>假設目前位置 <code>i</code> 的元素為最小值（記錄 <code>min</code> 與索引 <code>at</code>）。</li>
-                    <li>用內層迴圈掃描後方 <code>j = i + 1</code> 到結尾，找出真正的最小值位置 <code>at</code>。</li>
-                    <li>若 <code>at != i</code>，將 <code>data[i]</code> 與 <code>data[at]</code> <strong>交換 (Swap)</strong>。</li>
-                  </ol>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="callout-box">
-           <strong>範例資料測試：</strong>原始未排序陣列 <code>{34, 56, 4, 10, 77, 51, 93, 30, 5, 52}</code> 經由這兩種排序法處理後，都會輸出由小到大排列的 <code>4 5 10 30 34 51 52 56 77 93</code>。
         </div>
       </div>
       <div class="slide-footer">
-        <span>C++ 語言基礎｜陣列 Array</span>
-        <span>第 7 頁 / 共 11 頁</span>
+        <span>C++ 語言入門｜陣列 Array</span>
+        <span class="footer-page"></span>
       </div>
     </section>
-
     <!-- =========================================================
-         Slide 8：插入排序法 (Insertion Sort) 程式碼解析
+         Slide 7：排序演算法概觀
          ========================================================= -->
     <section class="slide" data-index="7">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">07｜演算法實作 1</span>
+            <span class="slide-tag">07｜陣列實務演算法</span>
+            <h2 class="slide-title">基礎排序演算法比較：Insertion / Selection / Bubble</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">插入排序 (Insertion Sort)</h3>
+            <div class="note-card">
+              <ul>
+                <li>像整理撲克牌：分成「已排序區 / 未排序區」。</li>
+                <li>把下一個元素 <code>insert</code> 往左比較，較大的元素往右移，找到位置再插入。</li>
+                <li>適合觀察「搬移」與 while 條件。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">選擇排序 (Selection Sort)</h3>
+            <div class="note-card">
+              <ul>
+                <li>每一輪從未排序區找<strong>最小值</strong>。</li>
+                <li>找到後和目前位置交換（Swap）。</li>
+                <li>每輪最多交換 1 次，規則很直觀。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-grid" style="margin-top:14px;">
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">氣泡排序 (Bubble Sort)</h3>
+            <div class="note-card">
+              <ul>
+                <li>重複做「相鄰兩兩比較」，順序錯就交換。</li>
+                <li>每一回合會把目前最大的值一路「浮」到右邊。</li>
+                <li>可加 <code>swapped</code> 旗標：某回合沒交換就提早結束。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">共同測試資料</h3>
+            <div class="note-card">
+              <p><code>{34, 56, 4, 10, 77, 51, 93, 30, 5, 52}</code></p>
+              <p style="margin-top:8px;">三種排序法處理後結果都相同：</p>
+              <p><code>4 5 10 30 34 51 52 56 77 93</code></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言入門｜陣列 Array</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+<!-- =========================================================
+         Slide 8：插入排序法 (Insertion Sort) 程式碼解析
+         ========================================================= -->
+    <section class="slide" data-index="8">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">08｜演算法實作 1</span>
             <h2 class="slide-title">插入排序法 (Insertion Sort) 完整範例</h2>
           </div>
         </div>
@@ -495,18 +572,18 @@
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜陣列 Array</span>
-        <span>第 8 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
     <!-- =========================================================
          Slide 9：選擇排序法 (Selection Sort) 程式碼解析
          ========================================================= -->
-    <section class="slide" data-index="8">
+    <section class="slide" data-index="9">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">08｜演算法實作 2</span>
+            <span class="slide-tag">09｜演算法實作 2</span>
             <h2 class="slide-title">選擇排序法 (Selection Sort) 完整範例</h2>
           </div>
         </div>
@@ -571,18 +648,89 @@
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜陣列 Array</span>
-        <span>第 9 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
+
     <!-- =========================================================
-         Slide 10：隨堂互動快問快答
+         Slide 10：氣泡排序法 (Bubble Sort) 程式碼解析
          ========================================================= -->
-    <section class="slide" data-index="9">
+    <section class="slide" data-index="10">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">09｜隨堂互動檢測（點擊選項揭曉答案）</span>
+            <span class="slide-tag">10｜演算法實作 3</span>
+            <h2 class="slide-title">氣泡排序法 (Bubble Sort) 完整範例</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">bubble_sort.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
+            </div>
+<pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="inc">#include &lt;iomanip&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main() {
+    <span class="kw">const int</span> n = <span class="num">10</span>;
+    <span class="kw">int</span> data[n] = {<span class="num">34</span>, <span class="num">56</span>, <span class="num">4</span>, <span class="num">10</span>, <span class="num">77</span>, <span class="num">51</span>, <span class="num">93</span>, <span class="num">30</span>, <span class="num">5</span>, <span class="num">52</span>};
+
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n - <span class="num">1</span>; i++) {
+        <span class="kw">bool</span> swapped = <span class="kw">false</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">0</span>; j &lt; n - <span class="num">1</span> - i; j++) {
+            <span class="kw">if</span> (data[j] &gt; data[j + <span class="num">1</span>]) { <span class="cmt">// 相鄰比較</span>
+                <span class="kw">int</span> tmp = data[j];
+                data[j] = data[j + <span class="num">1</span>];
+                data[j + <span class="num">1</span>] = tmp;
+                swapped = <span class="kw">true</span>;
+            }
+        }
+        <span class="kw">if</span> (!swapped) <span class="kw">break</span>; <span class="cmt">// 這回合沒交換，已排序完成</span>
+    }
+
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n; i++)
+        cout &lt;&lt; setw(<span class="num">4</span>) &lt;&lt; data[i];
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="note-card">
+              <strong>程式關鍵細節</strong>
+              <ul>
+                <li><strong>相鄰比較：</strong>每次看 <code>data[j]</code> 和 <code>data[j+1]</code>，順序錯就交換。</li>
+                <li><strong>外層 <code>i</code>：</strong>控制做幾回合；每回合後右端會固定一個最大值。</li>
+                <li><strong>內層 <code>j &lt; n-1-i</code>：</strong>已排好的尾端不用再比較。</li>
+                <li><strong><code>swapped</code> 旗標：</strong>整回合沒交換代表已排序完成，可提早結束。</li>
+              </ul>
+            </div>
+            <div class="console-box">
+              <span class="console-label">輸出結果</span>
+              &nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;10&nbsp;&nbsp;30&nbsp;&nbsp;34&nbsp;&nbsp;51&nbsp;&nbsp;52&nbsp;&nbsp;56&nbsp;&nbsp;77&nbsp;&nbsp;93
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言入門｜陣列 Array</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+    <!-- =========================================================
+         Slide 10：隨堂互動快問快答
+         ========================================================= -->
+    <section class="slide" data-index="11">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">11｜隨堂小測：檢測與重點觀念</span>
             <h2 class="slide-title">陣列觀念快問快答 (Quick Check)</h2>
           </div>
         </div>
@@ -604,18 +752,19 @@
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜陣列 Array</span>
-        <span>第 10 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
+
 
     <!-- =========================================================
          Slide 11：課堂實作任務與分級挑戰
          ========================================================= -->
-    <section class="slide" data-index="10">
+    <section class="slide" data-index="12">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">10｜課堂動手寫程式（可開啟右上角  計時器）</span>
+            <span class="slide-tag">12｜課堂實作：寫程式（可搭配計時器）</span>
             <h2 class="slide-title">陣列與排序上機實作任務</h2>
           </div>
         </div>
@@ -655,7 +804,7 @@
       </div>
       <div class="slide-footer">
         <span>國立新竹科學園區實驗高級中等學校｜C++ 程式設計基礎</span>
-        <span>第 11 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -666,7 +815,7 @@
 <nav class="bottom-nav" aria-label="簡報頁面導覽">
   <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
   <div class="dots-container" id="dotsContainer"></div>
-  <span class="page-counter" id="pageCounter">1 / 11</span>
+  <span class="page-counter" id="pageCounter">1 / 13</span>
   <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
 </nav>
 

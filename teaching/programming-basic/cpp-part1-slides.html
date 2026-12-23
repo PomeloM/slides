@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
@@ -109,7 +109,7 @@
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part I 基礎語法</span>
-        <span>第 2 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -164,7 +164,7 @@
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part I 基礎語法</span>
-        <span>第 3 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -184,6 +184,7 @@
           <button class="step-tab active" onclick="showStep(0, this)">1. 關鍵字 (Keywords)</button>
           <button class="step-tab" onclick="showStep(1, this)">2. 字串 (String)</button>
           <button class="step-tab" onclick="showStep(2, this)">3. 註解 (Comments)</button>
+          <button class="step-tab" onclick="showStep(3, this)">4. 跳脫字元 (Escape)</button>
         </div>
 
         <!-- Tab 1: Keywords -->
@@ -265,10 +266,39 @@
             </ul>
           </div>
         </div>
+
+        <!-- Tab 4: Escape Characters -->
+        <div class="stepper-panel">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">escape.cpp</span></div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
+            </div>
+<pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main() {
+    cout &lt;&lt; <span class="str">"姓名\t分數\n"</span>;
+    cout &lt;&lt; <span class="str">"Amy\t95\n"</span>;
+    cout &lt;&lt; <span class="str">"他說：\"Hello!\"\n"</span>;
+    cout &lt;&lt; <span class="str">"路徑：C:\\Users\\Student"</span> &lt;&lt; endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+          <div class="note-card">
+            <h3 style="margin-bottom:8px; color:var(--primary);">跳脫字元 (Escape Characters)</h3>
+            <p style="margin-bottom:10px;">字串中有些符號不好直接輸入，可用 <code>\</code> 開頭的跳脫字元表示：</p>
+            <ul>
+              <li><code>\n</code>：換行　<code>\t</code>：Tab 縮排對齊</li>
+              <li><code>\"</code>：顯示雙引號　<code>\'</code>：顯示單引號</li>
+              <li><code>\\</code>：顯示反斜線本身（例如路徑）</li>
+            </ul>
+          </div>
+        </div>
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part I 基礎語法</span>
-        <span>第 4 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -280,57 +310,104 @@
         <div class="slide-header">
           <div>
             <span class="slide-tag">04｜標準輸入與輸出 (I/O)</span>
-            <h2 class="slide-title"><code>cout</code> 格式化輸出 與 <code>cin</code> 格式化輸入</h2>
+            <h2 class="slide-title"><code>cout</code> / <code>cin</code> 與輸出格式化</h2>
           </div>
         </div>
 
-        <div class="compare-grid">
-          <!-- cout -->
-          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--primary);"><code>cout</code> 格式化輸出（使用 <code>&lt;&lt;</code>）</h3>
-            <div class="code-window">
-              <div class="code-topbar">
-                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">output.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
-              </div>
+        <div class="stepper-tabs">
+          <button class="step-tab active" onclick="showStep(0, this)">1. cout / cin 基本用法</button>
+          <button class="step-tab" onclick="showStep(1, this)">2. iomanip 格式化輸出</button>
+        </div>
+
+        <div class="stepper-panel active" style="grid-template-columns: 1fr; align-items: stretch;">
+          <div class="compare-grid">
+            <!-- cout -->
+            <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+              <h3 style="color:var(--primary);"><code>cout</code> 輸出（使用 <code>&lt;&lt;</code>）</h3>
+              <div class="code-window">
+                <div class="code-topbar">
+                  <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">output.cpp</span></div>
+                  <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
+                </div>
 <pre class="code-body"><code><span class="kw">int</span> x = <span class="num">42</span>;
-<span class="kw">float</span> y = <span class="num">12.345</span>;
+<span class="kw">double</span> y = <span class="num">12.345</span>;
 string s = <span class="str">"world"</span>;
 cout &lt;&lt; <span class="str">"x = "</span> &lt;&lt; x &lt;&lt; endl;
 cout &lt;&lt; <span class="str">"y = "</span> &lt;&lt; y &lt;&lt; endl;
 cout &lt;&lt; <span class="str">"s = "</span> &lt;&lt; s &lt;&lt; endl;</code></pre>
-            </div>
-            <div class="console-box">
-              <span class="console-label">執行輸出</span>
-              x = 42<br>y = 12.345<br>s = world
-            </div>
-          </div>
-
-          <!-- cin -->
-          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="color:var(--primary);"><code>cin</code> 格式化輸入（使用 <code>&gt;&gt;</code>）</h3>
-            <div class="code-window">
-              <div class="code-topbar">
-                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">input.cpp</span></div>
-                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
               </div>
+              <div class="console-box">
+                <span class="console-label">執行輸出</span>
+                x = 42<br>y = 12.345<br>s = world
+              </div>
+            </div>
+
+            <!-- cin -->
+            <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+              <h3 style="color:var(--primary);"><code>cin</code> 輸入（使用 <code>&gt;&gt;</code>）</h3>
+              <div class="code-window">
+                <div class="code-topbar">
+                  <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">input.cpp</span></div>
+                  <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
+                </div>
 <pre class="code-body"><code><span class="kw">int</span> x;
 cin &gt;&gt; x;
 cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;&lt; endl;</code></pre>
+              </div>
+              <div class="note-card">
+                <strong>箭頭方向記憶口訣：</strong>
+                <ul>
+                  <li><code>cout &lt;&lt; 資料</code>：資料流<strong>向螢幕（左）</strong>輸出。</li>
+                  <li><code>cin &gt;&gt; 變數</code>：鍵盤資料流<strong>進變數（右）</strong>儲存。</li>
+                </ul>
+              </div>
             </div>
-            <div class="note-card">
-              <strong>箭頭方向記憶口訣：</strong>
-              <ul>
-                <li><code>cout &lt;&lt; 資料</code>：資料流<strong>向螢幕（左）</strong>輸出。</li>
-                <li><code>cin &gt;&gt; 變數</code>：鍵盤資料流<strong>進變數（右）</strong>儲存。</li>
-              </ul>
+          </div>
+        </div>
+
+        <div class="stepper-panel" style="grid-template-columns: 1fr; align-items: stretch;">
+          <div class="code-split">
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">format.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
+              </div>
+<pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="inc">#include &lt;iomanip&gt;</span>   <span class="cmt">// 格式化工具</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main() {
+    <span class="kw">double</span> score = <span class="num">87.5</span>;
+    <span class="kw">double</span> pi = <span class="num">3.14159</span>;
+
+    cout &lt;&lt; fixed &lt;&lt; setprecision(<span class="num">2</span>);
+    cout &lt;&lt; <span class="str">"平均分數: "</span> &lt;&lt; score &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"圓周率:   "</span> &lt;&lt; pi &lt;&lt; endl;
+
+    cout &lt;&lt; setw(<span class="num">6</span>) &lt;&lt; <span class="num">42</span> &lt;&lt; endl;  <span class="cmt">// 寬度 6，向右對齊</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+            </div>
+            <div class="side-explain">
+              <div class="console-box">
+                <span class="console-label">執行輸出</span>
+                平均分數: 87.50<br>圓周率:   3.14<br>&nbsp;&nbsp;&nbsp;&nbsp;42
+              </div>
+              <div class="note-card">
+                <strong>常用格式化工具（需 <code>#include &lt;iomanip&gt;</code>）：</strong>
+                <ul>
+                  <li><code>fixed</code>：固定小數點表示法。</li>
+                  <li><code>setprecision(n)</code>：搭配 <code>fixed</code> 時，保留 <code>n</code> 位小數。</li>
+                  <li><code>setw(n)</code>：設定下一個輸出欄位寬度（常用於對齊）。</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part I 基礎語法</span>
-        <span>第 5 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -342,7 +419,7 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
         <div class="slide-header">
           <div>
             <span class="slide-tag">05｜變數與資料型態</span>
-            <h2 class="slide-title">C++ 基本資料型態 (Data Types)</h2>
+            <h2 class="slide-title">C++ 基本資料型態與 <code>const</code> 常數</h2>
           </div>
         </div>
 
@@ -363,9 +440,9 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
                   <td><code>int a = 10;</code></td>
                 </tr>
                 <tr>
-                  <td><code>float</code></td>
+                  <td><code>float / double</code></td>
                   <td>浮點數（小數）</td>
-                  <td><code>float pi = 3.14;</code></td>
+                  <td><code>double pi = 3.14;</code></td>
                 </tr>
                 <tr>
                   <td><code>char</code></td>
@@ -377,12 +454,16 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
                   <td>字串（雙引號）</td>
                   <td><code>string s = "Hello";</code></td>
                 </tr>
+                <tr>
+                  <td><code>const</code></td>
+                  <td>命名常數（不可再改）</td>
+                  <td><code>const int MAX = 100;</code></td>
+                </tr>
               </tbody>
             </table>
 
             <div class="callout-box" style="margin-top:14px;">
-               <strong>特別注意引號差別：</strong><br>
-              單一字元 <code>char</code> 使用<strong>單引號 <code>'A'</code></strong>；字串 <code>string</code> 使用<strong>雙引號 <code>"Hello"</code></strong>！
+               <strong>const 好習慣：</strong>把不該改變的值（如圓周率、稅率、上限）命名成常數，可避免 magic number，也讓程式更好讀。
             </div>
           </div>
 
@@ -395,16 +476,18 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
 <span class="kw">using namespace</span> std;
 
 <span class="kw">int</span> main() {
-    <span class="kw">int</span> a = <span class="num">10</span>;
-    <span class="kw">float</span> pi = <span class="num">3.14</span>;
-    <span class="kw">char</span> c = <span class="str">'A'</span>;
-    string s = <span class="str">"Hello"</span>;
+    <span class="kw">int</span> age = <span class="num">16</span>;
+    <span class="kw">double</span> pi = <span class="num">3.14</span>;
+    <span class="kw">char</span> grade = <span class="str">'A'</span>;
+    string name = <span class="str">"Amy"</span>;
+    <span class="kw">const int</span> MAX_SCORE = <span class="num">100</span>;
 
-    cout &lt;&lt; <span class="str">"整數: "</span> &lt;&lt; a &lt;&lt; endl;
-    cout &lt;&lt; <span class="str">"浮點數: "</span> &lt;&lt; pi &lt;&lt; endl;
-    cout &lt;&lt; <span class="str">"字元: "</span> &lt;&lt; c &lt;&lt; endl;
-    cout &lt;&lt; <span class="str">"字串: "</span> &lt;&lt; s &lt;&lt; endl;
+    cout &lt;&lt; name &lt;&lt; <span class="str">" / "</span> &lt;&lt; age &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"pi="</span> &lt;&lt; pi &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"grade="</span> &lt;&lt; grade &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"滿分="</span> &lt;&lt; MAX_SCORE &lt;&lt; endl;
 
+    <span class="cmt">// MAX_SCORE = 120; // 錯誤：const 不可再賦值</span>
     <span class="kw">return</span> <span class="num">0</span>;
 }</code></pre>
           </div>
@@ -412,7 +495,7 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part I 基礎語法</span>
-        <span>第 6 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -424,69 +507,132 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
         <div class="slide-header">
           <div>
             <span class="slide-tag">06｜運算子 (Operators)</span>
-            <h2 class="slide-title">算術運算子與整數除法陷阱</h2>
+            <h2 class="slide-title">算術、複合指定與 <code>++ / --</code></h2>
           </div>
         </div>
 
-        <div class="code-split">
-          <div>
+        <div class="compare-grid">
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">算術運算子（a=10, b=3）</h3>
             <table class="lab-table">
               <thead>
                 <tr>
-                  <th style="width:24%;">運算子</th>
-                  <th style="width:36%;">功能</th>
-                  <th>範例（a=10, b=3）</th>
+                  <th style="width:22%;">運算子</th>
+                  <th style="width:38%;">功能</th>
+                  <th>結果</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td><code>+</code></td><td>加法</td><td><code>10 + 3</code> → <strong>13</strong></td></tr>
-                <tr><td><code>-</code></td><td>減法</td><td><code>10 - 3</code> → <strong>7</strong></td></tr>
-                <tr><td><code>*</code></td><td>乘法</td><td><code>10 * 3</code> → <strong>30</strong></td></tr>
-                <tr><td><code>/</code></td><td>除法</td><td><code>10 / 3</code> → <strong>3</strong></td></tr>
-                <tr><td><code>%</code></td><td>取餘數（Mod）</td><td><code>10 % 3</code> → <strong>1</strong></td></tr>
+                <tr><td><code>+</code></td><td>加法</td><td><code>13</code></td></tr>
+                <tr><td><code>-</code></td><td>減法</td><td><code>7</code></td></tr>
+                <tr><td><code>*</code></td><td>乘法</td><td><code>30</code></td></tr>
+                <tr><td><code>/</code></td><td>除法</td><td><code>3</code>（整數除法）</td></tr>
+                <tr><td><code>%</code></td><td>取餘數</td><td><code>1</code></td></tr>
               </tbody>
             </table>
-
-            <div class="warn-box">
-               <strong>重要觀念提醒：</strong><br>
-              C++ <strong>兩個整數相除，結果也是整數</strong>（小數部分會無條件捨去）！例如 <code>10 / 3</code> 的結果是 <code>3</code>，而不是 <code>3.3333</code>。
+            <div class="warn-box" style="margin-top:0;">
+              <strong>整數除法陷阱：</strong><code>10 / 3</code> 會得到 <code>3</code>，小數部分會被捨去（不是四捨五入）。
             </div>
           </div>
 
-          <div class="code-window">
-            <div class="code-topbar">
-              <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">arithmetic.cpp</span></div>
-              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
-            </div>
-<pre class="code-body"><code><span class="inc">#include &lt;iostream&gt;</span>
-<span class="kw">using namespace</span> std;
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">複合指定與遞增遞減</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">ops.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
+              </div>
+<pre class="code-body"><code><span class="kw">int</span> x = <span class="num">10</span>;
+x += <span class="num">3</span>;   <span class="cmt">// x = x + 3  => 13</span>
+x -= <span class="num">2</span>;   <span class="cmt">// x = x - 2  => 11</span>
+x *= <span class="num">2</span>;   <span class="cmt">// x = x * 2  => 22</span>
 
-<span class="kw">int</span> main() {
-    <span class="kw">int</span> a = <span class="num">10</span>, b = <span class="num">3</span>;
-    cout &lt;&lt; <span class="str">"加法: "</span> &lt;&lt; a + b &lt;&lt; endl;
-    cout &lt;&lt; <span class="str">"減法: "</span> &lt;&lt; a - b &lt;&lt; endl;
-    cout &lt;&lt; <span class="str">"乘法: "</span> &lt;&lt; a * b &lt;&lt; endl;
-    cout &lt;&lt; <span class="str">"除法: "</span> &lt;&lt; a / b &lt;&lt; endl;
-    cout &lt;&lt; <span class="str">"餘數: "</span> &lt;&lt; a % b &lt;&lt; endl;
-    <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre>
+<span class="kw">int</span> a = <span class="num">5</span>;
+cout &lt;&lt; a++ &lt;&lt; endl; <span class="cmt">// 先輸出 5，再變 6（後置）</span>
+cout &lt;&lt; ++a &lt;&lt; endl; <span class="cmt">// 先變 7，再輸出 7（前置）</span></code></pre>
+            </div>
+            <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
+              <strong>記法：</strong><code>+= -= *= /= %=</code> 是「先運算再存回自己」。<code>++a</code> 先加再用，<code>a++</code> 先用再加。
+            </div>
           </div>
         </div>
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part I 基礎語法</span>
-        <span>第 7 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
     <!-- =========================================================
-         Slide 8：關係運算子 (Relational Operators)
+         Slide 8：型態轉換、整數除法與運算優先序
          ========================================================= -->
     <section class="slide" data-index="7">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">07｜運算子 (Operators)</span>
+            <span class="slide-tag">07｜運算規則補強</span>
+            <h2 class="slide-title">型態轉換、整數除法與優先序</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">整數除法 vs. 轉成小數</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span style="margin-left:6px;">cast.cpp</span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製</button>
+              </div>
+<pre class="code-body"><code><span class="kw">int</span> a = <span class="num">7</span>, b = <span class="num">2</span>;
+
+cout &lt;&lt; a / b &lt;&lt; endl;                 <span class="cmt">// 3（整數除法，截斷）</span>
+cout &lt;&lt; a % b &lt;&lt; endl;                 <span class="cmt">// 1（餘數）</span>
+
+<span class="kw">double</span> x = a / b;                      <span class="cmt">// 3.0（先整數除法才存）</span>
+<span class="kw">double</span> y = <span class="kw">static_cast</span>&lt;<span class="kw">double</span>&gt;(a) / b; <span class="cmt">// 3.5（正確）</span>
+
+cout &lt;&lt; x &lt;&lt; endl;
+cout &lt;&lt; y &lt;&lt; endl;</code></pre>
+            </div>
+            <div class="note-card" style="padding:10px 14px; font-size:0.9rem;">
+              <strong>重點：</strong>先把其中一個運算元轉成 <code>double</code>，再做除法，結果才會保留小數。
+            </div>
+          </div>
+
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">運算子優先序（先記常用）</h3>
+            <table class="lab-table">
+              <thead>
+                <tr><th>優先順序（高 → 低）</th><th>範例</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>()</code> 括號</td><td><code>(a + b) * c</code></td></tr>
+                <tr><td><code>* / %</code></td><td>先乘除餘，再加減</td></tr>
+                <tr><td><code>+ -</code></td><td><code>a + b * c</code></td></tr>
+                <tr><td><code>&gt; &lt; &gt;= &lt;= == !=</code></td><td>比較結果為 true/false</td></tr>
+                <tr><td><code>= += -= ...</code></td><td>最後才指定存值</td></tr>
+              </tbody>
+            </table>
+            <div class="warn-box" style="margin-top:0;">
+              <strong>易錯例：</strong><code>2 + 3 * 4</code> 是 <code>14</code>，不是 <code>20</code>。不確定時就加括號。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 程式語言 Part I 基礎語法</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 9：關係運算子 (Relational Operators)
+         ========================================================= -->
+    <section class="slide" data-index="8">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">08｜運算子 (Operators)</span>
             <h2 class="slide-title">關係運算子（條件比較）</h2>
           </div>
         </div>
@@ -539,18 +685,18 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part I 基礎語法</span>
-        <span>第 8 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
     <!-- =========================================================
          Slide 9：隨堂互動快問快答
          ========================================================= -->
-    <section class="slide" data-index="8">
+    <section class="slide" data-index="9">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">08｜隨堂互動檢測（點擊選項揭曉答案）</span>
+            <span class="slide-tag">09｜隨堂小測：檢測與重點觀念</span>
             <h2 class="slide-title">觀念快問快答 (Quick Check)</h2>
           </div>
         </div>
@@ -573,18 +719,18 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part I 基礎語法</span>
-        <span>第 9 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
     <!-- =========================================================
          Slide 10：課堂實作任務與分級挑戰
          ========================================================= -->
-    <section class="slide" data-index="9">
+    <section class="slide" data-index="10">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">09｜課堂動手寫程式（可開啟右上角  計時器）</span>
+            <span class="slide-tag">10｜課堂實作：寫程式（可搭配計時器）</span>
             <h2 class="slide-title">今日上機實作練習任務</h2>
           </div>
         </div>
@@ -624,30 +770,30 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
       </div>
       <div class="slide-footer">
         <span>C++ 程式語言 Part I 基礎語法</span>
-        <span>第 10 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
     <!-- =========================================================
-         Slide 11：本節重點回顧
+         Slide 12：本節重點回顧
          ========================================================= -->
-    <section class="slide" data-index="10">
+    <section class="slide" data-index="11">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">10｜重點回顧與下節預告</span>
+            <span class="slide-tag">11｜重點回顧與下章預告</span>
             <h2 class="slide-title">Part I 基礎語法重點總結</h2>
           </div>
         </div>
 
         <div class="compare-grid">
           <div class="compare-box">
-            <h3>今日學習四大重點</h3>
+            <h3>今日學習重點</h3>
             <ul class="compare-list">
-              <li><strong>1. 基本骨架：</strong><code>#include &lt;iostream&gt;</code>、<code>using namespace std;</code> 與 <code>int main()</code>。</li>
-              <li><strong>2. 輸入輸出：</strong><code>cout &lt;&lt;</code> 負責輸出、<code>cin &gt;&gt;</code> 負責讀取使用者輸入。</li>
-              <li><strong>3. 四大基礎型態：</strong>整數 <code>int</code>、浮點數 <code>float</code>、單字元 <code>char</code>（<code>''</code>）、字串 <code>string</code>（<code>""</code>）。</li>
-              <li><strong>4. 運算子關鍵：</strong>整數相除會捨去小數；比較相等用 <code>==</code>，取餘數用 <code>%</code>。</li>
+              <li><strong>1. 基本骨架與輸出入：</strong><code>#include &lt;iostream&gt;</code>、<code>main()</code>、<code>cout/cin</code>，以及 <code>\n</code>/<code>\t</code> 跳脫字元。</li>
+              <li><strong>2. 變數與常數：</strong><code>int/double/char/string</code>，用 <code>const</code> 命名不變的值；用 <code>iomanip</code> 控制小數位與欄寬。</li>
+              <li><strong>3. 運算子：</strong><code>+ - * / %</code>、複合指定（<code>+=</code>…）與 <code>++/--</code>（前置/後置差異）。</li>
+              <li><strong>4. 常見陷阱：</strong>整數除法會截斷（可用 <code>static_cast&lt;double&gt;</code>）；先乘除後加減，不確定就加括號；比較相等用 <code>==</code>。</li>
             </ul>
           </div>
 
@@ -663,7 +809,7 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
       </div>
       <div class="slide-footer">
         <span>國立新竹科學園區實驗高級中等學校｜C++ 程式設計基礎</span>
-        <span>第 11 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -674,7 +820,7 @@ cout &lt;&lt; <span class="str">"您輸入的數值是: "</span> &lt;&lt; x &lt;
 <nav class="bottom-nav" aria-label="簡報頁面導覽">
   <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
   <div class="dots-container" id="dotsContainer"></div>
-  <span class="page-counter" id="pageCounter">1 / 11</span>
+  <span class="page-counter" id="pageCounter">1 / 12</span>
   <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
 </nav>
 

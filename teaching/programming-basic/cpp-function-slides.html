@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
@@ -109,7 +109,7 @@
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜函式 Function</span>
-        <span>第 2 頁 / 共 15 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -206,7 +206,7 @@ cout &lt;&lt; ceil(val) &lt;&lt; <span class="str">" vs. "</span> &lt;&lt; floor
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜函式 Function</span>
-        <span>第 3 頁 / 共 15 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -284,7 +284,7 @@ cout &lt;&lt; ceil(val) &lt;&lt; <span class="str">" vs. "</span> &lt;&lt; floor
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜函式 Function</span>
-        <span>第 4 頁 / 共 15 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -332,7 +332,7 @@ cout &lt;&lt; ceil(val) &lt;&lt; <span class="str">" vs. "</span> &lt;&lt; floor
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜函式 Function</span>
-        <span>第 5 頁 / 共 15 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -416,7 +416,7 @@ r += <span class="num">13</span>;</code></pre>
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜函式 Function</span>
-        <span>第 6 頁 / 共 15 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -461,7 +461,7 @@ r += <span class="num">13</span>;</code></pre>
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜函式 Function</span>
-        <span>第 7 頁 / 共 15 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -531,7 +531,7 @@ r += <span class="num">13</span>;</code></pre>
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜函式 Function</span>
-        <span>第 8 頁 / 共 15 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -600,18 +600,84 @@ bill = totalCost(<span class="num">5</span>, <span class="num">10.0</span>);    
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜函式 Function</span>
-        <span>第 9 頁 / 共 15 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
     <!-- =========================================================
          Slide 10：變數的範圍 (Scope) 概念總覽
          ========================================================= -->
+
+    <!-- =========================================================
+         Slide 10：陣列當作函式參數
+         ========================================================= -->
     <section class="slide" data-index="9">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">09｜變數的範圍 (Variable Scope)</span>
+            <span class="slide-tag">09｜陣列參數</span>
+            <h2 class="slide-title">陣列當作函式參數：傳入陣列 + 長度</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">array_param.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
+            </div>
+<pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="cmt">// arr[] 也可寫成 int *arr</span>
+<span class="kw">int</span> sumArray(<span class="kw">int</span> arr[], <span class="kw">int</span> n) {
+    <span class="kw">int</span> total = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n; i++)
+        total += arr[i];
+    <span class="kw">return</span> total;
+}
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> score[<span class="num">5</span>] = {<span class="num">80</span>, <span class="num">90</span>, <span class="num">75</span>, <span class="num">60</span>, <span class="num">100</span>};
+    <span class="kw">int</span> n = <span class="num">5</span>;
+
+    cout &lt;&lt; <span class="str">"總分 = "</span> &lt;&lt; sumArray(score, n) &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"平均 = "</span> &lt;&lt; sumArray(score, n) / <span class="num">5.0</span> &lt;&lt; endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="console-box">
+              <span class="console-label">執行結果</span>
+              總分 = 405
+平均 = 81
+            </div>
+            <div class="note-card">
+              <strong>陣列參數重點</strong>
+              <ul>
+                <li>呼叫時只寫陣列名稱：<code>sumArray(score, n)</code>（不要加 <code>[]</code>）。</li>
+                <li>函式參數常見寫法：<code>int arr[]</code> 或 <code>int* arr</code>（兩者在參數列等價）。</li>
+                <li>陣列傳入時通常只傳「首元素位址」，<strong>函式不知道長度</strong>，所以要另外傳 <code>n</code>。</li>
+                <li>不要在函式內用 <code>sizeof(arr)</code> 算元素個數；那會得到指標大小，不是整個陣列大小。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言入門｜函式 Function</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+    <section class="slide" data-index="10">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">10｜變數的範圍 (Variable Scope)</span>
             <h2 class="slide-title">變數在程式中的可見範圍與生命週期</h2>
           </div>
         </div>
@@ -642,18 +708,18 @@ bill = totalCost(<span class="num">5</span>, <span class="num">10.0</span>);    
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜函式 Function</span>
-        <span>第 10 頁 / 共 15 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
     <!-- =========================================================
          Slide 11：區域變數 vs 全域變數 程式範例
          ========================================================= -->
-    <section class="slide" data-index="10">
+    <section class="slide" data-index="11">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">10｜Scope 實例對照</span>
+            <span class="slide-tag">11｜Scope 實例對照</span>
             <h2 class="slide-title">區域變數 (Local) vs. 全域變數 (Global) 程式碼範例</h2>
           </div>
         </div>
@@ -718,18 +784,18 @@ bill = totalCost(<span class="num">5</span>, <span class="num">10.0</span>);    
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜函式 Function</span>
-        <span>第 11 頁 / 共 15 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
     <!-- =========================================================
          Slide 12：程式區塊與巢狀範圍 (Block & Nested Scope)
          ========================================================= -->
-    <section class="slide" data-index="11">
+    <section class="slide" data-index="12">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">11｜區塊作用域與變數遮蔽</span>
+            <span class="slide-tag">12｜區塊作用域與變數遮蔽</span>
             <h2 class="slide-title">程式區塊範圍 (Block Scope) 與巢狀遮蔽 (Shadowing)</h2>
           </div>
         </div>
@@ -780,18 +846,18 @@ cout &lt;&lt; ctr; <span class="cmt">//  錯誤！ctr 超出了作用範圍</spa
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜函式 Function</span>
-        <span>第 12 頁 / 共 15 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
     <!-- =========================================================
          Slide 13：變數範圍使用四大黃金原則
          ========================================================= -->
-    <section class="slide" data-index="12">
+    <section class="slide" data-index="13">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">12｜良好程式設計規範</span>
+            <span class="slide-tag">13｜良好程式設計規範</span>
             <h2 class="slide-title">變數範圍 (Scope) 使用四大原則</h2>
           </div>
         </div>
@@ -824,18 +890,18 @@ cout &lt;&lt; ctr; <span class="cmt">//  錯誤！ctr 超出了作用範圍</spa
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜函式 Function</span>
-        <span>第 13 頁 / 共 15 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
     <!-- =========================================================
          Slide 14：隨堂互動快問快答
          ========================================================= -->
-    <section class="slide" data-index="13">
+    <section class="slide" data-index="14">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">13｜隨堂互動檢測（點擊選項揭曉答案）</span>
+            <span class="slide-tag">14｜隨堂互動檢測（點擊選項揭曉答案）</span>
             <h2 class="slide-title">函式與 Scope 觀念快問快答 (Quick Check)</h2>
           </div>
         </div>
@@ -857,18 +923,18 @@ cout &lt;&lt; ctr; <span class="cmt">//  錯誤！ctr 超出了作用範圍</spa
       </div>
       <div class="slide-footer">
         <span>C++ 語言基礎｜函式 Function</span>
-        <span>第 14 頁 / 共 15 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
     <!-- =========================================================
-         Slide 15：課堂實作任務與分級挑戰
+         Slide 16：課堂實作任務與分級挑戰
          ========================================================= -->
-    <section class="slide" data-index="14">
+    <section class="slide" data-index="15">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">14｜課堂動手寫程式（可開啟右上角  計時器）</span>
+            <span class="slide-tag">15｜課堂動手寫程式（可開啟右上角 ⏱ 計時器）</span>
             <h2 class="slide-title">函式 Function 與亂數上機實作任務</h2>
           </div>
         </div>
@@ -893,7 +959,7 @@ cout &lt;&lt; ctr; <span class="cmt">//  錯誤！ctr 超出了作用範圍</spa
               <td><span class="level-pill lvl-adv">進階挑戰</span></td>
               <td><strong>關卡 2：華氏轉攝氏雙函式</strong></td>
               <td>
-                撰寫一個有回傳值的函式 <code>double toCelsius(double f)</code> 計算 $(F - 32) \times \frac{5}{9}$，再呼叫無回傳值的 <code>void showResults(double f, double c)</code> 輸出結果。
+                撰寫一個有回傳值的函式 <code>double toCelsius(double f)</code> 計算 (F - 32) × 5 / 9，再呼叫無回傳值的 <code>void showResults(double f, double c)</code> 輸出結果。
               </td>
             </tr>
             <tr>
@@ -908,7 +974,7 @@ cout &lt;&lt; ctr; <span class="cmt">//  錯誤！ctr 超出了作用範圍</spa
       </div>
       <div class="slide-footer">
         <span>國立新竹科學園區實驗高級中等學校｜C++ 程式設計基礎</span>
-        <span>第 15 頁 / 共 15 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -919,7 +985,7 @@ cout &lt;&lt; ctr; <span class="cmt">//  錯誤！ctr 超出了作用範圍</spa
 <nav class="bottom-nav" aria-label="簡報頁面導覽">
   <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">❮</button>
   <div class="dots-container" id="dotsContainer"></div>
-  <span class="page-counter" id="pageCounter">1 / 15</span>
+  <span class="page-counter" id="pageCounter">1 / 16</span>
   <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">❯</button>
 </nav>
 
