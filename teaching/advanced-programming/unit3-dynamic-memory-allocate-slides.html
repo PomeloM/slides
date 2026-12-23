@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
@@ -182,7 +182,7 @@
       </div>
       <div class="slide-footer">
         <span>進階程式設計｜單元三：動態記憶體配置</span>
-        <span>第 2 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -253,7 +253,7 @@
       </div>
       <div class="slide-footer">
         <span>進階程式設計｜單元三：動態記憶體配置</span>
-        <span>第 3 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -313,7 +313,7 @@
       </div>
       <div class="slide-footer">
         <span>進階程式設計｜單元三：動態記憶體配置</span>
-        <span>第 4 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -442,7 +442,7 @@
       </div>
       <div class="slide-footer">
         <span>進階程式設計｜單元三：動態記憶體配置</span>
-        <span>第 5 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -506,18 +506,180 @@
       </div>
       <div class="slide-footer">
         <span>進階程式設計｜單元三：動態記憶體配置</span>
-        <span>第 6 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
+
     <!-- =========================================================
-         Slide 7：常見錯誤與注意事項 + 關鍵配對原則
+         Slide 7：二維動態陣列
          ========================================================= -->
     <section class="slide" data-index="6">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">06｜記憶體除錯與安全規範</span>
+            <span class="slide-tag">06｜二維動態陣列</span>
+            <h2 class="slide-title">動態配置二維陣列：<code>int**</code> 與逐列釋放</h2>
+          </div>
+        </div>
+
+        <div class="code-split">
+          <div class="code-window">
+            <div class="code-topbar">
+              <div class="window-dots">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+                <span style="margin-left:6px;">dynamic_2d.cpp</span>
+              </div>
+              <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
+            </div>
+<pre class="code-body code-compact"><code><span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> rows = <span class="num">2</span>, cols = <span class="num">3</span>;
+
+    <span class="cmt">// 1. 配置「列指標」陣列</span>
+    <span class="kw">int</span> **mat = <span class="kw">new</span> <span class="kw">int</span>*[rows];
+    <span class="cmt">// 2. 每一列再各自配置 cols 個 int</span>
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; rows; i++)
+        mat[i] = <span class="kw">new</span> <span class="kw">int</span>[cols];
+
+    <span class="kw">int</span> val = <span class="num">1</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; rows; i++)
+        <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">0</span>; j &lt; cols; j++)
+            mat[i][j] = val++;
+
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; rows; i++) {
+        <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">0</span>; j &lt; cols; j++)
+            cout &lt;&lt; mat[i][j] &lt;&lt; <span class="str">" "</span>;
+        cout &lt;&lt; endl;
+    }
+
+    <span class="cmt">// 3. 先釋放每一列（內層）</span>
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; rows; i++) {
+        <span class="kw">delete</span>[] mat[i];
+        mat[i] = <span class="kw">nullptr</span>;
+    }
+    <span class="cmt">// 4. 再釋放列指標陣列（外層）</span>
+    <span class="kw">delete</span>[] mat;
+    mat = <span class="kw">nullptr</span>;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="side-explain">
+            <div class="console-box">
+              <span class="console-label">執行結果</span>
+              1 2 3
+4 5 6
+            </div>
+            <div class="note-card">
+              <strong>釋放順序（不可顛倒）</strong>
+              <ul>
+                <li><strong>配置：</strong>先 <code>new int*[rows]</code>（外層），再逐列 <code>new int[cols]</code>（內層）。</li>
+                <li><strong>釋放：</strong>先逐列 <code>delete[] mat[i]</code>（內層），再 <code>delete[] mat</code>（外層）。</li>
+                <li>若先刪外層 <code>mat</code>，就找不到每一列的位址，會造成記憶體洩漏。</li>
+                <li>每次 <code>delete[]</code> 後把指標設為 <code>nullptr</code>。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元三：動態記憶體配置</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+
+
+    <!-- =========================================================
+         Slide 7：初始化與配置失敗檢查
+         ========================================================= -->
+    <section class="slide" data-index="7">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">07｜初始化與配置檢查</span>
+            <h2 class="slide-title">動態配置的初始化與 <code>nothrow</code> 失敗檢查</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">初始化寫法</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
+              </div>
+<pre class="code-body code-compact"><code><span class="cmt">// 單一變數：配置後初始化為 42</span>
+<span class="kw">int</span> *p = <span class="kw">new</span> <span class="kw">int</span>(<span class="num">42</span>);
+
+<span class="cmt">// 動態陣列：加 () 會把元素初始化為 0</span>
+<span class="kw">int</span> *arr = <span class="kw">new</span> <span class="kw">int</span>[<span class="num">5</span>]();  <span class="cmt">// 0,0,0,0,0</span>
+
+<span class="cmt">// 不加 ()：內容可能是未定義的垃圾值</span>
+<span class="kw">int</span> *raw = <span class="kw">new</span> <span class="kw">int</span>[<span class="num">5</span>];</code></pre>
+            </div>
+            <div class="note-card">
+              <ul>
+                <li><code>new int(42)</code>：配置 1 個 int 並設初值。</li>
+                <li><code>new int[n]()</code>：陣列元素<strong>零初始化</strong>，避免讀到垃圾值。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">配置失敗檢查（nothrow）</h3>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div class="window-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+                <button class="btn-copy-code" onclick="copyCodeBlock(this)">複製程式碼</button>
+              </div>
+<pre class="code-body code-compact"><code><span class="inc">#include &lt;new&gt;</span>   <span class="cmt">// nothrow</span>
+<span class="inc">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> n = <span class="num">1000000</span>;
+    <span class="kw">int</span> *arr = <span class="kw">new</span> (nothrow) <span class="kw">int</span>[n];
+
+    <span class="kw">if</span> (arr == <span class="kw">nullptr</span>) {
+        cout &lt;&lt; <span class="str">"配置失敗"</span> &lt;&lt; endl;
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+
+    arr[<span class="num">0</span>] = <span class="num">7</span>;
+    cout &lt;&lt; arr[<span class="num">0</span>] &lt;&lt; endl;
+
+    <span class="kw">delete</span>[] arr;
+    arr = <span class="kw">nullptr</span>;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+            </div>
+            <div class="note-card">
+              <ul>
+                <li><code>new (nothrow)</code>：配置失敗時回傳 <code>nullptr</code>（不丟例外）。</li>
+                <li>使用前先檢查 <code>arr == nullptr</code>，避免存取無效位址。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>進階程式設計｜單元三：動態記憶體配置</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+    <!-- =========================================================
+         Slide 8：常見錯誤與注意事項 + 關鍵配對原則
+         ========================================================= -->
+    <section class="slide" data-index="8">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">08｜記憶體除錯與安全規範</span>
             <h2 class="slide-title">常見錯誤與注意事項（記憶體管理三大地雷）</h2>
           </div>
         </div>
@@ -550,18 +712,18 @@
       </div>
       <div class="slide-footer">
         <span>進階程式設計｜單元三：動態記憶體配置</span>
-        <span>第 7 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
     <!-- =========================================================
          Slide 8：隨堂互動快問快答
          ========================================================= -->
-    <section class="slide" data-index="7">
+    <section class="slide" data-index="9">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">07｜隨堂互動檢測（點擊選項揭曉答案）</span>
+            <span class="slide-tag">09｜隨堂互動檢測（點擊選項揭曉答案）</span>
             <h2 class="slide-title">觀念快問快答 (Quick Check)</h2>
           </div>
         </div>
@@ -583,18 +745,18 @@
       </div>
       <div class="slide-footer">
         <span>進階程式設計｜單元三：動態記憶體配置</span>
-        <span>第 8 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
     <!-- =========================================================
-         Slide 9：課堂練習
+         Slide 10：課堂練習
          ========================================================= -->
-    <section class="slide" data-index="8">
+    <section class="slide" data-index="10">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">08｜課堂動手實作（可開啟右上角 計時器）</span>
+            <span class="slide-tag">10｜課堂動手實作（可開啟右上角 ⏱ 計時器）</span>
             <h2 class="slide-title">課堂練習 ⌨：動態陣列統計與重新配置</h2>
           </div>
         </div>
@@ -631,18 +793,18 @@
       </div>
       <div class="slide-footer">
         <span>進階程式設計｜單元三：動態記憶體配置</span>
-        <span>第 9 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
     <!-- =========================================================
          Slide 10：練習 2 重新配置步驟解析（補充引導）
          ========================================================= -->
-    <section class="slide" data-index="9">
+    <section class="slide" data-index="11">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">09｜進階實作觀念引導</span>
+            <span class="slide-tag">11｜進階實作觀念引導</span>
             <h2 class="slide-title">動態陣列重新配置（擴容）四步驟流程</h2>
           </div>
         </div>
@@ -684,18 +846,17 @@ temp = <span class="kw">nullptr</span>;</code></pre>
       </div>
       <div class="slide-footer">
         <span>進階程式設計｜單元三：動態記憶體配置</span>
-        <span>第 10 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
-
     <!-- =========================================================
          Slide 11：今日小結
          ========================================================= -->
-    <section class="slide" data-index="10">
+    <section class="slide" data-index="12">
       <div>
         <div class="slide-header">
           <div>
-            <span class="slide-tag">10｜單元重點總結</span>
+            <span class="slide-tag">12｜單元重點總結</span>
             <h2 class="slide-title">今日小結 (Summary)</h2>
           </div>
         </div>
@@ -726,7 +887,7 @@ temp = <span class="kw">nullptr</span>;</code></pre>
       </div>
       <div class="slide-footer">
         <span>國立新竹科學園區實驗高級中等學校｜進階程式設計</span>
-        <span>第 11 頁 / 共 11 頁</span>
+        <span class="footer-page"></span>
       </div>
     </section>
 
@@ -737,7 +898,7 @@ temp = <span class="kw">nullptr</span>;</code></pre>
 <nav class="bottom-nav" aria-label="簡報頁面導覽">
   <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)"></button>
   <div class="dots-container" id="dotsContainer"></div>
-  <span class="page-counter" id="pageCounter">1 / 11</span>
+  <span class="page-counter" id="pageCounter">1 / 13</span>
   <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)"></button>
 </nav>
 

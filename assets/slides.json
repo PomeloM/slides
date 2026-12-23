@@ -1,4 +1,19 @@
-[
+﻿[
+  {
+    "domain": "teaching",
+    "tags": [
+      "程式設計基礎"
+    ],
+    "badgeClass": "teaching",
+    "badgeText": "程式設計基礎｜導論",
+    "meta": "電腦原理與編譯流程",
+    "title": "C++ 入門導論：電腦原理與程式設計基礎",
+    "descHtml": "認識低階/高階語言、原始碼到可執行檔的編譯連結流程，以及位元、ASCII、整數/浮點數表示與截斷誤差。",
+    "href": "teaching/programming-basic/cpp-computer-principles-slides.html",
+    "cta": "進入課程簡報 →",
+    "shareTitle": "C++ 入門導論：電腦原理與程式設計基礎",
+    "sharePath": "teaching/programming-basic/cpp-computer-principles-slides.html"
+  },
   {
     "domain": "teaching",
     "tags": [
@@ -380,10 +395,10 @@
     "meta": "對戰與靶位控場",
     "title": "飛鏢賽事對戰與靶位控場系統",
     "descHtml": "課堂賽事用對戰編排與靶位分配工具，支援賽事流程控場與現場靶機安排，適合飛鏢單元活動與比賽使用。",
-    "href": "teaching/darts/tourment-v3.html",
+    "href": "teaching/darts/tournament.html",
     "cta": "開啟系統 →",
     "shareTitle": "飛鏢賽事對戰與靶位控場系統",
-    "sharePath": "teaching/darts/tourment-v3.html"
+    "sharePath": "teaching/darts/tournament.html"
   },
   {
     "domain": "teaching",

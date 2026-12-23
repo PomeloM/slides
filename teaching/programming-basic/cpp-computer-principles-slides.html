@@ -1,0 +1,572 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ 入門導論：電腦原理與程式設計基礎｜國立新竹科學園區實驗高級中等學校</title>
+<link rel="stylesheet" href="../../assets/slide-theme.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge">C++ 程式設計基礎</span>
+    <span class="brand-title">入門導論：電腦原理與程式設計基礎｜課堂教學簡報</span>
+  </div>
+  <div class="controls-top">
+    <button class="btn-icon" onclick="toggleTimer()" title="開啟課堂作業倒數計時器 (T)">⏱ 計時器</button>
+    <button class="btn-icon" id="btnOverview" onclick="toggleOverview()" title="總覽檢視 (O)">▦ 總覽</button>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕簡報 (F)">⛶ 全螢幕</button>
+  </div>
+</header>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- 課堂作業計時器小工具 -->
+<div class="timer-widget" id="timerWidget">
+  <div style="font-size:0.8rem; color:#9CA3AF; font-weight:600;">課堂練習計時器</div>
+  <div class="timer-display" id="timerDisplay">05:00</div>
+  <div class="timer-btns">
+    <button onclick="setTimer(300)">5分</button>
+    <button onclick="setTimer(600)">10分</button>
+    <button onclick="startStopTimer()" id="timerToggleBtn">開始</button>
+    <button onclick="resetTimer()">重設</button>
+  </div>
+</div>
+
+<main class="stage">
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- =========================================================
+         Slide 1：課程封面
+         ========================================================= -->
+    <section class="slide slide-cover active" data-index="0">
+      <div>
+        <div class="cover-pill">國立新竹科學園區實驗高級中等學校｜課程導論</div>
+        <h1 class="cover-main-title">C++ 入門導論<br>電腦原理與程式設計基礎</h1>
+        <div class="cover-sub-title">從語言與編譯流程，到位元、整數與浮點數的表示</div>
+        <div class="cover-meta">
+          <span>👨‍🏫 授課教師：潘威歷</span>
+          <span>｜</span>
+          <span>Chapter 1｜基本程式設計導論</span>
+        </div>
+        <div>
+          <button class="cover-start-btn" onclick="nextSlide()">開始上課 ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 2：學習地圖
+         ========================================================= -->
+    <section class="slide" data-index="1">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">01｜單元學習地圖</span>
+            <h2 class="slide-title">這一章要建立的四個基礎觀念</h2>
+          </div>
+        </div>
+
+        <div class="objective-grid">
+          <div class="goal-card">
+            <span class="goal-num">觀念 01｜程式語言</span>
+            <h3>低階 vs. 高階語言</h3>
+            <p>理解機器碼、組合語言與 C++ 等高階語言的差異，以及為什麼需要編譯器。</p>
+          </div>
+          <div class="goal-card">
+            <span class="goal-num">觀念 02｜編譯流程</span>
+            <h3>原始碼 → 目的碼 → 執行檔</h3>
+            <p>認識原始碼、目的碼、連結（Linking）與多檔案程式的組合方式。</p>
+          </div>
+          <div class="goal-card">
+            <span class="goal-num">觀念 03｜資料表示</span>
+            <h3>位元 / 位元組 / 字元</h3>
+            <p>知道電腦如何用 0 與 1 儲存資料，以及 ASCII 字元編碼的概念。</p>
+          </div>
+          <div class="goal-card">
+            <span class="goal-num">觀念 04｜數字系統</span>
+            <h3>整數與浮點數</h3>
+            <p>理解整數範圍、浮點數表示與截斷誤差，建立正確的「電腦數字」觀念。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言入門｜電腦原理導論</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 3：低階與高階語言
+         ========================================================= -->
+    <section class="slide" data-index="2">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">02｜程式語言分層</span>
+            <h2 class="slide-title">低階語言與高階語言</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">低階語言（接近硬體）</h3>
+            <div class="note-card">
+              <ul>
+                <li><strong>機器語言：</strong>由 0 / 1 組成，CPU 可直接執行，但人類很難閱讀與維護。</li>
+                <li><strong>組合語言：</strong>用助記符號（如 <code>ADD</code>、<code>MOV</code>）代表指令，仍與硬體高度相關。</li>
+                <li>優點：效率高、可精細控制硬體；缺點：不易撰寫、可攜性差。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">高階語言（接近人類思考）</h3>
+            <div class="note-card">
+              <ul>
+                <li>例如：C、C++、Python、Java。</li>
+                <li>語法較接近數學與自然語言，容易閱讀、除錯與維護。</li>
+                <li>需要<strong>編譯器/直譯器</strong>翻譯成機器可執行的形式。</li>
+              </ul>
+            </div>
+            <div class="console-box">
+              <span class="console-label">C++ 範例（高階）</span>
+              int i = 5;
+cout &lt;&lt; i;
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          <strong>重點：</strong>C++ 是高階語言。你寫的 <code>.cpp</code> 程式，必須先經過翻譯（編譯/連結），電腦才能執行。
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言入門｜電腦原理導論</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+    <!-- =========================================================
+         Slide 4：原始碼與目的碼
+         ========================================================= -->
+    <section class="slide" data-index="3">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">03｜編譯流程（1）</span>
+            <h2 class="slide-title">原始碼與目的碼：程式如何被翻譯</h2>
+          </div>
+        </div>
+
+        <div class="arch-flow">
+          <div class="arch-node highlight">
+            原始碼 Source Code
+            <small>人寫的 C++ 程式（.cpp）</small>
+          </div>
+          <div class="arch-arrow">→ 編譯 Compiler →</div>
+          <div class="arch-node accent">
+            目的碼 Object Code
+            <small>機器較能理解的二進位碼（.o / .obj）</small>
+          </div>
+          <div class="arch-arrow">→ 連結 Linker →</div>
+          <div class="arch-node ok">
+            可執行檔 Executable
+            <small>可直接執行（.exe 等）</small>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="note-card">
+            <strong>原始碼（Source Code）</strong>
+            <p>程式設計師撰寫的文字程式，例如：</p>
+            <pre style="margin-top:8px; white-space:pre-wrap;"><code>int i = 5;</code></pre>
+          </div>
+          <div class="note-card">
+            <strong>目的碼 / 機器碼（Object / Machine Code）</strong>
+            <p>翻譯後的低階二進位指令（0/1），供硬體執行。人類通常不直接閱讀。</p>
+            <pre style="margin-top:8px; white-space:pre-wrap;"><code>10001101 01000110 ...
+01010101 01010101 ...</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言入門｜電腦原理導論</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 5：程式的分解與連結
+         ========================================================= -->
+    <section class="slide" data-index="4">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">03｜編譯流程（2）</span>
+            <h2 class="slide-title">程式的分解與連結（Linking）</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">為什麼要分成多個檔案？</h3>
+            <div class="note-card">
+              <ul>
+                <li>大型程式可拆成多個 <code>.cpp</code> 檔，方便分工與維護。</li>
+                <li>每個檔案可先各自編譯成目的碼（<code>.o</code> / <code>.obj</code>）。</li>
+                <li>也可連結既有的<strong>函式庫（library）</strong>，重複使用別人寫好的功能。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">連結器在做什麼</h3>
+            <div class="note-card">
+              <p style="margin-bottom:8px;">把多個目的碼與函式庫「接起來」，產生最後可執行檔。</p>
+              <pre style="white-space:pre-wrap;"><code>p1.cpp ──編譯──&gt; p1.o ─┐
+p2.cpp ──編譯──&gt; p2.o ─┼─ 連結 Linker ─&gt; program.exe
+p3.cpp ──編譯──&gt; p3.o ─┘
+        函式庫 / 其他 .o 也可一起連結</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          <strong>常見錯誤觀念：</strong>「編譯成功」不代表一定能產生執行檔；如果找不到函式定義，可能會在<strong>連結階段</strong>失敗。
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言入門｜電腦原理導論</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 6：位元、位元組與字元
+         ========================================================= -->
+    <section class="slide" data-index="5">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">04｜資料表示：位元與字元</span>
+            <h2 class="slide-title">位元、位元組與字元（ASCII）</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">最小單位：bit / byte</h3>
+            <div class="note-card">
+              <ul>
+                <li><strong>位元（bit）：</strong>只能是 <code>0</code> 或 <code>1</code>。</li>
+                <li><strong>位元組（byte）：</strong>1 byte = 8 bits，可表示 256 種狀態（0~255）。</li>
+                <li>電腦中的整數、字元、圖片、聲音，最後都以 0/1 儲存。</li>
+              </ul>
+            </div>
+            <div class="console-box">
+              <span class="console-label">1 byte 示例</span>
+              01000001  →  十進位 65  →  字元 'A'
+            </div>
+          </div>
+
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">ASCII 字元編碼（部分）</h3>
+            <table class="lab-table">
+              <thead>
+                <tr>
+                  <th>字元</th>
+                  <th>ASCII（十進位）</th>
+                  <th>說明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>'A'</code></td><td>65</td><td>大寫英文字母</td></tr>
+                <tr><td><code>'a'</code></td><td>97</td><td>小寫英文字母</td></tr>
+                <tr><td><code>'0'</code></td><td>48</td><td>數字字元（不是數值 0）</td></tr>
+                <tr><td><code>' '</code></td><td>32</td><td>空白字元</td></tr>
+              </tbody>
+            </table>
+            <p class="hint-text">字元在電腦裡其實是「數字編號」，只是顯示時對應成符號。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言入門｜電腦原理導論</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+    <!-- =========================================================
+         Slide 7：整數表示
+         ========================================================= -->
+    <section class="slide" data-index="6">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">05｜整數表示</span>
+            <h2 class="slide-title">整數在電腦裡怎麼存？（以 4 bytes 為例）</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">無號整數 unsigned int</h3>
+            <div class="note-card">
+              <ul>
+                <li>4 bytes = 32 bits，全部用來表示非負數。</li>
+                <li>範圍：<code>0</code> ~ <code>2^32 - 1</code>（約 42 億）。</li>
+                <li>適合：計數、長度、索引等不會是負數的值。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">有號整數 signed int（int）</h3>
+            <div class="note-card">
+              <ul>
+                <li>同樣 32 bits，但需要表示正負數（常見用二補數）。</li>
+                <li>範圍約：<code>-2^31</code> ~ <code>2^31 - 1</code>。</li>
+                <li>適合：可能有負值的資料（溫度差、位移、損益）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="note-card">
+          <strong>重要觀念：電腦的整數範圍是有限的。</strong>
+          <p style="margin-top:6px;">當數值超過型別可表示的範圍，就可能發生<strong>溢位（overflow）</strong>，結果不再是你直覺的數學答案。因此選型別時要考慮資料大小。</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言入門｜電腦原理導論</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 8：浮點數表示
+         ========================================================= -->
+    <section class="slide" data-index="7">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">06｜浮點數表示</span>
+            <h2 class="slide-title">浮點數如何表示實數（科學記號概念）</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">標準化表示法（概念）</h3>
+            <div class="note-card">
+              <p>電腦用類似科學記號的方式儲存實數：</p>
+              <p style="margin:10px 0; font-size:1.2rem; font-weight:700;"><code>X = ± 0.d1 d2 d3 ... × 2^m</code></p>
+              <ul>
+                <li><strong>±（符號）：</strong>正數或負數</li>
+                <li><strong>d1d2...（尾數 mantissa）：</strong>有效數字</li>
+                <li><strong>m（指數 exponent）：</strong>決定小數點位置/大小尺度</li>
+              </ul>
+            </div>
+          </div>
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">為什麼不用「固定小數點」就好？</h3>
+            <div class="note-card">
+              <ul>
+                <li>浮點數可以同時表示很小（0.000001）與很大（1000000000）的數。</li>
+                <li>代價是：<strong>有效位數有限</strong>，有些十進位小數無法被二進位精準表示。</li>
+                <li>這也是後面會看到「截斷誤差」的原因。</li>
+              </ul>
+            </div>
+            <div class="console-box">
+              <span class="console-label">直覺例子</span>
+              123.45  ≈  0.12345 × 10^3（十進位科學記號）
+二進位浮點數也是類似概念，只是底數換成 2
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言入門｜電腦原理導論</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+    <!-- =========================================================
+         Slide 9：截斷誤差
+         ========================================================= -->
+    <section class="slide" data-index="8">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">07｜截斷誤差 (Truncation Error)</span>
+            <h2 class="slide-title">為什麼 0.1 + 0.1 + ... 不一定等於 0.5？</h2>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">二進位無法精準表示 0.1</h3>
+            <div class="note-card">
+              <p>十進位的 <code>0.1</code> 轉成二進位會變成循環小數：</p>
+              <p style="margin:8px 0;"><code>0.1(10) ≈ 0.0001100110011...(2)</code></p>
+              <p>但電腦的位數有限，只能<strong>截斷或捨入</strong>保存近似值。</p>
+              <pre style="margin-top:8px; white-space:pre-wrap;"><code>儲存值 = 0.000110011(2)  (示意，實際位數更多)
+截斷誤差 = 真實值 - 儲存值 ≠ 0</code></pre>
+            </div>
+          </div>
+
+          <div class="compare-box" style="display:flex; flex-direction:column; gap:10px;">
+            <h3 style="color:var(--primary);">誤差會累積</h3>
+            <div class="note-card">
+              <p>每次加法都帶一點點誤差，累積後結果可能不等於數學上的 0.5。</p>
+            </div>
+            <div class="console-box">
+              <span class="console-label">C++ 觀察示例（概念）</span>
+double x = 0.1 + 0.1 + 0.1 + 0.1 + 0.1;
+// 有時顯示 0.5，但內部可能不是精準 0.5
+            </div>
+            <div class="callout-box" style="margin-top:0;">
+              <strong>實務建議：</strong>比較浮點數不要用 <code>==</code> 直接判斷，應檢查誤差是否小於某個很小的值（epsilon）。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言入門｜電腦原理導論</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 10：計算機數字的特性
+         ========================================================= -->
+    <section class="slide" data-index="9">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">08｜計算機數字的特性</span>
+            <h2 class="slide-title">電腦裡的數字：有限、離散、有誤差</h2>
+          </div>
+        </div>
+
+        <div class="objective-grid">
+          <div class="goal-card">
+            <span class="goal-num">特性 1</span>
+            <h3>有效位數有限</h3>
+            <p>例如能表示的位數有限，超過精度的部分會被捨去或截斷（看起來像「被四捨五入」）。</p>
+          </div>
+          <div class="goal-card">
+            <span class="goal-num">特性 2</span>
+            <h3>數字是離散的</h3>
+            <p>數學上的實數是連續的，但電腦只能表示其中一部分離散點，兩個可表示數字之間有空隙。</p>
+          </div>
+          <div class="goal-card">
+            <span class="goal-num">特性 3</span>
+            <h3>運算可能有誤差</h3>
+            <p>浮點數運算可能出現截斷誤差與累積誤差；整數運算則可能溢位。寫程式時要有型別與範圍意識。</p>
+          </div>
+        </div>
+
+        <div class="note-card">
+          <strong>一句話總結：</strong>電腦很快也很準，但它處理的是「有限精度的表示」，不是數學上無限精確的實數世界。
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言入門｜電腦原理導論</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+    <!-- =========================================================
+         Slide 11：Quick Check 快問快答
+         ========================================================= -->
+    <section class="slide" data-index="10">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">09｜隨堂小測：檢測與重點觀念</span>
+            <h2 class="slide-title">電腦原理導論快問快答 (Quick Check)</h2>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-question">
+            Q：下列關於程式編譯與電腦數字表示的敘述，何者<strong>完全正確</strong>？
+          </div>
+
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>再想一下：</strong>原始碼不是 CPU 直接執行的內容；連結（Linking）發生在編譯產生目的碼之後，且 <code>0.1</code> 在二進位中通常無法精準表示。">
+              A. CPU 可直接執行 .cpp 原始碼；而且 0.1 在二進位中可以精準表示
+            </button>
+            <button class="quiz-opt" onclick="answerQuiz(this, true)" data-feedback="✅ <strong>完全正確！</strong>原始碼需先編譯/連結成可執行檔；1 byte = 8 bits；浮點數因位數有限可能產生截斷誤差。">
+              B. 原始碼需經編譯與連結才能執行；1 byte = 8 bits；浮點數可能有截斷誤差
+            </button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>差一點：</strong>多個 .cpp/.o 可以被連結成一個執行檔；另外 <code>unsigned int</code> 不能表示負數。">
+              C. 每個程式只能有一個 .cpp 且不能連結其他檔案；unsigned int 可表示負數
+            </button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)" data-feedback="❌ <strong>概念混淆：</strong>ASCII 是字元編碼的一種，字元 <code>'0'</code> 的編號不是數值 0；整數範圍也不是無限大。">
+              D. '0' 的 ASCII 值就是 0；int 可以表示任意大的整數不會溢位
+            </button>
+          </div>
+
+          <div class="quiz-feedback" id="quizFeedback"></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言入門｜電腦原理導論</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Slide 12：本章小結
+         ========================================================= -->
+    <section class="slide" data-index="11">
+      <div>
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">10｜單元重點總結</span>
+            <h2 class="slide-title">本章小結 (Summary)</h2>
+          </div>
+        </div>
+
+        <div class="objective-grid">
+          <div class="goal-card">
+            <span class="goal-num">重點 01｜翻譯流程</span>
+            <h3>Source → Object → Executable</h3>
+            <p>C++ 原始碼要先編譯成目的碼，再經連結器結合其他目的碼/函式庫，才能產生可執行檔。</p>
+          </div>
+          <div class="goal-card">
+            <span class="goal-num">重點 02｜資料都變 0/1</span>
+            <h3>bit / byte / ASCII</h3>
+            <p>電腦以位元儲存資料；1 byte = 8 bits；字元透過 ASCII 等編碼對應成數字。</p>
+          </div>
+          <div class="goal-card">
+            <span class="goal-num">重點 03｜數字有邊界</span>
+            <h3>整數範圍與浮點誤差</h3>
+            <p>整數有範圍（可能溢位）；浮點數有效位數有限，可能有截斷誤差，不能想當然用 <code>==</code> 比較。</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          <strong>下一步：</strong>理解電腦如何表示資料後，接下來進入 C++ 程式結構、變數與 <code>cin / cout</code>，把觀念變成可執行的程式。
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>C++ 語言入門｜電腦原理導論</span>
+        <span class="footer-page"></span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- 底部導覽列 -->
+<nav class="bottom-nav" aria-label="簡報導覽列">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" title="上一頁 (←)">◀</button>
+  <div class="dots-container" id="dotsContainer"></div>
+  <span class="page-counter" id="pageCounter">1 / 12</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()" title="下一頁 (→)">▶</button>
+</nav>
+
+<script src="../../assets/slide-engine.js"></script>
+</body>
+</html>

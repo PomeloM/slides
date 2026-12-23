@@ -8,9 +8,9 @@ const btnPrev = document.getElementById('btnPrev');
 const btnNext = document.getElementById('btnNext');
 const dotsContainer = document.getElementById('dotsContainer');
 
-// 自動填入頁碼（支援 .footer-page 自動寫入）並建立底部導覽圓點
+// 自動填入頁碼（支援 .footer-page 原位寫入）並建立底部導覽圓點
 slides.forEach((slide, i) => {
-  const pageLabel = slide.querySelector('.footer-page');
+    const pageLabel = slide.querySelector('.footer-page');
   if (pageLabel) {
     pageLabel.textContent = `第 ${i + 1} 頁 / 共 ${totalSlides} 頁`;
   }
